@@ -1,0 +1,36 @@
+/*
+JAM GRID
+The /jams/ archive as album covers only, in a square-tile grid. Each tile shows a token color until its cover loads.
+*/
+@layer blocks {
+.jam-grid {
+  --grid-min-item-size: clamp(8rem, 30vw, 13rem);
+  --jam-tile-radius: var(--border-radius-medium);
+  --jam-tile-bg: var(--color-bg-accent-2);
+
+  margin-block-start: var(--space-m);
+}
+
+.jam-grid a {
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--jam-tile-radius);
+  background: var(--jam-tile-bg);
+}
+
+/* Placeholder colors cycle through three tokens so the empty grid isn't one flat block. */
+.jam-grid li:nth-child(3n + 2) a {
+  --jam-tile-bg: var(--color-accent-blue);
+}
+
+.jam-grid li:nth-child(3n) a {
+  --jam-tile-bg: var(--color-accent-green);
+}
+
+.jam-grid img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+}

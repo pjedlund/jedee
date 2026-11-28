@@ -1,6 +1,6 @@
 {# Shared archive page template. Called from per-type wrappers in src/pages/. The wrapper sets the following variables before including this partial:
      - archiveTitle      (string)   page heading
-     - archiveDescription(string)   intro paragraph copy
+     - archiveDescription(string)   intro paragraph copy (unused when the page sets `crumbTagline` front matter)
      - cardPartial       (string)   filename in partials/, e.g. "card-blog.njk"
      - masonryLayout     (string)   "thirds" | "50-50"
      - collectionToPaginate (array) the source collection, used for the count + pagination gate
@@ -9,6 +9,10 @@
    `pagination.size`/`.items`/`.pageNumber` come from the wrapper's `pagination:` frontmatter, resolved per page. #}
 
 <div class="wrapper">
+  {# A page with `crumbTagline` front matter shows its title and tagline in the breadcrumb instead, so the hero and intro drop out and the h1 stays for assistive tech only. #}
+  {% if crumbTagline %}
+    <h1 class="visually-hidden">{{ archiveTitle or title }}</h1>
+  {% else %}
   <header class="full | section" style="--spot-color: var(--color-accent-blue)">
     <div class="section__inner flow region" style="--region-space-top: var(--space-xl-2xl)">
       <h1 class="text-center" style="color: var(--color-light);">{{ archiveTitle or title }}</h1>
@@ -20,6 +24,7 @@
   <div class="region flow prose" style="--region-space-top: var(--space-xl-2xl)">
     {% if archiveDescription %}<p>{{ archiveDescription | safe }}</p>{% endif %}
   </div>
+  {% endif %}
 
   {% if archiveBody %}
     {{ archiveBody | safe }}

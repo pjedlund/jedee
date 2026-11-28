@@ -24,8 +24,7 @@ Active-home state comes from aria-current (base.njk's indicateActiveHome), not t
 }
 
 .logo:hover svg,
-.logo:focus-visible svg,
-.logo[aria-current="page"] svg {
-  fill: var(--color-accent-orange);
+.logo:focus-visible svg {
+  fill: var(--color-logo-icon-hover);
 }
 }

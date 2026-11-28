@@ -2,19 +2,32 @@
 layout: base
 title: Jams
 description: The music, and other sounds, I'm listening to right now.
+crumbTagline: One song at a time — music I can't stop playing. Newest first.
 pagination:
   data: collections.jam
   size: 50
 permalink: 'jams/{% if pagination.pageNumber >=1 %}page-{{ pagination.pageNumber + 1 }}/{% endif %}index.html'
 ---
 
-{% set archiveDescription %}
-  One song at a time — music I can't stop playing. Newest first.
+{# Covers only: the link's name is the hidden "Song by Artist", so the image itself is decorative (alt=""). #}
+{% set archiveBody %}
+  <ul class="[ jam-grid ] [ grid ]" role="list">
+    {% for item in pagination.items %}
+      <li>
+        <a href="{{ item.url | url }}">
+          {% if item.data.cover %}
+            <img eleventy:optional="placeholder" eleventy:output="/assets/images/covers/" src="{{ item.data.cover | safe }}" alt="" loading="lazy" eleventy:widths="224,320,448" sizes="auto">
+          {% endif %}
+          <span class="visually-hidden">{{ item.data.title }}{% if item.data.artist %} {{ words.by }} {% if item.data.artist is string %}{{ item.data.artist | unwikilink }}{% else %}{{ item.data.artist | unwikilink | join(", ") }}{% endif %}{% endif %}</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
 {% endset %}
 
-{% set cardPartial = "card-jam.njk" %}
-{% set masonryLayout = "33-33-33" %}
 {% set collectionToPaginate = collections.jam %}
 {% set paginationMetaKey = "blog" %}
 
 {% include "partials/archive-listing.njk" %}
+
+{% css "local" %}{% include "css/jam-grid.css" %}{% endcss %}

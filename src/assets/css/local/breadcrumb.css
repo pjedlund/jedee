@@ -106,8 +106,8 @@ Top-left wayfinding that replaces the old site logo: the home crumb is the logom
 
 /* Header icon size, not the trail's cap height: the mark matches the magnifier and the sun/moon. Painted like the map preloader (orange sweeps clockwise from 30deg, the stem wipes last) through the logo mask, with --breadcrumb-fill 0–100 driving it. */
 .breadcrumb-mark {
-  --breadcrumb-mark-track: var(--breadcrumb-color-ancestor);
-  --breadcrumb-mark-fill: var(--color-logo-icon);
+  --breadcrumb-mark-track: var(--color-logo-icon);
+  --breadcrumb-mark-fill: var(--color-logo-icon-hover);
   --breadcrumb-stem: clamp(0, (var(--breadcrumb-fill) - 91.667) / 8.333, 1); /* ⚠ same stem box as .place-map-preloader-logo */
 
   inline-size: var(--breadcrumb-mark);
@@ -118,14 +118,18 @@ Top-left wayfinding that replaces the old site logo: the home crumb is the logom
   mask: var(--logo-mask) center / contain no-repeat;
 }
 
-/* Inner pages: grey at rest, orange sweeps in on hover/focus and back out, faster, on leave. The home page is orange throughout and only deepens on hover. */
+/* Orange on every page in both themes. Inner pages: the darker orange sweeps in on hover/focus and back out, faster, on leave. The home page sits full and only deepens on hover. */
 .breadcrumb-home:is(:hover, :focus-visible) .breadcrumb-mark,
 .breadcrumb-home[aria-current="page"] .breadcrumb-mark {
   --breadcrumb-fill: 100;
 }
 
+.breadcrumb-home[aria-current="page"] .breadcrumb-mark {
+  --breadcrumb-mark-fill: var(--color-logo-icon);
+}
+
 .breadcrumb-home[aria-current="page"]:is(:hover, :focus-visible) .breadcrumb-mark {
-  --breadcrumb-mark-fill: color-mix(in oklab, var(--color-accent-orange) 82%, var(--color-text));
+  --breadcrumb-mark-fill: var(--color-logo-icon-hover);
 }
 
 @media (prefers-reduced-motion: no-preference) {
