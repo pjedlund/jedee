@@ -5,6 +5,8 @@ excludeFromSitemap: true
 ---
 {# Bulk path-prefix redirects (from URL-shape changes). Per-post `redirectFrom:` loop below. #}
 /styleguide/ /design-system/ 301
+/jams/page-* /jams/ 301
+/bookmarks/page-* /bookmarks/ 301
 {%- for page in collections.all -%}
 {%- if page.url and page.data.redirectFrom -%}
 {%- for oldUrl in page.data.redirectFrom %}

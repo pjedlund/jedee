@@ -54,18 +54,18 @@ export const POST_TYPES = ['article', 'note', 'reading', /* … */ 'activity'];
 
 ## One archive template, fifteen wrappers
 
-`src/_includes/partials/archive-listing.njk` is the whole archive page — heading, intro, masonry, pagination. A type with no published posts gets no archive page at all (and no feed), so there is no empty state. A type's archive page in `src/pages/` is frontmatter plus five `{% set %}` lines:
+`src/_includes/partials/archive-listing.njk` is the whole archive page — a visually hidden heading and the masonry of cards, every post on one page. The visible title sits in the breadcrumb instead, followed by the type's tagline from `settings.yaml` → `taglines`, picked by the page's `archiveType` front matter. The page keeps a `pagination:` block of size 100000 only because pagination over an empty collection builds no page, so a type with no published posts gets no archive page at all (and no feed), and there is no empty state. A type's archive page in `src/pages/` is frontmatter plus a few lines:
 
 ```njk
 {% set cardPartial = "card-note.njk" %}
 {% set masonryLayout = "33-33-33" %}
-{% set collectionToPaginate = collections.note %}
-{% set paginationMetaKey = "blog" %}
 
 {% include "partials/archive-listing.njk" %}
 ```
 
-**Events is the one type that doesn't use it.** `events.njk` partitions the collection into Upcoming and Past with the `filterUpcoming`/`filterPast` date filters, which a single paginated list can't express, so it hand-rolls two `<custom-masonry>` sections. The cost is a copy of the header markup that now has to be kept in step by hand.
+Jams, Reading and Watching set `archiveBody` instead of a card partial: `partials/cover-grid.njk`, a grid of covers only (square for albums, 2:3 for books and films).
+
+**Events is the one type that doesn't use it.** `events.njk` partitions the collection into Upcoming and Past with the `filterUpcoming`/`filterPast` date filters, which a single list can't express, so it hand-rolls two `<custom-masonry>` sections. The cost is a copy of the header markup that now has to be kept in step by hand.
 
 ⚠ Note what `archive-listing.njk` loops with: `{% asyncEach item in pagination.items %}`, not `{% for %}`. Seven of the card partials call the async `{% image %}` shortcode, and an async shortcode reached through an `{% include %}` inside a plain `{% for %}` is exactly the shape the interlinker silently blanks — see [[The interlinker's second render pass]]. `events.njk` gets away with a plain `{% for %}` only because `card-event.njk` has no image shortcode in it: it fills the card's image slot with a date badge.
 

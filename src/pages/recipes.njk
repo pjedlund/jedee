@@ -1,21 +1,16 @@
 ---
 layout: base
 title: Recipes
+archiveType: recipe
 description: Recipes I've written.
+# pagination only gates the file: an empty collection builds no page
 pagination:
   data: collections.recipe
-  size: 10
-permalink: 'recipes/{% if pagination.pageNumber >=1 %}page-{{ pagination.pageNumber + 1 }}/{% endif %}index.html'
+  size: 100000
+permalink: 'recipes/index.html'
 ---
-
-{% set archiveDescription %}
-  Recipes I've written, newest first.<br>
-  Pagination kicks in once there are more than {{ pagination.size }} entries ({{ collections.recipe.length }} so far).
-{% endset %}
 
 {% set cardPartial = "card-recipe.njk" %}
 {% set masonryLayout = "50-50" %}
-{% set collectionToPaginate = collections.recipe %}
-{% set paginationMetaKey = "blog" %}
 
 {% include "partials/archive-listing.njk" %}

@@ -147,7 +147,6 @@ eventStatus-moved-online: Moved online
 eventUpcoming: Upcoming
 eventPast: Past
 eventsHeading: Events
-eventsIntro: Upcoming events first, then past. Cancelled events stay listed in their date's section.
 eventsNoneUpcoming: Nothing on the calendar right now.
 eventsNonePast: No past events yet.
 yields: Yields

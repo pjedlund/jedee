@@ -121,11 +121,11 @@ test('a map brings its default line color', async t => {
   assert.ok(styleOf(site, 'design-system/index.html').includes('--color-route-line:'), 'a page with a map lost the map\'s colors')
 })
 
-test('an archive brings the divider, and other pages do not', async t => {
+test('an archive has no hero: its heading is hidden and no divider ships', async t => {
   const site = await makeTempSite({ files: { 'src/posts/notes/a-small-note.md': NOTE } })
   t.after(() => site.cleanup())
   await site.build()
-  assert.match(site.read('notes/index.html'), /<svg[^>]*class="?divider/)
-  assert.equal(copies(styleOf(site, 'notes/index.html'), '.divider>.divider'), 1)
-  assert.ok(!styleOf(site, PAGE).includes('.divider'), 'the divider is on a page with no archive header')
+  assert.match(site.read('notes/index.html'), /<h1 class="visually-hidden">Notes<\/h1>/)
+  assert.doesNotMatch(site.read('notes/index.html'), /<svg[^>]*class="?divider/)
+  assert.ok(!styleOf(site, 'notes/index.html').includes('.divider'), 'an archive still carries the divider CSS')
 })

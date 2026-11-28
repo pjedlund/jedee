@@ -1,6 +1,7 @@
 ---
 layout: base
 title: Events
+archiveType: event
 description: Events I'm hosting — upcoming and past.
 permalink: '/events/index.html'
 # pagination only gates the file: nothing in event, no page
@@ -16,19 +17,9 @@ pagination:
 {%- set headingLevel = "h3" -%}
 
 <div class="wrapper">
-  <header class="full | section" style="--spot-color: var(--color-accent-blue)">
-    <div class="section__inner flow region" style="--region-space-top: var(--space-xl-2xl)">
-      <h1 class="text-center" style="color: var(--color-light);">{{ words.eventsHeading }}</h1>
-    </div>
+  <h1 class="visually-hidden">{{ words.eventsHeading }}</h1>
 
-    {% svg "divider/edgy", null, "divider" %}
-  </header>
-
-  <div class="region flow prose" style="--region-space-top: var(--space-xl-2xl)">
-    <p>{{ words.eventsIntro | safe }}</p>
-  </div>
-
-  <div class="region flow" style="--region-space-top: var(--space-l); --flow-space: var(--space-xl-2xl)">
+  <div class="region flow" style="--region-space-top: var(--space-m); --flow-space: var(--space-xl-2xl)">
     <section class="flow" aria-labelledby="events-upcoming">
       <h2 id="events-upcoming">{{ words.eventUpcoming }}</h2>
       {%- if upcoming.length -%}
@@ -56,4 +47,3 @@ pagination:
     </section>
   </div>
 </div>
-{%- css "local" -%}{%- include 'css/seperator.css' -%}{%- endcss -%}

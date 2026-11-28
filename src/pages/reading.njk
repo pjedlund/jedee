@@ -1,20 +1,18 @@
 ---
 layout: base
 title: Reading
+archiveType: reading
 description: 'All books can be found here'
+# pagination only gates the file: an empty collection builds no page
 pagination:
   data: collections.reading
-  size: 10
-permalink: 'reading/{% if pagination.pageNumber >=1 %}page-{{ pagination.pageNumber + 1 }}/{% endif %}index.html'
+  size: 100000
+permalink: 'reading/index.html'
 ---
 
-{% set archiveDescription %}
-  Books I've read, with notes along the way. Newest first.
-{% endset %}
-
-{% set cardPartial = "card-reading.njk" %}
-{% set masonryLayout = "33-33-33" %}
-{% set collectionToPaginate = collections.reading %}
-{% set paginationMetaKey = "blog" %}
+{% set bylineField = "author" %}
+{% set coverShape = "portrait" %}
+{% set archiveBody %}{% include "partials/cover-grid.njk" %}{% endset %}
 
 {% include "partials/archive-listing.njk" %}
+{% css "local" %}{% include "css/cover-grid.css" %}{% endcss %}
