@@ -61,6 +61,7 @@ Each entry below says what a page covers and why you would open it. The traps an
 
 - [[Webmentions]] — receiving replies and likes on a static site: a hosted endpoint, a build-time fetch, and backfeed from social platforms.
 - [[Web Clipper templates]] — clipping a source page straight into a post with its front matter already filled in.
+- [[Music credits]] — who a recording is credited to across genres, what schema.org and Apple's two music sites carry, and the composer, work and conductor fields on jams.
 - [[The authoring tool decides the data model]] — flat front matter where a spec wanted nesting is usually the tool's limit, not unfinished work. Find out what writes a field before designing it.
 - [[The IndieWeb]] — the movement, its principles, its seven building blocks, and the criticism from inside it about how hard it is to join.
 - [[Micropub]] — the publishing API that gives a static site an editor without giving up the static build.

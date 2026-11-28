@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-11-28] ingest | Music credits
+
+New page [[Music credits]]: artist versus composer, work and performers; schema.org's `recordingOf` and `MusicComposition`; what music.apple.com and classical.music.apple.com each carry; jedee's flat credit fields, the Credits list, the card and description rules, and the Apple Music Classical clipper template. Links [[The authoring tool decides the data model]], [[Breadcrumb]], [[Open Graph images]], [[Web Clipper templates]]. Corrections on three pages: [[Web Clipper templates]] (multitext does not split inside `[[…]]` or a JSON list), [[Open Graph images]] (the block-set double escape), [[Breadcrumb]] (the italic *and*).
+
 ## [2026-11-27] enrich | Self-hosting remote images at build time, Hosting large originals off-repo (metadata on originals only)
 
 [[Self-hosting remote images at build time]] records covers losing their metadata now that the image transform has no `keepMetadata()`, and the cache trap that keeps old files. [[Hosting large originals off-repo]] records the shortcode's `keepMetadata` switch for photos (XMP and colour profile only, GPS and contact details filtered out) and checking R2 downloads before uploading.

@@ -2,7 +2,7 @@
 description: "Generating per-post social preview images at build time by rendering an SVG template and converting it to JPEG — and why the output is committed to the repo rather than rebuilt on the server."
 searchTerms: "OG og:image"
 date: 2026-09-05
-updated: 2026-10-27
+updated: 2026-11-28
 ---
 
 When a link is shared, the receiving platform reads the page's `<head>` for [Open Graph](https://ogp.me/) tags and draws a card from them. `og:image` is the picture on that card. It is fetched by a crawler that runs no JavaScript and does not wait, so the image has to be a real file at a real URL by the time the page is published — which makes it a build-time problem, not a page-time one.
@@ -115,6 +115,8 @@ Eleventy Excellent removed the Twitter-specific tags in v2, and mostly that is r
 **The threshold for that is 1.2, and the first guess of 1.6 was wrong.** X crops a large card to 2:1, so the question is not "is this image wide" but "would that crop cut the subject away". At 1.6 the 4:3 `Asturian valley` photo fell to the small card — a photograph, on a post where the photograph *is* the content, shown as a thumbnail beside text. A 4:3 frame cropped to 2:1 still reads; a square album cover cropped to 2:1 loses its top and bottom. 1.2 puts the photograph on the large card and the bare cover on the small one. Worth catching by counting the rendered output rather than reasoning about it — one page in 498 was on the wrong card, and nothing would have reported it.
 
 **`twitter:image:alt` is the other.** X does not read `og:image:alt`, so without it a screen-reader user on X gets nothing. The alt is hoisted into an `ogImageAlt` variable — the same idiom the file already uses for `metaDescription` — rather than repeating its four branches in two tags.
+
+**Both variables are printed with `| safe`.** A block `{% set %}` captures its body already escaped, so printing the variable escapes it a second time: an `&` in a description reached the tag as `&amp;amp;`, and a link preview showed a literal "&amp;". Seven jam pages carried it until 2026-11-28. The `| safe` is correct here only because the block itself escaped the value; a one-line comment at the top of `meta-info.njk` says so.
 
 **An Apple Music cover URL ending `1200x630bb` is not a 1200×630 image.** That segment is a bounding box, and the art is square, so what comes back is 630×630 — which is exactly the case the hardcoded dimensions were lying about. Read the file, don't read the URL.
 

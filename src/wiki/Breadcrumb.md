@@ -1,7 +1,7 @@
 ---
 description: "A breadcrumb trail as an ordered list of links in a labeled nav, the BreadcrumbList structured data that mirrors it, and how jedee builds both from one computed list."
 date: 2026-09-28
-updated: 2026-11-09
+updated: 2026-11-28
 ---
 
 A breadcrumb shows where the current page sits in the site's hierarchy: home, then each section above the page, then the page itself. It is secondary navigation, never the only way to reach a page, and on a shallow site it is mostly orientation: it tells a visitor who arrived from a search result or a shared link what kind of page this is and where its siblings live.
@@ -26,7 +26,7 @@ The breadcrumb is jedee's; Eleventy Excellent has none. It replaced the logo in 
 
 **One list, two outputs.** `breadcrumbs` in `src/_data/eleventyComputed.js` derives the trail from the page URL: home first, one crumb per path segment, and the page's `title` as the last label. Pagination segments (`page-2`) are dropped. Every post URL is a single segment under a section that has an archive, so the trail never invents a crumb that would be a dead link. `partials/breadcrumb.njk` renders the visible trail from it, and `schemas/BreadcrumbList.njk` renders the JSON-LD from the same entries, skipping the home page, whose trail is only the home crumb. Labels go through `dump` so a title with quotes cannot break the JSON. See [[One JSON-LD envelope for sixteen types]] for the other structured data.
 
-**The leaf is enriched, the data is not.** `partials/breadcrumb-leaf.njk` decorates only the visible last crumb, by post type: a jam reads "Nine *by* Russian Circles", a like or bookmark reads "Title *on* example.com", an activity is prefixed with its type. The connector words are set in the body face's regular italic against the uppercase trail. The label in the structured data stays the plain title. An activity's Swedish title gets `lang="sv"` on a separate span; see [[The lang attribute]].
+**The leaf is enriched, the data is not.** `partials/breadcrumb-leaf.njk` decorates only the visible last crumb, by post type: a jam reads "Nine *by* Russian Circles", a like or bookmark reads "Title *on* example.com", an activity is prefixed with its type. The connector words are set in the body face's regular italic against the uppercase trail. Several artists read "A, B *and* C", the *and* set like *by* and taken from the word lists (Swedish *och*); an italic ampersand was tried first, but Source Sans's italic & is barely distinguishable from its upright one at breadcrumb size. [[Music credits]] has the rest of the jam credits. The label in the structured data stays the plain title. An activity's Swedish title gets `lang="sv"` on a separate span; see [[The lang attribute]].
 
 **One line, always.** The trail shares the header row with the menu and theme toggle, and the row never wraps: the ancestors keep their size and only the current-page crumb shrinks, ending in an ellipsis. That clamp uses `-webkit-line-clamp: 1` rather than `white-space: nowrap`, because the global `text-wrap: pretty` reset turns wrapping back on even against an explicit `nowrap`; [[Text wrapping]] has the details. How the row divides its width between the trail and the menu is in [[Configuring a layout composition]] and [[The main menu]].
 

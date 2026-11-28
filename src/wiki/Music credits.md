@@ -1,0 +1,77 @@
+---
+description: "Who a recording is credited to depends on the genre: one artist for most music, composer, work and performers for classical. What schema.org and Apple's two music sites carry, and how jedee's jams store it."
+date: 2026-11-28
+---
+
+Most recorded music is credited to its **artist**: the person or band who made and performs it. A split release or a collaboration names two or more; a guest is usually written into the track title as "feat.", which is how streaming services print it. Jazz names a leader and leaves the rest of the band to the liner notes. A film score has a composer.
+
+Classical music splits the credit three ways. The **composer** wrote the work, often centuries before the recording. The **work** is the piece itself ("Symphony No. 9 in D Minor, WAB 109"), usually in several movements, each a track. The **performers** (an orchestra and its conductor, a soloist, a choir) made this particular recording. Listeners choose between recordings of the same work, so the conductor and orchestra matter as much as the composer, and a recital album turns the usual order around: one performer, many composers and works. MusicBrainz's [classical style guide](https://musicbrainz.org/doc/Style/Classical) is the standard reference for crediting it.
+
+## What the pages carry
+
+[schema.org](https://schema.org/) models the split directly. A `MusicAlbum` has `byArtist`; each `MusicRecording` (a track) can point at the piece it records with [`recordingOf`](https://schema.org/recordingOf), a [`MusicComposition`](https://schema.org/MusicComposition) that carries its own `name` and `composer`. `byArtist` is a plain list of performers. It has no way to say which of them conducted.
+
+Apple runs two public sites over the same catalogue, and their JSON-LD differs:
+
+| | music.apple.com | classical.music.apple.com |
+|---|---|---|
+| Performers (`byArtist`) | all, no roles | all, no roles |
+| Composer, per track | no | yes, through `recordingOf` |
+| Work, per track | only inside the track title, "Work: Movement" | yes, and the track title is the movement alone |
+| Genre | yes, in the storefront's language (the Swedish store says "Klassiskt", "Musik") | no |
+| Release date | yes | no; the year is only in the page markup |
+| Roles (Composer, Conductor, Orchestra, Violin) | no | only in the visible "on this album" list |
+
+Both are ordinary public pages: everything above loads without signing in or subscribing. A subscription is only needed to play full tracks.
+
+## In jedee
+
+Jams store credits as flat front-matter fields. Every one takes a single name or a list, and names are `[[wikilinked]]` so they join the Obsidian graph; `unwikilink` strips the brackets for the page.
+
+| Field | Holds | Which jams |
+|---|---|---|
+| `artist` | the performers | all |
+| `composer` | who wrote the music | classical, film scores |
+| `work` | the pieces, not wikilinked | classical |
+| `conductor` | who conducted | orchestral |
+
+```yaml
+composer:
+  - "[[Anton Bruckner]]"
+work:
+  - "Symphony No. 9 in D Minor, WAB 109"
+conductor:
+  - "[[Paavo Järvi]]"
+artist:
+  - "[[Tonhalle-Orchester Zürich]]"
+```
+
+**Separate fields, not one list of names with roles.** A list of `{name, role}` objects would model the credits more faithfully, but the Web Clipper cannot write nested objects and Obsidian's properties panel cannot edit them; [[The authoring tool decides the data model]] is the general rule. Four flat fields cover what this site needs.
+
+**Where the fields show:**
+
+- **The Credits list** on a jam page (Composer, Work, Conductor, Performers) appears only when a post names a composer, conductor or work, so an ordinary jam is unchanged. It reuses the `media-meta` definition list from the audio and photo pages. Works go one per line, because work names carry commas ("Ayres for the Violin, Book 1") and a comma-joined list of them cannot be read.
+- **The breadcrumb** reads "*by*" and the artist; several artists read "A, B *and* C". See [[Breadcrumb]].
+- **The fallback description**, for a jam without a `description:`, leads with the composer: "Anton Bruckner — Tonhalle-Orchester Zürich, Paavo Järvi (2024)". **The social card's** line under the title is composer · conductor. An album with three or more composers leads with the performers instead in both places, since six names will not fit the card's one line. See [[Open Graph images]].
+- **Search** matches all four fields (`search.fields.jam` in `settings.yaml`).
+- **The genre script** searches MusicBrainz by the first artist only.
+
+The 120 older jams store `artist` as a plain string. The code reads both forms, so they were left alone.
+
+### The clipper templates
+
+`apple-music-classical-clipper.json` triggers on `https://classical.music.apple.com/` and reads the per-track composer and work, deduplicated with the `unique` filter so a five-movement symphony lists its composer once:
+
+```json
+{"name": "composer", "value": "{{schema:@MusicAlbum:track[*].recordingOf.composer.name|unique|wikilink}}", "type": "multitext"},
+{"name": "work",     "value": "{{schema:@MusicAlbum:track[*].recordingOf.name|unique}}", "type": "multitext"},
+{"name": "artist",   "value": "{{schema:@MusicAlbum:byArtist[*].name|wikilink}}", "type": "multitext"},
+{"name": "year",     "value": "{{selector:[data-testid=\"container-detail-header-year\"]}}", "type": "number"},
+{"name": "cover",    "value": "{{schema:@MusicAlbum:image|replace:\"486x486bb.webp\":\"1200x630bb.jpg\"}}", "type": "text"}
+```
+
+Genre is fixed to `[[classical]]`, since the page has none. The conductor arrives among the performers, because the roles exist only in the visible list, and is moved to `conductor` by hand. The body lists the movements as "Work: Movement". The paths were checked against the page data of two albums (a symphony and a six-composer recital); the template had not yet run through the clipper itself when this page was written.
+
+The Apple Music and Bandcamp templates write `artist` as a list too, all performers rather than the first. Bandcamp gives a split release as one string ("Kiasmos & Rival Consoles"), and nothing can safely split it automatically ("Simon & Garfunkel" is one act), so such a post is split by hand. Making `artist` a list does not break a name with a comma in it; [[Web Clipper templates]] explains why.
+
+Raw source: src/_raw/dev-notes/How music credits work.md
