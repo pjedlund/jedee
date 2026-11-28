@@ -10,8 +10,9 @@ pagination:
 permalink: 'watching/index.html'
 ---
 
-
-{% set cardPartial = "card-watching.njk" %}
-{% set masonryLayout = "33-33-33" %}
+{% set bylineField = "director" %}
+{% set coverShape = "portrait" %}
+{% set archiveBody %}{% include "partials/cover-grid.njk" %}{% endset %}
 
 {% include "partials/archive-listing.njk" %}
+{% css "local" %}{% include "css/cover-grid.css" %}{% endcss %}

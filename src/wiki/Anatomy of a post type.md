@@ -63,7 +63,7 @@ export const POST_TYPES = ['article', 'note', 'reading', /* … */ 'activity'];
 {% include "partials/archive-listing.njk" %}
 ```
 
-Jams sets `archiveBody` instead of a card partial: a grid of album covers only.
+Jams, Reading and Watching set `archiveBody` instead of a card partial: `partials/cover-grid.njk`, a grid of covers only (square for albums, 2:3 for books and films).
 
 **Events is the one type that doesn't use it.** `events.njk` partitions the collection into Upcoming and Past with the `filterUpcoming`/`filterPast` date filters, which a single list can't express, so it hand-rolls two `<custom-masonry>` sections. The cost is a copy of the header markup that now has to be kept in step by hand.
 

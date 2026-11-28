@@ -10,23 +10,8 @@ pagination:
 permalink: 'jams/index.html'
 ---
 
-{# Covers only: the link's name is the hidden "Song by Artist", so the image itself is decorative (alt=""). #}
-{% set archiveBody %}
-  <ul class="[ jam-grid ] [ grid ]" role="list">
-    {% for item in pagination.items %}
-      <li>
-        <a href="{{ item.url | url }}">
-          {% if item.data.cover %}
-            <img eleventy:optional="placeholder" eleventy:output="/assets/images/covers/" src="{{ item.data.cover | safe }}" alt="" loading="lazy" eleventy:widths="224,320,448" sizes="auto">
-          {% endif %}
-          <span class="visually-hidden">{{ item.data.title }}{% if item.data.artist %} {{ words.by }} {% if item.data.artist is string %}{{ item.data.artist | unwikilink }}{% else %}{{ item.data.artist | unwikilink | join(", ") }}{% endif %}{% endif %}</span>
-        </a>
-      </li>
-    {% endfor %}
-  </ul>
-{% endset %}
-
+{% set bylineField = "artist" %}
+{% set archiveBody %}{% include "partials/cover-grid.njk" %}{% endset %}
 
 {% include "partials/archive-listing.njk" %}
-
-{% css "local" %}{% include "css/jam-grid.css" %}{% endcss %}
+{% css "local" %}{% include "css/cover-grid.css" %}{% endcss %}

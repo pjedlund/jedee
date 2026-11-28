@@ -10,7 +10,9 @@ pagination:
 permalink: 'reading/index.html'
 ---
 
-{% set cardPartial = "card-reading.njk" %}
-{% set masonryLayout = "33-33-33" %}
+{% set bylineField = "author" %}
+{% set coverShape = "portrait" %}
+{% set archiveBody %}{% include "partials/cover-grid.njk" %}{% endset %}
 
 {% include "partials/archive-listing.njk" %}
+{% css "local" %}{% include "css/cover-grid.css" %}{% endcss %}

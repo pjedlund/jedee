@@ -1,0 +1,42 @@
+/*
+COVER GRID
+An archive as covers only (Jams, Reading, Watching): partials/cover-grid.njk. Each tile shows a token color until its cover loads.
+*/
+@layer blocks {
+.cover-grid {
+  --grid-min-item-size: clamp(8rem, 30vw, 13rem);
+  --cover-grid-ratio: 1;
+  --cover-grid-radius: var(--border-radius-medium);
+  --cover-grid-shadow: var(--shadow-on-page);
+  --cover-grid-bg: var(--color-bg-accent-2);
+}
+
+.cover-grid a {
+  display: block;
+  aspect-ratio: var(--cover-grid-ratio);
+  overflow: hidden;
+  border-radius: var(--cover-grid-radius);
+  background: var(--cover-grid-bg);
+  box-shadow: var(--cover-grid-shadow);
+}
+
+/* Placeholder colors cycle through three tokens so the empty grid isn't one flat block. */
+.cover-grid li:nth-child(3n + 2) a {
+  --cover-grid-bg: var(--color-accent-blue);
+}
+
+.cover-grid li:nth-child(3n) a {
+  --cover-grid-bg: var(--color-accent-green);
+}
+
+.cover-grid img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* Book covers and film posters: 2:3, so a cover of another shape is cropped to fit. */
+.cover-grid[data-cover-shape="portrait"] {
+  --cover-grid-ratio: 2 / 3;
+}
+}
