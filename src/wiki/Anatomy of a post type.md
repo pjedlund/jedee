@@ -54,7 +54,7 @@ export const POST_TYPES = ['article', 'note', 'reading', /* … */ 'activity'];
 
 ## One archive template, fifteen wrappers
 
-`src/_includes/partials/archive-listing.njk` is the whole archive page — a visually hidden heading and the masonry of cards, every post on one page. The visible title and its `crumbTagline` front matter sit in the breadcrumb instead. The page keeps a `pagination:` block of size 100000 only because pagination over an empty collection builds no page, so a type with no published posts gets no archive page at all (and no feed), and there is no empty state. A type's archive page in `src/pages/` is frontmatter plus a few lines:
+`src/_includes/partials/archive-listing.njk` is the whole archive page — a visually hidden heading and the masonry of cards, every post on one page. The visible title sits in the breadcrumb instead, followed by the type's tagline from `settings.yaml` → `taglines`, picked by the page's `archiveType` front matter. The page keeps a `pagination:` block of size 100000 only because pagination over an empty collection builds no page, so a type with no published posts gets no archive page at all (and no feed), and there is no empty state. A type's archive page in `src/pages/` is frontmatter plus a few lines:
 
 ```njk
 {% set cardPartial = "card-note.njk" %}

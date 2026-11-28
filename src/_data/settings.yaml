@@ -45,6 +45,16 @@ site:
   locale: en_US
   type: Person
 theme: jedee
+taglines:
+  note: 'Short thoughts, observations, and asides. Newest first.'
+  reading: 'Books I''ve read, with notes along the way. Newest first.'
+  watching: 'Films and series I''ve watched. Newest first.'
+  jam: 'One song at a time — music I can''t stop playing. Newest first.'
+  photo: 'Photographs I''ve published, newest first.'
+  recipe: 'Recipes I''ve written, newest first.'
+  event: 'Events I''m hosting — upcoming first, then past. Cancelled events stay listed in their date''s section.'
+  audio: 'Audio I''ve published, newest first.'
+  video: 'Videos I''ve published. Newest first.'
 switches:
   breadcrumb: true
   nameReveal: true

@@ -147,7 +147,6 @@ eventStatus-moved-online: Flyttat online
 eventUpcoming: Kommande
 eventPast: Tidigare
 eventsHeading: Evenemang
-eventsIntro: Kommande evenemang först, sedan tidigare. Inställda evenemang står kvar under sitt datum.
 eventsNoneUpcoming: Inget i kalendern just nu.
 eventsNonePast: Inga tidigare evenemang ännu.
 yields: Ger

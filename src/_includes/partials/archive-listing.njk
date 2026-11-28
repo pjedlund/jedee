@@ -6,7 +6,7 @@
    `pagination.items` is the whole collection: one page per archive, no page-2. The wrapper's `pagination:` front matter stays only so an empty collection builds no page. #}
 
 <div class="wrapper region" style="--region-space-top: var(--space-m)">
-  {# The title and the page's `crumbTagline` front matter show in the breadcrumb, so the h1 is for assistive tech only. #}
+  {# The title and its tagline (settings.yaml → taglines) show in the breadcrumb, so the h1 is for assistive tech only. #}
   <h1 class="visually-hidden">{{ archiveTitle or title }}</h1>
 
   {% if archiveBody %}

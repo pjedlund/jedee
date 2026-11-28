@@ -5,7 +5,7 @@
    - genre archive      → the bare genre name
    - like / bookmark / reply / repost → "Title on host", or the bare host when untitled; always the host, never sourceName; RSVP is left out because its title already names the target
    - 404                → "404: Title"
-   - archive with `crumbTagline` → "Title: tagline", the tagline in sentence case and regular weight
+   - archive page (`archiveType`) → "Title: tagline" from settings.yaml → taglines,, the tagline in sentence case and regular weight
 #}
 {%- set linkedHost = (sourceUrl or likeOf or bookmarkOf or inReplyTo or repostOf) | hostname -%}
 {%- if category == "jam" and artist -%}
@@ -32,5 +32,6 @@
 {%- else -%}
   {{ title }}
 {%- endif -%}
-{#- An archive's `crumbTagline` front matter follows its title: "Jams: One song at a time…". -#}
-{%- if crumbTagline -%}<span class="breadcrumb-tagline">: {{ crumbTagline }}</span>{%- endif -%}
+{#- An archive page names its `archiveType`; its tagline from settings.yaml → taglines follows the title: "Jams: One song at a time…". -#}
+{%- set tagline = settings.taglines[archiveType] if (archiveType and settings.taglines) else "" -%}
+{%- if tagline -%}<span class="breadcrumb-tagline">: {{ tagline }}</span>{%- endif -%}
