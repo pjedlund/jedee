@@ -1,17 +1,13 @@
 ---
 layout: base
 title: Audio
+crumbTagline: "Audio I've published, newest first."
 description: Audio I've published.
 pagination:
   data: collections.audio
   size: 10
 permalink: 'audio/{% if pagination.pageNumber >=1 %}page-{{ pagination.pageNumber + 1 }}/{% endif %}index.html'
 ---
-
-{% set archiveDescription %}
-  Audio I've published, newest first.<br>
-  Pagination kicks in once there are more than {{ pagination.size }} entries ({{ collections.audio.length }} so far).
-{% endset %}
 
 {% set cardPartial = "card-audio.njk" %}
 {% set masonryLayout = "50-50" %}

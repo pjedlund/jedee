@@ -7,8 +7,6 @@ The /jams/ archive as album covers only, in a square-tile grid. Each tile shows 
   --grid-min-item-size: clamp(8rem, 30vw, 13rem);
   --jam-tile-radius: var(--border-radius-medium);
   --jam-tile-bg: var(--color-bg-accent-2);
-
-  margin-block-start: var(--space-m);
 }
 
 .jam-grid a {
