@@ -3,15 +3,14 @@ layout: base
 title: Recipes
 crumbTagline: "Recipes I've written, newest first."
 description: Recipes I've written.
+# pagination only gates the file: an empty collection builds no page
 pagination:
   data: collections.recipe
-  size: 10
-permalink: 'recipes/{% if pagination.pageNumber >=1 %}page-{{ pagination.pageNumber + 1 }}/{% endif %}index.html'
+  size: 100000
+permalink: 'recipes/index.html'
 ---
 
 {% set cardPartial = "card-recipe.njk" %}
 {% set masonryLayout = "50-50" %}
-{% set collectionToPaginate = collections.recipe %}
-{% set paginationMetaKey = "blog" %}
 
 {% include "partials/archive-listing.njk" %}

@@ -2,15 +2,14 @@
 layout: base
 title: RSVPs
 description: 'Events I have responded to.'
+# pagination only gates the file: an empty collection builds no page
 pagination:
   data: collections.rsvp
-  size: 10
-permalink: 'rsvps/{% if pagination.pageNumber >=1 %}page-{{ pagination.pageNumber + 1 }}/{% endif %}index.html'
+  size: 100000
+permalink: 'rsvps/index.html'
 ---
 
 {% set cardPartial = "card-response.njk" %}
 {% set masonryLayout = "50-50" %}
-{% set collectionToPaginate = collections.rsvp %}
-{% set paginationMetaKey = "blog" %}
 
 {% include "partials/archive-listing.njk" %}

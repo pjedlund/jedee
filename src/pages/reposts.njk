@@ -2,15 +2,14 @@
 layout: base
 title: Reposts
 description: 'Things worth amplifying.'
+# pagination only gates the file: an empty collection builds no page
 pagination:
   data: collections.repost
-  size: 10
-permalink: 'reposts/{% if pagination.pageNumber >=1 %}page-{{ pagination.pageNumber + 1 }}/{% endif %}index.html'
+  size: 100000
+permalink: 'reposts/index.html'
 ---
 
 {% set cardPartial = "card-response.njk" %}
 {% set masonryLayout = "50-50" %}
-{% set collectionToPaginate = collections.repost %}
-{% set paginationMetaKey = "blog" %}
 
 {% include "partials/archive-listing.njk" %}

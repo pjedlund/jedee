@@ -3,16 +3,15 @@ layout: base
 title: Watching
 crumbTagline: "Films and series I've watched. Newest first."
 description: Films and shows I've watched recently.
+# pagination only gates the file: an empty collection builds no page
 pagination:
   data: collections.watching
-  size: 20
-permalink: 'watching/{% if pagination.pageNumber >=1 %}page-{{ pagination.pageNumber + 1 }}/{% endif %}index.html'
+  size: 100000
+permalink: 'watching/index.html'
 ---
 
 
 {% set cardPartial = "card-watching.njk" %}
 {% set masonryLayout = "33-33-33" %}
-{% set collectionToPaginate = collections.watching %}
-{% set paginationMetaKey = "blog" %}
 
 {% include "partials/archive-listing.njk" %}

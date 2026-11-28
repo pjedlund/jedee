@@ -2,10 +2,8 @@
      - archiveTitle      (string)   page heading
      - cardPartial       (string)   filename in partials/, e.g. "card-blog.njk"
      - masonryLayout     (string)   "thirds" | "50-50"
-     - collectionToPaginate (array) the source collection, used for the count + pagination gate
-     - paginationMetaKey (string)   meta.js pagination key, e.g. "blog"
      - archiveBody       (html, optional) rendered INSTEAD of the card grid — for an archive that lists its own way (see activities.njk). A direct .wrapper child, so breakout classes (.feature etc.) work on its root. A page that sets this needs no `pagination:` frontmatter.
-   `pagination.size`/`.items`/`.pageNumber` come from the wrapper's `pagination:` frontmatter, resolved per page. #}
+   `pagination.items` is the whole collection: one page per archive, no page-2. The wrapper's `pagination:` front matter stays only so an empty collection builds no page. #}
 
 <div class="wrapper region" style="--region-space-top: var(--space-m)">
   {# The title and the page's `crumbTagline` front matter show in the breadcrumb, so the h1 is for assistive tech only. #}
@@ -19,10 +17,5 @@
         {% include "partials/" + cardPartial %}
       {% endeach %}
     </custom-masonry>
-  {% endif %}
-
-  {% set metaKey = paginationMetaKey or "blog" %}
-  {% if collectionToPaginate.length > pagination.size %}
-    {% include 'partials/pagination.njk' %}
   {% endif %}
 </div>

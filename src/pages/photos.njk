@@ -3,15 +3,14 @@ layout: base
 title: Photos
 crumbTagline: "Photographs I've published, newest first."
 description: Photographs I've published.
+# pagination only gates the file: an empty collection builds no page
 pagination:
   data: collections.photo
-  size: 10
-permalink: 'photos/{% if pagination.pageNumber >=1 %}page-{{ pagination.pageNumber + 1 }}/{% endif %}index.html'
+  size: 100000
+permalink: 'photos/index.html'
 ---
 
 {% set cardPartial = "card-photo.njk" %}
 {% set masonryLayout = "50-50" %}
-{% set collectionToPaginate = collections.photo %}
-{% set paginationMetaKey = "blog" %}
 
 {% include "partials/archive-listing.njk" %}

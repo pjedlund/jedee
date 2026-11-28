@@ -2,15 +2,14 @@
 layout: base
 title: Likes
 description: 'Posts I have liked around the web.'
+# pagination only gates the file: an empty collection builds no page
 pagination:
   data: collections.like
-  size: 20
-permalink: 'likes/{% if pagination.pageNumber >=1 %}page-{{ pagination.pageNumber + 1 }}/{% endif %}index.html'
+  size: 100000
+permalink: 'likes/index.html'
 ---
 
 {% set cardPartial = "card-response.njk" %}
 {% set masonryLayout = "50-50" %}
-{% set collectionToPaginate = collections.like %}
-{% set paginationMetaKey = "blog" %}
 
 {% include "partials/archive-listing.njk" %}

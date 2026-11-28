@@ -2,15 +2,14 @@
 layout: base
 title: Replies
 description: 'Replies to other people on the web.'
+# pagination only gates the file: an empty collection builds no page
 pagination:
   data: collections.reply
-  size: 10
-permalink: 'replies/{% if pagination.pageNumber >=1 %}page-{{ pagination.pageNumber + 1 }}/{% endif %}index.html'
+  size: 100000
+permalink: 'replies/index.html'
 ---
 
 {% set cardPartial = "card-response.njk" %}
 {% set masonryLayout = "50-50" %}
-{% set collectionToPaginate = collections.reply %}
-{% set paginationMetaKey = "blog" %}
 
 {% include "partials/archive-listing.njk" %}
