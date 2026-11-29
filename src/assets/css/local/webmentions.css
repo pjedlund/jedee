@@ -53,6 +53,7 @@ Build-time static render of received webmentions on article, note, and photo pag
   block-size: var(--webmention-avatar-size);
   overflow: clip;
   border-radius: 50%;
+  corner-shape: round;
   border: var(--webmention-avatar-border);
   background: var(--webmention-avatar-bg);
 }
@@ -84,6 +85,7 @@ Build-time static render of received webmentions on article, note, and photo pag
   margin-block: calc((1lh - var(--webmention-reply-avatar)) / 2); /* hangs past the name's line both ways, so the comment sits right under the name, not under the avatar */
   overflow: clip;
   border-radius: 50%;
+  corner-shape: round;
   border: var(--webmention-avatar-border);
   background: var(--webmention-avatar-bg);
 }

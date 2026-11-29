@@ -277,6 +277,7 @@ Corner radii are minimal. Most surfaces are square; a few utility shapes soften.
 - `rounded.sm` (0.1875 rem ≈ 3 px) — code blocks, inline code, small chips
 - `rounded.md` (0.3 rem ≈ 5 px) — buttons, form inputs (when used)
 - `rounded.pill` (999 px, `--border-radius-pill`) — pill-shaped tags; the avatar is a plain `50%` circle
+- Corners are **squircles** (`corner-shape: squircle`) where the browser supports it, with `sm` and `md` raised to 1.5× (0.28125 rem, 0.45 rem) so the curve reads as big as the round one; other browsers get the round values above. Pills and `50%` circles stay round.
 - The body, articles, headings, hr, and most layout primitives use **no corner radius** at all
 
 The visual emphasis is on the orange one-pixel borders and the rhythm of type, not on rounded containers.

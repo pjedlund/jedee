@@ -30,6 +30,7 @@ Home Screen app only. pull-to-refresh.js sets data-ptr (ios|android), data-pull 
   inline-size: 2.5rem;
   padding: 0.5rem;
   border-radius: 50%;
+  corner-shape: round;
   background: var(--color-bg-accent);
   box-shadow: var(--shadow-raised);
   translate: -50% var(--pull);
