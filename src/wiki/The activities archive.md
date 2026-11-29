@@ -55,7 +55,9 @@ Four posts is below the threshold where a script pays for itself: the 2026 O-Rin
 
 ## The race map is a lightbox
 
-22 posts carry a photographed race map as `cover`, printed beside the stats at 14 rem — enough to see the shape of the course and nothing else. Every one of them opens in [[The PhotoSwipe lightbox]].
+22 posts carry a photographed race map as `cover`, and every one of them opens in [[The PhotoSwipe lightbox]]. Beside the stats, at 14 rem, the whole map shrank to colored mush, so since 2026-11-29 the page shows a detail instead: a 3:4 piece of the map at half size, where the control circles, numbers and lines can be read. The shortcode's `crop` option cuts it at build time from the center, or from wherever `coverFocus: "x% y%"` in the front matter puts it. The lightbox still gets the whole map. It fades in rather than growing out of the thumbnail, because a detail can't grow into the whole without the picture jumping.
+
+The detail files are named `…-detail-<width>w`, apart from the whole map's `…-<width>w`. That matters because `dist/assets/images` is cached between Netlify builds and a file whose name already exists is never redone. For the same reason, the two maps that were photographed sideways were turned upright under new names (`…-north-up.jpg`) rather than in place.
 
 This is the one layout where the cover goes through `{% imageKeys %}` rather than a plain `<img>`. The shortcode prepends `./src` to its source and so breaks on a remote URL — which is why reading, watching, jam and recipe covers must stay plain `<img>` (see [[Self-hosting remote images at build time]]). Activity covers are always local scans under `/assets/images/activities/`, so the shortcode is safe here. The divergence is commented in `activity.njk`, because it otherwise reads as a violation of the rule the other four follow.
 
