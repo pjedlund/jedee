@@ -60,12 +60,13 @@ An archive as covers only (Jams, genres, Reading, Watching): partials/cover-grid
   transition: filter var(--cover-grid-speed) var(--ease-out-quad);
 }
 
-/* The duotone: a grey cover, whites multiplied to the light end, blacks lifted to the dark end. */
+/* The duotone: a grey cover, whites multiplied to the light end, blacks lifted to the dark end. ⚠ The z-index matters: a filtered img paints above an unindexed ::before. */
 .cover-grid a::before,
 .cover-grid a::after {
   content: '';
   position: absolute;
   inset: 0;
+  z-index: 1;
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--cover-grid-speed) var(--ease-out-quad);
@@ -86,7 +87,7 @@ An archive as covers only (Jams, genres, Reading, Watching): partials/cover-grid
   position: absolute;
   inset-inline: 0;
   inset-block-end: 0;
-  z-index: 1;
+  z-index: 2;
   display: grid;
   padding: var(--space-l) var(--space-s) var(--space-s);
   background: linear-gradient(to top, color-mix(in oklab, var(--cover-duo-dark) 90%, transparent), transparent);
