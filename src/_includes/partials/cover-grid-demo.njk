@@ -1,0 +1,17 @@
+{# The cover grid as a live demo: the newest jam of each color family, with switches that hide the covers and hold the duotone on. Used by the Design System and, through the wiki layout's `demo:` key, the wiki page Duotone. The including page also includes css/cover-grid.css and css/cover-grid-demo.css. ⚠ The switches work through :has() alone, no script. #}
+{%- set coverItems = [] %}
+{%- for family in ['red', 'orange', 'green', 'blue', 'gray'] %}
+  {%- set hit = [] %}
+  {%- for item in collections.jam %}
+    {%- if not hit.length and item.data.cover and item.data.coverColor == family %}{% set _ = hit.push(item) %}{% set _ = coverItems.push(item) %}{% endif %}
+  {%- endfor %}
+{%- endfor %}
+{%- set bylineField = "artist" %}
+<div class="[ cover-grid-demo ] [ flow ]">
+  <fieldset class="[ cover-grid-demo-controls ] [ cluster ]">
+    <legend class="visually-hidden">Cover grid demo</legend>
+    <label><input type="checkbox" name="covers" checked> Covers</label>
+    <label><input type="checkbox" name="duotone"> Duotone on every tile</label>
+  </fieldset>
+  {% include "partials/cover-grid.njk" %}
+</div>
