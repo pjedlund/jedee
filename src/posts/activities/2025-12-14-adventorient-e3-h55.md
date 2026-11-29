@@ -21,6 +21,7 @@ timeOfEvent: day
 discipline: FootO
 liveloxUrl: https://www.livelox.com/Viewer/AdventOrient-etapp-3/H55?classId=1091958
 cover: "/assets/images/activities/2025-12-14-adventorient-e3-h55-north-up.jpg"
+coverFocus: "35% 65%"
 lat: 55.77585
 lon: 13.08248
 ---
