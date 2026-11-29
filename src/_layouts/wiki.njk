@@ -19,8 +19,10 @@ layout: base
       </p>
     {% endif %}
 
+    {# A page with `demo: <partial name>` gets that partial in place of the line <div data-demo></div> in its text. #}
+    {%- if demo %}{% set demoHtml %}{% include "partials/" + demo + ".njk" %}{% endset %}{% endif %}
     <div class="wrapper-pass flow">
-      {{ content | safe }}
+      {{ (content | replace("<div data-demo></div>", demoHtml) if demo else content) | safe }}
     </div>
 
     {% include 'partials/backlinks.njk' %}
@@ -30,4 +32,5 @@ layout: base
 {%- css "local" -%}
   {%- include 'css/wiki.css' -%}
   {%- include 'css/meta.css' -%}
+  {%- if demo == "cover-grid-demo" %}{% include 'css/cover-grid.css' %}{% include 'css/cover-grid-demo.css' %}{% endif -%}
 {%- endcss -%}

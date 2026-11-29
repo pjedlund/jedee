@@ -1,0 +1,43 @@
+/*
+COVER GRID DEMO
+The cover grid with two switches, covers off and duotone held on: partials/cover-grid-demo.njk. Load after cover-grid.css.
+*/
+@layer blocks {
+.cover-grid-demo .cover-grid {
+  --grid-min-item-size: 7rem;
+  --grid-placement: auto-fit;
+}
+
+.cover-grid-demo-controls {
+  --gutter: var(--space-2xs) var(--space-m);
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font-size: var(--size-step-min-1);
+}
+
+.cover-grid-demo-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.cover-grid-demo .cover-grid img {
+  transition-property: filter, opacity;
+}
+
+.cover-grid-demo:has([name='covers']:not(:checked)) .cover-grid img {
+  opacity: 0;
+}
+
+.cover-grid-demo:has([name='duotone']:checked) .cover-grid img {
+  filter: grayscale(1);
+}
+
+.cover-grid-demo:has([name='duotone']:checked) .cover-grid a::before,
+.cover-grid-demo:has([name='duotone']:checked) .cover-grid a::after,
+.cover-grid-demo:has([name='duotone']:checked) .cover-grid-caption {
+  opacity: 1;
+  translate: 0 0;
+}
+}

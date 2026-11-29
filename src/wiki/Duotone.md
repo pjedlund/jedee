@@ -1,6 +1,7 @@
 ---
 description: "Painting an image in two colors with CSS blend modes, fading between the duotone and the real image, and picking each cover's color family from its pixels."
 date: 2026-11-29
+demo: cover-grid-demo
 ---
 
 A duotone maps an image's tones onto two colors: the shadows take a dark color, the highlights a light one, and everything between is a blend of the two. It started as a print technique (two inks on one plate) and became a web fashion in the 2010s through Spotify's campaigns. On the web it is usually built with blend modes rather than a pre-made image, so the colors can come from design tokens and change on hover.
@@ -33,6 +34,10 @@ The two colors decide how dark the result is. A light end mixed with white gives
 ## In jedee
 
 The cover grids (Jams, the genre pages, Reading, Watching) use it in `partials/cover-grid.njk` and `local/cover-grid.css`. Each tile is painted in its post's color family and shows the real cover; hovering brings the duotone in, with the title and artist at the bottom left, the slight `scale()` gated behind `prefers-reduced-motion: no-preference`, and the shadow growing from `lift` to `lift-raised` (see [[Shadows]]).
+
+<div data-demo></div>
+
+The grid above is the live one, with the newest jam of each family. Hover a tile, or switch the covers off to see the tile colors and the duotone without them; with the covers off, the duotone tints the tile color instead of a grey image. The switches are plain checkboxes read by `:has()` (`partials/cover-grid-demo.njk`, `local/cover-grid-demo.css`); the Design System shows the same demo. A wiki page includes one with `demo:` in its front matter and the line `<div data-demo></div>` in its text.
 
 The duotone ends come from the family's tokens: the dark end is the bright token at 18% in black, the light end is the bright token itself. That variant ("Deep") was picked from four on a local comparison page; the others mixed the light end with white or with the muted token, and came out lighter than the covers.
 
