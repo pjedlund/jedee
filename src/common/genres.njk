@@ -1,5 +1,5 @@
 ---
-layout: tags
+layout: base
 permalink: /jams/genres/index.html
 # pagination only gates the file: nothing in genreList, no page
 pagination:
@@ -9,13 +9,17 @@ eleventyComputed:
   title: '{{ meta.blog.genrePlural }}'
 ---
 
-<div class="mt-s-m cluster">
-  {% for genre in collections.genreList %}
-    <a href="/jams/genres/{{ genre.slug }}/" class="button" data-small-button> {{ genre.name }} </a>
-  {% endfor %}
-</div>
-
+{# Laid out like /jams/: the genre buttons, then every jam as a cover grid; the h1 is hidden. #}
 {% set bylineField = "artist" %}
 {% set coverItems = collections.jam %}
-{% include "partials/cover-grid.njk" %}
+{% set archiveBody %}
+  <ul class="my-s-m cluster gutter-s" role="list">
+    {% for genre in collections.genreList %}
+      <li><a href="/jams/genres/{{ genre.slug }}/" class="button" data-small-button>{{ genre.name }}</a></li>
+    {% endfor %}
+  </ul>
+  {% include "partials/cover-grid.njk" %}
+{% endset %}
+
+{% include "partials/archive-listing.njk" %}
 {% css "local" %}{% include "css/cover-grid.css" %}{% endcss %}

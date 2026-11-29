@@ -1,5 +1,5 @@
 ---
-layout: tags
+layout: base
 pagination:
   data: collections.genreList
   size: 1
@@ -9,43 +9,18 @@ eleventyComputed:
   title: '{{ meta.blog.genreSingle }}: {{ genre.name | safe }}'
 ---
 
-{# Slug comes precomputed from the genreList collection rather than a `| slugify` here, so the grouping key and the URL can never drift apart. #}
-
-{# Descriptions come from Wikipedia via src/_config/setup/genre-descriptions.js. ⚠ The text is CC BY-SA: the link is the attribution the licence requires, so it must stay visible — not a title attribute, not removed. Genres deliberately without a description (junk values, and instruments like `violin`) are simply absent from the data file. #}
-{% set genreInfo = genreDescriptions[genre.slug] %}
-{% if genreInfo %}
-  <div class="flow prose">
-    <p>
-      {{ genreInfo.description }}
-      {# ⚠ Wikipedia text is CC BY-SA: this credit is the licence, not politeness. Descriptions written in-house carry no `source` and so no link. #}
-      {% if genreInfo.source %}<a href="{{ genreInfo.source }}" rel="external">{{ genreInfo.sourceTitle }} {{ words.onWikipedia }}</a>{% endif %}
-    </p>
-  </div>
-{% endif %}
-
+{# Laid out like /jams/: a cover grid, the h1 hidden, the genre's description as the breadcrumb tagline when settings.genreTaglines is on (breadcrumb-leaf.njk). Slug comes precomputed from the genreList collection, so the grouping key and the URL can't drift apart. #}
 {% set bylineField = "artist" %}
 {% set coverItems = genre.items %}
-{% include "partials/cover-grid.njk" %}
-{% css "local" %}{% include "css/cover-grid.css" %}{% endcss %}
+{% set archiveBody %}
+  {% include "partials/cover-grid.njk" %}
+  <h2 class="[ genre-more ] [ heading-line ] mt-l-xl">{{ meta.blog.genreMore }}</h2>
+  <ul class="my-s-m cluster gutter-s" role="list">
+    {% for item in collections.genreList %}
+      <li><a href="/jams/genres/{{ item.slug }}/" class="button" data-small-button {{ helpers.getLinkActiveState('/jams/genres/' + item.slug + '/', page.url) | safe }}>{{ item.name }}</a></li>
+    {% endfor %}
+  </ul>
+{% endset %}
 
-<h2 class="text-step-2">{{ meta.blog.genreMore }}</h2>
-
-<ul class="my-s-m cluster gutter-s" role="list">
-  {% for genre in collections.genreList %}
-    <li>
-      <a
-        href="/jams/genres/{{ genre.slug }}/"
-        class="button"
-        data-small-button
-        {{
-          helpers.getLinkActiveState('/jams/genres/' + genre.slug + '/',
-          page.url)
-          |
-          safe
-        }}
-      >
-        {{ genre.name }}
-      </a>
-    </li>
-  {% endfor %}
-</ul>
+{% include "partials/archive-listing.njk" %}
+{% css "local" %}{% include "css/cover-grid.css" %}{% include "css/genre-list.css" %}{% endcss %}

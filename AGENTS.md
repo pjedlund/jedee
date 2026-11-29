@@ -43,7 +43,6 @@ npm run flags              # List the @until comments that expire at a milestone
 npm run design:md          # Rewrite the theme's DESIGN.md front matter from the tokens (penpot:tokens runs it too)
 npm run og:default         # Make the default share image; og:cards makes the per-post ones
 npm run genres:fetch       # Jam genres from MusicBrainz into a cache; genres:apply shows the changes, add -- --write to save
-npm run descriptions:fetch # Genre descriptions from Wikipedia into a cache; descriptions:build shows them, add -- --write to save
 npm run dev:mem            # The dev server with a memory log, for chasing its leak
 ```
 

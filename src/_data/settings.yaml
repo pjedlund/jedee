@@ -45,6 +45,7 @@ site:
   locale: en_US
   type: Person
 theme: jedee
+genreTaglines: true
 taglines:
   note: 'Short thoughts, observations, and asides. Newest first.'
   reading: 'Books I''ve read, with notes along the way. Newest first.'
