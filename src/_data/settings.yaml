@@ -47,15 +47,14 @@ site:
 theme: jedee
 genreTaglines: true
 taglines:
-  note: 'Short thoughts, observations, and asides. Newest first.'
-  reading: 'Books I''ve read, with notes along the way. Newest first.'
-  watching: 'Films and series I''ve watched. Newest first.'
-  jam: 'One song at a time — music I can''t stop playing. Newest first.'
-  photo: 'Photographs I''ve published, newest first.'
-  recipe: 'Recipes I''ve written, newest first.'
-  event: 'Events I''m hosting — upcoming first, then past. Cancelled events stay listed in their date''s section.'
-  audio: 'Audio I''ve published, newest first.'
-  video: 'Videos I''ve published. Newest first.'
+  reading: Books I've read and like. Newest first.
+  watching: Films and tv-series I've liked.
+  jam: Mostly instrumental nowadays, but in all genres from classical to blackgaze.
+  photo: Photographs I've published, newest first.
+  event: Events I'm hosting. Cancelled events stay listed in their date's section.
+  audio: My field recordings. Free download of all audio clips.
+  video: Videos I've published. Newest first.
+  activity: Physical activities with a focus on orienteering.
 switches:
   breadcrumb: true
   nameReveal: true
