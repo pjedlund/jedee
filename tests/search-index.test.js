@@ -162,3 +162,19 @@ test('buildIndex: a type without `fields` is indexed as before', () => {
   const [entry] = buildIndex({ note: [item({ title: 'N', category: 'note', artist: 'Hidden' }, 'Body')] }, { types: ['note'], fields: { jam: ['artist'] } })
   assert.doesNotMatch(entry.keywords, /hidden/)
 })
+
+test('buildIndex: postTypes adds the type name to each post and an archive entry first', () => {
+  const postTypes = [{ text: 'Jams', url: '/jams/', collection: 'jam' }]
+  const collections = { jam: [item({ title: 'Röd Jord', category: 'jam' }, 'Body', '/jams/rod-jord/')] }
+  const [archive, post] = buildIndex(collections, { types: ['jam'] }, postTypes)
+  assert.equal(archive.url, '/jams/')
+  assert.equal(archive.title, 'Jams')
+  assert.equal(archive.type, 'jam')
+  assert.ok(archive.date > post.date)
+  assert.match(post.keywords, /\bjams?\b/)
+  assert.equal(post.terms, 'jam jams')
+})
+
+test('buildIndex: an empty type gets no archive entry', () => {
+  assert.deepEqual(buildIndex({ jam: [] }, { types: ['jam'] }, [{ text: 'Jams', url: '/jams/', collection: 'jam' }]), [])
+})
