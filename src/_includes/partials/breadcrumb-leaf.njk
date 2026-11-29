@@ -2,7 +2,7 @@
    - jam                → "Song by Artist", artist un-wikilinked; a list of artists reads "A, B and C", the "and" italic like "by"
    - watching / reading → "Title by Director/Author" (a name or a list)
    - activity           → "Orienteering: Title"
-   - genre archive      → the bare genre name
+   - genre archive      → the bare genre name, its description as the tagline
    - like / bookmark / reply / repost → "Title on host", or the bare host when untitled; always the host, never sourceName; RSVP is left out because its title already names the target
    - 404                → "404: Title"
    - archive page (`archiveType`) → "Title: tagline" from settings.yaml → taglines,, the tagline in sentence case and regular weight
@@ -34,4 +34,7 @@
 {%- endif -%}
 {#- An archive page names its `archiveType`; its tagline from settings.yaml → taglines follows the title: "Jams: One song at a time…". -#}
 {%- set tagline = settings.taglines[archiveType] if (archiveType and settings.taglines) else "" -%}
+{#- A genre page takes its description (genreDescriptions.json, written in-house) as the tagline, unless settings.genreTaglines is false. -#}
+{%- set genreInfo = genreDescriptions[genre.slug] if (genre.name and settings.genreTaglines !== false) else null -%}
+{%- if genreInfo -%}<span class="breadcrumb-tagline">: {{ genreInfo.description }}</span>{%- endif -%}
 {%- if tagline -%}<span class="breadcrumb-tagline">: {{ tagline }}</span>{%- endif -%}

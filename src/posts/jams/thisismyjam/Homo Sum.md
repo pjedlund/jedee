@@ -6,6 +6,7 @@ artist: "[[Decapitated]]"
 album: "Carnival Is Forever"
 source: https://music.apple.com/us/album/homo-sum/1456956687
 cover: https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/92/96/b0/9296b0d2-c0d1-0e20-daa6-6a41d4a9e429/cover.jpg/1000x1000bb.jpg
+coverColor: gray
 description:
 genre:
   - "[[metal]]"

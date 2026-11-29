@@ -6,6 +6,7 @@ artist: "[[Harvey Milk]]"
 album:
 source: https://www.youtube.com/watch?v=pZREas1itvM
 cover: /assets/images/listening/2014-09-22-i-know-this-is-no-place-for-you.jpg
+coverColor: blue
 description:
 genre:
 year:

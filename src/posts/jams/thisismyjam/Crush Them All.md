@@ -6,6 +6,7 @@ artist: "[[Harvey Milk]]"
 album:
 source: https://www.youtube.com/watch?v=VaDv0poNZHU
 cover: /assets/images/listening/2014-09-15-crush-them-all.jpg
+coverColor: gray
 description:
 genre:
 year:

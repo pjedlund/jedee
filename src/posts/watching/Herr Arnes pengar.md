@@ -16,6 +16,7 @@ cast:
   - "[[Bror Berger]]"
   - "[[Richard Lund]]"
 cover: https://m.media-amazon.com/images/M/MV5BMWM1OGQwNDAtYjUzMi00OThjLWJjYjItN2U4N2NhNTk1MDMxXkEyXkFqcGc@._V1_.jpg
+coverColor: orange
 plot: In 16th century Sweden, the lives of three Scottish mercenaries and a vicar's family intersect after a crime forever alters a small coastal town. As the three try to escape, they find themselves trapped when all ships are frozen i...
 year: 1921
 ---

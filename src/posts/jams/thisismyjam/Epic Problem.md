@@ -6,6 +6,7 @@ artist: "[[Fugazi]]"
 album: "The Argument"
 source: https://music.apple.com/us/album/epic-problem/57918888
 cover: https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m04/d13/h11/s05.xaqxiqox.jpg/1000x1000bb.jpg
+coverColor: gray
 description:
 genre:
   - "[[alternative]]"

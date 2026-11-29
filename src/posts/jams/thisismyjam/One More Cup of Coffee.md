@@ -6,6 +6,7 @@ artist: "[[First Aid Kit]]"
 album:
 source: https://www.youtube.com/watch?v=w4eGXo2cLEM
 cover: /assets/images/listening/2014-08-19-one-more-cup-of-coffee.jpg
+coverColor: red
 description:
 genre:
   - "[[indie folk]]"

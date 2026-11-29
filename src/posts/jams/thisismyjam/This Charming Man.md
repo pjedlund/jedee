@@ -6,6 +6,7 @@ artist: "[[The Smiths]]"
 album: "The Smiths"
 source: https://music.apple.com/us/album/this-charming-man/799995884
 cover: https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/9d/b2/b0/9db2b04c-d7b2-050b-5c9e-4f64c6e03a3a/745099189228.jpg/1000x1000bb.jpg
+coverColor: red
 description:
 genre:
   - "[[alternative]]"

@@ -6,6 +6,7 @@ artist: "[[Three Trapped Tigers]]"
 album: "Route One or Die"
 source: https://music.apple.com/us/album/cramm/432420343
 cover: https://is1-ssl.mzstatic.com/image/thumb/Features/2b/d2/39/dj.swbbfcrq.jpg/1000x1000bb.jpg
+coverColor: green
 description:
 genre:
   - "[[rock]]"

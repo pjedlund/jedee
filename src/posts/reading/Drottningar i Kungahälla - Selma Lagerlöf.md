@@ -4,6 +4,7 @@ subtitle: Part of Standard Ebooks' Short Fiction by Selma Lagerlöf
 description: desc
 date: 2025-12-01
 cover: http://books.google.com/books/content?id=W8lOAQAAMAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api
+coverColor: gray
 draft: true
 author: Selma Lagerlöf
 isbn13: IOWA:31858042904312

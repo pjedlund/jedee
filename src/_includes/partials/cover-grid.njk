@@ -1,13 +1,16 @@
-{# An archive as a grid of covers only. Each page that uses it includes css/cover-grid.css. The page sets `bylineField` (artist / author / director) and optionally `coverShape = "portrait"`. The link's name is the hidden "Title by Name", so the image itself is decorative (alt=""). ⚠ The image is a plain <img> for the HTML transform, never the async {% image %} shortcode: this loop is a plain {% for %}. #}
+{# An archive as a grid of covers only. Each page that uses it includes css/cover-grid.css. The page sets `bylineField` (artist / author / director), optionally `coverItems` (defaults to pagination.items) and `coverShape = "portrait"`. Each tile is painted in its post's `coverColor` (npm run covers:colors). The caption is the link's name, so the image is decorative (alt=""). ⚠ The image is a plain <img> for the HTML transform, never the async {% image %} shortcode: this loop is a plain {% for %}. #}
 <ul class="[ cover-grid ] [ grid ]" role="list"{% if coverShape %} data-cover-shape="{{ coverShape }}"{% endif %}>
-  {% for item in pagination.items %}
+  {% for item in (coverItems or pagination.items) %}
     {% set byline = item.data[bylineField] %}
-    <li>
+    <li data-cover-color="{{ item.data.coverColor or 'gray' }}">
       <a href="{{ item.url | url }}">
         {% if item.data.cover %}
           <img eleventy:optional="placeholder" eleventy:output="/assets/images/covers/" src="{{ item.data.cover | safe }}" alt="" loading="lazy" eleventy:widths="224,320,448" sizes="auto">
         {% endif %}
-        <span class="visually-hidden">{{ item.data.title }}{% if byline %} {{ words.by }} {% if byline is string %}{{ byline | unwikilink }}{% else %}{{ byline | unwikilink | join(", ") }}{% endif %}{% endif %}</span>
+        <span class="cover-grid-caption">
+          <span class="cover-grid-title">{{ item.data.title }}</span>
+          {% if byline %}<span class="visually-hidden">{{ words.by }}</span> <span>{% if byline is string %}{{ byline | unwikilink }}{% else %}{{ byline | unwikilink | join(", ") }}{% endif %}</span>{% endif %}
+        </span>
       </a>
     </li>
   {% endfor %}

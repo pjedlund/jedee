@@ -1,42 +1,136 @@
 /*
 COVER GRID
-An archive as covers only (Jams, Reading, Watching): partials/cover-grid.njk. Each tile shows a token color until its cover loads.
+An archive as covers only (Jams, genres, Reading, Watching): partials/cover-grid.njk. Each tile is painted in its post's color family; the cover shows on it as it loads. Hover shows a duotone of that family and the caption.
 */
 @layer blocks {
 .cover-grid {
   --grid-min-item-size: clamp(8rem, 30vw, 13rem);
   --cover-grid-ratio: 1;
   --cover-grid-radius: var(--border-radius-medium);
-  --cover-grid-shadow: var(--shadow-on-page);
-  --cover-grid-bg: var(--color-bg-accent-2);
+  --cover-grid-shadow: var(--shadow-lift);
+  --cover-grid-shadow-hover: var(--shadow-lift-raised);
+  --cover-grid-scale-hover: 1.04;
+  --cover-grid-speed: 300ms;
+}
+
+/* The color families. ⚠ Palette values on purpose: the site has no semantic red or orange tile token. Keep the names in step with cover-colors.js. */
+.cover-grid li {
+  --cover-tone: var(--color-bg-accent-2);
+  --cover-vivid: var(--color-gray-250);
+  --cover-duo-dark: color-mix(in oklab, var(--cover-vivid) 18%, var(--color-base-black));
+  --cover-duo-light: var(--cover-vivid);
+}
+
+.cover-grid [data-cover-color='red'] {
+  --cover-tone: light-dark(var(--color-red), var(--color-red-subdued));
+  --cover-vivid: var(--color-red-vivid);
+}
+
+.cover-grid [data-cover-color='orange'] {
+  --cover-tone: light-dark(var(--color-orange-600), var(--color-orange-700));
+  --cover-vivid: var(--color-orange-400);
+}
+
+.cover-grid [data-cover-color='green'] {
+  --cover-tone: var(--color-accent-green);
+  --cover-vivid: var(--color-green-vivid);
+}
+
+.cover-grid [data-cover-color='blue'] {
+  --cover-tone: var(--color-accent-blue);
+  --cover-vivid: var(--color-blue-vivid);
 }
 
 .cover-grid a {
+  position: relative;
+  isolation: isolate;
   display: block;
   aspect-ratio: var(--cover-grid-ratio);
   overflow: hidden;
   border-radius: var(--cover-grid-radius);
-  background: var(--cover-grid-bg);
+  background: var(--cover-tone);
   box-shadow: var(--cover-grid-shadow);
-}
-
-/* Placeholder colors cycle through three tokens so the empty grid isn't one flat block. */
-.cover-grid li:nth-child(3n + 2) a {
-  --cover-grid-bg: var(--color-accent-blue);
-}
-
-.cover-grid li:nth-child(3n) a {
-  --cover-grid-bg: var(--color-accent-green);
+  transition: box-shadow var(--cover-grid-speed) var(--ease-out-quad), transform var(--cover-grid-speed) var(--ease-out-quad);
 }
 
 .cover-grid img {
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
+  transition: filter var(--cover-grid-speed) var(--ease-out-quad);
+}
+
+/* The duotone: a grey cover, whites multiplied to the light end, blacks lifted to the dark end. ⚠ The z-index matters: a filtered img paints above an unindexed ::before. */
+.cover-grid a::before,
+.cover-grid a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--cover-grid-speed) var(--ease-out-quad);
+}
+
+.cover-grid a::before {
+  background: var(--cover-duo-light);
+  mix-blend-mode: multiply;
+}
+
+.cover-grid a::after {
+  background: var(--cover-duo-dark);
+  mix-blend-mode: lighten;
+}
+
+/* White at 80%: it sits on a scrim of the duotone's dark end. */
+.cover-grid-caption {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 2;
+  display: grid;
+  padding: var(--space-l) var(--space-s) var(--space-s);
+  background: linear-gradient(to top, color-mix(in oklab, var(--cover-duo-dark) 90%, transparent), transparent);
+  color: color-mix(in srgb, var(--color-base-white) 80%, transparent);
+  font-size: var(--size-step-min-2);
+  line-height: 1.25;
+  opacity: 0;
+  translate: 0 0.5em;
+  transition: opacity var(--cover-grid-speed) var(--ease-out-quad), translate var(--cover-grid-speed) var(--ease-out-quad);
+}
+
+.cover-grid-title {
+  font-weight: var(--font-bold);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.cover-grid a:is(:hover, :focus-visible) {
+  z-index: 1;
+  box-shadow: var(--cover-grid-shadow-hover);
+}
+
+.cover-grid a:is(:hover, :focus-visible) img {
+  filter: grayscale(1);
+}
+
+.cover-grid a:is(:hover, :focus-visible)::before,
+.cover-grid a:is(:hover, :focus-visible)::after,
+.cover-grid a:is(:hover, :focus-visible) .cover-grid-caption {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cover-grid a:is(:hover, :focus-visible) {
+    transform: scale(var(--cover-grid-scale-hover));
+  }
 }
 
 /* Book covers and film posters: 2:3, so a cover of another shape is cropped to fit. */
-.cover-grid[data-cover-shape="portrait"] {
+.cover-grid[data-cover-shape='portrait'] {
   --cover-grid-ratio: 2 / 3;
 }
 }

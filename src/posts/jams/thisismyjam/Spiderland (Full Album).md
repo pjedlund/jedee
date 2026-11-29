@@ -6,6 +6,7 @@ artist: "[[Slint]]"
 album:
 source: https://www.youtube.com/watch?v=q-o3l8uKloM
 cover: /assets/images/listening/2014-08-07-spiderland-full-album.jpg
+coverColor: gray
 description:
 genre:
   - "[[post-rock]]"

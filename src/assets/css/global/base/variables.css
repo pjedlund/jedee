@@ -86,6 +86,9 @@
   /* Two shadow tiers, deeper in dark: on-page for images and maps lying on the page, raised for panels floating above it (mega-menu, search). */
   --shadow-on-page: var(--box-shadow-thumb);
   --shadow-raised: var(--box-shadow-panel);
+  /* A matched pair for a tile that rises on hover: same five layers, so the shadow grows instead of swapping. */
+  --shadow-lift: var(--box-shadow-lift);
+  --shadow-lift-raised: var(--box-shadow-lift-raised);
   --text-glow-lit: none;
 }
 
@@ -94,6 +97,8 @@
   :root:not([data-theme='light']) {
     --shadow-on-page: var(--box-shadow-thumb-dark);
     --shadow-raised: var(--box-shadow-panel-dark);
+    --shadow-lift: var(--box-shadow-lift-dark);
+    --shadow-lift-raised: var(--box-shadow-lift-raised-dark);
     --text-glow-lit: 0 0 0.5em color-mix(in srgb, var(--color-base-white) 35%, transparent);
   }
 }
@@ -101,5 +106,7 @@
 :root[data-theme='dark'] {
   --shadow-on-page: var(--box-shadow-thumb-dark);
   --shadow-raised: var(--box-shadow-panel-dark);
+  --shadow-lift: var(--box-shadow-lift-dark);
+  --shadow-lift-raised: var(--box-shadow-lift-raised-dark);
   --text-glow-lit: 0 0 0.5em color-mix(in srgb, var(--color-base-white) 35%, transparent);
 }

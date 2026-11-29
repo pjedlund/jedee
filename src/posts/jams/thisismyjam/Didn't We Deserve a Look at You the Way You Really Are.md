@@ -6,6 +6,7 @@ artist: "[[Shellac]]"
 album: Terraform
 source: https://shellac.bandcamp.com/track/didnt-we-deserve-a-look-at-you-the-way-you-really-are
 cover: https://f4.bcbits.com/img/a0710910012_5.jpg
+coverColor: green
 description:
 genre:
   - "[[alternative]]"

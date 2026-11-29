@@ -6,6 +6,7 @@ artist: "[[My Bloody Valentine]]"
 album:
 source: https://www.youtube.com/watch?v=vE2JM31wnm0
 cover: /assets/images/listening/2014-04-06-strawberry-wine.jpg
+coverColor: blue
 description:
 genre:
   - "[[shoegaze]]"

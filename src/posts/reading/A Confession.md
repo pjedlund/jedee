@@ -4,6 +4,7 @@ scoreMy: 4
 description: Autobiograph written between 1879 and 1882 where Tolstoy describes how he found the will to live again in the faith of ordinary working people and ending in a break with the Church.
 date: 2026-05-24T16:02:58+02:00
 cover: https://standardebooks.org/ebooks/leo-tolstoy/a-confession/aylmer-maude/downloads/cover.jpg
+coverColor: green
 draft: false
 author:
   - '[[Leo Tolstoy]]'

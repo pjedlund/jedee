@@ -6,6 +6,7 @@ author:
   - "[[Leo Tolstoy]]"
 translator: "Louise Maude"
 cover: "https://standardebooks.org/ebooks/leo-tolstoy/resurrection/louise-maude/downloads/cover.jpg"
+coverColor: green
 link: "https://standardebooks.org/ebooks/leo-tolstoy/resurrection/louise-maude"
 description: "A Russian landlord makes reparations to the woman he wronged in his youth."
 genre:

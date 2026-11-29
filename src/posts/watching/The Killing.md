@@ -17,6 +17,7 @@ cast:
   - "[[Coleen Gray]]"
   - "[[Vince Edwards]]"
 cover: "https://m.media-amazon.com/images/M/MV5BNGNhNTNiZjMtM2U1Yy00MTYwLWJhZGMtM2E1ZWU0NWFlYWMxXkEyXkFqcGc@._V1_.jpg"
+coverColor: green
 plot: "Crook Johnny Clay assembles a five-man team to plan and execute a daring racetrack robbery."
 year: 1956
 ---

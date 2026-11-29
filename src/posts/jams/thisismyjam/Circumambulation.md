@@ -6,6 +6,7 @@ artist: "[[True Widow]]"
 album: "Circumambulation"
 source: https://truewidow.bandcamp.com/album/circumambulation
 cover: https://f4.bcbits.com/img/a1967349275_5.jpg
+coverColor: gray
 description:
 genre:
   - "[[rock]]"
