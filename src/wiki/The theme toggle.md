@@ -96,7 +96,7 @@ The choice lives in `localStorage` under `theme-preference` and is applied as `d
 
 ### Why the icon can't be yellow
 
-Since 2026-10-26 the icon is neither orange nor blue. Like the rest of the header chrome it rests at `--color-text-header-dim` in both themes and brightens to `--color-text-strong` on hover and keyboard focus; only the logomark keeps the accent orange. The rest of this section is how the earlier colors were chosen, kept because the contrast reasoning still holds for any colored icon in this header.
+Since 2026-11-29 the sun is orange again, but the text orange: `--color-accent-orange-text` (`#a73c00`), which clears 4.5:1 on the light page where the brighter accent only reached 3.50. One declaration, `light-dark(var(--color-accent-orange-text), var(--color-text-header-dim))`, gives the sun that orange and leaves the moon at the dim header grey; both brighten to `--color-text-strong` on hover and keyboard focus. From 2026-10-26 to 11-29 both glyphs rested at the dim grey. The rest of this section is how the earlier colors were chosen, kept because the contrast reasoning still holds for any colored icon in this header.
 
 The **sun** was `--color-accent-orange` (`#d0621e`), the same orange as the breadcrumb logomark at the other end of the header, and hover only deepened it — `color-mix(in oklab, var(--color-accent-orange) 82%, var(--color-text))`. Mixing toward the *text* color rather than a fixed second color is what lets one declaration work in both themes: it darkens on the light page and lightens on the dark one, which is the direction that preserves contrast each way.
 
