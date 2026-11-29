@@ -37,7 +37,7 @@ export const keepOriginalMetadata = async sharp => {
   if (xmp) sharp.withXmp(cleanXmp(xmp.toString('utf8')));
 };
 
-// Thumbnail cut from one spot of the image rather than the whole of it (activity maps): `scale` is how far the largest thumbnail zooms the source (0.5 = half size), `focus` the spot's centre as "x% y%", `aspect` width / height.
+// Thumbnail cut from one spot of the image rather than the whole of it (activity maps): `scale` is how far the largest thumbnail zooms the source (0.5 = half size), `focus` the spot's center as "x% y%", `aspect` width / height.
 const detailCrop = async (src, {focus = '50% 50%', scale = 0.5, aspect = 3 / 4, widths}) => {
   const {width, height} = await sharp(src).metadata();
   const w = Math.min(width, Math.round(Math.max(...widths) / scale));

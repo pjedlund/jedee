@@ -22,7 +22,7 @@ schema: BlogPosting
 
     {# An activity's cover is the race map, printed small beside the stats and opened in the lightbox to be readable. These covers are always LOCAL scans, so the local-only {% imageKeys %} is safe here where the other cover types need a plain <img> for their remote URLs. `default` substitutes only on UNDEFINED, so `coverAlt: ""` is honoured as empty.
 
-       The page shows a detail of the map at half size (`crop`), centred unless `coverFocus: "x% y%"` moves it; the lightbox gets the whole map at 900px and the original's full size, which is what reading a 1:7500 map at 1:1 needs. #}
+       The page shows a detail of the map at half size (`crop`), centered unless `coverFocus: "x% y%"` moves it; the lightbox gets the whole map at 900px and the original's full size, which is what reading a 1:7500 map at 1:1 needs. #}
     {% if cover %}
       {%
         imageKeys {
