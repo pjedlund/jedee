@@ -1,7 +1,7 @@
 ---
 description: "Layered box-shadows that look like real shadows, one light source for the whole site, tinting and dark mode, and keeping an object's painted light from fighting the shadow it casts."
 date: 2026-10-24
-updated: 2026-10-31
+updated: 2026-11-29
 ---
 
 A single `box-shadow` is a blurred copy of the element's outline, moved and colored. It has one offset, one blur and one color, so it falls off in a straight ramp: either a tight dark edge or a wide gray haze, never the dense-near, soft-far shape of a shadow in a room. The fix that has become standard is to stack several shadows on the same element, each larger and fainter than the last.
@@ -61,6 +61,7 @@ The shadows are tokens in `src/_includes/themes/jedee/tokens/shadows.json`, stor
 | `chip` | smaller again | inline code (see [[Syntax highlighting]]) |
 | `thumb` | Ahlin's five layers, straight down | the book's cover, and every prose image and the place map (through `--shadow-on-page`) |
 | `thumb-cast` | `thumb` pushed right by half the drop, stronger in light | the pamphlet (see [[CSS 3D transforms]]) |
+| `lift` / `lift-raised` | a matched pair of five layers: tight and faint at rest, distances and blur doubled when raised | the cover grids, at rest and on hover (through `--shadow-lift` and `--shadow-lift-raised`; see [[Duotone]]) |
 
 `thumb` was picked from a local comparison page that put Ahlin's layers, Comeau's low, medium and high, Brumm's eased layers, the existing `popup` and a value from the Penpot file on six album covers from near-black to near-white, two photos and two plain squares, in both themes. In light mode it is tinted with `#414958`, a dark blue-gray from the site's text color, at 0.075 a layer; in dark mode it is black at 0.18 a layer.
 
@@ -75,6 +76,8 @@ The shadows are tokens in `src/_includes/themes/jedee/tokens/shadows.json`, stor
   --pamphlet-spine: 0.15;
 }
 ```
+
+A shadow that grows on hover needs a pair with the same number of layers. Browsers interpolate box-shadow lists layer by layer and pad a shorter list with transparent layers, so going from `thumb` (five layers) to `panel` (two) swapped one shape for another instead of growing it; in light mode `panel` was even fainter than `thumb`, so the hovered cover seemed to sink. `lift` and `lift-raised` were added on 2026-11-29 for that reason.
 
 None of this is Eleventy Excellent stock: EE ships no shadow tokens, and the layer format exists because Penpot stores shadows that way.
 

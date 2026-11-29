@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-11-29] ingest | Duotone
+
+New page [[Duotone]]: the two-layer blend-mode recipe, the `z-index` trap when the image carries a filter, how dark the two ends make the result, and in jedee the cover grids' Deep duotone, the `coverColor` script and why the load fade was dropped. Links [[Shadows]], which gains the matched `lift` / `lift-raised` pair and why a growing shadow needs equal layer counts.
+
 ## [2026-11-28] ingest | Music credits
 
 New page [[Music credits]]: artist versus composer, work and performers; schema.org's `recordingOf` and `MusicComposition`; what music.apple.com and classical.music.apple.com each carry; jedee's flat credit fields, the Credits list, the card and description rules, and the Apple Music Classical clipper template. Links [[The authoring tool decides the data model]], [[Breadcrumb]], [[Open Graph images]], [[Web Clipper templates]]. Corrections on three pages: [[Web Clipper templates]] (multitext does not split inside `[[…]]` or a JSON list), [[Open Graph images]] (the block-set double escape), [[Breadcrumb]] (the italic *and*).
