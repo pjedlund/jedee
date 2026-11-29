@@ -1,7 +1,7 @@
 ---
 description: "What a lightbox has to get right — a no-JS fallback, trapped focus, a responsive zoom target — and jedee's PhotoSwipe shortcode built on the Eleventy Image pipeline."
 date: 2026-07-31
-updated: 2026-10-27
+updated: 2026-11-29
 ---
 
 A lightbox shows a larger version of an image in an overlay above the page. The pattern is old and easy to do badly, and the failures share one root: the overlay is a piece of application UI assembled out of elements that were never a dialog.
@@ -75,6 +75,7 @@ A lightbox trigger that is narrower than its column needs the **width cap on the
 - The `href` points at the largest generated JPEG, so the no-JS and pre-hydration experience is an ordinary link that opens the image. JPEG is preferred for compatibility in a plain link; if `formats` excludes it, the last requested format wins.
 - **`data-pswp-srcset` makes the lightbox itself responsive.** PhotoSwipe 5 reads it, picks the right candidate for the screen, recalculates `sizes` when zooming, and never swaps back down. Phone visitors zoom into the 650w file, not the 2000w one.
 - The largest JPEG doubles as the slide dimensions, which PhotoSwipe needs up front for its zoom math.
+- **Inside the lightbox the slides are AVIF.** The link also carries `data-avif-srcset`. `photo-lightbox.js` decodes a 1×1 AVIF once per page, and if that works, a PhotoSwipe `itemData` filter swaps the AVIF list in for the JPEG one. A browser that can't show AVIF keeps the JPEG list, so it never gets a blank slide. A plain srcset can't offer formats the way `<picture>` does, which is why a script makes the choice. At 2000px AVIF is about half the JPEG's size and WebP saves only 6–10%, so WebP was skipped. The cover lightboxes (`coverZoom`) get the same pair; the photo pages don't, because their zoom target is the off-site original.
 
 ### The component
 
