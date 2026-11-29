@@ -10,6 +10,7 @@
   --button-border-style: solid;
   --button-border-color: color-mix(in oklab, var(--button-bg) 80%, var(--color-text));
   --button-radius: var(--border-radius-pill);
+  --button-corner: round; /* pills and circles stay round; squircle only on cornered variants */
   --button-gap: var(--space-2xs);
   --button-padding: var(--space-xs) var(--space-m);
   --button-font-family: var(--font-base);
@@ -29,6 +30,7 @@
   border-style: var(--button-border-style);
   border-color: var(--button-border-color);
   border-radius: var(--button-radius);
+  corner-shape: var(--button-corner);
   text-decoration: none;
   font-family: var(--button-font-family);
   font-weight: var(--button-font-weight);
@@ -95,6 +97,7 @@
 .button[data-small-button] {
   --button-border-width: var(--border-thickness);
   --button-radius: var(--border-radius-medium);
+  --button-corner: squircle;
   --button-font-size: var(--size-step-min-2);
   --button-font-weight: var(--font-bold);
   --button-padding: var(--space-xs) var(--space-s);

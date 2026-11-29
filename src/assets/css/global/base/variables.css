@@ -92,6 +92,14 @@
   --text-glow-lit: none;
 }
 
+/* Squircle corners where supported, at 1.5× the round tokens (borderRadius.json) so the curve reads as big; other browsers keep the round values. ⚠ Keep in step with the token file. */
+@supports (corner-shape: squircle) {
+  :root {
+    --border-radius-small: 0.28125rem;
+    --border-radius-medium: 0.45rem;
+  }
+}
+
 /* Dark theme: the values light-dark() can't carry. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {

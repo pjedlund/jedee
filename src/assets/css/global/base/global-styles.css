@@ -263,3 +263,10 @@ a:not([class]):hover {
     display: none;
   }
 }
+
+/* Every rounded corner is a squircle; circles and pills restate `corner-shape: round`. See variables.css for the 1.5× radii. */
+*,
+::before,
+::after {
+  corner-shape: squircle;
+}
