@@ -20,6 +20,7 @@ raceDistance: Middle
 timeOfEvent: day
 discipline: FootO
 cover: "/assets/images/activities/2023-11-19-hostrusket-orientering.jpg"
+coverFocus: "60% 50%"
 lat: 56.2780011333167
 lon: 13.2658364295959
 ---

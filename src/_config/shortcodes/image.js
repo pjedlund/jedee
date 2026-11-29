@@ -108,11 +108,12 @@ const processImage = async options => {
     ...(keepMetadata && {transform: keepOriginalMetadata})
   });
 
-  // With `crop` the page shows a detail and only the lightbox gets the whole image. ⚠ The "-detail" file names keep the two apart: the output folder is cached between builds and a same-named file is never redone.
+  // With `crop` the page shows a detail and only the lightbox gets the whole image. ⚠ The output folder is cached between builds and a same-named file is never redone, so the name carries the spot ("-detail-35-65"); change the name too if you change detailCrop's scale or aspect.
   const cropWidths = crop?.widths ?? [224, 448];
+  const cropSpot = crop && crop.focus && crop.focus !== '50% 50%' ? `-${String(crop.focus).replace(/%/g, '').trim().split(/\s+/).join('-')}` : '';
   const pictureMetadata = crop
     ? await Image(src, {
-        ...imageOptions('-detail'),
+        ...imageOptions(`-detail${cropSpot}`),
         widths: cropWidths,
         transform: await detailCrop(src, {...crop, widths: cropWidths})
       })
