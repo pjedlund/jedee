@@ -1,4 +1,5 @@
 import Image from '@11ty/eleventy-img';
+import sharp from 'sharp';
 import path from 'node:path';
 
 // HTML-escape a value for safe interpolation into the markup we build by hand. This shortcode returns raw HTML, so it bypasses Nunjucks' auto-escaping: a straight `"` in a frontmatter `alt`/`caption` would otherwise close the attribute and make the html-minify transform throw a Parse Error, failing the production build. The set covers both attribute and text-node contexts.
@@ -36,6 +37,21 @@ export const keepOriginalMetadata = async sharp => {
   if (xmp) sharp.withXmp(cleanXmp(xmp.toString('utf8')));
 };
 
+// Thumbnail cut from one spot of the image rather than the whole of it (activity maps): `scale` is how far the largest thumbnail zooms the source (0.5 = half size), `focus` the spot's centre as "x% y%", `aspect` width / height.
+const detailCrop = async (src, {focus = '50% 50%', scale = 0.5, aspect = 3 / 4, widths}) => {
+  const {width, height} = await sharp(src).metadata();
+  const w = Math.min(width, Math.round(Math.max(...widths) / scale));
+  const h = Math.min(height, Math.round(w / aspect));
+  const [fx, fy = fx] = String(focus).split(/\s+/).map(v => parseFloat(v) / 100);
+  const clamp = (v, max) => Math.min(Math.max(v, 0), max);
+  const left = clamp(Math.round(fx * width - w / 2), width - w);
+  const top = clamp(Math.round(fy * height - h / 2), height - h);
+  // ⚠ The explicit resize is what makes eleventy-img read the cropped size for width/height and the srcset.
+  return function cropToDetail(image, {width: target}) {
+    image.extract({left, top, width: w, height: h}).resize(target, Math.round((target * h) / w));
+  };
+};
+
 const errorSrcRequired = shortcodeName => {
   throw new Error(`src parameter is required for {% ${shortcodeName} %} shortcode`);
 };
@@ -53,7 +69,8 @@ const processImage = async options => {
     sizes,
     formats = ['avif', 'webp', 'jpeg'],
     lightbox = false,
-    keepMetadata = false
+    keepMetadata = false,
+    crop
   } = options;
 
   // Positional callers pass null to skip an argument ("add null to skip"), which bypasses the destructuring default — normalize it here.
@@ -74,24 +91,40 @@ const processImage = async options => {
     src = `./src${src}`;
   }
 
-  const metadata = await Image(src, {
-    widths: [...widths],
+  const imageOptions = (suffix = '') => ({
     formats: [...formats],
-    ...(keepMetadata && {transform: keepOriginalMetadata}),
     urlPath: '/assets/images/',
     outputDir: './dist/assets/images/',
     filenameFormat: (id, src, width, format, options) => {
       const extension = path.extname(src);
       const name = path.basename(src, extension);
-      return `${name}-${width}w.${format}`;
+      return `${name}${suffix}-${width}w.${format}`;
     }
   });
+
+  const metadata = await Image(src, {
+    ...imageOptions(),
+    widths: [...widths],
+    ...(keepMetadata && {transform: keepOriginalMetadata})
+  });
+
+  // With `crop` the page shows a detail and only the lightbox gets the whole image. ⚠ The "-detail" file names keep the two apart: the output folder is cached between builds and a same-named file is never redone.
+  const cropWidths = crop?.widths ?? [224, 448];
+  const pictureMetadata = crop
+    ? await Image(src, {
+        ...imageOptions('-detail'),
+        widths: cropWidths,
+        transform: await detailCrop(src, {...crop, widths: cropWidths})
+      })
+    : metadata;
 
   // Prefer JPEG for the <img> fallback src (and the lightbox zoom target); when jpeg isn't among the requested formats (e.g. formats: ["webp"]), use the last format listed instead of crashing on metadata.jpeg.
   const fallbackFormat = metadata.jpeg ?? Object.values(metadata).at(-1);
   const lowsrc = fallbackFormat[fallbackFormat.length - 1];
+  const pictureFallback = pictureMetadata.jpeg ?? Object.values(pictureMetadata).at(-1);
+  const pictureSrc = pictureFallback.at(-1);
 
-  const imageSources = Object.values(metadata)
+  const imageSources = Object.values(pictureMetadata)
     .map(imageFormat => {
       return `  <source type="${imageFormat[0].sourceType}" srcset="${imageFormat
         .map(entry => entry.srcset)
@@ -100,9 +133,9 @@ const processImage = async options => {
     .join('\n');
 
   const imageAttributes = stringifyAttributes({
-    'src': lowsrc.url,
-    'width': lowsrc.width,
-    'height': lowsrc.height,
+    'src': pictureSrc.url,
+    'width': pictureSrc.width,
+    'height': pictureSrc.height,
     alt,
     loading,
     'decoding': loading === 'eager' ? 'sync' : 'async',
@@ -122,6 +155,7 @@ const processImage = async options => {
       '@height': lowsrc.height,
       '@srcset': fallbackFormat.map(entry => entry.srcset).join(', '),
       ...(metadata.avif && {'@avif': metadata.avif.map(entry => entry.srcset).join(', ')}),
+      ...(crop && {'@cropped': 'true'}),
       ...(caption && {'@caption': caption})
     });
     // The <div> wrapper is load-bearing in markdown: markdown-it rejects the @-prefixed WebC props as invalid HTML attributes, so a bare <photo-lightbox @…> line gets escaped + smart-quoted as text. A chunk that STARTS with a known block tag is taken as one raw html_block. containerClass goes on this outer div, not the inner picture: wrapper breakout classes (.feature etc.) only work on a direct child of .wrapper.
