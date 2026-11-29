@@ -15,7 +15,7 @@
       "text-strong": "{color.base.darkest}",
       "headline":    "{color.base.darkest}",
       "logo-icon":   "{color.orange.500}",
-      "logo-icon-hover": "{color.orange.600}",
+      "logo-icon-hover": "{color.base.darkest}",
       "accent-orange": "{color.orange.500}",
       "border-top":  "{color.base.light}"
     },
@@ -32,7 +32,7 @@
       "text-strong": "{color.base.lightest}",
       "headline":    "{color.gray.200}",
       "logo-icon":   "{color.orange.500}",
-      "logo-icon-hover": "{color.orange.600}",
+      "logo-icon-hover": "{color.base.lightest}",
       "accent-orange": "{color.orange.500}",
       "border-top":  "#0d0e10"
     }
