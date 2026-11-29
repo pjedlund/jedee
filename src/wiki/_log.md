@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-11-29] ingest | Squircle corners
+
+New page [[Squircle corners]]: what a squircle is, `corner-shape` and its `superellipse()` keywords, why the same radius reads tighter, browser support, and setting circles and pills back to round. In jedee: the global rule, the 1.5× radius override inside `@supports`, the round exceptions, and the token file that still holds the round values. Links [[Webmentions]] and [[Design token sync]]. Source: this session.
+
 ## [2026-11-29] ingest | Logomark colors
 
 [[Breadcrumb]] and [[Icons]] corrected: the logomark rests orange in both themes (since 2026-11-28, which both pages still described as grey) and now hovers to `--color-text-strong`, the search toggle's hover color, instead of the darker orange. Icons links [[Breadcrumb]]. Source: this session.
