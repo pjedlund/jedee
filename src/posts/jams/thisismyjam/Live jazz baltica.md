@@ -6,6 +6,7 @@ artist: "[[Dan Berglund's Tonbruket]]"
 album:
 source: https://www.youtube.com/watch?v=7Y5ekL3j3sI
 cover: /assets/images/listening/2013-01-19-live-jazz-baltica.jpg
+coverColor: orange
 description:
 genre:
 year:

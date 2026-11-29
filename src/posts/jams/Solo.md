@@ -21,6 +21,7 @@ artist:
 album: Solo
 source: https://music.apple.com/us/album/solo-matteis-pisendel-biber-guillemain-vilsmayr/1694231241
 cover: https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/7a/f0/25/7af025d1-3f86-3332-186a-8d160cd36460/3149020949306_cover.jpg/1200x630bb.jpg
+coverColor: orange
 description: J.S. Bach’s sonatas and partitas for solo violin are towering masterpieces, and tend to overshadow other works written by Baroque composers for the solo instrument. In Solo, the German violinist Isabelle Faust goes hunting for these “lost” pieces, and makes intriguing discoveries. One of these is the Fantasia for Solo Violin in A Minor by Nicola Matteis Jr., whose side-shifting arpeggios Faust floats with featherlight delicacy.
 genre:
   - "[[classical]]"

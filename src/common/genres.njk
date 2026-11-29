@@ -15,10 +15,7 @@ eleventyComputed:
   {% endfor %}
 </div>
 
-<custom-masonry layout="50-50">
-  {% set itemlist = collections.jam %}
-  {% for item in itemlist %}
-
-		{% include "partials/card-tag.njk" %}
-  {% endfor %}
-</custom-masonry>
+{% set bylineField = "artist" %}
+{% set coverItems = collections.jam %}
+{% include "partials/cover-grid.njk" %}
+{% css "local" %}{% include "css/cover-grid.css" %}{% endcss %}

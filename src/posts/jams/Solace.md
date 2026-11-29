@@ -6,6 +6,7 @@ artist: "[[Jakob]]"
 album: Solace
 source: https://music.apple.com/se/album/solace/1774379919
 cover: https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1f/0c/7b/1f0c7b00-610a-a908-17bf-0737fa9ed2ed/9420058716974.jpg/1200x630bb.jpg
+coverColor: red
 description:
 genre:
   - "[[rock]]"

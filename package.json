@@ -19,6 +19,7 @@
     "design:md": "node ./src/_config/setup/build-design-md.js",
     "design:system": "node ./src/_config/setup/build-design-system.js",
     "genres:fetch": "node ./src/_config/setup/enrich-genres.js fetch",
+    "covers:colors": "node ./src/_config/setup/cover-colors.js",
     "genres:apply": "node ./src/_config/setup/enrich-genres.js apply",
     "descriptions:fetch": "node ./src/_config/setup/genre-descriptions.js fetch",
     "descriptions:build": "node ./src/_config/setup/genre-descriptions.js build",

@@ -23,12 +23,10 @@ eleventyComputed:
   </div>
 {% endif %}
 
-<custom-masonry layout="50-50">
-  {% for item in genre.items %}
-
-		{% include "partials/card-tag.njk" %}
-  {% endfor %}
-</custom-masonry>
+{% set bylineField = "artist" %}
+{% set coverItems = genre.items %}
+{% include "partials/cover-grid.njk" %}
+{% css "local" %}{% include "css/cover-grid.css" %}{% endcss %}
 
 <h2 class="text-step-2">{{ meta.blog.genreMore }}</h2>
 

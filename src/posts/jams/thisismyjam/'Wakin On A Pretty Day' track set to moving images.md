@@ -6,6 +6,7 @@ artist: "[[Kurt Vile]]"
 album:
 source: https://www.youtube.com/watch?v=bd0K76H7sU8
 cover: /assets/images/listening/2013-05-08-wakin-on-a-pretty-day-track-set-to-moving-images.jpg
+coverColor: gray
 description:
 genre:
   - "[[indie folk]]"

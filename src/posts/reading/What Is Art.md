@@ -6,6 +6,7 @@ author:
   - Leo Tolstoy
 translator: Aylmer Maude
 cover: https://standardebooks.org/ebooks/leo-tolstoy/what-is-art/aylmer-maude/downloads/cover.jpg
+coverColor: green
 link: https://standardebooks.org/ebooks/leo-tolstoy/what-is-art/aylmer-maude
 description: Leo Tolstoy outlines his philosophy of aesthetics.
 genre:

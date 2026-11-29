@@ -6,6 +6,7 @@ artist: "[[Liturgy]]"
 album: "Aesthethica (Bonus Track Version)"
 source: https://music.apple.com/us/album/returner/429040956
 cover: https://is1-ssl.mzstatic.com/image/thumb/Music/81/ec/ba/mzi.rwntbhoy.jpg/1000x1000bb.jpg
+coverColor: gray
 description:
 genre:
   - "[[alternative]]"

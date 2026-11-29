@@ -6,6 +6,7 @@ artist: "[[Svenska Akademien]]"
 album: "Tändstickor För Mörkrädda"
 source: https://music.apple.com/us/album/vetande/420512586
 cover: https://is1-ssl.mzstatic.com/image/thumb/Music/af/06/5b/mzi.qpxqtbzs.jpg/1000x1000bb.jpg
+coverColor: gray
 description:
 genre:
   - "[[reggae]]"

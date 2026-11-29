@@ -82,6 +82,7 @@ collections:
       - *tags
       # Upload a file or paste a URL; uploads go beside the other local covers. A remote URL is fetched and self-hosted at build.
       - { name: cover, label: Cover, widget: image, required: false, media_folder: /src/assets/images/listening, public_folder: /assets/images/listening }
+      - &cover_color { name: coverColor, label: Cover color, widget: select, required: false, options: [red, orange, green, blue, gray], hint: 'The site color the cover grid paints this cover in. Empty = gray; npm run covers:colors fills it in from the cover' }
       - { name: coverAlt, label: Cover alt text, widget: string, required: false, hint: 'Leave empty for "Cover for <title>"' }
       - { name: genre, label: Genre, widget: list, required: false, hint: 'One per line, as [[post-rock]] so Obsidian links it; reuse a genre from /jams/genres/ where one fits' }
       - *syndication
@@ -102,6 +103,7 @@ collections:
       - *date
       - *tags
       - { name: cover, label: Cover, widget: image, required: false, media_folder: /src/assets/images/watching, public_folder: /assets/images/watching }
+      - *cover_color
       - *syndication
       - *draft
       - *body
@@ -120,6 +122,7 @@ collections:
       - *date
       - *tags
       - { name: cover, label: Cover, widget: image, required: false, media_folder: /src/assets/images/reading, public_folder: /assets/images/reading }
+      - *cover_color
       - *syndication
       - *draft
       - *body

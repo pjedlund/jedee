@@ -17,6 +17,7 @@ cast:
   - "[[Ryan Allen]]"
   - "[[Billy MacLellan]]"
 cover: "https://m.media-amazon.com/images/M/MV5BOGIyZjgwMzMtODEzZS00YmFlLTg3NmItOWMwYzhlZDBjY2U3XkEyXkFqcGc@._V1_.jpg"
+coverColor: orange
 plot: "Centers on a temporary small-town sheriff who uncovers dark mysteries after a local bank robbery."
 year: 2026
 ---

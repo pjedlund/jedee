@@ -6,6 +6,7 @@ artist: "[[Death Grips]]"
 album:
 source:
 cover: /assets/images/listening/2013-01-13-get-got.jpg
+coverColor: green
 description:
 genre:
   - "[[experimental]]"

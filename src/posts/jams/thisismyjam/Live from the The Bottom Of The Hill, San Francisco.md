@@ -6,6 +6,7 @@ artist: "[[The Wedding Present]]"
 album:
 source:
 cover: /assets/images/listening/2014-07-02-live-from-the-the-bottom-of-the-hill-san-francisco.jpg
+coverColor: gray
 description:
 genre:
   - "[[indie rock]]"

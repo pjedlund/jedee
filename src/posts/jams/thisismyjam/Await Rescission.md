@@ -6,6 +6,7 @@ artist: "[[Ulcerate]]"
 album: "Vermis"
 source: https://music.apple.com/us/album/await-rescission/676794075
 cover: https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/34/5d/f4/345df4ca-a67e-0822-62db-4a1198511e3d/781676722327.jpg/1000x1000bb.jpg
+coverColor: gray
 description:
 genre:
   - "[[metal]]"
