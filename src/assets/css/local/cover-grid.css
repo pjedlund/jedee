@@ -1,14 +1,14 @@
 /*
 COVER GRID
-An archive as covers only (Jams, genres, Reading, Watching): partials/cover-grid.njk. Each tile is painted in its post's color family; the cover fades in as a duotone of that family, then to its real colors. Hover shows the duotone and the caption again.
+An archive as covers only (Jams, genres, Reading, Watching): partials/cover-grid.njk. Each tile is painted in its post's color family; the cover shows on it as it loads. Hover shows a duotone of that family and the caption.
 */
 @layer blocks {
 .cover-grid {
   --grid-min-item-size: clamp(8rem, 30vw, 13rem);
   --cover-grid-ratio: 1;
   --cover-grid-radius: var(--border-radius-medium);
-  --cover-grid-shadow: var(--shadow-on-page);
-  --cover-grid-shadow-hover: var(--shadow-raised);
+  --cover-grid-shadow: var(--shadow-lift);
+  --cover-grid-shadow-hover: var(--shadow-lift-raised);
   --cover-grid-scale-hover: 1.04;
   --cover-grid-speed: 300ms;
 }
@@ -17,8 +17,8 @@ An archive as covers only (Jams, genres, Reading, Watching): partials/cover-grid
 .cover-grid li {
   --cover-tone: var(--color-bg-accent-2);
   --cover-vivid: var(--color-gray-250);
-  --cover-duo-dark: color-mix(in oklab, var(--cover-tone) 55%, var(--color-gray-900));
-  --cover-duo-light: color-mix(in oklab, var(--cover-vivid) 40%, var(--color-base-white));
+  --cover-duo-dark: color-mix(in oklab, var(--cover-vivid) 18%, var(--color-base-black));
+  --cover-duo-light: var(--cover-vivid);
 }
 
 .cover-grid [data-cover-color='red'] {
@@ -82,7 +82,7 @@ An archive as covers only (Jams, genres, Reading, Watching): partials/cover-grid
   mix-blend-mode: lighten;
 }
 
-/* Always white: it sits on a scrim of the duotone's dark end. */
+/* White at 80%: it sits on a scrim of the duotone's dark end. */
 .cover-grid-caption {
   position: absolute;
   inset-inline: 0;
@@ -91,8 +91,8 @@ An archive as covers only (Jams, genres, Reading, Watching): partials/cover-grid
   display: grid;
   padding: var(--space-l) var(--space-s) var(--space-s);
   background: linear-gradient(to top, color-mix(in oklab, var(--cover-duo-dark) 90%, transparent), transparent);
-  color: var(--color-base-white);
-  font-size: var(--size-step-min-1);
+  color: color-mix(in srgb, var(--color-base-white) 80%, transparent);
+  font-size: var(--size-step-min-2);
   line-height: 1.25;
   opacity: 0;
   translate: 0 0.5em;
@@ -127,34 +127,6 @@ An archive as covers only (Jams, genres, Reading, Watching): partials/cover-grid
   .cover-grid a:is(:hover, :focus-visible) {
     transform: scale(var(--cover-grid-scale-hover));
   }
-
-  /* The load reveal: tile color → duotone → real cover. Covers stay hidden until cover-grid.js marks the tile, so scripting must be on. */
-  @media (scripting: enabled) {
-    .cover-grid li:not([data-loaded]) img {
-      opacity: 0;
-    }
-
-    .cover-grid [data-loaded] img {
-      animation: cover-grid-in 1.4s var(--cover-delay, 0s) var(--ease-out-quad) backwards;
-    }
-
-    .cover-grid [data-loaded] a::before,
-    .cover-grid [data-loaded] a::after {
-      animation: cover-grid-duotone-in 1.4s var(--cover-delay, 0s) var(--ease-out-quad) backwards;
-    }
-  }
-}
-
-@keyframes cover-grid-in {
-  0% { opacity: 0; filter: grayscale(1); }
-  35%, 55% { opacity: 1; filter: grayscale(1); }
-  100% { opacity: 1; filter: grayscale(0); }
-}
-
-@keyframes cover-grid-duotone-in {
-  0% { opacity: 0; }
-  35%, 55% { opacity: 1; }
-  100% { opacity: 0; }
 }
 
 /* Book covers and film posters: 2:3, so a cover of another shape is cropped to fit. */
