@@ -1,6 +1,6 @@
 /*
 BREADCRUMB NAME REVEAL — start page only
-The wordmark types itself in beside the logomark, the caret blinks twice, then backspaces it away.
+The wordmark types itself in beside the logomark, the caret blinks twice, then backspaces it away. Hovering or focusing the logomark types it in again and holds it.
 */
 
 /* Positioning context for the out-of-flow name below. Scoped with :has so it only applies where the reveal actually renders. */
@@ -45,20 +45,39 @@ The wordmark types itself in beside the logomark, the caret blinks twice, then b
   translate: -100% 0; /* sits inside the clip edge, not straddling it */
 }
 
+/* Hover/focus state: the same clip and caret edge the load animation draws, reached by transition once it has played. */
+.breadcrumb-home:is(:hover, :focus-visible) .breadcrumb-reveal {
+  clip-path: inset(-15% 0 -15% 0);
+}
+
+.breadcrumb-home:is(:hover, :focus-visible) .breadcrumb-caret {
+  inset-inline-start: 100%;
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  /* ⚠ No forwards fill and the backspace listed FIRST: each step's backwards fill holds the gap before it, and once the run ends nothing is held, so the hover transitions below can take over. */
   .breadcrumb-reveal {
     animation:
-      reveal-type var(--reveal-in) ease-out var(--reveal-delay) both,
-      reveal-backspace var(--reveal-out) ease-in var(--reveal-at-out) forwards;
+      reveal-backspace var(--reveal-out) ease-in var(--reveal-at-out) backwards,
+      reveal-type var(--reveal-in) ease-out var(--reveal-delay) backwards;
+    transition: clip-path var(--reveal-out) ease-in;
   }
 
   /* Same durations and easings as the clip above, so the caret rides its edge. A % inset is the one length that tracks the name's width without CSS knowing it. */
   .breadcrumb-caret {
     animation:
-      reveal-caret-forward var(--reveal-in) ease-out var(--reveal-delay) forwards,
-      reveal-blink var(--reveal-blink) step-end var(--reveal-at-blink) 2,
-      reveal-caret-back var(--reveal-out) ease-in var(--reveal-at-out) forwards,
-      reveal-caret-hide 0.01s linear var(--reveal-at-end) forwards;
+      reveal-caret-back var(--reveal-out) ease-in var(--reveal-at-out) backwards,
+      reveal-caret-forward var(--reveal-in) ease-out var(--reveal-delay) backwards,
+      reveal-blink var(--reveal-blink) step-end var(--reveal-at-blink) 2;
+    transition: inset-inline-start var(--reveal-out) ease-in;
+  }
+
+  .breadcrumb-home:is(:hover, :focus-visible) .breadcrumb-reveal {
+    transition: clip-path var(--reveal-in) ease-out;
+  }
+
+  .breadcrumb-home:is(:hover, :focus-visible) .breadcrumb-caret {
+    transition: inset-inline-start var(--reveal-in) ease-out;
   }
 }
 
@@ -84,8 +103,4 @@ The wordmark types itself in beside the logomark, the caret blinks twice, then b
 
 @keyframes reveal-blink {
   50% { opacity: 0; }
-}
-
-@keyframes reveal-caret-hide {
-  to { opacity: 0; }
 }

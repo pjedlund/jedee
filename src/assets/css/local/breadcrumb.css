@@ -118,7 +118,7 @@ Top-left wayfinding that replaces the old site logo: the home crumb is the logom
   mask: var(--logo-mask) center / contain no-repeat;
 }
 
-/* Orange on every page in both themes. Inner pages: the hover color (the magnifier's) sweeps in on hover/focus and back out, faster, on leave. The home page sits full orange and turns to the hover color on hover. */
+/* Orange on every page in both themes. Inner pages: the hover color (the magnifier's) sweeps in on hover/focus and back out, faster, on leave. The home page stays full orange; its hover replays the name reveal instead (breadcrumb-reveal.css). */
 .breadcrumb-home:is(:hover, :focus-visible) .breadcrumb-mark,
 .breadcrumb-home[aria-current="page"] .breadcrumb-mark {
   --breadcrumb-fill: 100;
@@ -126,10 +126,6 @@ Top-left wayfinding that replaces the old site logo: the home crumb is the logom
 
 .breadcrumb-home[aria-current="page"] .breadcrumb-mark {
   --breadcrumb-mark-fill: var(--color-logo-icon);
-}
-
-.breadcrumb-home[aria-current="page"]:is(:hover, :focus-visible) .breadcrumb-mark {
-  --breadcrumb-mark-fill: var(--color-logo-icon-hover);
 }
 
 @media (prefers-reduced-motion: no-preference) {

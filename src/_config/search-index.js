@@ -43,7 +43,7 @@ export const fieldText = (data, path) => {
 };
 
 // `searchTerms:` in front matter adds words the page doesn't say itself (acronyms, nicknames) to the match text only; `fields` (settings.yaml `search.fields`) adds the type's front-matter fields, such as a jam's artist.
-const toEntry = (item, fields = []) => {
+const toEntry = (item, fields = [], typeWords = '') => {
   const {title = '', description = '', tags = [], searchTerms = ''} = item.data;
   const body = item.data.page?.rawInput ?? '';
   const searchableTags = tags.filter(tag => tag !== 'posts' && tag !== 'searchable');
@@ -53,10 +53,17 @@ const toEntry = (item, fields = []) => {
     type: item.data.category || 'page',
     date: item.date ? item.date.getTime() : 0,
     text: excerpt(body),
-    ...(searchTerms.length && {terms: [searchTerms].flat().join(' ').toLowerCase()}),
-    keywords: stripMarkdown(`${title} ${description} ${searchableTags.join(' ')} ${[searchTerms].flat().join(' ')} ${fields.map(path => fieldText(item.data, path)).join(' ')} ${body}`).toLowerCase()
+    ...((searchTerms.length || typeWords) && {terms: `${[searchTerms].flat().join(' ')} ${typeWords}`.trim().toLowerCase()}),
+    keywords: stripMarkdown(`${title} ${description} ${searchableTags.join(' ')} ${[searchTerms].flat().join(' ')} ${fields.map(path => fieldText(item.data, path)).join(' ')} ${typeWords} ${body}`).toLowerCase()
   };
 };
 
-export const buildIndex = (collections, {types = [], only = {}, fields = {}} = {}) =>
-  types.flatMap(type => (collections[type] || []).filter(item => matchesOnly(item, only[type])).map(item => toEntry(item, fields[type])));
+// `postTypes` (navigation.js) puts the type's name — "jam", "Jams" — in every post's `terms`, so a post outranks pages that merely mention its type, and adds one entry per archive page, dated just after its newest post so it leads the title matches.
+export const buildIndex = (collections, {types = [], only = {}, fields = {}} = {}, postTypes = []) =>
+  types.flatMap(type => {
+    const nav = postTypes.find(postType => postType.collection === type);
+    const entries = (collections[type] || []).filter(item => matchesOnly(item, only[type])).map(item => toEntry(item, fields[type], nav ? `${type} ${nav.text}` : ''));
+    if (!nav || !entries.length) return entries;
+    const archive = {url: nav.url, title: nav.text, type, date: Math.max(...entries.map(entry => entry.date)) + 1, text: '', keywords: `${type} ${nav.text}`.toLowerCase()};
+    return [archive, ...entries];
+  });

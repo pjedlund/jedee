@@ -8,8 +8,8 @@ Progressive enhancement: hidden until <is-land> upgrades — a toggle that can't
   /* Outer box sized to sit alongside the wordmark logo in the header; the glyph is the header icon size, and the padding takes up the difference. */
   --theme-toggle-box: calc(var(--size-step-min-1) + var(--space-2xs) * 2);
   --theme-toggle-size: var(--site-header-icon-size, var(--size-step-min-2));
-  /* Dim like the rest of the header chrome, brightening on hover; only the logomark keeps the accent. */
-  --theme-toggle-color: var(--color-text-header-dim);
+  /* Accessible orange in light mode, dim header chrome in dark; both brighten to the same hover color. */
+  --theme-toggle-color: light-dark(var(--color-accent-orange-text), var(--color-text-header-dim));
   --theme-toggle-color-hover: var(--color-text-strong);
 
   /* Open Props elastic/standard easings, inlined to avoid a runtime @import */

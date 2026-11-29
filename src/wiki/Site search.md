@@ -67,6 +67,8 @@ eleventyImport: {collections: search.types}
 
 Each entry carries `url`, `title`, `type`, `date`, a ~140-character `text` excerpt, and a lowercased `keywords` string holding title, description, tags, the type's `fields` and the whole body. Only `keywords` is matched against; the rest is for rendering.
 
+The type's name is in every post too. `search.json.11ty.js` passes `navigation.postTypes` to the builder, which adds the collection key and the menu label (`jam Jams`, `watching Watching`) to each post's `keywords` and `terms`, and adds one entry per archive page (*Jams*, `/jams/`), dated a millisecond after its newest post so it leads. Before 2026-11-29 *jam* found only *Jamie* in a title and pages mentioning jams in passing, because no post says its own type.
+
 A page can add words it never says itself with a `searchTerms:` front matter field, a string or a list. It joins `keywords`, and is copied to a short `terms` field that ranks with the title, so it is never shown. The wiki uses it for acronyms: *Progressive web apps* carries `PWA`, *Accessibility* carries `a11y WCAG ARIA`, *Eleventy* carries `11ty`. ⚠ In `keywords` alone it would not be enough: results rank title matches first and the rest newest first, and on 2026-11-13 *pwa* put the September PWA page below seventy newer pages that mention PWA, or *upward*, in passing.
 
 ### What `rawInput` still contains
