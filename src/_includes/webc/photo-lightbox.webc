@@ -8,6 +8,7 @@
         :data-pswp-width="width"
         :data-pswp-height="height"
         :data-pswp-srcset="srcset"
+        :data-avif-srcset="avif"
         target="_blank"
         rel="noopener"
       >

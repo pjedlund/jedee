@@ -114,13 +114,14 @@ const processImage = async options => {
 
   const pictureElement = `<picture> ${imageSources}<img ${imageAttributes}></picture>`;
 
-  // Lightbox mode: wrap the picture in the <photo-lightbox> WebC component. The largest JPEG is the pre-JS link target and sets the slide dimensions; the full srcset goes to data-pswp-srcset so PhotoSwipe picks the right size. The component renders the <figcaption> OUTSIDE the link.
+  // Lightbox mode: wrap the picture in the <photo-lightbox> WebC component. The largest JPEG is the pre-JS link target and sets the slide dimensions; the full srcset goes to data-pswp-srcset so PhotoSwipe picks the right size, plus the AVIF srcset for browsers that can show it. The component renders the <figcaption> OUTSIDE the link.
   if (lightbox) {
     const lightboxAttributes = stringifyAttributes({
       '@href': lowsrc.url,
       '@width': lowsrc.width,
       '@height': lowsrc.height,
       '@srcset': fallbackFormat.map(entry => entry.srcset).join(', '),
+      ...(metadata.avif && {'@avif': metadata.avif.map(entry => entry.srcset).join(', ')}),
       ...(caption && {'@caption': caption})
     });
     // The <div> wrapper is load-bearing in markdown: markdown-it rejects the @-prefixed WebC props as invalid HTML attributes, so a bare <photo-lightbox @…> line gets escaped + smart-quoted as text. A chunk that STARTS with a known block tag is taken as one raw html_block. containerClass goes on this outer div, not the inner picture: wrapper breakout classes (.feature etc.) only work on a direct child of .wrapper.
