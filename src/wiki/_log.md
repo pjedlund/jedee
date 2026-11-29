@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-11-29] ingest | Logomark colors
+
+[[Breadcrumb]] and [[Icons]] corrected: the logomark rests orange in both themes (since 2026-11-28, which both pages still described as grey) and now hovers to `--color-text-strong`, the search toggle's hover color, instead of the darker orange. Icons links [[Breadcrumb]]. Source: this session.
+
 ## [2026-11-29] ingest | Duotone, live demo
 
 [[Duotone]] gains a live cover grid: the newest jam of each color family, with switches for the covers and the duotone. The wiki layout learns a `demo:` front matter key that puts a partial where the page text has `<div data-demo></div>`.
