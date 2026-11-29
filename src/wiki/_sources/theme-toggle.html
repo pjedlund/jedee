@@ -82,8 +82,9 @@
   document.body.append(probe);
   const palette = theme => {
     document.documentElement.dataset.theme = theme;
-    const root = getComputedStyle(document.documentElement);
-    return { glyph: getComputedStyle(probe).color, bg: root.getPropertyValue('--color-bg'), text: root.getPropertyValue('--color-text'), edge: root.getPropertyValue('--color-bg-accent-2') };
+    // ⚠ The tokens are light-dark() values, so read them resolved off the probe, never as raw custom-property text.
+    const probed = token => { probe.style.outlineColor = `var(${token})`; return getComputedStyle(probe).outlineColor; };
+    return { glyph: getComputedStyle(probe).color, bg: probed('--color-bg'), text: probed('--color-text'), edge: probed('--color-bg-accent-2') };
   };
   const dark = palette('dark');
   const light = palette('light');
