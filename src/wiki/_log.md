@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-11-29] ingest | Duotone, live demo
+
+[[Duotone]] gains a live cover grid: the newest jam of each color family, with switches for the covers and the duotone. The wiki layout learns a `demo:` front matter key that puts a partial where the page text has `<div data-demo></div>`.
+
 ## [2026-11-29] ingest | Duotone
 
 New page [[Duotone]]: the two-layer blend-mode recipe, the `z-index` trap when the image carries a filter, how dark the two ends make the result, and in jedee the cover grids' Deep duotone, the `coverColor` script and why the load fade was dropped. Links [[Shadows]], which gains the matched `lift` / `lift-raised` pair and why a growing shadow needs equal layer counts.
