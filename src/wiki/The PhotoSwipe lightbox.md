@@ -113,7 +113,7 @@ Skipping the shortcode lifts the local-only restriction, at the cost of assembli
 
 ```jinja2
 <div class="cover-zoom">
-  <photo-lightbox @href="{{ coverZoom.url }}" @width="{{ coverZoom.width }}" @height="{{ coverZoom.height }}">
+  <photo-lightbox @href="{{ coverZoom.url }}" @width="{{ coverZoom.width }}" @height="{{ coverZoom.height }}" @avif="{{ coverZoom.avif }}">
     <div slot="image">
       <img class="cover" eleventy:optional="placeholder" src="{{ cover | safe }}" eleventy:widths="160,224,448" sizes="auto">
     </div>
@@ -121,7 +121,7 @@ Skipping the shortcode lifts the local-only restriction, at the cost of assembli
 </div>
 ```
 
-**The dimensions have to be read at build time**, because PhotoSwipe needs them up front. That read pays for itself: once `eleventy-img` has opened the remote file to measure it, self-hosting it costs nothing extra, so the zoomed view never touches the vendor's CDN — the same bargain [[The YouTube embed]] strikes with its poster. `src/_config/utils/cover-zoom.js` returns `{url, width, height}`, or `null` when the artwork is no bigger than the displayed cover and there is nothing to zoom into.
+**The dimensions have to be read at build time**, because PhotoSwipe needs them up front. That read pays for itself: once `eleventy-img` has opened the remote file to measure it, self-hosting it costs nothing extra, so the zoomed view never touches the vendor's CDN — the same bargain [[The YouTube embed]] strikes with its poster. `src/_config/utils/cover-zoom.js` returns `{url, width, height, avif}`, where `avif` is the one-entry AVIF srcset the lightbox swaps in, or `null` when the artwork is no bigger than the displayed cover and there is nothing to zoom into.
 
 **It has to run as computed data, not as a filter.** Nunjucks cannot await an async filter inside `{% set %}` or `{% if %}`, and a layout that decides *whether* to wrap the image needs a plain value to test. `jams.11tydata.js`, `reading.11tydata.js` and `watching.11tydata.js` compute it before the template runs; `photos.11tydata.js` does the same for EXIF.
 
