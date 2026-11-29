@@ -9,6 +9,7 @@
         :data-pswp-height="height"
         :data-pswp-srcset="srcset"
         :data-avif-srcset="avif"
+        :data-thumb-cropped="cropped"
         target="_blank"
         rel="noopener"
       >

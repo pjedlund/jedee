@@ -10,7 +10,10 @@ avifCheck.src = AVIF_PROBE;
 
 class PhotoLightbox extends HTMLElement {
   connectedCallback() {
+    // A thumbnail that shows only a detail (activity maps) can't grow into the whole image, so those fade in instead.
+    const cropped = this.querySelector('a[data-thumb-cropped]') !== null;
     this.lightbox = new PhotoSwipeLightbox({
+      showHideAnimationType: cropped ? 'fade' : 'zoom',
       gallery: this,
       children: 'a',
       pswpModule: () => import('photoswipe'),
@@ -27,6 +30,8 @@ class PhotoLightbox extends HTMLElement {
     });
     // ⚠ Until the check above has finished, slides fall back to the JPEG srcset; it is done long before anyone can click, since this script loads on idle.
     this.lightbox.addFilter('itemData', itemData => {
+      // ⚠ Without this the detail thumbnail is stretched over the whole map as the loading placeholder.
+      if (cropped) delete itemData.msrc;
       const avif = itemData.element?.dataset.avifSrcset;
       if (avifSupported && avif) {
         itemData.srcset = avif;
