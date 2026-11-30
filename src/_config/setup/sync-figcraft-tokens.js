@@ -3,6 +3,7 @@
 // ⚠ Close the file in FigCraft first, or reopen it after: a window still holding the old version will refuse to save over the new one.
 
 import {execFile, execFileSync} from 'node:child_process';
+import {randomBytes} from 'node:crypto';
 import {copyFile, mkdtemp, readFile, writeFile} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import net from 'node:net';
@@ -19,6 +20,8 @@ const CHECK_ONLY = process.argv.includes('--check');
 const MODES = ['Light', 'Dark'];
 const STATE_FILE = join(homedir(), 'Library/Application Support/FigCraft/state.json');
 const TEMP_PREFIX = join(tmpdir(), 'figcraft-tokens-');
+// FigCraft 0.19+ refuses control requests without a token; this run picks one and hands it to the copy it starts.
+const TOKEN = randomBytes(32).toString('hex');
 
 // Token kinds FigCraft keeps elsewhere: type.* and shadow.* are text and effect styles, letter spacing uses the site's computed tracking on purpose.
 const NOT_SYNCED = [/^type\./, /^shadow\./, /^font\.letterSpacing\./];
@@ -111,7 +114,7 @@ async function client() {
 	const call = (method, params = {}) => new Promise(ok => {
 		const msgId = ++id;
 		waiting.set(msgId, ok);
-		sock.write(JSON.stringify({id: msgId, timeoutMs: 600000, method, params}) + '\n');
+		sock.write(JSON.stringify({id: msgId, token: TOKEN, timeoutMs: 600000, method, params}) + '\n');
 	});
 	const run = async (command, params = {}) => {
 		const res = await call('engine.execute', {command, params});
@@ -124,7 +127,7 @@ async function client() {
 async function startFigcraft(workDir) {
 	const busy = await connect().then(s => (s.end(), true), () => false);
 	if (busy) throw new Error(`Something already answers on port ${PORT}: quit the FigCraft copy using it, or set FIGCRAFT_PORT.`);
-	await new Promise((ok, fail) => execFile('open', ['-n', '-a', APP, '--args', '--control', String(PORT), '--automation-read-root', workDir, '--automation-write-root', workDir], e => (e ? fail(e) : ok())));
+	await new Promise((ok, fail) => execFile('open', ['-n', '--env', `FIGCRAFT_CONTROL_TOKEN=${TOKEN}`, '-a', APP, '--args', '--control', String(PORT), '--automation-read-root', workDir, '--automation-write-root', workDir], e => (e ? fail(e) : ok())));
 	for (let i = 0; i < 60; i++) {
 		try { return await client(); } catch { await new Promise(r => setTimeout(r, 500)); }
 	}
