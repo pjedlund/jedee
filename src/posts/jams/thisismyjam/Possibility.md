@@ -1,24 +1,23 @@
 ---
-title: "Possibility"
-draft: false
+title: Possibility
 date: 2014-04-12
-artist: "[[Lykke Li]]"
-album: "The Twilight Saga: New Moon (Deluxe Version) [Original Motion Picture Soundtrack]"
-source: https://music.apple.com/us/album/possibility/334818018
-cover: https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/6b/b4/f3/6bb4f335-7700-3877-e65e-f37a850f5ec2/mzi.ouovshmg.jpg/1000x1000bb.jpg
-coverColor: orange
-description:
-genre:
-  - "[[soundtrack]]"
-  - "[[art pop]]"
-  - "[[dream pop]]"
-year: 2009
-favoriteTrack:
-favoriteTrackUrl:
-similar:
-odesliUrl: https://song.link/i/334818022
-youtubeSlug: "DjBwVBPlhDw"
 tags:
   - posts
   - thisismyjam
+cover: /assets/images/listening/artworks-000040208352-x9ww7c-t500x500.jpg
+coverColor: orange
+genre:
+  - '[[soundtrack]]'
+  - '[[art pop]]'
+  - '[[dream pop]]'
+draft: false
+album: 'The Twilight Saga: New Moon (Deluxe Version) [Original Motion Picture Soundtrack]'
+artist: '[[Lykke Li]]'
+favoriteTrack: null
+favoriteTrackUrl: null
+odesliUrl: https://song.link/i/334818022
+similar: null
+source: https://music.apple.com/us/album/possibility/334818018
+year: 2009
+youtubeSlug: DjBwVBPlhDw
 ---
