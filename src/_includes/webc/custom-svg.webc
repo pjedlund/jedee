@@ -1,7 +1,6 @@
 <script webc:type="render" webc:is="template">
   const Image = require('@11ty/eleventy-img').default;
   const {optimize} = require('svgo');
-  const slugify = require('slugify');
 
   module.exports = async function () {
     const meta = await Image(this.src, {
@@ -18,7 +17,8 @@
 
       for (const prop in this.webc.attributes) {
         if (!excludeAttributes.includes(prop)) {
-          const attribute = slugify(prop, {lower: true, strict: true}); // Use slugify directly here
+          // WebC hands attributes over camelCased; turn them back into kebab-case (ariaHidden → aria-hidden).
+          const attribute = prop.replace(/[A-Z]/g, m => `-${m.toLowerCase()}`).toLowerCase();
           const value = this.webc.attributes[prop];
 
           arr.push({[attribute]: value});
