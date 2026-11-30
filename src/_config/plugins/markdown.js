@@ -7,7 +7,6 @@ import {full as markdownItEmoji} from 'markdown-it-emoji';
 import markdownItFootnote from 'markdown-it-footnote';
 import markdownItLinkAttributes from 'markdown-it-link-attributes';
 import markdownitMark from 'markdown-it-mark';
-import markdownItPrism from 'markdown-it-prism';
 import {slugifyString} from '../filters/slugify.js';
 
 export const markdownLib = markdownIt({
@@ -18,7 +17,8 @@ export const markdownLib = markdownIt({
 })
   .disable('code')
   // ⚠ Bare words only autolink on these endings; the default list of every two-letter country code turned AGENTS.md into a link to a website.
-  .use(md => md.linkify.tlds(['com', 'net', 'org', 'io', 'cc', 'se', 'dev', 'app']))
+  // ⚠ linkify-it 6 (markdown-it 15) turned bare-word links off by default; fuzzyLink brings them back.
+  .use(md => md.linkify.set({fuzzyLink: true}).tlds(['com', 'net', 'org', 'io', 'cc', 'se', 'dev', 'app']))
   // A bare address links only if nothing earlier on the page links there; hand-written links are never removed.
   .use(md => {
     md.core.ruler.push('linkify_first_only', state => {
@@ -40,16 +40,17 @@ export const markdownLib = markdownIt({
     });
   })
   .use(markdownItAttrs)
-  // Prism has no Nunjucks grammar, so ````njk` fences are rendered as jinja2 — close enough, and it highlights the surrounding HTML too. Must run before markdown-it-prism.
+  // Prism has no Nunjucks grammar, so ````njk` fences are rendered as jinja2 — close enough, and it highlights the surrounding HTML too. The syntaxhighlight plugin reads the fence name at render time, after this rule.
   .use(md => {
     md.core.ruler.push('njk_as_jinja2', state => {
       for (const token of state.tokens) {
-        if (token.type === 'fence' && token.info.trim() === 'njk') token.info = 'jinja2';
+        if (token.type !== 'fence') continue;
+        const info = token.info.trim();
+        if (info === 'njk') token.info = 'jinja2';
+        // ⚠ An unnamed fence still needs a language-* class, or code.css doesn't style it.
+        else if (!info) token.info = 'plaintext';
       }
     });
-  })
-  .use(markdownItPrism, {
-    defaultLanguage: 'plaintext'
   })
   .use(markdownItAnchor, {
     slugify: slugifyString,

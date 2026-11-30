@@ -1,7 +1,7 @@
 ---
 description: "How a static site colors its code blocks at build time with Prism, and what happens to a fence whose language the highlighter has never heard of."
 date: 2026-08-23
-updated: 2026-11-17
+updated: 2026-11-30
 ---
 
 Syntax highlighting on a static site is a build-time job. The markdown processor hands each fenced code block to a highlighter, which wraps the interesting substrings in `<span class="token …">` elements; a stylesheet colors those classes. No JavaScript reaches the browser, and the highlighting is part of the HTML.
@@ -27,7 +27,7 @@ An untagged block is often correct. Terminal sessions mixing a command with its 
 
 ## In jedee
 
-Markdown fences go through `markdown-it-prism`, configured in `src/_config/plugins/markdown.js` with `defaultLanguage: 'plaintext'`. `plaintext` is not a Prism grammar either, so the fallback path emits `class="language-plaintext"` and no tokens at all — deliberate for bare fences, invisible when it happens by accident.
+Markdown fences go through `@11ty/eleventy-plugin-syntaxhighlight`, which sets itself as the highlighter of the markdown library in `src/_config/plugins/markdown.js`. A fence with no language is given `plaintext` by a core rule in that file, which loads an empty grammar: `class="language-plaintext"` and no tokens at all — deliberate for bare fences, invisible when it happens by accident. Until 2026-11-30 this ran through `markdown-it-prism` with `defaultLanguage: 'plaintext'`; Eleventy Excellent 4.10 dropped that package, and the output stayed the same.
 
 It happened by accident to every ` ```njk ` fence, 15 of them, almost all on wiki pages quoting layouts. **Prism has no Nunjucks grammar.** Every one of them had been rendering flat while the `js` and `css` blocks beside them were colored.
 
@@ -43,21 +43,25 @@ The mockup is `src/wiki/_sources/syntax-highlighting.html`. Its two panels are t
 The fix leans on `jinja2` (an alias of Prism's `django`), whose delimiters are Nunjucks' delimiters. Aliasing the grammar directly — `prism.languages.njk = prism.languages.jinja2` — is the version that looks right and reads wrong, because it skips the markup-templating hook described above and leaves the HTML around the tags as undifferentiated `token operator` / `token variable`. What works is rewriting the fence's language before Prism sees it, so the name stays `jinja2`:
 
 ```js
-// Prism has no Nunjucks grammar, so ```njk fences are rendered as jinja2 — close enough, and it highlights the surrounding HTML too. Must run before markdown-it-prism.
+// Prism has no Nunjucks grammar, so ```njk fences are rendered as jinja2 — close enough, and it highlights the surrounding HTML too. The syntaxhighlight plugin reads the fence name at render time, after this rule.
 .use(md => {
   md.core.ruler.push('njk_as_jinja2', state => {
     for (const token of state.tokens) {
-      if (token.type === 'fence' && token.info.trim() === 'njk') token.info = 'jinja2';
+      if (token.type !== 'fence') continue;
+      const info = token.info.trim();
+      if (info === 'njk') token.info = 'jinja2';
+      // ⚠ An unnamed fence still needs a language-* class, or code.css doesn't style it.
+      else if (!info) token.info = 'plaintext';
     }
   });
 })
 ```
 
-The block's class becomes `language-jinja2`; nothing depends on the language class, since `code.css` styles `.token.*` generically.
+The block's class becomes `language-jinja2`. The token colors don't depend on the language class, since `code.css` styles `.token.*` generically — but the block's box does: `code.css` styles `pre[class*='language-']`, which is why a bare fence is given `plaintext` rather than left without a class.
 
 The audit behind the fix found every other tag in use — `js`, `css`, `json`, `html`, `markdown`, `yaml`, `toml`, `python`, `bash`, `jinja2` — already mapped to a real grammar, and the 13 genuinely bare fences all correctly bare.
 
-**EE stock vs jedee:** `markdown-it-prism`, the `plaintext` default, and the `.token.*` rules in `code.css` are Eleventy Excellent stock; the color values they point at are jedee's (see Colors). The `njk_as_jinja2` core rule is jedee's. `@11ty/eleventy-plugin-syntaxhighlight` is also registered (EE stock) but serves the `{% highlight %}` template shortcode, which nothing in the repo uses; markdown fences never touch it.
+**EE stock vs jedee:** `@11ty/eleventy-plugin-syntaxhighlight` and the `.token.*` rules in `code.css` are Eleventy Excellent stock; the color values they point at are jedee's (see Colors). The `njk_as_jinja2` core rule, and since 2026-11-30 the `plaintext` fallback in it, are jedee's. Before EE 4.10 the plugin served only the `{% highlight %}` shortcode, which nothing in the repo uses, and `markdown-it-prism` colored the fences; EE 4.10 removed `markdown-it-prism`, and the plugin now does both.
 
 **Verify by rendering, not by reading.** The markdown pipeline is importable by itself, so a change can be checked in a second without a build:
 

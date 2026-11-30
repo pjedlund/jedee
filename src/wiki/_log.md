@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-11-30] ingest | Eleventy Excellent 4.10
+
+After the 4.10 merge: [[Syntax highlighting]] now says markdown fences go through `@11ty/eleventy-plugin-syntaxhighlight`, since EE 4.10 removed `markdown-it-prism`, and shows the `njk_as_jinja2` rule with its new `plaintext` fallback for bare fences. The build output was compared page by page with main and the code blocks came out the same.
+
 ## [2026-11-29] ingest | Squircle corners
 
 New page [[Squircle corners]]: what a squircle is, `corner-shape` and its `superellipse()` keywords, why the same radius reads tighter, browser support, and setting circles and pills back to round. In jedee: the global rule, the 1.5× radius override inside `@supports`, the round exceptions, and the token file that still holds the round values. Links [[Webmentions]] and [[Design token sync]]. Source: this session.
