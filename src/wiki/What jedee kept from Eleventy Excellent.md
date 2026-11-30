@@ -2,7 +2,7 @@
 description: "A systematic inventory of what jedee keeps unchanged from Eleventy Excellent and where it has deliberately diverged."
 searchTerms: "EE"
 date: 2026-07-31
-updated: 2026-11-18
+updated: 2026-11-30
 ---
 
 jedee is a fork of [Eleventy Excellent](https://eleventy-excellent.netlify.app/) by Lene Saile. Every other page in this wiki states EE-stock-versus-jedee where it happens to matter locally; this page states it systematically, so a claim on another page can be checked against one inventory.
@@ -111,8 +111,12 @@ jedee already had its `llms.njk`, sectioned by post type and fed from `settings.
 
 **A file that merges cleanly can still depend on something you didn't take.** 4.9.1 rewrote `custom-svg.webc` from `require()` to `import`, and it merged in silently. That syntax only works with the WebC 0.12 beta, which jedee left at 0.11.2, so the file went back to jedee's version, along with the YouTube and PeerTube components, whose `export` in `webc:setup` has the same need. When a dependency stays behind, search the merged files for whatever new syntax that dependency introduced.
 
+**A dependency update can change the output without an error.** EE 4.10 moved to markdown-it 15, which brings linkify-it 6, and linkify-it 6 switched `fuzzyLink` off by default. Bare addresses such as `schema.org` or `Klimat.app` in running text stopped becoming links. The build passed, no warning appeared, and every page looked normal. What caught it was building main first, building the merge, and comparing every HTML page after removing the differences already expected (the new CSS rule, the Eleventy version in the generator tag). One line in `src/_config/plugins/markdown.js`, `md.linkify.set({fuzzyLink: true})`, brought the links back. The same comparison then showed the remaining 20 differing pages were only image attributes in a new order.
+
+**A dependency update can change what reaches a third party.** lite-youtube-embed 0.4 loads the YouTube iframe on iPhone and iPad Safari as soon as the embed is set up, before the reader taps play, so the page talks to YouTube unasked. That goes against how [[The YouTube embed]] is meant to work, so jedee holds the package at 0.3.x while EE moves on. Nothing in the version number says this; reading the diff of the package's script in `dist/assets/components/` did.
+
 The ordinary merge also depends on the fork still sharing history with upstream. Between 4.6.0 and 4.7.0 upstream rewrote its history (same file trees, new commits), so 4.7.0 was applied as a diff by hand and recorded with `git merge -s ours`, which gave 4.8.0 a normal merge base again.
 
 Source: `/Users/johanedlund/Projects/eleventy-excellent/src/docs/` at tag `4.6.1` (docs dated 2026-03-30), every claim checked against both checkouts on 2026-07-31.
 
-Raw source: the 4.9.1 merge itself (commit `609987d`, 2026-10-18); src/_raw/dev-notes/How the Eleventy Excellent 4.8 upgrade went.md (the "Taking a new release" section and the easter egg update, 2026-09-15); src/_raw/dev-notes/How hover prefetching was added.md (the speculation rules and the bundled confetti, 2026-09-15)
+Raw source: the 4.9.1 merge itself (commit `609987d`, 2026-10-18); src/_raw/dev-notes/How the Eleventy Excellent 4.10 upgrade went.md (2026-11-30); src/_raw/dev-notes/How the Eleventy Excellent 4.8 upgrade went.md (the "Taking a new release" section and the easter egg update, 2026-09-15); src/_raw/dev-notes/How hover prefetching was added.md (the speculation rules and the bundled confetti, 2026-09-15)

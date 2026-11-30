@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-11-30] ingest | Two upgrade traps from EE 4.10
+
+[[What jedee kept from Eleventy Excellent]] gains two traps from the 4.10 merge: markdown-it 15 stopped linking bare addresses without any error, caught only by comparing every built page with main; and lite-youtube-embed 0.4 loads YouTube before the tap on iOS Safari, so it stays at 0.3.x. Links [[The YouTube embed]].
+
 ## [2026-11-30] ingest | Eleventy Excellent 4.10
 
 After the 4.10 merge: [[Syntax highlighting]] now says markdown fences go through `@11ty/eleventy-plugin-syntaxhighlight`, since EE 4.10 removed `markdown-it-prism`, and shows the `njk_as_jinja2` rule with its new `plaintext` fallback for bare fences. The build output was compared page by page with main and the code blocks came out the same.
