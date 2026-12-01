@@ -1,4 +1,4 @@
-// ⌥G toggles the column grid, ⌥R the rhythm lines (dev-grid.css). State lasts for the tab via sessionStorage.
+// ⌥G toggles the column grid, ⌥R the rhythm lines (dev-grid.css), Esc turns both off. State lasts for the tab via sessionStorage.
 const keys = {KeyG: 'devGrid', KeyR: 'devRhythm'};
 const root = document.documentElement;
 
@@ -43,6 +43,18 @@ new ResizeObserver(() => {
 for (const name of Object.values(keys)) {
   if (sessionStorage.getItem(name)) root.dataset[name] = '';
 }
+
+// Esc turns both off, but only once nothing else is open to close: a dialog, the search, a menu or a text field takes it first.
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || event.defaultPrevented) return;
+  if (!Object.values(keys).some(name => name in root.dataset)) return;
+  if (event.target.closest('input, textarea, select, [contenteditable]')) return;
+  if (document.querySelector('dialog[open], [aria-expanded="true"]')) return;
+  for (const name of Object.values(keys)) {
+    delete root.dataset[name];
+    sessionStorage.removeItem(name);
+  }
+});
 
 document.addEventListener('keydown', event => {
   // event.code, because on a Mac ⌥G arrives as event.key "©".
