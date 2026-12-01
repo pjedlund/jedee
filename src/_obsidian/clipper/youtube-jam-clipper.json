@@ -1,0 +1,83 @@
+{
+	"schemaVersion": "0.1.0",
+	"name": "YouTube Jam",
+	"behavior": "create",
+	"noteContentFormat": "",
+	"properties": [
+		{
+			"name": "title",
+			"value": "{{selector:#above-the-fold #title h1|trim}}",
+			"type": "text"
+		},
+		{
+			"name": "draft",
+			"value": "true",
+			"type": "checkbox"
+		},
+		{
+			"name": "date",
+			"value": "{{date}}",
+			"type": "text"
+		},
+		{
+			"name": "artist",
+			"value": "{{selector:ytd-watch-metadata #owner #channel-name a|trim|wikilink}}",
+			"type": "multitext"
+		},
+		{
+			"name": "album",
+			"value": "",
+			"type": "text"
+		},
+		{
+			"name": "source",
+			"value": "{{url}}",
+			"type": "text"
+		},
+		{
+			"name": "cover",
+			"value": "https://i.ytimg.com/vi/{{url|split:\"v=\"|last|split:\"&\"|first}}/maxresdefault.jpg",
+			"type": "text"
+		},
+		{
+			"name": "description",
+			"value": "",
+			"type": "text"
+		},
+		{
+			"name": "genre",
+			"value": "",
+			"type": "multitext"
+		},
+		{
+			"name": "year",
+			"value": "",
+			"type": "number"
+		},
+		{
+			"name": "favoriteTrack",
+			"value": "",
+			"type": "text"
+		},
+		{
+			"name": "favoriteTrackUrl",
+			"value": "",
+			"type": "text"
+		},
+		{
+			"name": "odesliUrl",
+			"value": "",
+			"type": "text"
+		},
+		{
+			"name": "youtubeSlug",
+			"value": "{{url|split:\"v=\"|last|split:\"&\"|first}}",
+			"type": "text"
+		}
+	],
+	"triggers": [
+		"https://www.youtube.com/watch"
+	],
+	"noteNameFormat": "{{selector:#above-the-fold #title h1|trim|safe_name}}",
+	"path": "posts/jams/"
+}

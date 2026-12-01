@@ -1,0 +1,81 @@
+{
+	"schemaVersion": "0.1.0",
+	"name": "Jam (any page)",
+	"behavior": "create",
+	"noteContentFormat": "",
+	"properties": [
+		{
+			"name": "title",
+			"value": "{{meta:property:og:title}}",
+			"type": "text"
+		},
+		{
+			"name": "draft",
+			"value": "true",
+			"type": "checkbox"
+		},
+		{
+			"name": "date",
+			"value": "{{date}}",
+			"type": "text"
+		},
+		{
+			"name": "artist",
+			"value": "",
+			"type": "multitext"
+		},
+		{
+			"name": "album",
+			"value": "",
+			"type": "text"
+		},
+		{
+			"name": "source",
+			"value": "{{url}}",
+			"type": "text"
+		},
+		{
+			"name": "cover",
+			"value": "{{meta:property:og:image}}",
+			"type": "text"
+		},
+		{
+			"name": "description",
+			"value": "",
+			"type": "text"
+		},
+		{
+			"name": "genre",
+			"value": "",
+			"type": "multitext"
+		},
+		{
+			"name": "year",
+			"value": "",
+			"type": "number"
+		},
+		{
+			"name": "favoriteTrack",
+			"value": "",
+			"type": "text"
+		},
+		{
+			"name": "favoriteTrackUrl",
+			"value": "",
+			"type": "text"
+		},
+		{
+			"name": "odesliUrl",
+			"value": "",
+			"type": "text"
+		},
+		{
+			"name": "youtubeSlug",
+			"value": "",
+			"type": "text"
+		}
+	],
+	"triggers": [],
+	"noteNameFormat": "{{meta:property:og:title|safe_name}}",
+	"path": "posts/jams/"
+}
