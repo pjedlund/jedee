@@ -53,6 +53,12 @@ An archive as covers only (Jams, genres, Reading, Watching): partials/cover-grid
   transition: box-shadow var(--cover-grid-speed) var(--ease-out-quad), transform var(--cover-grid-speed) var(--ease-out-quad);
 }
 
+/* ⚠ The image transform wraps each cover in a <picture>; without a height on it, a wide cover keeps its shape and leaves the tile's color below. */
+.cover-grid picture {
+  display: block;
+  block-size: 100%;
+}
+
 .cover-grid img {
   inline-size: 100%;
   block-size: 100%;
