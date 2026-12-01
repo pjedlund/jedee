@@ -47,7 +47,7 @@ The native `<dialog>` does most of the work: `showModal()` makes the rest of the
 
 ## In jedee
 
-Since 2026-10-07 the whole site has four shortcuts, listed in a dialog:
+Since 2026-10-07 the whole site has four shortcuts, listed in a dialog, and <kbd>Esc</kbd> closes or turns off what they open:
 
 | keys | does |
 | --- | --- |
