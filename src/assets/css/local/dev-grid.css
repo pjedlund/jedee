@@ -1,30 +1,49 @@
 /*
 DEV GRID
-⌥G (dev-grid.js) toggles the column grid, ⌥R the prose rhythm lattice. A column is the wrapper's --feature track (6.25rem) and a gutter its --popout (2rem), so 12 fill the 97rem wrapper and the middle 8 the 64rem prose; the outer columns clip as the wrapper narrows, then the 8 scale with the prose.
+⌥G (dev-grid.js) toggles the column grid, ⌥R the prose rhythm lattice. The overlay is a .wrapper copying the page's --wrapper-width, so its dashed (feature) and dotted (popout) lines are the real breakout edges; inside the content track, design-file columns of 6.25rem with 2rem gutters (12 in 97rem, 8 in 64rem) scale with the track and turn faint once it is narrower than full width.
 */
 .dev-grid {
+  /* ⚠ copies of the .wrapper --feature (6.25rem) and --popout (2rem) maxima in wrapper.css */
   --dev-grid-col: 6.25;
   --dev-grid-gutter: 2;
   --dev-grid-color: color-mix(in oklab, var(--color-accent-orange) 14%, transparent);
+  --dev-grid-line: 1px dashed color-mix(in oklab, var(--color-accent-orange) 70%, transparent);
 
   position: fixed;
   inset: 0;
   z-index: 9999;
   pointer-events: none;
-  container-type: inline-size;
 }
 
-.dev-grid > div {
-  --dev-grid-gap: clamp(1rem, 6vw, 3rem); /* ⚠ the .wrapper --gap */
-  --dev-grid-prose: min(64rem, 100cqi - var(--dev-grid-gap) * 2);
-  --dev-grid-tile: calc(var(--dev-grid-prose) * (var(--dev-grid-col) + var(--dev-grid-gutter)) / 64);
-  --dev-grid-edge: calc(var(--dev-grid-gutter) / 2 / (var(--dev-grid-col) + var(--dev-grid-gutter)) * 100%);
-
+.dev-grid > .wrapper {
   block-size: 100%;
-  inline-size: min(97rem, 100% - var(--dev-grid-gap) * 2);
-  margin-inline: auto;
-  /* Each tile is a column with half a gutter either side; shifted half a tile so the centre line falls in a gutter. */
-  background: linear-gradient(to right, transparent var(--dev-grid-edge), var(--dev-grid-color) 0 calc(100% - var(--dev-grid-edge)), transparent 0) calc(50% + var(--dev-grid-tile) / 2) 0 / var(--dev-grid-tile) 100%;
+}
+
+.dev-grid > .wrapper > * {
+  grid-row: 1;
+}
+
+.dev-grid .feature {
+  border-inline: var(--dev-grid-line);
+}
+
+.dev-grid .popout {
+  border-inline: var(--dev-grid-line);
+  border-inline-style: dotted;
+}
+
+.dev-grid [data-columns] {
+  display: grid;
+  grid-template-columns: repeat(var(--dev-grid-count, 12), 1fr);
+  column-gap: calc(100% * var(--dev-grid-gutter) / (var(--dev-grid-count, 12) * (var(--dev-grid-col) + var(--dev-grid-gutter)) - var(--dev-grid-gutter)));
+}
+
+.dev-grid [data-columns] > * {
+  background: var(--dev-grid-color);
+}
+
+.dev-grid[data-scaled] {
+  --dev-grid-color: color-mix(in oklab, var(--color-accent-orange) 6%, transparent);
 }
 
 :root:not([data-dev-grid]) .dev-grid {
