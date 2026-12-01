@@ -1,7 +1,8 @@
-{# Featured: the first post of settings.yaml → featured, drawn with its own archive's card. Activities have no archive card, so they borrow the article card. #}
+{# Featured: the first post of settings.yaml → featured, drawn like its archive: a cover tile for jams, books and films, otherwise its card. Activities have no archive card, so they borrow the article card. #}
+{% set coverBylines = { jam: "artist", reading: "author", watching: "director" } %}
 {% set featuredCards = {
-  article: "card-blog.njk", note: "card-note.njk", photo: "card-photo.njk", jam: "card-jam.njk",
-  watching: "card-watching.njk", reading: "card-reading.njk", audio: "card-audio.njk", video: "card-video.njk",
+  article: "card-blog.njk", note: "card-note.njk", photo: "card-photo.njk",
+  audio: "card-audio.njk", video: "card-video.njk",
   event: "card-event.njk", recipe: "card-recipe.njk", activity: "card-blog.njk",
   bookmark: "card-response.njk", like: "card-response.njk", reply: "card-response.njk", repost: "card-response.njk", rsvp: "card-response.njk"
 } %}
@@ -9,11 +10,20 @@
 {% if collections.featured.length and ((not meta.hideFeatured) or (eleventy.env.runMode === "serve")) %}
   <section class="region wrapper prose-wrapper flow" aria-labelledby="featured-heading">
     <h2 id="featured-heading">{{ words.featured }}</h2>
-    <custom-masonry layout="halves">
-      {% asyncEach item in collections.featured.slice(0, 1) %}
-        {% set headingLevel = "h3" %}
-        {% include "partials/" + featuredCards[item.data.category] %}
-      {% endeach %}
-    </custom-masonry>
+    {% set featuredByline = coverBylines[collections.featured[0].data.category] %}
+    {% if featuredByline %}
+      {% set coverItems = collections.featured.slice(0, 1) %}
+      {% set bylineField = featuredByline %}
+      {% set coverShape = "" if collections.featured[0].data.category == "jam" else "portrait" %}
+      {% include "partials/cover-grid.njk" %}
+      {%- css "local" -%}{%- include 'css/cover-grid.css' -%}{%- endcss -%}
+    {% else %}
+      <custom-masonry layout="halves">
+        {% asyncEach item in collections.featured.slice(0, 1) %}
+          {% set headingLevel = "h3" %}
+          {% include "partials/" + featuredCards[item.data.category] %}
+        {% endeach %}
+      </custom-masonry>
+    {% endif %}
   </section>
 {% endif %}
