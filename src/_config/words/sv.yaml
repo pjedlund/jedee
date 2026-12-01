@@ -57,6 +57,7 @@ shortcutSearch: Öppna sökningen
 shortcutMove: Gå bland sökresultaten
 shortcutOpen: Öppna det valda resultatet
 shortcutClose: Stäng sökningen eller den här listan
+shortcutCloseGrid: Stäng sökningen eller den här listan, eller släck rutnätet och linjerna
 shortcutGrid: Visa eller dölj layoutrutnätet
 shortcutRhythm: Visa eller dölj rytmlinjerna
 shortcutList: Öppna den här listan

@@ -12,7 +12,7 @@
       <dd>{{ words.shortcutOpen }}</dd>
     {% endif %}
     <dt><kbd>Esc</kbd></dt>
-    <dd>{{ words.shortcutClose }}</dd>
+    <dd>{{ words.shortcutCloseGrid if meta.switches.devGrid else words.shortcutClose }}</dd>
     {% if meta.switches.devGrid %}
       <dt><kbd><kbd data-pc="Alt">⌥</kbd><kbd>G</kbd></kbd></dt>
       <dd>{{ words.shortcutGrid }}</dd>

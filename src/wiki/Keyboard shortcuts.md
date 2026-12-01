@@ -55,6 +55,7 @@ Since 2026-10-07 the whole site has four shortcuts, listed in a dialog:
 | <kbd><kbd>⌥</kbd><kbd>G</kbd></kbd> / <kbd><kbd>Alt</kbd>+<kbd>G</kbd></kbd> | shows or hides the column grid |
 | <kbd><kbd>⌥</kbd><kbd>R</kbd></kbd> / <kbd><kbd>Alt</kbd>+<kbd>R</kbd></kbd> | shows or hides the rhythm lines ([[Vertical rhythm]]) |
 | <kbd><kbd>⌥</kbd><kbd>L</kbd></kbd> / <kbd><kbd>Alt</kbd>+<kbd>L</kbd></kbd> | opens the list of shortcuts |
+| <kbd>Esc</kbd> | closes the search, a menu or the list; with nothing open, turns off the grid and rhythm lines (since 2026-12-01) |
 
 Inside the search, <kbd>↑</kbd> and <kbd>↓</kbd> move through the results and <kbd>Enter</kbd> opens one; those only work while the search has focus, which is the third way through 2.1.4. The grid and rhythm overlays began as a development aid on bare <kbd>G</kbd> and <kbd>V</kbd>. Taking them to the live site was what forced the change: they became <kbd><kbd>⌥</kbd><kbd>G</kbd></kbd> and <kbd><kbd>⌥</kbd><kbd>R</kbd></kbd>, and the rhythm key moved off <kbd>V</kbd> because <kbd><kbd>Alt</kbd>+<kbd>V</kbd></kbd> opens Firefox's View menu.
 
