@@ -7,6 +7,7 @@ artist:
 album: Full DJ Set at Ritter Butzke
 source: https://www.youtube.com/watch?v=g1xoRFCSLNQ
 cover: https://i.ytimg.com/vi/g1xoRFCSLNQ/maxres1.jpg
+coverColor: blue
 description:
 genre:
   - "[[electronica]]"

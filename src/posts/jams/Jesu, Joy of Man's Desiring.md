@@ -12,6 +12,7 @@ arranger:
 album:
 source: https://www.youtube.com/watch?v=0gmHzJZBUxk
 cover: https://i.ytimg.com/vi/0gmHzJZBUxk/maxresdefault.jpg
+coverColor: orange
 description: David Qualey's arrangement first appeared on the 1985 Winter's Solstice record released by Windham Hill.
 genre:
   - "[[folk]]"
