@@ -33,7 +33,7 @@ The two colors decide how dark the result is. A light end mixed with white gives
 
 ## In jedee
 
-The cover grids (Jams, the genre pages, Reading, Watching) use it in `partials/cover-grid.njk` and `local/cover-grid.css`. Each tile is painted in its post's color family and shows the real cover; hovering brings the duotone in, with the title and artist at the bottom left, the slight `scale()` gated behind `prefers-reduced-motion: no-preference`, and the shadow growing from `lift` to `lift-raised` (see [[Shadows]]).
+The cover grids (Jams, the genre pages, Reading, Watching, and the jams, films and books on /now/ and in the start page's Featured section) use it in `partials/cover-grid.njk` and `local/cover-grid.css`. Each tile is painted in its post's color family and shows the real cover; hovering brings the duotone in, with the title and artist at the bottom left, the slight `scale()` gated behind `prefers-reduced-motion: no-preference`, and the shadow growing from `lift` to `lift-raised` (see [[Shadows]]).
 
 <div data-demo></div>
 
