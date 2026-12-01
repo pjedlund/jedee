@@ -13,6 +13,8 @@ const columns = grid.querySelector('[data-columns]');
 const pageWrapper = document.querySelector('main .wrapper');
 const wrapperWidth = pageWrapper && getComputedStyle(pageWrapper).getPropertyValue('--wrapper-width').trim();
 if (wrapperWidth) grid.firstChild.style.setProperty('--wrapper-width', wrapperWidth);
+// data-wide: the page keeps the site's full width, where no .popout or .feature is used, so their lines are hidden.
+grid.toggleAttribute('data-wide', !wrapperWidth || wrapperWidth === getComputedStyle(root).getPropertyValue('--wrapper-width').trim());
 const probe = document.createElement('div');
 probe.style.cssText = `position: absolute; visibility: hidden; inline-size: ${wrapperWidth || 'var(--wrapper-width)'}`;
 document.body.append(probe);

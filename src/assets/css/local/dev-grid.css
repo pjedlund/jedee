@@ -1,6 +1,6 @@
 /*
 DEV GRID
-⌥G (dev-grid.js) toggles the column grid, ⌥R the prose rhythm lattice. The overlay is a .wrapper copying the page's --wrapper-width, so its dashed (feature) and dotted (popout) lines are the real breakout edges; inside the content track, design-file columns of 6.25rem with 2rem gutters (12 in 97rem, 8 in 64rem) scale with the track and turn faint once it is narrower than full width.
+⌥G (dev-grid.js) toggles the column grid, ⌥R the prose rhythm lattice. The overlay is a .wrapper copying the page's --wrapper-width, so its dashed (feature) and dotted (popout) lines are the real breakout edges, shown on prose pages only (data-wide hides them); inside the content track, design-file columns of 6.25rem with 2rem gutters (12 in 97rem, 8 in 64rem) scale with the track and turn faint once it is narrower than full width.
 */
 .dev-grid {
   /* ⚠ copies of the .wrapper --feature (6.25rem) and --popout (2rem) maxima in wrapper.css */
@@ -40,6 +40,10 @@ DEV GRID
 
 .dev-grid [data-columns] > * {
   background: var(--dev-grid-color);
+}
+
+.dev-grid[data-wide] :is(.feature, .popout) {
+  display: none;
 }
 
 .dev-grid[data-scaled] {
