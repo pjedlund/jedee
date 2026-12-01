@@ -24,7 +24,7 @@ either of those the nav would be measured while display:none — i.e. not measur
 import puppeteer from 'puppeteer';
 
 const BASE = 'http://localhost:8080';
-const PATHS = ['/', '/about/', '/articles/', '/styleguide/'];
+const PATHS = ['/', '/about/', '/articles/', '/design-system/'];
 const THEMES = ['light', 'dark'];
 // The bundled Chromium is not downloaded in this repo — use the system one.
 const EXECUTABLE_PATH = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
