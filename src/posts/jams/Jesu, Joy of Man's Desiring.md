@@ -7,6 +7,8 @@ composer:
   - "[[Johann Sebastian Bach]]"
 work:
   - Jesu, Joy of Man's Desiring, BWV 147
+arranger:
+  - "[[David Qualey]]"
 album:
 source: https://www.youtube.com/watch?v=0gmHzJZBUxk
 cover: https://i.ytimg.com/vi/0gmHzJZBUxk/maxresdefault.jpg
