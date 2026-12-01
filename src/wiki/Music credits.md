@@ -33,6 +33,7 @@ Jams store credits as flat front-matter fields. Every one takes a single name or
 | `artist` | the performers | all |
 | `composer` | who wrote the music | classical, film scores |
 | `work` | the pieces, not wikilinked | classical |
+| `arranger` | who arranged the work, when the recording plays an arrangement far from the original | arrangements |
 | `conductor` | who conducted | orchestral |
 
 ```yaml
@@ -46,14 +47,14 @@ artist:
   - "[[Tonhalle-Orchester Zürich]]"
 ```
 
-**Separate fields, not one list of names with roles.** A list of `{name, role}` objects would model the credits more faithfully, but the Web Clipper cannot write nested objects and Obsidian's properties panel cannot edit them; [[The authoring tool decides the data model]] is the general rule. Four flat fields cover what this site needs.
+**Separate fields, not one list of names with roles.** A list of `{name, role}` objects would model the credits more faithfully, but the Web Clipper cannot write nested objects and Obsidian's properties panel cannot edit them; [[The authoring tool decides the data model]] is the general rule. Five flat fields cover what this site needs.
 
 **Where the fields show:**
 
-- **The Credits list** on a jam page (Composer, Work, Conductor, Performers) appears only when a post names a composer, conductor or work, so an ordinary jam is unchanged. It reuses the `media-meta` definition list from the audio and photo pages. Works go one per line, because work names carry commas ("Ayres for the Violin, Book 1") and a comma-joined list of them cannot be read.
+- **The Credits list** on a jam page (Composer, Work, Arrangement, Conductor, Performer) appears only when a post names a composer, work, arranger or conductor, so an ordinary jam is unchanged. It reuses the `media-meta` definition list from the audio and photo pages. Works go one per line, because work names carry commas ("Ayres for the Violin, Book 1") and a comma-joined list of them cannot be read. The last label reads Performer for one name and Performers for several.
 - **The breadcrumb** reads "*by*" and the artist; several artists read "A, B *and* C". See [[Breadcrumb]].
 - **The fallback description**, for a jam without a `description:`, leads with the composer: "Anton Bruckner — Tonhalle-Orchester Zürich, Paavo Järvi (2024)". **The social card's** line under the title is composer · conductor. An album with three or more composers leads with the performers instead in both places, since six names will not fit the card's one line. See [[Open Graph images]].
-- **Search** matches all four fields (`search.fields.jam` in `settings.yaml`).
+- **Search** matches all five fields (`search.fields.jam` in `settings.yaml`).
 - **The genre script** searches MusicBrainz by the first artist only.
 
 The 120 older jams store `artist` as a plain string. The code reads both forms, so they were left alone.
