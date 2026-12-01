@@ -39,12 +39,13 @@ schema: BlogPosting
       {{ content | safe }}
     </div>
 
-    {# Classical credits: shown only when a post names a composer, conductor or work, so an ordinary jam keeps its artist in the breadcrumb alone. Each field is one name or a list. #}
-    {% if composer or conductor or work %}
+    {# Classical credits: shown only when a post names a composer, work, arranger or conductor, so an ordinary jam keeps its artist in the breadcrumb alone. Each field is one name or a list. #}
+    {% if composer or conductor or work or arranger %}
       <section class="media-meta | flow" aria-label="{{ words.musicCredits }}">
         <dl>
           {# ⚠ Works go one per line: their names carry commas ("Ayres for the Violin, Book 1"), so a comma-joined list can't be read. #}
-          {% for label, value, separator in [[words.composer, composer, ", "], [words.work, work, "<br>"], [words.conductor, conductor, ", "], [words.performers, artist, ", "]] %}
+          {% set performerLabel = words.performer if (artist is string or artist | length == 1) else words.performers %}
+          {% for label, value, separator in [[words.composer, composer, ", "], [words.work, work, "<br>"], [words.arrangement, arranger, ", "], [words.conductor, conductor, ", "], [performerLabel, artist, ", "]] %}
             {% if value %}<dt>{{ label }}</dt><dd>{% for name in ([value] if value is string else value) | unwikilink %}{% if not loop.first %}{{ separator | safe }}{% endif %}{{ name }}{% endfor %}</dd>{% endif %}
           {% endfor %}
         </dl>

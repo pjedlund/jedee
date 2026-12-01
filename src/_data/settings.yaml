@@ -116,6 +116,7 @@ search:
       - artist
       - composer
       - conductor
+      - arranger
       - work
       - album
       - genre
