@@ -7,7 +7,7 @@ listening:
   - Nine
   - In Reverse (Polygonia Remix)
 watching:
-  - The Killing
+  - Tuner
 reading:
   - A Confession
 draft: false
