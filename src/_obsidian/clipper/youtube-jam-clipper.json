@@ -21,7 +21,7 @@
 		},
 		{
 			"name": "artist",
-			"value": "{{selector:ytd-watch-metadata #owner #channel-name a|trim|wikilink}}",
+			"value": "{{selector:ytd-watch-metadata #owner #channel-name a, ytd-watch-metadata #owner a.ytAttributedStringLink|trim|wikilink}}",
 			"type": "multitext"
 		},
 		{
@@ -78,6 +78,6 @@
 	"triggers": [
 		"https://www.youtube.com/watch"
 	],
-	"noteNameFormat": "{{selector:#above-the-fold #title h1|trim|safe_name}}",
+	"noteNameFormat": "{{selector:#above-the-fold #title h1|trim|safe_name|replace:\"  \":\" \"}}",
 	"path": "posts/jams/"
 }
