@@ -44,7 +44,7 @@ _log.md is a run of dated records whose h2 is the whole record — "[2026-08-29]
   font-size: var(--size-step-1);
   line-height: round(nearest, calc(1em * var(--leading-standard)), var(--line-quarter));
   padding-block-start: var(--line-half);
-  /* ⚠ Not var(--stroke): that resolves to --color-bg-accent, a surface token that is white in the light theme and vanishes as a line on the page. --color-line-strong is what the site's own <hr> uses. An inset shadow, not a border, so the rule adds no height to the rhythm. */
+  /* --color-line-strong, not var(--stroke): it matches the site's own <hr>, a step darker than --stroke's --color-line. An inset shadow, not a border, so the rule adds no height to the rhythm. */
   box-shadow: inset 0 var(--border-thickness) 0 var(--color-line-strong);
 }
 
