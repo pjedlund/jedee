@@ -10,7 +10,7 @@ Type-specific pieces stay with their type: `.photo-tech` below is the photograph
 
   font-size: var(--size-step-min-1);
   /* An inset shadow, not a border, so the rule adds no height to the prose rhythm. */
-  box-shadow: inset 0 var(--border-thickness) 0 var(--color-bg-accent);
+  box-shadow: inset 0 var(--border-thickness) 0 var(--color-line-strong);
   padding-block-start: var(--line-half, var(--space-s-m));
 }
 
