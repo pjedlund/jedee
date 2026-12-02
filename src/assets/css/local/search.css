@@ -4,8 +4,8 @@ A disclosure panel dropping from the header row, sharing the mega-menu's surface
 */
 
 .site-search {
-  /* Same lifted-off-the-page surface as the mega-menu. Redeclared rather than inherited: main-nav.css declares it on .mainnav, which is absent while the nav is hidden. */
-  --search-surface: light-dark(color-mix(in oklab, var(--color-base-white) 45%, var(--color-bg)), color-mix(in oklab, var(--color-base-white) 7%, var(--color-bg)));
+  /* Same raised surface as the mega-menu. */
+  --search-surface: var(--color-bg-high);
 
   display: flex;
   align-items: center;
@@ -28,7 +28,7 @@ is-land:has(> .site-search) {
   /* Outer box matches .theme-toggle beside it; the glyph is the header icon size, and the padding takes up the difference. ⚠ Size the glyph from a token, not from `em` — the header's inherited font-size is ~27px, which rendered the magnifier half again as big as the sun. */
   --search-toggle-box: calc(var(--size-step-min-1) + var(--space-2xs) * 2);
   --search-toggle-size: var(--site-header-icon-size, var(--size-step-min-2));
-  --search-toggle-color: var(--color-text-header-dim);
+  --search-toggle-color: var(--color-text-muted);
   --search-toggle-border-color: transparent;
 
   display: inline-flex;
@@ -76,7 +76,7 @@ is-land:has(> .site-search) {
 .search-panel {
   /* 30rem, or the row on narrow screens; narrower than the mega-menu, which needs room for two columns. */
   --search-panel-width: min(30rem, 100%);
-  --search-panel-shadow: var(--shadow-raised);
+  --search-panel-shadow: var(--shadow-high);
   --flow-space: var(--space-xs);
 
   position: absolute;
