@@ -61,7 +61,7 @@ The result list inside the search panel; included by search.njk beside search.cs
 .search-result a:hover,
 .search-result[aria-selected='true'] a,
 .search-result a:focus-visible {
-  --search-result-icon: var(--color-accent-orange);
+  --search-result-icon: var(--color-accent);
   --search-result-text-color: var(--color-text);
   --search-result-bg: color-mix(in oklab, var(--color-text) 4%, var(--search-surface));
 }

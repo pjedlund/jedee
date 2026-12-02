@@ -76,7 +76,7 @@
 
 /* marker only for "regular lists" */
 .prose :is(ul:not([class]):not([role='list'])) li::marker {
-  color: var(--color-accent-orange-text);
+  color: var(--color-accent-text);
   /* A thin space and a punctuation space (a period's width) stand in for the numbers' ". ", so the ring sits over their last digit. ⚠ ◦ is added to the Source Sans subset by hand; a new marker glyph needs the same (see Font subsetting). */
   content: '◦\2009\2008 ';
 }
@@ -87,7 +87,7 @@
 }
 
 .prose ol li::marker {
-  color: var(--color-accent-orange-text);
+  color: var(--color-accent-text);
   /* ⚠ The browser gives ::marker tabular-nums, which also resets it to lining, so the figure slot is restated here. */
   font-variant-numeric: var(--nums-figure,) tabular-nums;
 }
@@ -95,7 +95,7 @@
 /* Images lie on the page like the book covers, so they take the same shadow. */
 .prose img {
   border-radius: var(--border-radius-medium);
-  box-shadow: var(--shadow-on-page);
+  box-shadow: var(--shadow);
 }
 
 @media screen(ltsm) {

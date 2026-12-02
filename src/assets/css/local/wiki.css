@@ -3,7 +3,7 @@ WIKI EYEBROW
 The "part of the AI wiki" banner at the top of every wiki page. Reads like a code block — same background, border and corner radius — and fills the popout column the same way; its text keeps the paragraphs' measure. Uses the code tokens so it tracks any future change to them.
 */
 .wiki-eyebrow {
-  --wiki-eyebrow-bg: var(--color-code-bg);
+  --wiki-eyebrow-bg: var(--color-bg-low);
   --wiki-eyebrow-border: var(--code-border-color);
 
   display: flow-root; /* holds the floated icon when the text is a single line */
@@ -44,8 +44,8 @@ _log.md is a run of dated records whose h2 is the whole record — "[2026-08-29]
   font-size: var(--size-step-1);
   line-height: round(nearest, calc(1em * var(--leading-standard)), var(--line-quarter));
   padding-block-start: var(--line-half);
-  /* ⚠ Not var(--stroke): that resolves to --color-bg-accent, a surface token that is white in the light theme and vanishes as a line on the page. --color-bg-accent-2 is what the site's own <hr> uses. An inset shadow, not a border, so the rule adds no height to the rhythm. */
-  box-shadow: inset 0 var(--border-thickness) 0 var(--color-bg-accent-2);
+  /* ⚠ Not var(--stroke): that resolves to --color-bg-accent, a surface token that is white in the light theme and vanishes as a line on the page. --color-line-strong is what the site's own <hr> uses. An inset shadow, not a border, so the rule adds no height to the rhythm. */
+  box-shadow: inset 0 var(--border-thickness) 0 var(--color-line-strong);
 }
 
 /*
@@ -99,7 +99,7 @@ MOCKUP SHOTS
 Shot on transparency (shoot-mockups.js strips the specimen's paper) and set here on a borderless panel the color of a code block. A popout shot sits in the text column, so its left edge meets the prose on every screen, and the panel reaches a fixed inset past it; a feature shot is padded inside its own width. Needs the breakout subgrid from global-styles.css.
 */
 figure[data-wiki-mockup] {
-  --wiki-mockup-bg: var(--color-code-bg);
+  --wiki-mockup-bg: var(--color-bg-low);
   --wiki-mockup-radius: var(--border-radius-medium);
   --wiki-mockup-pad: var(--line);
   /* 2rem is the popout gutter at full width; ⚠ capped at the page gap so a phone never scrolls sideways. */

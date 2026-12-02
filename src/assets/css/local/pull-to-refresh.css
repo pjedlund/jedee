@@ -8,7 +8,7 @@ Home Screen app only. pull-to-refresh.js sets data-ptr (ios|android), data-pull 
 .ptr { display: none; position: fixed; inset-inline-start: 50%; z-index: 10; overflow: visible; }
 :root[data-pull] .ptr { display: block; }
 .ptr line { stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-.ptr .arc { fill: none; stroke: var(--color-accent-blue); stroke-width: 2.25; stroke-linecap: round; }
+.ptr .arc { fill: none; stroke: var(--color-secondary); stroke-width: 2.25; stroke-linecap: round; }
 
 /* iPhone: the page slides down and grey spokes appear one by one, then turn. */
 :root[data-ptr='ios'] .ptr {
@@ -31,8 +31,8 @@ Home Screen app only. pull-to-refresh.js sets data-ptr (ios|android), data-pull 
   padding: 0.5rem;
   border-radius: 50%;
   corner-shape: round;
-  background: var(--color-bg-accent);
-  box-shadow: var(--shadow-raised);
+  background: var(--color-bg-higher);
+  box-shadow: var(--shadow-high);
   translate: -50% var(--pull);
   opacity: min(1, var(--p) * 2);
 }

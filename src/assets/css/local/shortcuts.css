@@ -61,13 +61,13 @@ The keyboard-shortcuts dialog (partials/shortcuts.njk): keys on the left, what t
 .site-footer .footer-shortcuts {
   cursor: pointer;
   border-radius: var(--border-radius-medium);
-  text-decoration: underline var(--underline-thickness) var(--color-accent-orange);
+  text-decoration: underline var(--underline-thickness) var(--color-accent);
   text-underline-offset: 0.3ch;
   transition: color 0.2s ease-out;
 }
 
 .site-footer .footer-shortcuts:hover {
-  color: var(--color-accent-orange);
+  color: var(--color-accent);
 }
 
 /* Touch-only devices have no keyboard to use the shortcuts with. */

@@ -18,11 +18,11 @@
 
 .footnote-backref {
   text-decoration: none;
-  background-color: var(--color-bg-accent);
+  background-color: var(--color-bg-higher);
   border-radius: var(--border-radius-medium);
   padding-inline: var(--space-xs);
 }
 
 .footnote-backref:hover {
-  color: var(--color-accent-orange);
+  color: var(--color-accent);
 }

@@ -42,7 +42,7 @@
 .design-system .part-number {
   font-size: var(--size-step-min-1);
   font-weight: var(--font-bold);
-  color: var(--color-accent-orange-text);
+  color: var(--color-accent-text);
 }
 
 .design-system .colors {
@@ -127,7 +127,7 @@
 }
 
 .design-system .grid-columns {
-  --grid-column-color: color-mix(in oklab, var(--color-accent-orange) 18%, transparent);
+  --grid-column-color: color-mix(in oklab, var(--color-accent) 18%, transparent);
 
   display: grid;
   grid-template-columns: repeat(12, 1fr);
@@ -140,7 +140,7 @@
 }
 
 .design-system .grid-columns [data-prose] {
-  --grid-column-color: color-mix(in oklab, var(--color-accent-orange) 40%, transparent);
+  --grid-column-color: color-mix(in oklab, var(--color-accent) 40%, transparent);
 }
 
 .design-system .breakout-demo {
@@ -151,7 +151,7 @@
   padding: var(--space-3xs) var(--space-s);
   font-family: var(--font-mono);
   font-size: var(--size-step-min-2);
-  background-color: color-mix(in oklab, var(--color-accent-orange) 18%, transparent);
+  background-color: color-mix(in oklab, var(--color-accent) 18%, transparent);
 }
 
 .design-system .activity-swatches li {
@@ -190,8 +190,8 @@ VERTICAL RHYTHM
 A prose sample (partials/rhythm-sample.njk) with a toggle for the rhythm lines: a checkbox and :has(), no script.
 */
 .rhythm-demo {
-  --rhythm-grid-line: color-mix(in oklab, var(--color-accent-blue) 45%, transparent);
-  --rhythm-grid-quarter: color-mix(in oklab, var(--color-accent-blue) 14%, transparent);
+  --rhythm-grid-line: color-mix(in oklab, var(--color-secondary) 45%, transparent);
+  --rhythm-grid-quarter: color-mix(in oklab, var(--color-secondary) 14%, transparent);
   --rhythm-blend: darken;
 }
 

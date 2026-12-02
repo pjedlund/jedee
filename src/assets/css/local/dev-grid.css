@@ -6,8 +6,8 @@ DEV GRID
   /* ⚠ copies of the .wrapper --feature (6.25rem) and --popout (2rem) maxima in wrapper.css */
   --dev-grid-col: 6.25;
   --dev-grid-gutter: 2;
-  --dev-grid-color: color-mix(in oklab, var(--color-accent-orange) 14%, transparent);
-  --dev-grid-line: 1px dashed color-mix(in oklab, var(--color-accent-orange) 70%, transparent);
+  --dev-grid-color: color-mix(in oklab, var(--color-accent) 14%, transparent);
+  --dev-grid-line: 1px dashed color-mix(in oklab, var(--color-accent) 70%, transparent);
 
   position: fixed;
   inset: 0;
@@ -47,7 +47,7 @@ DEV GRID
 }
 
 .dev-grid[data-scaled] {
-  --dev-grid-color: color-mix(in oklab, var(--color-accent-orange) 6%, transparent);
+  --dev-grid-color: color-mix(in oklab, var(--color-accent) 6%, transparent);
 }
 
 :root:not([data-dev-grid]) .dev-grid {
@@ -63,8 +63,8 @@ DEV GRID
   pointer-events: none;
   mix-blend-mode: darken;
   background-image:
-    repeating-linear-gradient(to bottom, color-mix(in oklab, var(--color-accent-blue) 45%, transparent) 0 1px, transparent 1px var(--line)),
-    repeating-linear-gradient(to bottom, color-mix(in oklab, var(--color-accent-blue) 14%, transparent) 0 1px, transparent 1px var(--line-quarter));
+    repeating-linear-gradient(to bottom, color-mix(in oklab, var(--color-secondary) 45%, transparent) 0 1px, transparent 1px var(--line)),
+    repeating-linear-gradient(to bottom, color-mix(in oklab, var(--color-secondary) 14%, transparent) 0 1px, transparent 1px var(--line-quarter));
 }
 
 :root:not([data-dev-rhythm]) .dev-rhythm {
