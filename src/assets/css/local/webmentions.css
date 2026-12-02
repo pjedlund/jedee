@@ -6,7 +6,7 @@ Build-time static render of received webmentions on article, note, and photo pag
   --webmention-avatar-size: var(--size-step-3);
   --webmentions-body-measure: 54ch; /* ⚠ same 54ch as prose.css's paragraph measure */
   --webmention-avatar-overlap: calc(var(--space-s) * -1);
-  --webmention-avatar-border: var(--stroke);
+  --webmention-avatar-border: var(--border-thickness) solid var(--color-bg-higher); /* a ring that parts overlapping faces, so a surface color, not a line */
   --webmention-avatar-bg: var(--color-bg);
 }
 
