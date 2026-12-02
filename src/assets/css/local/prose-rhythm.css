@@ -120,7 +120,7 @@ Every vertical gap in prose, and every line box that is not body text, is a whol
     margin-block-start: var(--line-half);
   }
 
-  .prose blockquote > :last-child {
+  .prose blockquote > :last-child:not(:only-child) {
     line-height: var(--line);
   }
 
