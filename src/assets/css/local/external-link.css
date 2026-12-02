@@ -28,7 +28,7 @@ Running text only: links in lists, tables, captions and footnotes get no arrow, 
 }
 
 :is(.prose, .design-system) a[href^='http']:hover::after {
-  background-color: var(--color-accent-orange);
+  background-color: var(--color-accent);
 }
 
 @media (prefers-reduced-motion: no-preference) {

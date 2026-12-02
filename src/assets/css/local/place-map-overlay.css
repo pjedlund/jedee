@@ -5,7 +5,7 @@ The maximize button and the modal overlay it opens; part of place-map.css, inclu
 
 /* Maximize button over the map's top-right corner. The global :focus-visible ring is fine here since the button sits outside the clipped map. */
 .place-map-maximize {
-  --place-map-btn-surface: color-mix(in srgb, var(--color-bg-accent) 92%, transparent);
+  --place-map-btn-surface: color-mix(in srgb, var(--color-bg-higher) 92%, transparent);
 
   position: absolute;
   z-index: 1;
@@ -85,7 +85,7 @@ The maximize button and the modal overlay it opens; part of place-map.css, inclu
   display: grid;
   place-items: center;
   color: var(--color-text);
-  background: color-mix(in srgb, var(--color-bg-accent) 92%, transparent);
+  background: color-mix(in srgb, var(--color-bg-higher) 92%, transparent);
   border: var(--stroke);
   border-radius: var(--border-radius-small);
   font-size: 1.4rem;

@@ -5,7 +5,7 @@
   --table-bg: var(--color-bg);
   --table-head-bg: var(--color-bg-head); /* opaque on purpose: a sticky head cell shows the scrolled rows through a translucent one */
   --table-stripe: transparent; /* off, after Rutter and Barker; color-mix(in oklab, var(--color-text) 4%, transparent) turns them on */
-  --table-rule-color: var(--color-rule);
+  --table-rule-color: var(--color-line);
   --table-rule: var(--border-thickness) solid var(--table-rule-color);
   --table-side: calc(var(--border-thickness) * 2) solid var(--table-rule-color); /* the frame's sides, matching the doubled band rules that close top and bottom; none removes them */
   --table-radius: var(--border-radius-medium);

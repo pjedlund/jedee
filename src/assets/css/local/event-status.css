@@ -21,12 +21,12 @@ Status drives the badge only, never the archive partition: a cancelled event sta
 /* exceptions — a color per status: cancelled reads as a warning, the rest as a neutral notice. Both accents pair with --color-dark for contrast. */
 
 .event-status[data-status='cancelled'] {
-  --event-status-bg: var(--color-accent-orange);
+  --event-status-bg: var(--color-accent);
   --event-status-color: var(--color-dark);
 }
 
 .event-status[data-status='postponed'],
 .event-status[data-status='moved-online'] {
-  --event-status-bg: var(--color-accent-blue);
+  --event-status-bg: var(--color-secondary);
   --event-status-color: var(--color-dark);
 }

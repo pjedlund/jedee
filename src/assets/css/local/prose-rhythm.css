@@ -11,7 +11,7 @@ Every vertical gap in prose, and every line box that is not body text, is a whol
     --rhythm-gap: var(--line-3q);
     --rhythm-after-heading: var(--line-half);
     --rhythm-small-leading: var(--line-3q);
-    --rhythm-rule-color: var(--color-bg-accent-2);
+    --rhythm-rule-color: var(--color-line-strong);
 
     --flow-space: var(--rhythm-gap);
 
@@ -82,7 +82,7 @@ Every vertical gap in prose, and every line box that is not body text, is a whol
   }
 
   /* FIGURES
-  A line above, a line and a half after. No hairline on images or videos: the --shadow-on-page shadow edges images. */
+  A line above, a line and a half after. No hairline on images or videos: the --shadow shadow edges images. */
   .prose :is(figure, picture) {
     --flow-space: var(--line);
   }

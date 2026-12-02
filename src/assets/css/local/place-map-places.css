@@ -47,7 +47,7 @@ Places mode (the activity index and its route pages): the pending caption, per-t
 
 /* Marker popups (click a dot → the place's name, linked), themed like the rest of the chrome. The tip is a border triangle, so its color goes on whichever side faces the box. */
 [data-place-map-canvas].maplibregl-map .maplibregl-popup {
-  --place-popup-bg: var(--color-bg-accent);
+  --place-popup-bg: var(--color-bg-higher);
   --place-popup-shadow: var(--box-shadow-popup);
 }
 :root[data-theme='dark'] [data-place-map-canvas].maplibregl-map .maplibregl-popup {
@@ -101,7 +101,7 @@ Places mode (the activity index and its route pages): the pending caption, per-t
   font-size: 0.85em;
   font-weight: var(--font-regular);
   line-height: var(--leading-fine);
-  color: color-mix(in oklab, var(--color-text) 80%, var(--color-bg-accent));
+  color: color-mix(in oklab, var(--color-text) 80%, var(--color-bg-higher));
 }
 
 /* ACTIVITY TYPE ICON — the table's first column. One icon per activityType (src/assets/svg/activity/), the name beside it for screen readers. */

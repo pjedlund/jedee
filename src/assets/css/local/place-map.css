@@ -31,7 +31,7 @@ place-map > .place-map-live + :not(script, link) {
   aspect-ratio: var(--place-map-ratio, 16 / 9);
   inline-size: 100%;
   border-radius: var(--border-radius-small);
-  box-shadow: var(--shadow-on-page);
+  box-shadow: var(--shadow);
   background: var(--map-park); /* pre-tile surface: the forest green */
   overflow: hidden;
   isolation: isolate;
@@ -205,7 +205,7 @@ place-map > .place-map-live + :not(script, link) {
 
 /* --- MapLibre chrome, token-skinned; inline + overlay alike. .maplibregl-map is repeated so these (0,3,x) selectors beat maplibre-gl.css, which loads later. --- */
 [data-place-map-canvas].maplibregl-map {
-  --place-map-chrome: color-mix(in srgb, var(--color-bg-accent) 90%, transparent);
+  --place-map-chrome: color-mix(in srgb, var(--color-bg-higher) 90%, transparent);
   --place-map-chrome-border: color-mix(in oklab, var(--color-text) 20%, var(--color-bg));
 
   font-family: var(--font-base);
