@@ -18,8 +18,8 @@ Top-left wayfinding that replaces the old site logo: the home crumb is the logom
   --breadcrumb-mark: calc(var(--breadcrumb-mark-height) * 0.96);
   /* How far the square stands out past the mark on each side — handed back as negative margin so the square rings the logo without spacing the trail off it. */
   --breadcrumb-mark-slack: calc((var(--breadcrumb-box) - var(--breadcrumb-mark)) / 2);
-  --breadcrumb-color-ancestor: var(--color-text-header-dim);
-  --breadcrumb-color-current: var(--color-text-header-dim);
+  --breadcrumb-color-ancestor: var(--color-text-muted);
+  --breadcrumb-color-current: var(--color-text-muted);
   --breadcrumb-color-hover: var(--color-text-strong);
   --breadcrumb-color-separator: color-mix(in oklab, var(--color-text) 28%, var(--color-bg));
   /* The leaf's taller line box is what sets the header row's height, and the home page has no leaf — hence one shared line so the row doesn't jump between home and everywhere else. */
