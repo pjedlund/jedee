@@ -90,6 +90,21 @@
   --shadow-lift: var(--box-shadow-lift);
   --shadow-lift-raised: var(--box-shadow-lift-raised);
   --text-glow-lit: none;
+
+  /* Lean token set: stand-ins pointing at today's values; use these in new or reworked CSS until the components move over. */
+  --color-bg-low: var(--color-code-bg);
+  --color-bg-high: light-dark(color-mix(in oklab, var(--color-base-white) 45%, var(--color-bg)), color-mix(in oklab, var(--color-base-white) 7%, var(--color-bg)));
+  --color-bg-higher: var(--color-bg-accent);
+  --color-text-muted: var(--color-text-header-dim);
+  --color-text-faint: color-mix(in oklab, var(--color-text) 55%, var(--color-bg));
+  --color-line: var(--color-rule);
+  --color-line-strong: var(--color-bg-accent-2);
+  --color-accent: var(--color-accent-orange);
+  --color-accent-text: var(--color-accent-orange-text);
+  --color-secondary: var(--color-accent-blue);
+  --shadow-low: var(--shadow-lift);
+  --shadow: var(--shadow-on-page);
+  --shadow-high: var(--shadow-raised);
 }
 
 /* Squircle corners where supported, at 1.5× the round tokens (borderRadius.json) so the curve reads as big; other browsers keep the round values. ⚠ Keep in step with the token file. */
