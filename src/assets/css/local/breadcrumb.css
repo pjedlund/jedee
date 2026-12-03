@@ -21,7 +21,7 @@ Top-left wayfinding that replaces the old site logo: the home crumb is the logom
   --breadcrumb-color-ancestor: var(--color-text-muted);
   --breadcrumb-color-current: var(--color-text-muted);
   --breadcrumb-color-hover: var(--color-text-strong);
-  --breadcrumb-color-separator: color-mix(in oklab, var(--color-text) 28%, var(--color-bg));
+  --breadcrumb-color-separator: var(--color-line-strong);
   /* The leaf's taller line box is what sets the header row's height, and the home page has no leaf — hence one shared line so the row doesn't jump between home and everywhere else. */
   --breadcrumb-leaf-leading: 1.35;
   --breadcrumb-line: calc(1em * var(--breadcrumb-leaf-leading));

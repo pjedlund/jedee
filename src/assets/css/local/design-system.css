@@ -1,6 +1,6 @@
 .design-system {
   --region-space-top: var(--space-xl-2xl);
-  --spot-color: color-mix(in oklab, var(--color-bg) 97%, var(--color-text));
+  --spot-color: var(--color-bg-low);
 }
 
 /* Token labels only: running-text code and code blocks keep the site's size, since the type samples show the site's setting. */

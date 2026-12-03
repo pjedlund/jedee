@@ -77,7 +77,7 @@ pre code {
 /* Inline code sits in a raised chip, adapted from arielsalminen.com. ⚠ Keep it display: inline — inline-block adds the padding to the line height and stops long code wrapping. */
 :where(:not(pre)) > code {
   font-size: 0.8em; /* ⚠ em, not a step: the chip follows the text around it (body, caption, heading, table), at the 0.8 ratio mono needs to look level with the sans */
-  --inline-code-bg: color-mix(in oklab, var(--color-bg-higher) 65%, var(--color-bg));
+  --inline-code-bg: var(--color-bg-high);
   --inline-code-shadow: var(--shadow-low);
   --inline-code-pad-block: var(--space-3xs);
 

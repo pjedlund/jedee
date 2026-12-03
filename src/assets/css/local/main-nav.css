@@ -22,8 +22,8 @@ A "Menu ⌄" button drops a two-column, table-of-contents-style panel of every p
 
 .menu-toggle {
   --menu-toggle-gap: var(--space-2xs);
-  /* very faint hairline — the MENU label + chevron carry the affordance, not the edge */
-  --menu-toggle-border-color: color-mix(in oklab, var(--color-text) 18%, var(--color-bg));
+  /* a quiet edge — the MENU label + chevron carry the affordance */
+  --menu-toggle-border-color: var(--color-line-strong);
   --menu-toggle-color: var(--color-text-muted);
 
   display: inline-flex;
@@ -43,7 +43,7 @@ A "Menu ⌄" button drops a two-column, table-of-contents-style panel of every p
 }
 
 .menu-toggle:is(:hover, :focus-visible) {
-  --menu-toggle-border-color: color-mix(in oklab, var(--color-text) 40%, var(--color-bg));
+  --menu-toggle-border-color: var(--color-text-faint);
   --menu-toggle-color: var(--color-text-strong);
 }
 
@@ -164,8 +164,7 @@ A "Menu ⌄" button drops a two-column, table-of-contents-style panel of every p
   --megamenu-row-color: var(--megamenu-count-rest); /* labels rest muted, like the count */
   --megamenu-icon-rest: var(--megamenu-count-rest); /* ⚠ not currentColor: the link's color fades, so the icon would go orange → bright → muted on mouse-out */
   --megamenu-icon-color: var(--megamenu-icon-rest);
-  /* Dark has headroom light doesn't: 4.5:1 runs out at 68% in dark vs 79% in light. 72% keeps a margin off that floor. */
-  --megamenu-count-rest: light-dark(color-mix(in oklab, var(--color-text) 80%, var(--color-bg)), color-mix(in oklab, var(--color-text) 72%, var(--color-bg)));
+  --megamenu-count-rest: var(--color-text-muted);
   --megamenu-count-color: var(--megamenu-count-rest);
   --megamenu-dot-color: var(--color-text-faint);
   --megamenu-row-bg: transparent;
@@ -277,8 +276,6 @@ A "Menu ⌄" button drops a two-column, table-of-contents-style panel of every p
 /* Pills: tighter than the panel's index rows, and no leader dots — they only read as leaders when every row shares a width. */
 .mainnav > .megamenu:first-child a {
   padding: var(--space-3xs) var(--space-2xs);
-  /* The count's rest color was calibrated against the panel surface; on the page background the same mix measures 4.43:1 in light. 88% clears 4.5:1 in both themes (light 5.29, dark 8.52). */
-  --megamenu-count-rest: color-mix(in oklab, var(--color-text) 88%, var(--color-bg));
 }
 
 .mainnav > .megamenu:first-child .megamenu-dots {

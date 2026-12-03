@@ -3,7 +3,7 @@ META LINE
 The dim date line under a post or wiki title, its dates linked to GitHub (partials/meta-dates.njk). Its links are semi-bold with no underline, and light up on hover.
 */
 .meta {
-  --meta-color: color-mix(in oklab, var(--color-text-dim) 75%, var(--color-text));
+  --meta-color: var(--color-text-muted);
   --meta-color-lit: var(--color-text-lit);
   --meta-glow-lit: var(--text-glow-lit);
   --meta-fade: 150ms;

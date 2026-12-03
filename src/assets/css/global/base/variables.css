@@ -103,8 +103,8 @@
   --color-bg-low: light-dark(color-mix(in oklab, var(--color-bg) 97%, var(--color-base-black)), color-mix(in oklab, var(--color-bg) 80%, var(--color-base-black)));
   --color-bg-high: light-dark(color-mix(in oklab, var(--color-base-white) 45%, var(--color-bg)), color-mix(in oklab, var(--color-base-white) 7%, var(--color-bg)));
   --color-bg-higher: light-dark(var(--color-base-white), var(--color-gray-700));
-  /* 82% is the lowest that keeps 4.5:1 on --color-bg in light (4.6:1); dark is 68% (5.2:1). ⚠ Re-check on the raised surfaces. */
-  --color-text-muted: light-dark(color-mix(in oklab, var(--color-base-darkest) 82%, var(--color-base-lightest)), color-mix(in oklab, var(--color-gray-250) 68%, var(--color-gray-900)));
+  /* ⚠ The lowest mixes that keep 4.5:1 on all four surfaces: light is tightest on bg-low (4.65:1), dark on bg-higher (4.59:1). */
+  --color-text-muted: light-dark(color-mix(in oklab, var(--color-base-darkest) 86%, var(--color-base-lightest)), color-mix(in oklab, var(--color-gray-250) 82%, var(--color-gray-900)));
   --color-text-faint: color-mix(in oklab, var(--color-text) 55%, var(--color-bg));
   /* Hairline rules, warmer than the gray ramp so they sit on the warm page rather than cut across it. */
   --color-line: light-dark(var(--color-base-rule), var(--color-base-rule-dark));

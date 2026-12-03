@@ -206,7 +206,7 @@ place-map > .place-map-live + :not(script, link) {
 /* --- MapLibre chrome, token-skinned; inline + overlay alike. .maplibregl-map is repeated so these (0,3,x) selectors beat maplibre-gl.css, which loads later. --- */
 [data-place-map-canvas].maplibregl-map {
   --place-map-chrome: color-mix(in srgb, var(--color-bg-higher) 90%, transparent);
-  --place-map-chrome-border: color-mix(in oklab, var(--color-text) 20%, var(--color-bg));
+  --place-map-chrome-border: var(--color-line-strong);
 
   font-family: var(--font-base);
   font-size: var(--size-step-min-2);
@@ -259,5 +259,5 @@ place-map > .place-map-live + :not(script, link) {
 }
 [data-place-map-canvas].maplibregl-map .place-map-tiles select:hover {
   color: var(--color-headline);
-  border-color: color-mix(in oklab, var(--color-text) 30%, var(--color-bg));
+  border-color: var(--color-text-faint);
 }

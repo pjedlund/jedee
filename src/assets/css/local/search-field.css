@@ -42,9 +42,9 @@ The input row inside the search panel; included by search.njk beside search.css.
   display: none;
 }
 
-/* The UA default measured 4.37:1 in light and 3.42:1 in dark. Placeholder text is text — same 80/72 pair as .search-more. */
+/* The UA default measured 4.37:1 in light and 3.42:1 in dark; placeholder text is text, so it takes the muted tone. */
 .search-input::placeholder {
-  color: light-dark(color-mix(in oklab, var(--color-text) 80%, var(--search-surface)), color-mix(in oklab, var(--color-text) 72%, var(--search-surface)));
+  color: var(--color-text-muted);
   opacity: 1;
 }
 
@@ -56,7 +56,7 @@ The input row inside the search panel; included by search.njk beside search.css.
   background: transparent;
   border: none;
   border-radius: var(--border-radius-medium);
-  color: color-mix(in oklab, var(--color-text) 60%, var(--search-surface));
+  color: var(--color-text-muted); /* ⚠ not text-faint: a working icon needs 3:1, and faint is 2.76:1 on the panel */
   cursor: pointer;
 }
 

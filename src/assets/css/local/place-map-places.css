@@ -98,7 +98,7 @@ Places mode (the activity index and its route pages): the pending caption, per-t
   font-size: 0.85em;
   font-weight: var(--font-regular);
   line-height: var(--leading-fine);
-  color: color-mix(in oklab, var(--color-text) 80%, var(--color-bg-higher));
+  color: var(--color-text-muted);
 }
 
 /* ACTIVITY TYPE ICON — the table's first column. One icon per activityType (src/assets/svg/activity/), the name beside it for screen readers. */
