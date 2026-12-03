@@ -46,7 +46,7 @@ The duotone ends come from the family's tokens: the dark end is the bright token
 --cover-duo-light: var(--cover-vivid);
 ```
 
-The colors are palette values on purpose: the site has semantic tokens for blue and green (`--color-accent-blue`, `--color-accent-green`) but none for red or orange.
+The colors are palette values on purpose: the site has semantic tokens for blue and green (`--color-secondary` for blue, `--color-accent-green`) but none for red, and its orange (`--color-accent`) follows the accent rather than the family.
 
 ### Picking the color family
 

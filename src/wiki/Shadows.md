@@ -56,10 +56,10 @@ The shadows are tokens in `src/_includes/themes/jedee/tokens/shadows.json`, stor
 
 | Token | Shape | Used by |
 |---|---|---|
-| `panel` | two layers, tight contact plus wide soft | the mega-menu and the search panel (through `--shadow-raised`), and the book's back cover |
+| `panel` | two layers, tight contact plus wide soft | the mega-menu and the search panel (through `--shadow-high`), and the book's back cover |
 | `popup` | `panel` scaled down | tooltips (see [[Tooltips]]) and the map popup |
 | `chip` | smaller again | inline code (see [[Syntax highlighting]]) |
-| `thumb` | Ahlin's five layers, straight down | the book's cover, and every prose image and the place map (through `--shadow-on-page`) |
+| `thumb` | Ahlin's five layers, straight down | the book's cover, and every prose image and the place map (through `--shadow`) |
 | `thumb-cast` | `thumb` pushed right by half the drop, stronger in light | the pamphlet (see [[CSS 3D transforms]]) |
 | `lift` / `lift-raised` | a matched pair of five layers: tight and faint at rest, distances and blur doubled when raised | the cover grids, at rest and on hover (through `--shadow-lift` and `--shadow-lift-raised`; see [[Duotone]]) |
 

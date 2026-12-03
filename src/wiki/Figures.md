@@ -130,7 +130,7 @@ A mockup with its hand-picked palette, like the specimen cards on [[OpenType fea
 
 ### The panel behind a shot
 
-A wiki figure marked `data-wiki-mockup` sits on a panel the color of a code block (`--color-code-bg`), with no border or outline. The panel is drawn by `wiki.css`, not baked into the PNG: `shoot-mockups.js` strips each `.specimen`'s paper, border, padding and radius before shooting, so the shot is transparent around its content and the panel follows the theme like a code block does.
+A wiki figure marked `data-wiki-mockup` sits on a panel the color of a code block (`--color-bg-low`), with no border or outline. The panel is drawn by `wiki.css`, not baked into the PNG: `shoot-mockups.js` strips each `.specimen`'s paper, border, padding and radius before shooting, so the shot is transparent around its content and the panel follows the theme like a code block does.
 
 In a popout figure the shot sits in the `content` track of the breakout subgrid, so its left edge meets the prose at every width, and a `::before` in the same grid row reaches past it by a fixed inset:
 

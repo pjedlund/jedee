@@ -109,7 +109,7 @@ Inline code never reaches Prism. A backtick span is a markdown-it `code_inline` 
 Table: Inline code: Ariel Salminen's chip and jedee's
 | Ariel | jedee |
 | --- | --- |
-| `background: var(--color-surface)` | `--color-bg-accent` mixed 65% into `--color-bg` (half and half until 2026-10-08), since the plain surface read too strong in both themes |
+| `background: var(--color-surface)` | `--color-bg-higher` mixed 65% into `--color-bg` (half and half until 2026-10-08), since the plain surface read too strong in both themes |
 | `border-radius: var(--border-radius)` | `--border-radius-medium`, the same radius as a code block |
 | `box-shadow: var(--box-shadow-dimmed)` | `--box-shadow-chip`, and `-chip-dark` on the dark theme, a new pair in `shadows.json`, smaller than `popup` |
 | `padding: .188rem .5rem` | `--space-3xs --space-xs` |
@@ -117,7 +117,7 @@ Table: Inline code: Ariel Salminen's chip and jedee's
 
 ```css
 :where(:not(pre)) > code {
-  --inline-code-bg: color-mix(in oklab, var(--color-bg-accent) 65%, var(--color-bg));
+  --inline-code-bg: color-mix(in oklab, var(--color-bg-higher) 65%, var(--color-bg));
   --inline-code-shadow: var(--box-shadow-chip);
 
   padding: var(--space-3xs) var(--space-xs);

@@ -128,7 +128,7 @@ The caption's quarter line under the image is padding, not margin. eleventy-img 
 
 It holds only while the image is as wide as the figure. An image narrower than its container, at its intrinsic width, would need `min()` against that width.
 
-Prose images used to have a 1px hairline, which the prototype drew as an outline with a negative offset so it added no height. Since 2026-10-26 images and videos have no hairline at all: the `--shadow-on-page` shadow edges an image, and a shadow takes no space.
+Prose images used to have a 1px hairline, which the prototype drew as an outline with a negative offset so it added no height. Since 2026-10-26 images and videos have no hairline at all: the `--shadow` shadow edges an image, and a shadow takes no space.
 
 ### Tables
 

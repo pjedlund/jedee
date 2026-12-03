@@ -58,7 +58,7 @@ The fix defined it once, beside the existing border convention. It was a plain `
 
 ```css
 --border-thickness: var(--border-width-thin);
---stroke: var(--border-thickness) solid var(--color-bg-accent);
+--stroke: var(--border-thickness) solid var(--color-line);
 ```
 
 1px was not a guess: `--stroke` was already 1px and already used by eighteen bordered things, and the Penpot component drew its ghost button at 1px. Deriving `--stroke` from the new property leaves one border width on the site rather than two beside each other.
