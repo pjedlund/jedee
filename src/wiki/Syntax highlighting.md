@@ -111,14 +111,14 @@ Table: Inline code: Ariel Salminen's chip and jedee's
 | --- | --- |
 | `background: var(--color-surface)` | `--color-bg-higher` mixed 65% into `--color-bg` (half and half until 2026-10-08), since the plain surface read too strong in both themes |
 | `border-radius: var(--border-radius)` | `--border-radius-medium`, the same radius as a code block |
-| `box-shadow: var(--box-shadow-dimmed)` | `--box-shadow-chip`, and `-chip-dark` on the dark theme, a new pair in `shadows.json`, smaller than `popup` |
+| `box-shadow: var(--box-shadow-dimmed)` | `--shadow-low`, the site's lowest shadow level, which follows the theme by itself ([[Shadows]]); a separate `chip` pair until 2026-12-03 |
 | `padding: .188rem .5rem` | `--space-3xs --space-xs` |
 | `font-size: 75%` | unchanged: `code` already sets `--size-step-min-1`, about 80% of body text |
 
 ```css
 :where(:not(pre)) > code {
   --inline-code-bg: color-mix(in oklab, var(--color-bg-higher) 65%, var(--color-bg));
-  --inline-code-shadow: var(--box-shadow-chip);
+  --inline-code-shadow: var(--shadow-low);
 
   padding: var(--space-3xs) var(--space-xs);
   border-radius: var(--border-radius-medium);

@@ -83,13 +83,28 @@
   --color-code-bg: light-dark(color-mix(in oklab, var(--color-bg) 97%, var(--color-base-black)), color-mix(in oklab, var(--color-bg) 80%, var(--color-base-black)));
   --code-border-color: light-dark(color-mix(in oklab, var(--color-bg) 96%, var(--color-base-black)), color-mix(in oklab, var(--color-bg) 95%, var(--color-base-white)));
 
-  /* Two shadow tiers, deeper in dark: on-page for images and maps lying on the page, raised for panels floating above it (mega-menu, search). */
-  --shadow-on-page: var(--box-shadow-thumb);
-  --shadow-raised: var(--box-shadow-panel);
-  /* A matched pair for a tile that rises on hover: same five layers, so the shadow grows instead of swapping. */
-  --shadow-lift: var(--box-shadow-lift);
-  --shadow-lift-raised: var(--box-shadow-lift-raised);
   --text-glow-lit: none;
+
+  /* Three shadow levels, five equal layers each so a hover between levels grows smoothly. One ink follows the theme: light is the blue-grey text tone at 42% of dark's black. Tune them in the :8090 panel's Shadows section. */
+  --shadow-ink: light-dark(rgb(65 73 88 / 0.42), rgb(0 0 0));
+  --shadow-low:
+    0 0.19px 0.19px color-mix(in srgb, var(--shadow-ink) 18.72%, transparent),
+    0 0.38px 0.38px color-mix(in srgb, var(--shadow-ink) 18.72%, transparent),
+    0 0.75px 0.75px color-mix(in srgb, var(--shadow-ink) 18.72%, transparent),
+    0 1.5px 1.5px color-mix(in srgb, var(--shadow-ink) 18.72%, transparent),
+    0 3px 3px color-mix(in srgb, var(--shadow-ink) 18.72%, transparent);
+  --shadow:
+    0 1px 1px color-mix(in srgb, var(--shadow-ink) 18%, transparent),
+    0 2px 2px color-mix(in srgb, var(--shadow-ink) 18%, transparent),
+    0 4px 4px color-mix(in srgb, var(--shadow-ink) 18%, transparent),
+    0 8px 8px color-mix(in srgb, var(--shadow-ink) 18%, transparent),
+    0 16px 16px color-mix(in srgb, var(--shadow-ink) 18%, transparent);
+  --shadow-high:
+    0 2px 2px color-mix(in srgb, var(--shadow-ink) 14.4%, transparent),
+    0 4px 4px color-mix(in srgb, var(--shadow-ink) 14.4%, transparent),
+    0 8px 8px color-mix(in srgb, var(--shadow-ink) 14.4%, transparent),
+    0 16px 16px color-mix(in srgb, var(--shadow-ink) 14.4%, transparent),
+    0 32px 32px color-mix(in srgb, var(--shadow-ink) 14.4%, transparent);
 
   /* Lean token set: stand-ins pointing at today's values; use these in new or reworked CSS until the components move over. */
   --color-bg-low: var(--color-code-bg);
@@ -102,9 +117,6 @@
   --color-accent: var(--color-accent-orange);
   --color-accent-text: var(--color-accent-orange-text);
   --color-secondary: var(--color-accent-blue);
-  --shadow-low: var(--shadow-lift);
-  --shadow: var(--shadow-on-page);
-  --shadow-high: var(--shadow-raised);
 }
 
 /* Squircle corners where supported, at 1.5× the round tokens (borderRadius.json) so the curve reads as big; other browsers keep the round values. ⚠ Keep in step with the token file. */
@@ -118,18 +130,10 @@
 /* Dark theme: the values light-dark() can't carry. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --shadow-on-page: var(--box-shadow-thumb-dark);
-    --shadow-raised: var(--box-shadow-panel-dark);
-    --shadow-lift: var(--box-shadow-lift-dark);
-    --shadow-lift-raised: var(--box-shadow-lift-raised-dark);
     --text-glow-lit: 0 0 0.5em color-mix(in srgb, var(--color-base-white) 35%, transparent);
   }
 }
 
 :root[data-theme='dark'] {
-  --shadow-on-page: var(--box-shadow-thumb-dark);
-  --shadow-raised: var(--box-shadow-panel-dark);
-  --shadow-lift: var(--box-shadow-lift-dark);
-  --shadow-lift-raised: var(--box-shadow-lift-raised-dark);
   --text-glow-lit: 0 0 0.5em color-mix(in srgb, var(--color-base-white) 35%, transparent);
 }

@@ -1,7 +1,7 @@
 ---
 description: "Layered box-shadows that look like real shadows, one light source for the whole site, tinting and dark mode, and keeping an object's painted light from fighting the shadow it casts."
 date: 2026-10-24
-updated: 2026-11-29
+updated: 2026-12-03
 ---
 
 A single `box-shadow` is a blurred copy of the element's outline, moved and colored. It has one offset, one blur and one color, so it falls off in a straight ramp: either a tight dark edge or a wide gray haze, never the dense-near, soft-far shape of a shadow in a room. The fix that has become standard is to stack several shadows on the same element, each larger and fainter than the last.
@@ -52,16 +52,26 @@ An object built in CSS, a book or a sheet of paper, often carries two kinds of s
 
 ## In jedee
 
-The shadows are tokens in `src/_includes/themes/jedee/tokens/shadows.json`, stored as Penpot-shaped layers (offset, blur, spread, 8-digit hex color) and composed into `--box-shadow-*` custom properties by `dtcgShadowToTailwind()` (see [[Tailwind]]); the same file feeds the Penpot export (see [[Design token sync]]). Each token has a `-dark` twin. Since 2026-10-26 two theme-level aliases in `global/base/variables.css` carry the common cases: `--shadow-on-page` (`thumb`) for images and maps lying on the page, and `--shadow-raised` (`panel`) for panels floating above it. The theme rules swap each to its `-dark` twin, so a component that reads an alias needs no separate dark-theme rule; the others still swap their twin in a dark-theme rule. The rule in `DESIGN.md` is that nothing invents a shadow: a component takes one of these.
+Since 2026-12-03 the site has three shadow levels, defined in `global/base/variables.css`: `--shadow-low`, `--shadow` and `--shadow-high`. Each is Ahlin's five equal layers, doubling, with only the reach (the largest layer's drop and blur) and the strength per layer changing between levels. Every layer takes its color from one `--shadow-ink`, which carries the theme:
 
-| Token | Shape | Used by |
+```css
+--shadow-ink: light-dark(rgb(65 73 88 / 0.42), rgb(0 0 0));
+--shadow:
+  0 1px 1px color-mix(in srgb, var(--shadow-ink) 18%, transparent),
+  /* … 2, 4, 8 and 16px the same way */;
+```
+
+`color-mix()` with `transparent` scales the ink's opacity, so 18% of the dark ink is black at 0.18 a layer and 18% of the light ink is the blue-gray at 0.075, the same numbers `thumb` had in each theme. The ratio between the themes (2.4) lives in the ink's light alpha, so no component needs a dark-theme rule for its shadow; seven such rules were deleted. The rule in `DESIGN.md` is that nothing invents a shadow: a component takes one of the three levels.
+
+| Level | Reach, strength | Used by |
 |---|---|---|
-| `panel` | two layers, tight contact plus wide soft | the mega-menu and the search panel (through `--shadow-high`), and the book's back cover |
-| `popup` | `panel` scaled down | tooltips (see [[Tooltips]]) and the map popup |
-| `chip` | smaller again | inline code (see [[Syntax highlighting]]) |
-| `thumb` | Ahlin's five layers, straight down | the book's cover, and every prose image and the place map (through `--shadow`) |
-| `thumb-cast` | `thumb` pushed right by half the drop, stronger in light | the pamphlet (see [[CSS 3D transforms]]) |
-| `lift` / `lift-raised` | a matched pair of five layers: tight and faint at rest, distances and blur doubled when raised | the cover grids, at rest and on hover (through `--shadow-lift` and `--shadow-lift-raised`; see [[Duotone]]) |
+| `--shadow-low` | 3px, 7.8% | cover tiles at rest (see [[Duotone]]), inline code (see [[Syntax highlighting]]) |
+| `--shadow` | 16px, 7.5% | every prose image, the place map, the YouTube embed, the book's cover, cover tiles on hover |
+| `--shadow-high` | 32px, 6% | the mega-menu, the search panel, tooltips (see [[Tooltips]]), the map popup, pull-to-refresh, the book's back cover |
+
+Strength is the light theme's opacity per layer; dark is 2.4 times that, in black. The values are a starting point: the tweak panel on `:8090` has a Shadows section that overrides the three levels on the real page, with sliders for reach, strength, the dark factor and the tint.
+
+The shadows used to be separate recipes in `src/_includes/themes/jedee/tokens/shadows.json` (`panel`, `popup`, `chip`, `thumb`, `lift`, `lift-raised`), stored as Penpot-shaped layers and composed into `--box-shadow-*` custom properties by `dtcgShadowToTailwind()` (see [[Tailwind]]), each with a `-dark` twin that a dark-theme rule swapped in. `panel`, `popup` and `chip` were two layers, a tight contact shadow plus a wide soft one. Only `thumb-cast` is still read from that file, by the pamphlet.
 
 `thumb` was picked from a local comparison page that put Ahlin's layers, Comeau's low, medium and high, Brumm's eased layers, the existing `popup` and a value from the Penpot file on six album covers from near-black to near-white, two photos and two plain squares, in both themes. In light mode it is tinted with `#414958`, a dark blue-gray from the site's text color, at 0.075 a layer; in dark mode it is black at 0.18 a layer.
 
@@ -77,7 +87,7 @@ The shadows are tokens in `src/_includes/themes/jedee/tokens/shadows.json`, stor
 }
 ```
 
-A shadow that grows on hover needs a pair with the same number of layers. Browsers interpolate box-shadow lists layer by layer and pad a shorter list with transparent layers, so going from `thumb` (five layers) to `panel` (two) swapped one shape for another instead of growing it; in light mode `panel` was even fainter than `thumb`, so the hovered cover seemed to sink. `lift` and `lift-raised` were added on 2026-11-29 for that reason.
+A shadow that grows on hover needs a pair with the same number of layers. Browsers interpolate box-shadow lists layer by layer and pad a shorter list with transparent layers, so going from `thumb` (five layers) to `panel` (two) swapped one shape for another instead of growing it; in light mode `panel` was even fainter than `thumb`, so the hovered cover seemed to sink. `lift` and `lift-raised` were added on 2026-11-29 for that reason, and it is why all three levels now have five layers: a cover tile goes from `--shadow-low` to `--shadow` and the shadow grows.
 
 None of this is Eleventy Excellent stock: EE ships no shadow tokens, and the layer format exists because Penpot stores shadows that way.
 
