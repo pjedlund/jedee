@@ -69,18 +69,11 @@
   --color-text-dim: light-dark(color-mix(in srgb, var(--color-gray-500) 60%, var(--color-gray-400)), var(--color-gray-400));
   /* A dim link lighting up on hover: orange in light, white with a faint glow in dark. */
   --color-text-lit: light-dark(var(--color-accent-orange-text), var(--color-base-white));
-  /* Header text and icons at rest, brightening to --color-text-strong on hover. 82% is the lowest that keeps 4.5:1 in light (4.6:1); dark is 68% (5.2:1). */
-  --color-text-header-dim: light-dark(color-mix(in oklab, var(--color-base-darkest) 82%, var(--color-base-lightest)), color-mix(in oklab, var(--color-gray-250) 68%, var(--color-gray-900)));
   --color-text-strong: light-dark(var(--color-base-darkest), var(--color-base-lightest));
-  --color-bg-accent: light-dark(var(--color-base-white), var(--color-gray-700));
-  --color-bg-accent-2: light-dark(var(--color-gray-300), var(--color-gray-600));
-  /* Hairline rules. Warmer than the gray ramp, to sit on the warm page rather than cut across it. */
-  --color-rule: light-dark(var(--color-base-rule), var(--color-base-rule-dark));
   --color-bg-head: light-dark(color-mix(in srgb, var(--color-base-dark) 35%, var(--color-bg)), color-mix(in srgb, var(--color-base-dark) 15%, var(--color-bg))); /* in srgb, not oklab: this stands in for a 40% alpha wash, and CSS composites alpha in srgb */
   /* border top for body: in dark, a band a shade darker than the page (#0d0e10) */
   --color-border-top: light-dark(var(--color-base-light), color-mix(in srgb, var(--color-gray-900) 64%, var(--color-base-black)));
 
-  --color-code-bg: light-dark(color-mix(in oklab, var(--color-bg) 97%, var(--color-base-black)), color-mix(in oklab, var(--color-bg) 80%, var(--color-base-black)));
   --code-border-color: light-dark(color-mix(in oklab, var(--color-bg) 96%, var(--color-base-black)), color-mix(in oklab, var(--color-bg) 95%, var(--color-base-white)));
 
   --text-glow-lit: none;
@@ -106,14 +99,16 @@
     0 16px 16px color-mix(in srgb, var(--shadow-ink) 14.4%, transparent),
     0 32px 32px color-mix(in srgb, var(--shadow-ink) 14.4%, transparent);
 
-  /* Lean token set: stand-ins pointing at today's values; use these in new or reworked CSS until the components move over. */
-  --color-bg-low: var(--color-code-bg);
+  /* The lean greys: four surfaces, four text tones, two lines. Paper and ink keep one hue each per theme; tune them in the :8090 panel's Theme colors section. */
+  --color-bg-low: light-dark(color-mix(in oklab, var(--color-bg) 97%, var(--color-base-black)), color-mix(in oklab, var(--color-bg) 80%, var(--color-base-black)));
   --color-bg-high: light-dark(color-mix(in oklab, var(--color-base-white) 45%, var(--color-bg)), color-mix(in oklab, var(--color-base-white) 7%, var(--color-bg)));
-  --color-bg-higher: var(--color-bg-accent);
-  --color-text-muted: var(--color-text-header-dim);
+  --color-bg-higher: light-dark(var(--color-base-white), var(--color-gray-700));
+  /* 82% is the lowest that keeps 4.5:1 on --color-bg in light (4.6:1); dark is 68% (5.2:1). ⚠ Re-check on the raised surfaces. */
+  --color-text-muted: light-dark(color-mix(in oklab, var(--color-base-darkest) 82%, var(--color-base-lightest)), color-mix(in oklab, var(--color-gray-250) 68%, var(--color-gray-900)));
   --color-text-faint: color-mix(in oklab, var(--color-text) 55%, var(--color-bg));
-  --color-line: var(--color-rule);
-  --color-line-strong: var(--color-bg-accent-2);
+  /* Hairline rules, warmer than the gray ramp so they sit on the warm page rather than cut across it. */
+  --color-line: light-dark(var(--color-base-rule), var(--color-base-rule-dark));
+  --color-line-strong: light-dark(var(--color-gray-300), var(--color-gray-600));
   --color-accent: var(--color-accent-orange);
   --color-accent-text: var(--color-accent-orange-text);
   --color-secondary: var(--color-accent-blue);

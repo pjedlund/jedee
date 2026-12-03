@@ -174,12 +174,12 @@ place-map > .place-map-live + :not(script, link) {
   --map-water: color-mix(in srgb, var(--color-base-light), var(--color-gray-900) 4%);
   --map-park: color-mix(in srgb, var(--map-land), var(--color-green-vivid) 12%);
   --map-buildings: color-mix(in srgb, var(--color-base-lightest), var(--color-gray-500) 16%);
-  --map-road: var(--color-bg-accent);
-  --map-road-minor: var(--color-bg-accent);
+  --map-road: var(--color-bg-higher);
+  --map-road-minor: var(--color-bg-higher);
   --map-label: var(--color-text);
   --map-label-minor: var(--color-gray-400);
   --map-label-faint: var(--color-gray-300);
-  --map-dot-stroke: var(--color-bg-accent);
+  --map-dot-stroke: var(--color-bg-higher);
   --map-park-shade: var(--color-base-black); /* the preloader's fill is the park mixed with this */
 }
 [data-theme='dark'] :is(.place-map-live, [data-place-map-canvas]) {

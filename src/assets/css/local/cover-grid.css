@@ -15,7 +15,7 @@ An archive as covers only (Jams, genres, Reading, Watching): partials/cover-grid
 
 /* The color families. ⚠ Palette values on purpose: the site has no semantic red or orange tile token. Keep the names in step with cover-colors.js. */
 .cover-grid li {
-  --cover-tone: var(--color-bg-accent-2);
+  --cover-tone: var(--color-line-strong);
   --cover-vivid: var(--color-gray-250);
   --cover-duo-dark: color-mix(in oklab, var(--cover-vivid) 18%, var(--color-base-black));
   --cover-duo-light: var(--cover-vivid);
