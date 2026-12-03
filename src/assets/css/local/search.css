@@ -66,7 +66,7 @@ is-land:has(> .site-search) {
 
 /* open: the same fill + hairline the MENU trigger takes when the mega-menu is open, so the two read as one control set */
 .search-toggle[aria-expanded='true'] {
-  --search-toggle-border-color: color-mix(in oklab, var(--color-text) 18%, var(--color-bg));
+  --search-toggle-border-color: var(--color-line-strong);
 
   background: var(--search-surface);
 }

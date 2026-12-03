@@ -9,7 +9,7 @@
   @font-face { font-family: 'Source Code Pro'; font-weight: 200 900; src: url('../../_includes/themes/jedee/fonts/source-code-pro/source-code-pro.woff2') format('woff2'); }
 
   body { margin: 0; padding: 40px; background: #ddd; border: none; }
-  .specimen { inline-size: fit-content; background: var(--color-bg); color: var(--color-text); border: 1px solid var(--color-bg-accent-2); border-radius: 6px; padding: 22px 28px 26px; font-family: 'Source Sans', sans-serif; }
+  .specimen { inline-size: fit-content; background: var(--color-bg); color: var(--color-text); border: 1px solid var(--color-line-strong); border-radius: 6px; padding: 22px 28px 26px; font-family: 'Source Sans', sans-serif; }
   .specimen + .specimen { margin-block-start: 40px; }
   .mono { font-family: 'Source Code Pro', ui-monospace, monospace; font-size: 13px; line-height: 1.4; }
   .pair { display: flex; gap: 36px; align-items: flex-start; }
@@ -25,9 +25,9 @@
   .off { color: var(--color-accent-orange-text); font-weight: 700; }
   :root[data-theme='dark'] .on { color: var(--color-green-vivid); }
   /* ⚠ Iframes, not copies: every type and space token is vw-based, so the sample needs a real viewport of the width it claims. */
-  iframe { display: block; border: 1px solid var(--color-bg-accent-2); border-radius: 4px; background: var(--color-bg); }
+  iframe { display: block; border: 1px solid var(--color-line-strong); border-radius: 4px; background: var(--color-bg); }
   /* A whole page is too tall for one figure, so each half is a window onto the full sample: the lattice is still counted from the page's first block. */
-  .window { overflow: hidden; border: 1px solid var(--color-bg-accent-2); border-radius: 4px; }
+  .window { overflow: hidden; border: 1px solid var(--color-line-strong); border-radius: 4px; }
   .window iframe { border: none; border-radius: 0; }
   .key { display: flex; gap: 18px; margin: 12px 0 0; }
   .key i { display: inline-block; inline-size: 18px; block-size: 0; vertical-align: middle; margin-inline-end: 6px; border-block-start: 2px solid color-mix(in oklab, var(--color-accent-blue) 45%, transparent); }

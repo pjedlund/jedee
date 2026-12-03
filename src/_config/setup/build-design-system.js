@@ -117,8 +117,14 @@ const SKIP = /^--color-(code-|border-height)/;
 
 const USAGE = {
 	'--color-bg': 'Page surface. Reads as paper rather than UI.',
-	'--color-bg-accent': 'Elevated surface — cards, code blocks, the nav panel.',
-	'--color-bg-accent-2': 'Dividers and hairlines against the page surface.',
+	'--color-bg-low': 'Lowered surface — code blocks.',
+	'--color-bg-high': 'Raised panel — the menu, the search panel, video posters.',
+	'--color-bg-higher': 'Raised surface — cards, inline code, popups, form fields.',
+	'--color-text-strong': 'Hover states and the strongest marks.',
+	'--color-text-muted': 'Header links at rest, meta lines and counts. Still 4.5:1.',
+	'--color-text-faint': 'Decoration only — dots and separators.',
+	'--color-line': 'Hairlines between table rows; the --stroke border.',
+	'--color-line-strong': 'Field borders, heading lines, the rules in prose.',
 	'--color-text': 'Body text on the page surface.',
 	'--color-text-accent': 'Metadata, captions and secondary text.',
 	'--color-headline': 'Headings, set in the display serif.',

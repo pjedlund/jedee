@@ -5,12 +5,17 @@ permalink: /design-system/index.html
 layout: base
 eleventyExcludeFromCollections: true
 colorRoles:
+  - {token: bg-low, role: Lowered surface, use: 'Code blocks.'}
   - {token: bg, role: Page, use: 'The page itself.'}
-  - {token: bg-accent, role: Raised surface, use: 'Cards, inline code, footnotes, popups and form fields.'}
-  - {token: bg-accent-2, role: Divider, use: 'Heading lines, short rules and the rules in prose.'}
-  - {token: rule, role: Table rule, use: 'Hairlines between table rows, warmer than the gray ramp.'}
-  - {token: bg-head, role: Table head, use: 'The table head row, opaque so a sticky head hides the rows under it.'}
+  - {token: bg-high, role: Raised panel, use: 'The menu, the search panel and video posters.'}
+  - {token: bg-higher, role: Raised surface, use: 'Cards, inline code, footnotes, popups and form fields.'}
+  - {token: text-strong, role: Strong text, use: 'Hover states and the strongest marks.'}
   - {token: text, role: Text, use: 'Body text.'}
+  - {token: text-muted, role: Muted text, use: 'Header links at rest, meta lines and counts. Still 4.5:1.'}
+  - {token: text-faint, role: Faint ink, use: 'Decoration only, such as dots and separators. Never for reading.'}
+  - {token: line, role: Line, use: 'Hairlines between table rows and the --stroke border.'}
+  - {token: line-strong, role: Strong line, use: 'Field borders, heading lines and the rules in prose.'}
+  - {token: bg-head, role: Table head, use: 'The table head row, opaque so a sticky head hides the rows under it.'}
   - {token: headline, role: Headline, use: 'Headings.'}
   - {token: text-accent, role: Strong secondary text, use: 'Labels, metadata and captions that still need 4.5:1.'}
   - {token: text-subdued, role: Quiet text, use: 'Table heads and caption icons.'}
@@ -30,8 +35,8 @@ customColors:
   - property: '--color-text'
   - property: '--color-text-accent'
   - property: '--color-bg'
-  - property: '--color-bg-accent'
-  - property: '--color-bg-accent-2'
+  - property: '--color-bg-higher'
+  - property: '--color-line-strong'
   - property: '--color-accent-orange'
   - property: '--color-accent-blue'
   - property: '--color-accent-green'

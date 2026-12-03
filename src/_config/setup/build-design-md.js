@@ -40,8 +40,8 @@ const SEMANTIC_ROLES = {
 // Surface / on-surface mapping — outKey ← key in semanticColors.json themes.
 const SURFACE_KEYS = [
 	['surface', 'bg'],
-	['surface-accent', 'bg-accent'],
-	['surface-accent-2', 'bg-accent-2'],
+	['surface-accent', 'bg-higher'],
+	['surface-accent-2', 'line-strong'],
 	['on-surface', 'text'],
 	['on-surface-accent', 'text-accent'],
 	['headline', 'headline'],

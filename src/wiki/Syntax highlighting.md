@@ -109,7 +109,7 @@ Inline code never reaches Prism. A backtick span is a markdown-it `code_inline` 
 Table: Inline code: Ariel Salminen's chip and jedee's
 | Ariel | jedee |
 | --- | --- |
-| `background: var(--color-surface)` | `--color-bg-higher` mixed 65% into `--color-bg` (half and half until 2026-10-08), since the plain surface read too strong in both themes |
+| `background: var(--color-surface)` | `--color-bg-high`, the raised-panel grey (a 65% mix of `--color-bg-higher` into `--color-bg` until 2026-12-03), since the plain surface read too strong in both themes |
 | `border-radius: var(--border-radius)` | `--border-radius-medium`, the same radius as a code block |
 | `box-shadow: var(--box-shadow-dimmed)` | `--shadow-low`, the site's lowest shadow level, which follows the theme by itself ([[Shadows]]); a separate `chip` pair until 2026-12-03 |
 | `padding: .188rem .5rem` | `--space-3xs --space-xs` |
@@ -117,10 +117,11 @@ Table: Inline code: Ariel Salminen's chip and jedee's
 
 ```css
 :where(:not(pre)) > code {
-  --inline-code-bg: color-mix(in oklab, var(--color-bg-higher) 65%, var(--color-bg));
+  --inline-code-bg: var(--color-bg-high);
   --inline-code-shadow: var(--shadow-low);
+  --inline-code-pad-block: var(--space-3xs);
 
-  padding: var(--space-3xs) var(--space-xs);
+  padding: var(--inline-code-pad-block) var(--space-xs);
   border-radius: var(--border-radius-medium);
   background-color: var(--inline-code-bg);
   box-shadow: var(--inline-code-shadow);
@@ -128,6 +129,8 @@ Table: Inline code: Ariel Salminen's chip and jedee's
 ```
 
 The code text shares the prose baseline because nothing moves it: no `vertical-align`, no offset. Eleventy Excellent's version of this rule adds `position: relative; top: -0.05em`, which lifts the chip, letters and all, off the baseline. That is an optical correction for EE's fonts, not a mistake. It arrived as `-0.1em` in January 2024 and was halved to `-0.05em` in February (commit `7ad2693`), when EE set Figtree with Roboto Mono.
+
+A chip inside a link carries no underline (since 2026-12-03). A link's underline can't be switched off on a child, but it skips inline-blocks, so `code.css` makes a linked chip `display: inline-block` with a negative block margin equal to half its line height plus its padding, and `prose-rhythm.css` gives it back the line height it zeroes for inline code. The margin box is then no taller than the line, so the prose rhythm holds; links with words around the code still underline the words.
 
 Table: Where the chip's middle sits against the middle of the body text's capitals (positive = low), code at 0.8 of body size
 | Fonts | No nudge | `-0.05em` | `-0.1em` |

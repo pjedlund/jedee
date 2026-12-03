@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-03] ingest | Lean greys
+
+[[The main menu]], [[Site search]] and [[Syntax highlighting]] now quote the lean greys the CSS uses: menu counts and labels, search excerpts and the placeholder on `--color-text-muted`, tuned to clear 4.5:1 on all four surfaces instead of the old per-surface mixes; the inline code chip on `--color-bg-high`. [[Syntax highlighting]] also explains why a code chip in a link has no underline.
+
 ## [2026-11-30] ingest | Two upgrade traps from EE 4.10
 
 [[What jedee kept from Eleventy Excellent]] gains two traps from the 4.10 merge: markdown-it 15 stopped linking bare addresses without any error, caught only by comparing every built page with main; and lite-youtube-embed 0.4 loads YouTube before the tap on iOS Safari, so it stays at 0.3.x. Links [[The YouTube embed]].
