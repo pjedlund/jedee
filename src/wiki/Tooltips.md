@@ -74,7 +74,7 @@ Nine controls use it. In the header, only the light/dark toggle (see [[The theme
 
 The theme toggle is the divergence case described above. Its accessible name is a fixed "Toggle dark mode" with `aria-pressed` carrying the state, while its tooltip is set by `theme-toggle.js` on every theme change — "Show dark mode" in light, "Show light mode" in dark. The markup carries no `data-tooltip` at all; the script adds it, which is honest, since the button is already hidden until its island upgrades.
 
-The colors need no dark-mode rules. Background is `--color-text` and text is `--color-bg`, so the label inverts against the page in both themes by itself; only the shadow swaps (`--box-shadow-popup` → `--box-shadow-popup-dark`), the same way the place map's popup does it ([[Shadows]]).
+The colors need no dark-mode rules. Background is `--color-text` and text is `--color-bg`, so the label inverts against the page in both themes by itself; and since 2026-12-03 the shadow does too: it is `--shadow-high`, whose color follows the theme ([[Shadows]]). It used to swap `--box-shadow-popup` for `--box-shadow-popup-dark` in a dark-theme rule.
 
 Three behaviors the source design did not have:
 
