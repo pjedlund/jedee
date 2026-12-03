@@ -79,8 +79,9 @@ pre code {
   font-size: 0.8em; /* ⚠ em, not a step: the chip follows the text around it (body, caption, heading, table), at the 0.8 ratio mono needs to look level with the sans */
   --inline-code-bg: color-mix(in oklab, var(--color-bg-higher) 65%, var(--color-bg));
   --inline-code-shadow: var(--shadow-low);
+  --inline-code-pad-block: var(--space-3xs);
 
-  padding: var(--space-3xs) var(--space-xs);
+  padding: var(--inline-code-pad-block) var(--space-xs);
   border-radius: var(--border-radius-medium);
   background-color: var(--inline-code-bg);
   box-shadow: var(--inline-code-shadow);
@@ -88,7 +89,15 @@ pre code {
 
 /* In a heading the chip takes tighter padding, in em so it scales with the heading. */
 :is(h1, h2, h3, h4, h5, h6) code {
-  padding: 0.1em 0.3em;
+  --inline-code-pad-block: 0.1em;
+  padding: var(--inline-code-pad-block) 0.3em;
+}
+
+/* ⚠ A link's underline can't be switched off on a child but skips inline-blocks, so a chip in a link goes inline-block; the negative margin cancels its height so the prose rhythm holds. */
+a :where(:not(pre)) > code, a > code {
+  display: inline-block;
+  line-height: normal;
+  margin-block: calc(-1 * (var(--inline-code-pad-block) + 0.5lh));
 }
 
 pre[class*='language-'] {
