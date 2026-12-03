@@ -78,7 +78,7 @@ pre code {
 :where(:not(pre)) > code {
   font-size: 0.8em; /* ⚠ em, not a step: the chip follows the text around it (body, caption, heading, table), at the 0.8 ratio mono needs to look level with the sans */
   --inline-code-bg: color-mix(in oklab, var(--color-bg-higher) 65%, var(--color-bg));
-  --inline-code-shadow: var(--box-shadow-chip);
+  --inline-code-shadow: var(--shadow-low);
 
   padding: var(--space-3xs) var(--space-xs);
   border-radius: var(--border-radius-medium);
@@ -89,16 +89,6 @@ pre code {
 /* In a heading the chip takes tighter padding, in em so it scales with the heading. */
 :is(h1, h2, h3, h4, h5, h6) code {
   padding: 0.1em 0.3em;
-}
-
-:root[data-theme='dark'] :where(:not(pre)) > code {
-  --inline-code-shadow: var(--box-shadow-chip-dark);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) :where(:not(pre)) > code {
-    --inline-code-shadow: var(--box-shadow-chip-dark);
-  }
 }
 
 pre[class*='language-'] {

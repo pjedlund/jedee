@@ -7,8 +7,8 @@ An archive as covers only (Jams, genres, Reading, Watching): partials/cover-grid
   --grid-min-item-size: clamp(8rem, 30vw, 13rem);
   --cover-grid-ratio: 1;
   --cover-grid-radius: var(--border-radius-medium);
-  --cover-grid-shadow: var(--shadow-lift);
-  --cover-grid-shadow-hover: var(--shadow-lift-raised);
+  --cover-grid-shadow: var(--shadow-low);
+  --cover-grid-shadow-hover: var(--shadow);
   --cover-grid-scale-hover: 1.04;
   --cover-grid-speed: 300ms;
 }

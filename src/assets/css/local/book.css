@@ -17,8 +17,8 @@ Markup: partials/book.njk, placed first inside the block of text it floats in â€
   --book-back: #3a3631;
   --book-pages: #f3eee3;
   --book-pages-line: #ddd5c4;
-  --book-shadow: var(--box-shadow-thumb);
-  --book-shadow-back: var(--box-shadow-panel);
+  --book-shadow: var(--shadow);
+  --book-shadow-back: var(--shadow-high);
   --book-turn: 0deg;
   /* The pamphlet's cast shadow (shadows.json thumb-cast), as drop-shadows so it follows the turned book's outline; âš  a filter on .book > div would flatten the 3D. */
   --book-cast: drop-shadow(1px 2px 2px #41495838) drop-shadow(4px 8px 8px #41495838) drop-shadow(8px 16px 16px #41495838);
@@ -123,14 +123,10 @@ Markup: partials/book.njk, placed first inside the block of text it floats in â€
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .book {
-    --book-shadow: var(--box-shadow-thumb-dark);
-    --book-shadow-back: var(--box-shadow-panel-dark);
     --book-cast: drop-shadow(0 2px 2px #00000044) drop-shadow(0 8px 8px #00000044) drop-shadow(0 16px 16px #00000044);
   }
 }
 
 :root[data-theme='dark'] .book {
-  --book-shadow: var(--box-shadow-thumb-dark);
-  --book-shadow-back: var(--box-shadow-panel-dark);
   --book-cast: drop-shadow(0 2px 2px #00000044) drop-shadow(0 8px 8px #00000044) drop-shadow(0 16px 16px #00000044);
 }

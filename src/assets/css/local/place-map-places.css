@@ -48,10 +48,7 @@ Places mode (the activity index and its route pages): the pending caption, per-t
 /* Marker popups (click a dot → the place's name, linked), themed like the rest of the chrome. The tip is a border triangle, so its color goes on whichever side faces the box. */
 [data-place-map-canvas].maplibregl-map .maplibregl-popup {
   --place-popup-bg: var(--color-bg-higher);
-  --place-popup-shadow: var(--box-shadow-popup);
-}
-:root[data-theme='dark'] [data-place-map-canvas].maplibregl-map .maplibregl-popup {
-  --place-popup-shadow: var(--box-shadow-popup-dark);
+  --place-popup-shadow: var(--shadow-high);
 }
 [data-place-map-canvas].maplibregl-map .maplibregl-popup-content {
   padding: 0.6em 2em 0.6em 0.9em;
