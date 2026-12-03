@@ -99,9 +99,9 @@ The `:has(.mainnav)` guard is load-bearing: during the soft launch the header om
 
 ### Contrast is a property of the pairing, not the color
 
-The count numbers are `color-mix(in oklab, var(--color-text) 80%, var(--color-bg))`, calibrated against the panel's lifted surface. The pills sit on the plain page background, where that same mix measures **4.43:1** in light mode. The fallback overrides it to 88% — 5.29:1 light, 8.52:1 dark. No color value changed; the surface under it did, and that was enough to fail AA.
+Until 2026-12-03 the count numbers were `color-mix(in oklab, var(--color-text) 80%, var(--color-bg))`, calibrated against the panel's lifted surface. The pills sit on the plain page background, where that same mix measured **4.43:1** in light mode, so the fallback overrode it to 88%. No color value changed; the surface under it did, and that was enough to fail AA.
 
-Since 2026-11-17 the labels rest in the same muted mix as the counts (`--megamenu-row-color: var(--megamenu-count-rest)`), so the fallback's 88% covers them too. On the panel they measure 4.63:1 in light and 5.05:1 in dark. Hover, keyboard focus and the current section raise label and count to `--color-text`. The icons then needed a fixed rest color of their own ([[Icons]]).
+Since 2026-12-03 counts and labels rest on `--color-text-muted` (`--megamenu-row-color: var(--megamenu-count-rest)`, and the rest value is the token), one value for the panel and the pills. It was tuned to clear 4.5:1 on all four surfaces rather than one, so the surface can change under it: 5.09:1 light and 7.39:1 dark on the page, 5.32:1 and 6.42:1 on the panel. Hover, keyboard focus and the current section raise label and count to `--color-text`. The icons then needed a fixed rest color of their own ([[Icons]]).
 
 ### Accessibility details worth copying
 
