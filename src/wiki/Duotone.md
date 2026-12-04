@@ -1,6 +1,7 @@
 ---
 description: "Painting an image in two colors with CSS blend modes, fading between the duotone and the real image, and picking each cover's color family from its pixels."
 date: 2026-11-29
+updated: 2026-12-04
 demo: cover-grid-demo
 ---
 
@@ -46,7 +47,7 @@ The duotone ends come from the family's tokens: the dark end is the bright token
 --cover-duo-light: var(--cover-vivid);
 ```
 
-The colors are fixed on purpose. Since 2026-12-04 the site's palette turns with one base color ([[Dark mode]]), but a tile's family names its cover's own hue, measured against fixed reference hues (below), so the tiles read `--color-fixed-*` values that stay at the slate colors whatever the base: red, orange, green, blue and gray, each a tile tone per theme and a bright end for the duotone. They are set in `colorSystem.json` under `fixed`.
+The colors are fixed on purpose. Since 2026-12-04 the site's palette turns with one base color ([[Base color system]]), but a tile's family names its cover's hue, measured against fixed reference hues (below), so the tiles read `--color-fixed-*` values that stay at the slate colors whatever the base: red, orange, green, blue and gray, each a tile tone per theme and a bright end for the duotone. They are set in `colorSystem.json` under `fixed`.
 
 ### Picking the color family
 

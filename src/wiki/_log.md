@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-04] ingest | Base color system
+
+New page [[Base color system]]: one base color in OKLCH drives every theme color, with ink and paper hues, angles for the accent and the family colors, a tint with a cap, and a fixed lightness per role so contrast holds whatever the base; then jedee's settings file, the formulas in `@supports` with build-time hex as the fallback, what stays fixed and why, the design-file copies worked out by `color-tokens.js`, and how to change the base with the :8090 tuner. The long section in [[Dark mode]] shrank to a pointer; [[Tailwind]], [[Shadows]], [[Duotone]], [[The place map]] and [[Design token sync]] now link the new page.
+
 ## [2026-12-04] ingest | Everything follows the base, and what stays put
 
 [[Dark mode]] adds step 3 of the base color system: the gray and orange ramps and the slate greys are formulas from the base too, and the activity colors, the route line and start dot and the cover tiles stay fixed (`--color-fixed-*`), Johan's call by eye. [[Duotone]] and [[The place map]] say why those stay put. [[Design token sync]] records that `npm run colors` now writes the flattened JSON copies and that the first run found the mega-menu copy out of date. [[Tailwind]] lists the new properties.

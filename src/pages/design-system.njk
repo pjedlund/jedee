@@ -351,7 +351,7 @@ colorGroups:
       </header>
       {%- set cs = designTokens.colorSystem | colorSystemView %}
       <h3 class="heading-line">One base color</h3>
-      <p>Every color below is worked out from one base color, set in <code>colorSystem.json</code>. The base gives only its hue and how colorful it is; each role keeps a lightness of its own, so the contrast holds whatever base is picked. Change the base and the whole site follows, in both themes.</p>
+      <p>Every color below is worked out from one base color, set in <code>colorSystem.json</code>. The base gives only its hue and how colorful it is; each role keeps a fixed lightness, so the contrast holds whatever base is picked. Change the base and the whole site follows, in both themes.</p>
       <ul role="list" class="color-system-hues">
         <li>
           <div style="background-color: {{ cs.base.hex }}; background-color: var(--color-base)"></div>
