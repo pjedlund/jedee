@@ -19,6 +19,12 @@ searchEmpty: Inget hittades.
 feedAtom: Atom-flöde
 feedJson: JSON-flöde
 feedRss: RSS-flöde
+feedPodcast: Podcastflöde
+feedsTitle: Flöden
+feedsDescription: Följ sajten i en flödesläsare, allt eller en sorts inlägg.
+feedsIntro: Klistra in en av de här adresserna i en flödesläsare för att få nya inlägg när de kommer. Huvudflödet har allt; de andra har en sorts inlägg var.
+feedsAll: Allt
+feedsByType: Efter sorts inlägg
 tagSingle: Etikett
 tagPlural: Etiketter
 tagMore: 'Fler etiketter:'

@@ -31,11 +31,9 @@
 
       <nav class="cluster" aria-label="{{ meta.navigation.ariaPlatforms }}">
         {% if meta.switches.feeds %}
-          <!-- gets the first item from the feed loop set in meta -->
+          {# Points at the /feeds/ page, so no rel="alternate" or type: those say "a feed of this page"; readers find the feeds through the <link>s in the head. #}
           <a
-            href="{{ meta.blog.feedLinks[0].url }}"
-            rel="alternate"
-            type="{{ meta.blog.feedLinks[0].type }}"
+            href="/feeds/"
             class="button"
             data-icon
             data-tooltip="{{ words.feedRss }}"
