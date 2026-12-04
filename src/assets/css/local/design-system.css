@@ -121,6 +121,20 @@
   border-radius: var(--border-radius-small);
 }
 
+/* The color system's hues: wider tiles than the palette, since each carries a line of text. */
+.design-system .colors .color-system-hues {
+  --min: 16ch;
+}
+
+.design-system .color-lightness {
+  font-variant-numeric: tabular-nums;
+}
+
+.design-system .color-lightness-hue {
+  font-size: var(--size-step-min-1);
+  color: var(--color-text-muted);
+}
+
 /* A swatch and its hex, and a role's CSS name, each stay on one line. */
 .design-system .color-roles :is(td:has(.role-swatch), th code) {
   white-space: nowrap;

@@ -1,6 +1,7 @@
 ---
 description: "How a site offers a dark theme: the system setting, a toggle that overrides it, what color-scheme hands to the browser, light-dark(), and how jedee wires all of it."
 date: 2026-11-17
+updated: 2026-12-04
 ---
 
 A dark theme can reach a page by two routes. The visitor's operating system reports its setting through the [`prefers-color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme) media query, which needs no interface at all and covers most visitors. A toggle on the site lets someone override that for one site: dark on a light system, or the other way round. Most of what is hard about dark mode comes from keeping these two routes in step.
@@ -54,24 +55,7 @@ Also on 2026-11-17, the color tokens moved to `light-dark()`: every theme color 
 
 ### One base color (2026-12-04)
 
-Since 2026-12-04 the theme colors in `variables.css` are worked out from one base color in OKLCH, so changing `--color-base` recolors the greys, the accent, the red, green and blue and the light shadow ink together. Each role keeps its own lightness, and the base gives only its hue and colorfulness. The pairs still go through `light-dark()`, now holding relative colors, inside a `@supports` block:
-
-```css
-@supports (color: oklch(from red l c h)) {
-  :root {
-    --color-bg: light-dark(
-      oklch(from var(--color-base) var(--l-bg-light) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-bg-light)) calc(h + var(--hue-bg-light))),
-      oklch(from var(--color-base) var(--l-bg-dark) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-bg-dark)) calc(h + var(--hue-bg-dark)))
-    );
-  }
-}
-```
-
-`l` is the role's lightness, `k` its share of the base's colorfulness (capped at `--chroma-cap`), and the hue is either the base's own (ink) or `--hue-paper` away from it (the light theme's warm surfaces). The numbers come from `colorSystem.json` through the Tailwind plugin (see [[Tailwind]]), so nothing is typed twice. The plain `light-dark()` declarations above stay outside the block as the fallback for a browser without relative colors (all major browsers have had them since 2024). With the slate `#495464` as the base the formulas give back the old colors within one step of 255: a snapshot of every element's colors and shadows on five pages in both themes, before and after, found no larger difference, and with the block removed the fallback matched exactly.
-
-Step 3 of the plan made the rest of the palette follow the same base. The gray and orange 100–900 ramps, the three slate greys from the original palette (`base-dark`, `base-light`, `base-subdued`) and the palette names that match a role (`base-lightest`, `base-rule`, `gray-250`) are formulas in the same block, each step with a fixed lightness and a share of the base's (or, for orange, the accent's) colorfulness. So the stylesheets that read palette names directly (code, tables, the map, the cover grid, the Design System pages) follow as well. Again nothing moved by more than one step of 255 at the slate base.
-
-**What stays put** was decided by eye on 2026-12-04, with the base set to three other colors: the activity colors with the map's route line and start dot, which are a legend, and the cover-tile families, which name each cover's own hue ([[Duotone]]). They read `--color-fixed-*` values, set under `fixed` in `colorSystem.json`. The syntax colors in `code.css` stay hand-set, as before, with their 20% tint of the accent. The favicon and app icons are image files, so they change only when `npm run favicons` is run again. One side effect of a turning accent: the primary button's light text on the accent fill falls from 3.45:1 at slate to 2.83:1 under a base whose accent lands near teal.
+Since 2026-12-04 the `light-dark()` pairs in `variables.css` hold relative colors worked out from one base color, inside a `@supports` block, with the old plain pairs kept outside it as the fallback. Changing `--color-base` recolors both themes at once; each role keeps its lightness in light and in dark, so contrast holds. How it is built, what stays fixed and how to change the base: [[Base color system]].
 
 ⚠ `light-dark()` reads `color-scheme`, not `data-theme`. On a site whose toggle does not also set `color-scheme`, the move silently stops the toggle from changing any color, so the `color-scheme` rules have to come first.
 

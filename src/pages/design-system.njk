@@ -349,7 +349,41 @@ colorGroups:
         <p class="part-number">03</p>
         <h2 id="color" tabindex="-1">Color</h2>
       </header>
-      <h3 class="heading-line">Roles</h3>
+      {%- set cs = designTokens.colorSystem | colorSystemView %}
+      <h3 class="heading-line">One base color</h3>
+      <p>Every color below is worked out from one base color, set in <code>colorSystem.json</code>. The base gives only its hue and how colorful it is; each role keeps a fixed lightness, so the contrast holds whatever base is picked. Change the base and the whole site follows, in both themes.</p>
+      <ul role="list" class="color-system-hues">
+        <li>
+          <div style="background-color: {{ cs.base.hex }}; background-color: var(--color-base)"></div>
+          <p><strong>Base</strong><br />{{ cs.base.hex }}<br />Hue {{ cs.base.hue }}°, colorfulness {{ cs.base.chroma }}</p>
+        </li>
+        {%- for h in cs.hues %}
+        <li>
+          <div style="background-color: {{ h.hex }}; background-color: {{ h.live }}"></div>
+          <p><strong>{{ h.name }}</strong><br />{{ h.angle }}<br />{{ h.use }}</p>
+        </li>
+        {%- endfor %}
+      </ul>
+      <p>The angles count from the base’s hue around the color wheel. Ink is the base’s hue; paper turns {{ cs.hues[1].angle }} for the warm beige of the light theme. The greys take at most {{ cs.chromaCap }} of the base’s colorfulness (tint {{ cs.tint }}), so a vivid base never turns the page into a color. Activity colors, the map’s route and the cover tiles stay as they are.</p>
+      <div class="table-wrapper" role="region" tabindex="0" aria-labelledby="table-lightness">
+      <table class="color-roles color-lightness">
+        <caption id="table-lightness">Lightness per role, from 0 (black) to 1 (white)</caption>
+        <thead>
+          <tr><th scope="col">Role</th><th scope="col">Light</th><th scope="col">Dark</th></tr>
+        </thead>
+        <tbody>
+        {%- for r in cs.roles %}
+          <tr>
+            <th scope="row"><code>--color-{{ r.key }}</code></th>
+            <td><span class="role-swatch" style="background-color: {{ r.light.hex }}"></span>{{ r.light.l }} <span class="color-lightness-hue">{{ r.light.hue }}</span></td>
+            <td><span class="role-swatch" style="background-color: {{ r.dark.hex }}"></span>{{ r.dark.l }} <span class="color-lightness-hue">{{ r.dark.hue }}</span></td>
+          </tr>
+        {%- endfor %}
+        </tbody>
+      </table>
+      </div>
+
+      <h3 class="heading-line | mt-l-xl">Roles</h3>
       <p>Every color has a job before it has a value. The page names the job; the theme picks the value. Values come from <code>semanticColors.json</code>.</p>
       <div class="table-wrapper" role="region" tabindex="0" aria-labelledby="table-roles">
       <table class="color-roles">

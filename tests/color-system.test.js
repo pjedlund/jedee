@@ -68,3 +68,10 @@ test('mixHex works like color-mix(in oklab)', () => {
   assert.equal(mixHex('#000000', 0, '#ffffff'), '#ffffff')
   close(mixHex('#495464', 90, '#f4f4f2'), '#586371', 'default button hover')
 })
+
+// ⚠ Fails after a colorSystem.json edit until `npm run colors` has written the token files again.
+test('the color token files on disk are what colorSystem.json gives', async () => {
+  const { computedColorTokens } = await import('../src/_config/utils/color-tokens.js')
+  const { loadTokens } = await import('../src/_config/utils/theme.js')
+  for (const [file, tokens] of Object.entries(computedColorTokens())) assert.deepEqual(tokens, loadTokens(`${file}.json`), file)
+})

@@ -2,7 +2,7 @@
 description: "Keeping a design file's tokens in step with the code that holds them: importing versus writing variables directly, what does not survive the trip, and how copies drift."
 searchTerms: "DTCG"
 date: 2026-08-22
-updated: 2026-11-18
+updated: 2026-12-04
 ---
 
 A **design token** is a named design value — a color, a spacing step, a radius — held somewhere both a stylesheet and a design tool can read. **Design token sync** is keeping those two copies in agreement. The interchange format is [DTCG](https://tr.designtokens.org/format/), a W3C community-group JSON schema that [Tokens Studio](https://tokens.studio/) popularized and that Figma, Penpot and others now import. A tool that a script can drive offers a second route: read its variables and write the differences, with no file in between.
@@ -75,7 +75,7 @@ A color the site computes — `color-mix()`, a tint over the page color — has 
 
 The check that catches it measures the site instead: load a built page in a headless browser, in each theme, read the color each element is actually drawn with, and compare that with the token. A canvas converts whatever the browser computes (`oklab()`, `color(srgb …)`) to plain RGB. A token that is a reference to another token cannot drift this way, which is the argument for writing one wherever the value really is another token, as with a menu icon that rests in the same color as the count beside it.
 
-Where the value really is computed, the other cure is to let a generator redo the arithmetic. In jedee, since 2026-12-04 `npm run colors` writes the flat hexes in `semanticColors.json`, `buttonColors.json` and `megamenuColors.json` from `colorSystem.json`, mixing in OKLab as `color-mix(in oklab, …)` does. The first run found the mega-menu copy two changes behind `main-nav.css`: the count and both border colors had moved in the stylesheet and not in the copy. The mixes are still written twice, in the CSS and in the script, so a changed percentage has to change in both.
+Where the value really is computed, the other cure is to let a generator redo the arithmetic. In jedee, since 2026-12-04 `npm run colors` writes the flat hexes in `semanticColors.json`, `buttonColors.json` and `megamenuColors.json` from `colorSystem.json` ([[Base color system]]), mixing in OKLab as `color-mix(in oklab, …)` does. The first run found the mega-menu copy two changes behind `main-nav.css`: the count and both border colors had moved in the stylesheet and not in the copy. The mixes are still written twice, in the CSS and in the script, so a changed percentage has to change in both.
 
 ## Two variable sets for one design system
 
