@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import { roleColor, accentColor, offsetColor, shadowInk, colorSystemProperties, rampColor, greyColor, mixHex } from '../src/_config/utils/color-system.js'
+import { roleColor, accentColor, offsetColor, shadowInk, colorSystemProperties, rampColor, greyColor, mixHex, pickerHues, contrast, roleColor as surface } from '../src/_config/utils/color-system.js'
 
 const system = JSON.parse(fs.readFileSync(new URL('../src/_includes/themes/jedee/tokens/colorSystem.json', import.meta.url)))
 const channels = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16))
@@ -75,3 +75,18 @@ test('the color token files on disk are what colorSystem.json gives', async () =
   const { loadTokens } = await import('../src/_config/utils/theme.js')
   for (const [file, tokens] of Object.entries(computedColorTokens())) assert.deepEqual(tokens, loadTokens(`${file}.json`), file)
 })
+
+test('the accent picker offers only hues that pass the contrast check', () => {
+  const offered = pickerHues(system)
+  assert.deepEqual(offered.map(hue => hue.name), ['red', 'amber', 'blue', 'violet', 'purple', 'pink'], 'green and teal miss 4.5:1 as light accent text')
+  for (const {name, accent, text} of offered) {
+    for (const bg of ['bg-low', 'bg', 'bg-high', 'bg-higher']) {
+      assert.ok(contrast(text, surface(system, bg, 'light')) >= 4.5, `${name} text on light ${bg}`)
+      assert.ok(contrast(accent, surface(system, bg, 'light')) >= 3, `${name} graphic on light ${bg}`)
+    }
+    for (const bg of ['bg-low', 'bg']) assert.ok(contrast(accent, surface(system, bg, 'dark')) >= 4.5, `${name} text on dark ${bg}`)
+    assert.ok(contrast(accent, surface(system, 'bg-high', 'dark')) >= 3, `${name} graphic on dark bg-high`)
+  }
+  assert.deepEqual(pickerHues({ ...system, picker: undefined }), [], 'no picker settings, no hues')
+})
+

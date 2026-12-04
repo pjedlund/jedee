@@ -27,6 +27,8 @@
         <button type="button" class="footer-shortcuts" data-shortcuts-open aria-haspopup="dialog" hidden>{{ words.keyboardShortcuts }}</button>
       {% endif %}
 
+      {% include "partials/accent-picker.njk" %}
+
       <nav class="cluster" aria-label="{{ meta.navigation.ariaPlatforms }}">
         {% if meta.switches.feeds %}
           <!-- gets the first item from the feed loop set in meta -->

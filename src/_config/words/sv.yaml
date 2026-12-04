@@ -53,6 +53,17 @@ jamSocialIntro: Gillningarna och kommentarerna som den här jamen fick på This 
 internetArchive: Internet Archive
 approximateDate: Ungefärligt datum
 keyboardShortcuts: Kortkommandon
+accentPicker: Accentfärg
+accentColors:
+  default: Standard
+  red: Röd
+  amber: Bärnsten
+  green: Grön
+  teal: Blågrön
+  blue: Blå
+  violet: Violett
+  purple: Lila
+  pink: Rosa
 shortcutSearch: Öppna sökningen
 shortcutMove: Gå bland sökresultaten
 shortcutOpen: Öppna det valda resultatet

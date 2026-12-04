@@ -64,8 +64,9 @@ Adapted from arielsalminen.com's header tooltip, retokenized and given a focus-v
   visibility: hidden;
 }
 
-[data-tooltip]:is(:hover, :focus-visible)::after,
-[data-tooltip]:is(:hover, :focus-visible)::before {
+/* :has() for a label around its control, such as the accent picker's dots. */
+[data-tooltip]:is(:hover, :focus-visible, :has(:focus-visible))::after,
+[data-tooltip]:is(:hover, :focus-visible, :has(:focus-visible))::before {
   opacity: 1;
   visibility: visible;
 }

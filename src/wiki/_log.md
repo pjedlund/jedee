@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-04] ingest | The visitor's accent picker
+
+[[Base color system]] gains the footer's accent picker: `--accent-pick` feeds one `--accent-h`, the offered hues are filtered by contrast at build time, and the choice is stored and applied before first paint like the theme toggle. [[Tooltips]] notes the `:has(:focus-visible)` case for a tooltip on a label. Written by Claude Code.
+
 ## [2026-12-04] ingest | Base color system
 
 New page [[Base color system]]: one base color in OKLCH drives every theme color, with ink and paper hues, angles for the accent and the family colors, a tint with a cap, and a fixed lightness per role so contrast holds whatever the base; then jedee's settings file, the formulas in `@supports` with build-time hex as the fallback, what stays fixed and why, the design-file copies worked out by `color-tokens.js`, and how to change the base with the :8090 tuner. The long section in [[Dark mode]] shrank to a pointer; [[Tailwind]], [[Shadows]], [[Duotone]], [[The place map]] and [[Design token sync]] now link the new page.

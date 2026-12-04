@@ -22,9 +22,10 @@ function pageAndScripts(site, file) {
 const MARKERS = {
   easteregg: '<custom-easteregg',
   shortcuts: 'id="shortcuts"',
-  tooltips: '[data-tooltip]:is(:hover, :focus-visible)',
+  tooltips: '[data-tooltip]:is(:hover, :focus-visible, :has(:focus-visible))',
   devGrid: 'className="dev-grid"',
   themeToggle: 'id="theme-toggle"',
+  accentPicker: 'id="accent-picker"',
   serviceWorker: 'serviceWorker.register',
   pullToRefresh: 'class="ptr"',
   webmentions: 'rel="webmention"',
@@ -96,7 +97,7 @@ for (const name of Object.keys(MARKERS)) {
     await site.build()
     const page = pageAndScripts(site, PAGE)
     assert.ok(!page.includes(MARKERS[name]), `${MARKERS[name]} is still on the page`)
-    const others = Object.entries(MARKERS).filter(([other]) => other !== name && !(name === 'header' && other === 'breadcrumb') && !(name === 'header' && other === 'themeToggle'))
+    const others = Object.entries(MARKERS).filter(([other]) => other !== name && !(name === 'header' && other === 'breadcrumb') && !(name === 'header' && other === 'themeToggle') && !(name === 'footer' && other === 'accentPicker'))
     for (const [other, marker] of others) assert.ok(page.includes(marker), `turning ${name} off also removed ${other} (${marker})`)
   })
 }

@@ -81,3 +81,35 @@ export const colorSystemProperties = system => {
   }
   return props;
 };
+
+// WCAG 2.1 contrast between two hex colors.
+export const contrast = (a, b) => new Color(a).contrast(new Color(b), 'WCAG21');
+
+// The accent and its text color at an absolute hue, keeping the accent's lightness and colorfulness.
+export const accentAtHue = (system, hue) => ({
+  accent: oklchHex(system.accent.l, system.accent.c, hue),
+  text: oklchHex(system.accent.text.l, system.accent.c * system.accent.text.cRatio, hue + system.accent.text.hue - system.accent.hue)
+});
+
+// Every pairing the accent picker checks: light uses the accent text color for text, dark uses the accent itself (as variables.css does); the accent as a graphic in both.
+const accentPairings = (system, {accent, text}) =>
+  ['light', 'dark'].flatMap(theme =>
+    ['bg-low', 'bg', 'bg-high', 'bg-higher'].flatMap(bg => {
+      const surface = roleColor(system, bg, theme);
+      return [
+        {theme, bg, use: 'text', ratio: contrast(theme === 'light' ? text : accent, surface), needs: 4.5},
+        {theme, bg, use: 'graphic', ratio: contrast(accent, surface), needs: 3}
+      ];
+    })
+  );
+
+// The picker's hues that pass: each must clear 4.5:1 as text and 3:1 as a graphic on every surface where the default accent clears them. ⚠ No hue at the accent's lightness clears 4.5:1 as dark text on bg-high and bg-higher, the default included, so those pairings are left out.
+export const pickerHues = system => {
+  const picker = system.picker?.hues ?? {};
+  const defaults = accentPairings(system, {accent: accentColor(system), text: accentTextColor(system)});
+  return Object.entries(picker)
+    .map(([name, hue]) => ({name, hue, ...accentAtHue(system, hue)}))
+    .filter(candidate =>
+      accentPairings(system, candidate).every((pair, i) => defaults[i].ratio < pair.needs || pair.ratio >= pair.needs)
+    );
+};

@@ -320,6 +320,7 @@ singletons:
           - { name: mainNav, label: Main menu, widget: boolean, hint: 'Off: no menu in the header' }
           - { name: themeToggle, label: Light and dark button, widget: boolean, hint: 'Off: no button in the header; the page follows the light or dark setting of the device' }
           - { name: footer, label: Footer, widget: boolean }
+          - { name: accentPicker, label: Accent color picker, widget: boolean, hint: 'Off: no color dots in the footer and no script; every visitor sees the default accent' }
           - { name: shortcuts, label: Keyboard shortcuts dialog, widget: boolean, hint: 'Off: no dialog, no script and no footer button' }
           - { name: tooltips, label: Tooltips, widget: boolean, hint: 'Off: no tooltip script, no tooltip styles and no hover labels' }
           - { name: devGrid, label: Layout grid for development, widget: boolean, hint: 'Off: no grid script or styles (Alt+G and Alt+R do nothing)' }

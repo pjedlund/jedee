@@ -1,0 +1,48 @@
+/*
+ACCENT PICKER
+The footer's row of color dots; each dot is a radio painted in the accent it picks. See the wiki "Base color system".
+*/
+@layer blocks {
+  .accent-picker {
+    --accent-picker-dot: 1rem;
+    --accent-picker-gap: var(--space-3xs);
+    --accent-picker-ring: var(--color-text);
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--accent-picker-gap);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-inline-size: 0;
+  }
+
+  /* The label is the hit area: dot plus padding reaches the 24px target size (WCAG 2.5.8). */
+  .accent-picker label {
+    display: grid;
+    padding: var(--space-3xs);
+    cursor: pointer;
+  }
+
+  .accent-picker input {
+    appearance: none;
+    margin: 0;
+    inline-size: var(--accent-picker-dot);
+    block-size: var(--accent-picker-dot);
+    border-radius: 50%;
+    background: oklch(from var(--color-base) var(--l-accent) var(--c-accent) var(--swatch-h, calc(h + var(--hue-accent))));
+    cursor: pointer;
+  }
+
+  /* The chosen dot gets a ring in the text color, so the choice never rests on color alone. */
+  .accent-picker input:checked {
+    box-shadow:
+      0 0 0 2px var(--color-bg),
+      0 0 0 4px var(--accent-picker-ring);
+  }
+
+  .accent-picker input:focus-visible {
+    outline-offset: 5px;
+  }
+}

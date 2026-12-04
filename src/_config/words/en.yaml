@@ -53,6 +53,17 @@ jamSocialIntro: The likes and comments this jam received on This Is My Jam (2012
 internetArchive: Internet Archive
 approximateDate: Approximate date
 keyboardShortcuts: Keyboard shortcuts
+accentPicker: Accent color
+accentColors:
+  default: Default
+  red: Red
+  amber: Amber
+  green: Green
+  teal: Teal
+  blue: Blue
+  violet: Violet
+  purple: Purple
+  pink: Pink
 shortcutSearch: Open the search
 shortcutMove: Move through the search results
 shortcutOpen: Open the selected result
