@@ -41,9 +41,14 @@ test('every setting the CSS formulas read is written as a custom property', () =
   const css = fs.readFileSync(new URL('../src/assets/css/global/base/variables.css', import.meta.url), 'utf8')
   const used = new Set([...css.matchAll(/var\(--((?:l|k|c|hue|alpha)-[a-z0-9-]+|color-base|tint|chroma-cap)\)/g)].map(m => m[1]))
   for (const name of used) assert.ok(name in props, `--${name} is read by variables.css but not written`)
+  const fixedUsed = new Set()
+  for (const file of fs.readdirSync(new URL('../src/assets/css/local/', import.meta.url))) {
+    for (const m of fs.readFileSync(new URL(`../src/assets/css/local/${file}`, import.meta.url), 'utf8').matchAll(/var\(--(color-fixed-[a-z0-9-]+)\)/g)) fixedUsed.add(m[1])
+  }
+  assert.ok(fixedUsed.size > 0, 'no fixed colors found in the local CSS')
   for (const theme of ['jedee', 'sample']) {
     const themed = colorSystemProperties(JSON.parse(fs.readFileSync(new URL(`../src/_includes/themes/${theme}/tokens/colorSystem.json`, import.meta.url))))
-    for (const name of used) assert.ok(name in themed, `the ${theme} theme has no --${name}`)
+    for (const name of [...used, ...fixedUsed]) assert.ok(name in themed, `the ${theme} theme has no --${name}`)
   }
   assert.equal(props['hue-bg-light'], 'var(--hue-paper)')
   assert.equal(props['hue-bg-dark'], 0)

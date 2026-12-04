@@ -24,6 +24,8 @@
       "vivid": {"hue": -13, "l": 0.625, "c": 0.122}
     }
   },
+  "fixedDescription": "Colors that stay put whatever the base, written as --color-fixed-<name>: the activity colors and the map's route line and start dot (a legend), and the cover tiles (each names the cover's own hue, see cover-colors.js). Today's colors, decided 2026-12-04.",
+  "fixed": {"red": "#644b49", "red-subdued": "#614d4b", "red-vivid": "#d6403b", "green": "#626449", "green-subdued": "#62644e", "green-vivid": "#2e9d4f", "blue": "#245375", "blue-subdued": "#2f536e", "blue-vivid": "#3d8ecc", "orange-300": "#ffb78a", "orange-400": "#f68f5a", "orange-500": "#d0621e", "orange-600": "#a73c00", "orange-700": "#8c2100", "gray-250": "#c8cacc", "gray-300": "#acaeb1", "gray-600": "#44484d"},
   "greysDescription": "Three slate greys that match no role (the Color Hunt greys the site started from). Like the roles: l is fixed, k is the share of min(base c, chromaCap) × tint, hue is counted from the base's hue.",
   "greys": {
     "base-dark": {"l": 0.805, "k": 0.537, "hue": 12.3},

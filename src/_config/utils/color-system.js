@@ -68,6 +68,7 @@ export const colorSystemProperties = system => {
   for (const [family, shades] of Object.entries(system.family)) {
     for (const [shade, value] of Object.entries(shades)) color(shade === 'color' ? family : `${family}-${shade}`, value);
   }
+  for (const [name, hex] of Object.entries(system.fixed ?? {})) props[`color-fixed-${name}`] = hex;
   for (const [name, {l, k, hue}] of Object.entries(system.greys ?? {})) Object.assign(props, {[`l-${name}`]: l, [`k-${name}`]: k, [`hue-${name}`]: hue});
   for (const [ramp, {hue, steps}] of Object.entries(system.ramps ?? {})) {
     props[`hue-${ramp}`] = hue;

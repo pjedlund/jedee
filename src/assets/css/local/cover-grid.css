@@ -13,32 +13,32 @@ An archive as covers only (Jams, genres, Reading, Watching): partials/cover-grid
   --cover-grid-speed: 300ms;
 }
 
-/* The color families. ⚠ Palette values on purpose: the site has no semantic red or orange tile token. Keep the names in step with cover-colors.js. */
+/* The color families. ⚠ Fixed colors on purpose (colorSystem.json `fixed`): a tile names its cover's own hue, so it doesn't turn with the base. Keep the names in step with cover-colors.js. */
 .cover-grid li {
-  --cover-tone: var(--color-line-strong);
-  --cover-vivid: var(--color-gray-250);
+  --cover-tone: light-dark(var(--color-fixed-gray-300), var(--color-fixed-gray-600));
+  --cover-vivid: var(--color-fixed-gray-250);
   --cover-duo-dark: color-mix(in oklab, var(--cover-vivid) 18%, var(--color-base-black));
   --cover-duo-light: var(--cover-vivid);
 }
 
 .cover-grid [data-cover-color='red'] {
-  --cover-tone: light-dark(var(--color-red), var(--color-red-subdued));
-  --cover-vivid: var(--color-red-vivid);
+  --cover-tone: light-dark(var(--color-fixed-red), var(--color-fixed-red-subdued));
+  --cover-vivid: var(--color-fixed-red-vivid);
 }
 
 .cover-grid [data-cover-color='orange'] {
-  --cover-tone: light-dark(var(--color-orange-600), var(--color-orange-700));
-  --cover-vivid: var(--color-orange-400);
+  --cover-tone: light-dark(var(--color-fixed-orange-600), var(--color-fixed-orange-700));
+  --cover-vivid: var(--color-fixed-orange-400);
 }
 
 .cover-grid [data-cover-color='green'] {
-  --cover-tone: var(--color-accent-green);
-  --cover-vivid: var(--color-green-vivid);
+  --cover-tone: light-dark(var(--color-fixed-green), var(--color-fixed-green-subdued));
+  --cover-vivid: var(--color-fixed-green-vivid);
 }
 
 .cover-grid [data-cover-color='blue'] {
-  --cover-tone: var(--color-accent-blue);
-  --cover-vivid: var(--color-blue-vivid);
+  --cover-tone: light-dark(var(--color-fixed-blue), var(--color-fixed-blue-subdued));
+  --cover-vivid: var(--color-fixed-blue-vivid);
 }
 
 .cover-grid a {
