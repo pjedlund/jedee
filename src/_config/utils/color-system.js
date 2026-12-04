@@ -27,6 +27,10 @@ export const accentTextColor = system => {
   return offsetColor(system, {hue, l, c: system.accent.c * cRatio});
 };
 
+// Dark theme's accent text: the accent's hue, lighter. A theme without the setting uses the accent itself.
+const darkText = system => system.accent.text.dark ?? {l: system.accent.l, cRatio: 1};
+export const accentTextDarkColor = system => offsetColor(system, {hue: system.accent.hue, l: darkText(system).l, c: system.accent.c * darkText(system).cRatio});
+
 // A lean grey role in 'light' or 'dark'.
 export const roleColor = (system, role, theme) => {
   const base = baseOklch(system);
@@ -63,7 +67,7 @@ export const colorSystemProperties = system => {
   const props = {'color-base': system.base, tint: system.tint, 'chroma-cap': system.chromaCap, 'hue-paper': system.paperHue};
   const color = (name, {hue, l, c}) => Object.assign(props, {[`hue-${name}`]: hue, [`l-${name}`]: l, [`c-${name}`]: c});
   color('accent', system.accent);
-  Object.assign(props, {'hue-accent-text': system.accent.text.hue, 'l-accent-text': system.accent.text.l, 'k-accent-text': system.accent.text.cRatio});
+  Object.assign(props, {'hue-accent-text': system.accent.text.hue, 'l-accent-text': system.accent.text.l, 'k-accent-text': system.accent.text.cRatio, 'l-accent-text-dark': darkText(system).l, 'k-accent-text-dark': darkText(system).cRatio});
   Object.assign(props, {'hue-shadow': system.shadow.hue, 'l-shadow': system.shadow.l, 'k-shadow': system.shadow.k, 'alpha-shadow': system.shadow.alpha});
   for (const [family, shades] of Object.entries(system.family)) {
     for (const [shade, value] of Object.entries(shades)) color(shade === 'color' ? family : `${family}-${shade}`, value);
@@ -88,25 +92,26 @@ export const contrast = (a, b) => new Color(a).contrast(new Color(b), 'WCAG21');
 // The accent and its text color at an absolute hue, keeping the accent's lightness and colorfulness.
 export const accentAtHue = (system, hue) => ({
   accent: oklchHex(system.accent.l, system.accent.c, hue),
-  text: oklchHex(system.accent.text.l, system.accent.c * system.accent.text.cRatio, hue + system.accent.text.hue - system.accent.hue)
+  text: oklchHex(system.accent.text.l, system.accent.c * system.accent.text.cRatio, hue + system.accent.text.hue - system.accent.hue),
+  textDark: oklchHex(darkText(system).l, system.accent.c * darkText(system).cRatio, hue)
 });
 
-// Every pairing the accent picker checks: light uses the accent text color for text, dark uses the accent itself (as variables.css does); the accent as a graphic in both.
-const accentPairings = (system, {accent, text}) =>
+// Every pairing the accent picker checks: each theme's accent text color as text, the accent as a graphic.
+const accentPairings = (system, {accent, text, textDark}) =>
   ['light', 'dark'].flatMap(theme =>
     ['bg-low', 'bg', 'bg-high', 'bg-higher'].flatMap(bg => {
       const surface = roleColor(system, bg, theme);
       return [
-        {theme, bg, use: 'text', ratio: contrast(theme === 'light' ? text : accent, surface), needs: 4.5},
+        {theme, bg, use: 'text', ratio: contrast(theme === 'light' ? text : textDark, surface), needs: 4.5},
         {theme, bg, use: 'graphic', ratio: contrast(accent, surface), needs: 3}
       ];
     })
   );
 
-// The picker's hues that pass: each must clear 4.5:1 as text and 3:1 as a graphic on every surface where the default accent clears them. ⚠ No hue at the accent's lightness clears 4.5:1 as dark text on bg-high and bg-higher, the default included, so those pairings are left out.
+// The picker's hues that pass: each must clear 4.5:1 as text and 3:1 as a graphic on every surface where the default accent clears them.
 export const pickerHues = system => {
   const picker = system.picker?.hues ?? {};
-  const defaults = accentPairings(system, {accent: accentColor(system), text: accentTextColor(system)});
+  const defaults = accentPairings(system, {accent: accentColor(system), text: accentTextColor(system), textDark: accentTextDarkColor(system)});
   return Object.entries(picker)
     .map(([name, hue]) => ({name, hue, ...accentAtHue(system, hue)}))
     .filter(candidate =>
