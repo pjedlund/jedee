@@ -3,3 +3,8 @@
 {%- js "inline" %}
   {% include "scripts/theme-toggle.js" %}
 {% endjs %}
+{%- if meta.switches.accentPicker and meta.switches.footer and accentPicker.hues | length %}
+{%- js "inline" %}
+  {% include "scripts/accent-picker.js" %}
+{% endjs %}
+{%- endif %}

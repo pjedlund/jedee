@@ -66,6 +66,7 @@ switches:
   header: true
   mainNav: true
   themeToggle: true
+  accentPicker: true
   footer: true
   shortcuts: true
   tooltips: true

@@ -120,8 +120,10 @@
     --color-line: light-dark(oklch(from var(--color-base) var(--l-line-light) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-line-light)) calc(h + var(--hue-line-light))), oklch(from var(--color-base) var(--l-line-dark) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-line-dark)) calc(h + var(--hue-line-dark))));
     --color-line-strong: light-dark(oklch(from var(--color-base) var(--l-line-strong-light) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-line-strong-light)) calc(h + var(--hue-line-strong-light))), oklch(from var(--color-base) var(--l-line-strong-dark) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-line-strong-dark)) calc(h + var(--hue-line-strong-dark))));
 
-    --color-accent-orange: oklch(from var(--color-base) var(--l-accent) var(--c-accent) calc(h + var(--hue-accent)));
-    --color-accent-orange-text: light-dark(oklch(from var(--color-base) var(--l-accent-text) calc(var(--c-accent) * var(--k-accent-text)) calc(h + var(--hue-accent-text))), var(--color-accent-orange));
+    /* The accent's hue: the base's plus the accent angle, or the visitor's pick (--accent-pick, an absolute hue set on <html> by accent-picker.js). ⚠ `h` only means something inside oklch(from …), so use --accent-h nowhere else. */
+    --accent-h: var(--accent-pick, calc(h + var(--hue-accent)));
+    --color-accent-orange: oklch(from var(--color-base) var(--l-accent) var(--c-accent) var(--accent-h));
+    --color-accent-orange-text: light-dark(oklch(from var(--color-base) var(--l-accent-text) calc(var(--c-accent) * var(--k-accent-text)) calc(var(--accent-h) + var(--hue-accent-text) - var(--hue-accent))), var(--color-accent-orange));
 
     /* ⚠ These replace the palette's --color-red/green/blue from colors.json, which stay as the fallback. */
     --color-red: oklch(from var(--color-base) var(--l-red) var(--c-red) calc(h + var(--hue-red)));
@@ -144,15 +146,15 @@
     --color-gray-700: oklch(from var(--color-base) var(--l-gray-700) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-gray-700)) calc(h + var(--hue-gray)));
     --color-gray-800: oklch(from var(--color-base) var(--l-gray-800) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-gray-800)) calc(h + var(--hue-gray)));
     --color-gray-900: oklch(from var(--color-base) var(--l-gray-900) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-gray-900)) calc(h + var(--hue-gray)));
-    --color-orange-100: oklch(from var(--color-base) var(--l-orange-100) calc(var(--c-accent) * var(--k-orange-100)) calc(h + var(--hue-accent) + var(--hue-orange)));
-    --color-orange-200: oklch(from var(--color-base) var(--l-orange-200) calc(var(--c-accent) * var(--k-orange-200)) calc(h + var(--hue-accent) + var(--hue-orange)));
-    --color-orange-300: oklch(from var(--color-base) var(--l-orange-300) calc(var(--c-accent) * var(--k-orange-300)) calc(h + var(--hue-accent) + var(--hue-orange)));
-    --color-orange-400: oklch(from var(--color-base) var(--l-orange-400) calc(var(--c-accent) * var(--k-orange-400)) calc(h + var(--hue-accent) + var(--hue-orange)));
-    --color-orange-500: oklch(from var(--color-base) var(--l-orange-500) calc(var(--c-accent) * var(--k-orange-500)) calc(h + var(--hue-accent) + var(--hue-orange)));
-    --color-orange-600: oklch(from var(--color-base) var(--l-orange-600) calc(var(--c-accent) * var(--k-orange-600)) calc(h + var(--hue-accent) + var(--hue-orange)));
-    --color-orange-700: oklch(from var(--color-base) var(--l-orange-700) calc(var(--c-accent) * var(--k-orange-700)) calc(h + var(--hue-accent) + var(--hue-orange)));
-    --color-orange-800: oklch(from var(--color-base) var(--l-orange-800) calc(var(--c-accent) * var(--k-orange-800)) calc(h + var(--hue-accent) + var(--hue-orange)));
-    --color-orange-900: oklch(from var(--color-base) var(--l-orange-900) calc(var(--c-accent) * var(--k-orange-900)) calc(h + var(--hue-accent) + var(--hue-orange)));
+    --color-orange-100: oklch(from var(--color-base) var(--l-orange-100) calc(var(--c-accent) * var(--k-orange-100)) calc(var(--accent-h) + var(--hue-orange)));
+    --color-orange-200: oklch(from var(--color-base) var(--l-orange-200) calc(var(--c-accent) * var(--k-orange-200)) calc(var(--accent-h) + var(--hue-orange)));
+    --color-orange-300: oklch(from var(--color-base) var(--l-orange-300) calc(var(--c-accent) * var(--k-orange-300)) calc(var(--accent-h) + var(--hue-orange)));
+    --color-orange-400: oklch(from var(--color-base) var(--l-orange-400) calc(var(--c-accent) * var(--k-orange-400)) calc(var(--accent-h) + var(--hue-orange)));
+    --color-orange-500: oklch(from var(--color-base) var(--l-orange-500) calc(var(--c-accent) * var(--k-orange-500)) calc(var(--accent-h) + var(--hue-orange)));
+    --color-orange-600: oklch(from var(--color-base) var(--l-orange-600) calc(var(--c-accent) * var(--k-orange-600)) calc(var(--accent-h) + var(--hue-orange)));
+    --color-orange-700: oklch(from var(--color-base) var(--l-orange-700) calc(var(--c-accent) * var(--k-orange-700)) calc(var(--accent-h) + var(--hue-orange)));
+    --color-orange-800: oklch(from var(--color-base) var(--l-orange-800) calc(var(--c-accent) * var(--k-orange-800)) calc(var(--accent-h) + var(--hue-orange)));
+    --color-orange-900: oklch(from var(--color-base) var(--l-orange-900) calc(var(--c-accent) * var(--k-orange-900)) calc(var(--accent-h) + var(--hue-orange)));
     --color-base-darkest: var(--color-base);
     --color-base-dark: oklch(from var(--color-base) var(--l-base-dark) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-base-dark)) calc(h + var(--hue-base-dark)));
     --color-base-light: oklch(from var(--color-base) var(--l-base-light) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-base-light)) calc(h + var(--hue-base-light)));
