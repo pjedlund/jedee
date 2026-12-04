@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import { roleColor, accentColor, offsetColor } from '../src/_config/utils/color-system.js'
+import { roleColor, accentColor, offsetColor, shadowInk, colorSystemProperties } from '../src/_config/utils/color-system.js'
 
 const system = JSON.parse(fs.readFileSync(new URL('../src/_includes/themes/jedee/tokens/colorSystem.json', import.meta.url)))
 const channels = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16))
@@ -28,4 +28,19 @@ test('accent and family colors match today', () => {
     close(offsetColor(system, family.subdued), subdued, `${name} subdued`)
     close(offsetColor(system, family.vivid), vivid, `${name} vivid`)
   }
+})
+
+test('light shadow ink matches today', () => {
+  const ink = shadowInk(system)
+  close(ink.hex, '#414958', 'shadow ink')
+  assert.equal(ink.alpha, 0.42)
+})
+
+test('every setting the CSS formulas read is written as a custom property', () => {
+  const props = colorSystemProperties(system)
+  const css = fs.readFileSync(new URL('../src/assets/css/global/base/variables.css', import.meta.url), 'utf8')
+  const used = new Set([...css.matchAll(/var\(--((?:l|k|c|hue|alpha)-[a-z-]+|color-base|tint|chroma-cap)\)/g)].map(m => m[1]))
+  for (const name of used) assert.ok(name in props, `--${name} is read by variables.css but not written`)
+  assert.equal(props['hue-bg-light'], 'var(--hue-paper)')
+  assert.equal(props['hue-bg-dark'], 0)
 })

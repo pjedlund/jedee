@@ -106,6 +106,38 @@
   --color-secondary: var(--color-accent-blue);
 }
 
+/* The color system: one base drives the greys, the accent, the family colors and the light shadow ink; each role keeps its own lightness. Settings come from colorSystem.json (--color-base, --hue-*, --l-*, --k-*). Browsers without relative colors keep the plain values above. Plan: _local/generated/Plan - Base color system.md */
+@supports (color: oklch(from red l c h)) {
+  :root {
+    --color-bg-low: light-dark(oklch(from var(--color-base) var(--l-bg-low-light) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-bg-low-light)) calc(h + var(--hue-bg-low-light))), oklch(from var(--color-base) var(--l-bg-low-dark) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-bg-low-dark)) calc(h + var(--hue-bg-low-dark))));
+    --color-bg: light-dark(oklch(from var(--color-base) var(--l-bg-light) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-bg-light)) calc(h + var(--hue-bg-light))), oklch(from var(--color-base) var(--l-bg-dark) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-bg-dark)) calc(h + var(--hue-bg-dark))));
+    --color-bg-high: light-dark(oklch(from var(--color-base) var(--l-bg-high-light) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-bg-high-light)) calc(h + var(--hue-bg-high-light))), oklch(from var(--color-base) var(--l-bg-high-dark) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-bg-high-dark)) calc(h + var(--hue-bg-high-dark))));
+    --color-bg-higher: light-dark(oklch(from var(--color-base) var(--l-bg-higher-light) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-bg-higher-light)) calc(h + var(--hue-bg-higher-light))), oklch(from var(--color-base) var(--l-bg-higher-dark) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-bg-higher-dark)) calc(h + var(--hue-bg-higher-dark))));
+    --color-text-strong: light-dark(oklch(from var(--color-base) var(--l-text-strong-light) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-text-strong-light)) calc(h + var(--hue-text-strong-light))), oklch(from var(--color-base) var(--l-text-strong-dark) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-text-strong-dark)) calc(h + var(--hue-text-strong-dark))));
+    --color-text: light-dark(oklch(from var(--color-base) var(--l-text-light) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-text-light)) calc(h + var(--hue-text-light))), oklch(from var(--color-base) var(--l-text-dark) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-text-dark)) calc(h + var(--hue-text-dark))));
+    --color-text-muted: light-dark(oklch(from var(--color-base) var(--l-text-muted-light) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-text-muted-light)) calc(h + var(--hue-text-muted-light))), oklch(from var(--color-base) var(--l-text-muted-dark) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-text-muted-dark)) calc(h + var(--hue-text-muted-dark))));
+    --color-text-faint: light-dark(oklch(from var(--color-base) var(--l-text-faint-light) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-text-faint-light)) calc(h + var(--hue-text-faint-light))), oklch(from var(--color-base) var(--l-text-faint-dark) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-text-faint-dark)) calc(h + var(--hue-text-faint-dark))));
+    --color-line: light-dark(oklch(from var(--color-base) var(--l-line-light) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-line-light)) calc(h + var(--hue-line-light))), oklch(from var(--color-base) var(--l-line-dark) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-line-dark)) calc(h + var(--hue-line-dark))));
+    --color-line-strong: light-dark(oklch(from var(--color-base) var(--l-line-strong-light) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-line-strong-light)) calc(h + var(--hue-line-strong-light))), oklch(from var(--color-base) var(--l-line-strong-dark) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-line-strong-dark)) calc(h + var(--hue-line-strong-dark))));
+
+    --color-accent-orange: oklch(from var(--color-base) var(--l-accent) var(--c-accent) calc(h + var(--hue-accent)));
+    --color-accent-orange-text: light-dark(oklch(from var(--color-base) var(--l-accent-text) calc(var(--c-accent) * var(--k-accent-text)) calc(h + var(--hue-accent-text))), var(--color-accent-orange));
+
+    /* ⚠ These replace the palette's --color-red/green/blue from colors.json, which stay as the fallback. */
+    --color-red: oklch(from var(--color-base) var(--l-red) var(--c-red) calc(h + var(--hue-red)));
+    --color-red-subdued: oklch(from var(--color-base) var(--l-red-subdued) var(--c-red-subdued) calc(h + var(--hue-red-subdued)));
+    --color-red-vivid: oklch(from var(--color-base) var(--l-red-vivid) var(--c-red-vivid) calc(h + var(--hue-red-vivid)));
+    --color-green: oklch(from var(--color-base) var(--l-green) var(--c-green) calc(h + var(--hue-green)));
+    --color-green-subdued: oklch(from var(--color-base) var(--l-green-subdued) var(--c-green-subdued) calc(h + var(--hue-green-subdued)));
+    --color-green-vivid: oklch(from var(--color-base) var(--l-green-vivid) var(--c-green-vivid) calc(h + var(--hue-green-vivid)));
+    --color-blue: oklch(from var(--color-base) var(--l-blue) var(--c-blue) calc(h + var(--hue-blue)));
+    --color-blue-subdued: oklch(from var(--color-base) var(--l-blue-subdued) var(--c-blue-subdued) calc(h + var(--hue-blue-subdued)));
+    --color-blue-vivid: oklch(from var(--color-base) var(--l-blue-vivid) var(--c-blue-vivid) calc(h + var(--hue-blue-vivid)));
+
+    --shadow-ink: light-dark(oklch(from var(--color-base) var(--l-shadow) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-shadow)) calc(h + var(--hue-shadow)) / var(--alpha-shadow)), rgb(0 0 0));
+  }
+}
+
 /* Squircle corners where supported, at 1.5× the round tokens (borderRadius.json) so the curve reads as big; other browsers keep the round values. ⚠ Keep in step with the token file. */
 @supports (corner-shape: squircle) {
   :root {

@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-04] ingest | One base color in CSS
+
+[[Dark mode]] gains a section on the base color system: the theme colors in `variables.css` are relative colors from `--color-base` inside `@supports`, with the old `light-dark()` values kept outside as the fallback. [[Tailwind]] notes that the plugin writes `colorSystem.json`'s settings as custom properties and recounts the token files; [[Shadows]] says the light ink comes from the base too.
+
 ## [2026-12-04] ingest | Older text names onto the lean set
 
 [[Figures]] and [[Tables]] quote the lean names the CSS now uses: captions on `--color-text-muted`, and the table head on a tint kept in `table.css`, with its text in `--color-text` because muted text drops below 4.5:1 there.

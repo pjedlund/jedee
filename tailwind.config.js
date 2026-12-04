@@ -6,6 +6,7 @@ import postcssJs from 'postcss-js';
 
 import {dtcgToTailwind, dtcgFluidToTailwind, dtcgShadowToTailwind} from './src/_config/utils/dtcg-to-tailwind.js';
 import {loadTokens, themeName} from './src/_config/utils/theme.js';
+import {colorSystemProperties} from './src/_config/utils/color-system.js';
 
 // Reads the active theme's tokens each time it's called; build-css.js calls it for every build.
 export const themeFromTokens = () => {
@@ -20,6 +21,7 @@ export const themeFromTokens = () => {
       navigation: `${viewportTokens.navigation}px`
     },
     colors: dtcgToTailwind(loadTokens('colors.json')),
+    colorSystem: colorSystemProperties(loadTokens('colorSystem.json')),
     borderRadius: dtcgToTailwind(loadTokens('borderRadius.json')),
     borderWidth: dtcgToTailwind(loadTokens('borderWidth.json')),
     boxShadow: dtcgShadowToTailwind(loadTokens('shadows.json')),
@@ -109,6 +111,11 @@ export default {
         Object.keys(group).forEach(key => {
           result += `--${prefix}-${key}: ${group[key]};`;
         });
+      });
+
+      // The color system's settings keep their full names (--color-base, --hue-accent, --l-bg-light …); variables.css builds the theme colors from them.
+      Object.entries(currentConfig.theme.colorSystem ?? {}).forEach(([name, value]) => {
+        result += `--${name}: ${value};`;
       });
 
       addComponents({

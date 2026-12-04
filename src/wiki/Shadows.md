@@ -61,6 +61,8 @@ Since 2026-12-03 the site has three shadow levels, defined in `global/base/varia
   /* … 0.88, 1.75, 3.5 and 7px the same way */;
 ```
 
+Since 2026-12-04 the light ink is worked out from the base color like the other theme colors (see [[Dark mode]]): `oklch(from var(--color-base) var(--l-shadow) … / var(--alpha-shadow))`, which gives the same `#414958` at 0.42. The line above stays as the fallback for browsers without relative colors.
+
 `color-mix()` with `transparent` scales the ink's opacity, so 19.2% of the dark ink is black at 0.19 a layer and 19.2% of the light ink is the blue-gray at 0.08. The ratio between the themes (2.4) lives in the ink's light alpha, so no component needs a dark-theme rule for its shadow; seven such rules were deleted. The rule in `DESIGN.md` is that nothing invents a shadow: a component takes one of the three levels.
 
 | Level | Reach, strength | Used by |
