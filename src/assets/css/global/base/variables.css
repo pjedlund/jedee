@@ -81,23 +81,23 @@
   /* Three shadow levels, five equal layers each so a hover between levels grows smoothly. One ink follows the theme: light is the blue-grey text tone at 42% of dark's black. Tune them in the :8090 panel's Shadows section. */
   --shadow-ink: light-dark(rgb(65 73 88 / 0.42), rgb(0 0 0));
   --shadow-low:
-    0 0.19px 0.19px color-mix(in srgb, var(--shadow-ink) 18.72%, transparent),
-    0 0.38px 0.38px color-mix(in srgb, var(--shadow-ink) 18.72%, transparent),
-    0 0.75px 0.75px color-mix(in srgb, var(--shadow-ink) 18.72%, transparent),
-    0 1.5px 1.5px color-mix(in srgb, var(--shadow-ink) 18.72%, transparent),
-    0 3px 3px color-mix(in srgb, var(--shadow-ink) 18.72%, transparent);
+    0 0.13px 0.13px color-mix(in srgb, var(--shadow-ink) 6%, transparent),
+    0 0.25px 0.25px color-mix(in srgb, var(--shadow-ink) 6%, transparent),
+    0 0.5px 0.5px color-mix(in srgb, var(--shadow-ink) 6%, transparent),
+    0 1px 1px color-mix(in srgb, var(--shadow-ink) 6%, transparent),
+    0 2px 2px color-mix(in srgb, var(--shadow-ink) 6%, transparent);
   --shadow:
-    0 1px 1px color-mix(in srgb, var(--shadow-ink) 18%, transparent),
-    0 2px 2px color-mix(in srgb, var(--shadow-ink) 18%, transparent),
-    0 4px 4px color-mix(in srgb, var(--shadow-ink) 18%, transparent),
-    0 8px 8px color-mix(in srgb, var(--shadow-ink) 18%, transparent),
-    0 16px 16px color-mix(in srgb, var(--shadow-ink) 18%, transparent);
+    0 0.44px 0.44px color-mix(in srgb, var(--shadow-ink) 19.2%, transparent),
+    0 0.88px 0.88px color-mix(in srgb, var(--shadow-ink) 19.2%, transparent),
+    0 1.75px 1.75px color-mix(in srgb, var(--shadow-ink) 19.2%, transparent),
+    0 3.5px 3.5px color-mix(in srgb, var(--shadow-ink) 19.2%, transparent),
+    0 7px 7px color-mix(in srgb, var(--shadow-ink) 19.2%, transparent);
   --shadow-high:
-    0 2px 2px color-mix(in srgb, var(--shadow-ink) 14.4%, transparent),
-    0 4px 4px color-mix(in srgb, var(--shadow-ink) 14.4%, transparent),
-    0 8px 8px color-mix(in srgb, var(--shadow-ink) 14.4%, transparent),
-    0 16px 16px color-mix(in srgb, var(--shadow-ink) 14.4%, transparent),
-    0 32px 32px color-mix(in srgb, var(--shadow-ink) 14.4%, transparent);
+    0 0.91px 0.91px color-mix(in srgb, var(--shadow-ink) 24%, transparent),
+    0 1.81px 1.81px color-mix(in srgb, var(--shadow-ink) 24%, transparent),
+    0 3.63px 3.63px color-mix(in srgb, var(--shadow-ink) 24%, transparent),
+    0 7.25px 7.25px color-mix(in srgb, var(--shadow-ink) 24%, transparent),
+    0 14.5px 14.5px color-mix(in srgb, var(--shadow-ink) 24%, transparent);
 
   /* The lean greys: four surfaces, four text tones, two lines. Paper and ink keep one hue each per theme; tune them in the :8090 panel's Theme colors section. */
   --color-bg-low: light-dark(color-mix(in oklab, var(--color-bg) 97%, var(--color-base-black)), color-mix(in oklab, var(--color-bg) 80%, var(--color-base-black)));
