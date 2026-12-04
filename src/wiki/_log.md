@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-04] lint | The design system's mixed roles
+
+[[Base color system]] notes that `npm run design:system` takes the four roles whose fallback is a `color-mix()` from `colorSystem.json`, as the lint of the generator fix asked.
+
 ## [2026-12-04] ingest | A lighter dark accent text
 
 [[Base color system]] records the dark theme's own accent-text lightness (0.75, orange-400 at the default), which lets every offered accent hue clear 4.5:1 on all four dark surfaces; before, dark used the accent itself and missed on the two raised ones.

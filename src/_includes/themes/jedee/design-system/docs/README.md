@@ -50,14 +50,14 @@ The writing voice is first-person, reflective, unhurried. Johan writes as himsel
 
 ## About the previews
 
-Two carry live behaviour rather than a picture of it. **Nav** runs the site's compiled `nav-menu.js`, so the MENU button really is injected from its template, the panel really opens, and Escape really closes it. **Theme toggle** uses a small stand-in script, because the site's compiled `theme-toggle.js` still holds `{{ meta.* }}` placeholders that only Eleventy fills.
+Two carry live behavior rather than a picture of it. **Nav** runs the site's compiled `nav-menu.js`, so the MENU button really is injected from its template, the panel really opens, and Escape really closes it. **Theme toggle** uses a small stand-in script, because the site's compiled `theme-toggle.js` still holds `{{ meta.* }}` placeholders that only Eleventy fills.
 
 ⚠ Because `bundle.css` is the site's real stylesheet, its global element rules apply to preview markup too. `global-styles.css` sizes every `<svg>` to `0.6lh` for inline icons, so a preview with a large SVG has to state its size or it collapses.
 
 ## Rules for building with this
 
 - Use the semantic tokens (`--color-text`, `--color-bg`, `--color-bg-higher`) — not the palette tokens (`--color-orange-500`). The semantic layer is what flips in dark theme.
-- Never hard-code a hex, a size, or a space value. If there isn't a token, that's a design decision, not a licence to inline a number.
+- Never hard-code a hex, a size, or a space value. If there isn't a token, that's a design decision, not a license to inline a number.
 - Layout comes from compositions — `.flow`, `.wrapper`, `.cluster`, `.repel`, `.grid`, `.sidebar` — not from bespoke flexbox.
 - Variants are data attributes (`data-button-variant="primary"`), never modifier classes.
 - No Tailwind utility classes in markup. Tailwind is a token compiler here, not a utility framework.

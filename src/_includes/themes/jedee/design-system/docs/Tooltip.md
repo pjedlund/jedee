@@ -17,6 +17,6 @@ Centered below the control by default. Two exceptions combine freely:
 
 A small arrow (`::before`) always sits at the control's center, on the side the tooltip opens, so it points at the control in all six combinations without a separate rule for each.
 
-## Behaviour worth knowing
+## Behavior worth knowing
 
 A control marked `aria-current` shows no tooltip — it is inert on the page you are already on. Pressing a control dismisses its tooltip, which would otherwise sit under the cursor; the control's script clears that when the pointer or focus leaves.

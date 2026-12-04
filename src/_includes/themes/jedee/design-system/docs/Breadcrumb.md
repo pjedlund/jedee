@@ -8,7 +8,7 @@ The home crumb is the logomark; the last crumb carries the page title. Separator
 
 On every page. It shares the header row with the theme toggle and the search control.
 
-## Behaviour worth knowing
+## Behavior worth knowing
 
 The trail shrinks so its last crumb can truncate, while the controls stay pinned to the end — the header row stays on one line and never grows. The home page has no leaf, so a shared line height keeps the row from jumping between home and everywhere else.
 
