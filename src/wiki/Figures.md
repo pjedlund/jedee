@@ -1,7 +1,7 @@
 ---
 description: "The figure and figcaption elements, images that follow the site's light or dark theme, and where a caption sits relative to the text around it."
 date: 2026-09-29
-updated: 2026-11-09
+updated: 2026-12-04
 ---
 
 A `<figure>` holds content that the text refers to but that could move elsewhere without breaking the reading order: an image, a diagram, a code listing, a table. Its `<figcaption>` labels it, and becomes the figure's accessible name, so a screen reader announces the caption when it reaches the figure ([MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/figure)). The caption is not a replacement for the image's `alt`: the alt says what the image shows, the caption says why it is there. See [[Alt text]].
@@ -31,13 +31,13 @@ Eleventy Excellent ships one `figcaption` rule in `global/base/global-styles.css
 
 ### Muted text, no icon
 
-Since 2026-11-13 a caption has no icon: it was an info glyph drawn in CSS and floated at the start of the first line, and it is gone. The caption is set in `--color-text-subdued` instead, which reads as secondary text in both themes. The YouTube and PeerTube links under a video keep their own filled icons ([[The YouTube embed]]), set in their own files.
+Since 2026-11-13 a caption has no icon: it was an info glyph drawn in CSS and floated at the start of the first line, and it is gone. The caption is set in `--color-text-muted` instead, which reads as secondary text in both themes. The YouTube and PeerTube links under a video keep their own filled icons ([[The YouTube embed]]), set in their own files.
 
 ```css
 figcaption {
   margin-block-start: var(--space-s);
   font-size: var(--size-step-min-1);
-  color: var(--color-text-subdued);
+  color: var(--color-text-muted);
   text-align: start;
   text-wrap: pretty;
 }
