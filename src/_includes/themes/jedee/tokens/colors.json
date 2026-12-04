@@ -8,7 +8,7 @@
       "$value": "#e3e5e7"
     },
     "250": {
-      "$value": "#C8CACC"
+      "$value": "#c8cacc"
     },
     "300": {
       "$value": "#acaeb1"
@@ -40,7 +40,7 @@
       "$value": "#ffdec3"
     },
     "300": {
-      "$value": "#ffb78a"
+      "$value": "#ffb789"
     },
     "400": {
       "$value": "#f68f5a"
@@ -62,12 +62,12 @@
     }
   },
   "red": {
-    "$value": "#644B49",
+    "$value": "#644b49",
     "subdued": {
       "$value": "#614d4b"
     },
     "vivid": {
-      "$value": "#d6403a"
+      "$value": "#d6403b"
     }
   },
   "blue": {
@@ -101,10 +101,10 @@
     "$value": "#f4f4f2"
   },
   "base-rule": {
-    "$value": "#D5D6CE"
+    "$value": "#d6d6ce"
   },
   "base-rule-dark": {
-    "$value": "#222423"
+    "$value": "#232424"
   },
   "base-subdued": {
     "$value": "#576374"
