@@ -6,7 +6,7 @@ It is a named grid — `image`, `headline`, `meta`, `desc`, `footer` — so a sl
 
 ## When to use
 
-Any listing of posts. Not for a single post's own page.
+Any listing of posts. Not for the page of a single post.
 
 ## Variants
 
