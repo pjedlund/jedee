@@ -2,8 +2,24 @@ import fs from 'node:fs';
 import Color from 'colorjs.io';
 import slugify from 'slugify';
 import {TOKENS_DIR, loadTokens} from '../utils/theme.js';
+import {offsetColor, roleColor} from '../utils/color-system.js';
 
 const colorsBase = loadTokens('colorsBase.json');
+const system = loadTokens('colorSystem.json');
+
+// Starting colors worked out from colorSystem.json; colorsBase.json adds the colors typed by hand.
+const derivedPalette = {
+  'base-darkest': system.base,
+  'base-lightest': roleColor(system, 'bg', 'light'),
+  'base-rule': roleColor(system, 'line', 'light'),
+  'base-rule-dark': roleColor(system, 'line', 'dark')
+};
+const paletteOrder = ['base-darkest', 'base-dark', 'base-light', 'base-lightest', 'base-rule', 'base-rule-dark', 'base-subdued', 'base-white', 'base-black'];
+const palette = paletteOrder.map(name => ({name, value: derivedPalette[name] ?? colorsBase.palette.find(color => color.name === name)?.value}));
+const shadesNeutral = [{name: 'Gray', value: system.base}];
+const shadesVibrant = [{name: 'Orange', value: offsetColor(system, system.accent)}];
+const lightDark = ['red', 'blue', 'green'].map(name => ({name, ...system.family[name]}));
+const standalone = [{group: 'gray', label: '250', value: roleColor(system, 'text', 'dark')}];
 
 const nameSlug = text => slugify(text, {lower: true});
 
@@ -46,7 +62,7 @@ const neutralSteps = [
 const colorTokens = {'$type': 'color'};
 
 // Shade palettes (neutral) — nested group e.g. { gray: { "100": { $value: "#..." } } }
-colorsBase.shades_neutral.forEach(color => {
+shadesNeutral.forEach(color => {
   const groupKey = nameSlug(color.name);
   colorTokens[groupKey] = {};
   generatePalette(color.value, neutralSteps).forEach(shade => {
@@ -55,7 +71,7 @@ colorsBase.shades_neutral.forEach(color => {
 });
 
 // Shade palettes (vibrant)
-colorsBase.shades_vibrant.forEach(color => {
+shadesVibrant.forEach(color => {
   const groupKey = nameSlug(color.name);
   colorTokens[groupKey] = {};
   generatePalette(color.value, vibrantSteps).forEach(shade => {
@@ -63,38 +79,25 @@ colorsBase.shades_vibrant.forEach(color => {
   });
 });
 
-// Light/dark colors — each gets a $value plus a "subdued" child (80% chroma), and a "vivid" child when colorsBase gives one (same in both themes; icons, map dots, the route line)
-colorsBase.light_dark.forEach(color => {
+// Light/dark colors — each gets a $value plus a "subdued" child (dark theme's) and a "vivid" child (same in both themes; icons, map dots, the route line)
+lightDark.forEach(color => {
   const key = nameSlug(color.name);
-  colorTokens[key] = {'$value': color.value};
-
-  const lightDark = new Color(color.value).to('oklch');
-  const subduedColor = new Color('oklch', [
-    lightDark.l,
-    lightDark.c * 0.8, // reduce chroma by 20%
-    lightDark.h
-  ]).to('srgb');
-
-  const [r, g, b] = subduedColor.coords.map(value => Math.round(Math.min(Math.max(value * 255, 0), 255)));
-  const subduedHex = `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${b.toString(16).padStart(2, '0')}`;
-
-  colorTokens[key]['subdued'] = {'$value': subduedHex};
-  if (color.vivid) colorTokens[key]['vivid'] = {'$value': color.vivid};
+  colorTokens[key] = {'$value': offsetColor(system, color.color)};
+  colorTokens[key]['subdued'] = {'$value': offsetColor(system, color.subdued)};
+  colorTokens[key]['vivid'] = {'$value': offsetColor(system, color.vivid)};
 });
 
-// Palette colors (base theme colors) — flat keys derived via slugify e.g. "base-darkest" → "base-darkest"
-colorsBase.palette.forEach(color => {
-  const key = nameSlug(color.name);
-  colorTokens[key] = {'$value': color.value};
+// Palette colors (base theme colors) — flat keys e.g. "base-darkest"
+palette.forEach(color => {
+  if (!color.value) throw new Error(`${color.name} is set in neither colorSystem.json nor colorsBase.json`);
+  colorTokens[nameSlug(color.name)] = {'$value': color.value};
 });
 
-// Standalone individual shades — manually-specified entries merged into existing groups
-if (colorsBase.standalone) {
-  colorsBase.standalone.forEach(({group, label, value}) => {
-    const groupKey = nameSlug(group);
-    if (!colorTokens[groupKey]) colorTokens[groupKey] = {};
-    colorTokens[groupKey][label] = {'$value': value};
-  });
-}
+// Standalone individual shades merged into existing groups
+standalone.forEach(({group, label, value}) => {
+  const groupKey = nameSlug(group);
+  if (!colorTokens[groupKey]) colorTokens[groupKey] = {};
+  colorTokens[groupKey][label] = {'$value': value};
+});
 
 fs.writeFileSync(`./${TOKENS_DIR}/colors.json`, JSON.stringify(colorTokens, null, 2));

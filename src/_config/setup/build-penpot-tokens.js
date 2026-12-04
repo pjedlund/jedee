@@ -1,5 +1,5 @@
 // Builds a DTCG JSON of the design tokens for Penpot's Tokens panel; full mapping notes in _local/penpot/penpot-tokens.md.
-// Workflow: edit the active theme's tokens/ (run `npm run colors` after colorsBase.json) → `npm run penpot:tokens` → import `_local/penpot/penpot-tokens.dtcg.json` in Penpot.
+// Workflow: edit the active theme's tokens/ (run `npm run colors` after colorSystem.json or colorsBase.json) → `npm run penpot:tokens` → import `_local/penpot/penpot-tokens.dtcg.json` in Penpot.
 // Mapping:
 //   nesting            -> dot names (gray.100 -> color.gray.100)
 //   fluid { min, max } -> the max, in px

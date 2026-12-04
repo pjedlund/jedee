@@ -1,29 +1,11 @@
 {
   "title": "Colors",
-  "description": "Hex color codes that can be shared, cross-platform. They can be converted at point of usage, such as HSL for web or CMYK for print. neutral and vibrant colors are converted to color palettes, fixed colors are kept as they are",
+  "description": "The palette colors typed by hand. Everything else in colors.json is worked out from colorSystem.json by `npm run colors`: base-darkest (the base), base-lightest, base-rule and base-rule-dark (the bg and line roles), the gray and orange ramps, gray-250 (dark theme's text role) and red, green and blue with their subdued and vivid twins. These stay typed: white, black, and three slate greys that match no role (base-dark, base-light, base-subdued).",
   "palette": [
-    { "name": "base-darkest", "value": "#495464" },
     { "name": "base-dark", "value": "#bbbfca" },
     { "name": "base-light", "value": "#dddee8" },
-    { "name": "base-lightest", "value": "#f4f4f2" },
-    { "name": "base-rule", "value": "#D5D6CE" },
-    { "name": "base-rule-dark", "value": "#222423" },
     { "name": "base-subdued", "value": "#576374" },
     { "name": "base-white", "value": "#ffffff" },
     { "name": "base-black", "value": "#000000" }
-  ],
-  "shades_neutral": [
-    { "name": "Gray", "value": "#495464" }
-  ],
-  "shades_vibrant": [
-    { "name": "Orange", "value": "#EF7E40" }
-  ],
-  "light_dark": [
-    { "name": "Red", "value": "#644B49", "vivid": "#d6403a" },
-    { "name": "Blue", "value": "#245375", "vivid": "#3d8ecc" },
-    { "name": "Green", "value": "#626449", "vivid": "#2e9d4f" }
-  ],
-  "standalone": [
-    { "group": "gray", "label": "250", "value": "#C8CACC" }
   ]
 }

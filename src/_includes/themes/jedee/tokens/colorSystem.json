@@ -1,0 +1,39 @@
+{
+  "title": "Color system",
+  "description": "One base color drives the theme's colors. Everything is OKLCH: l is lightness (0–1), c is colorfulness (chroma), hue is in degrees and counted from the base's hue. Each role keeps its own lightness, so contrast holds whatever base is picked. `npm run colors` works out the palette's starting colors from this file (base-darkest, the gray and orange ramps, red/green/blue with their subdued and vivid twins, and the role-matched greys) and writes colors.json; colorsBase.json keeps only the colors typed by hand. Plan: _local/generated/Plan - Base color system.md.",
+  "base": "#495464",
+  "tint": 1,
+  "chromaCap": 0.06,
+  "paperHue": -151,
+  "accent": {"hue": 149.4, "l": 0.621, "c": 0.158, "text": {"hue": 144, "l": 0.501, "cRatio": 0.96}},
+  "family": {
+    "red": {
+      "color": {"hue": 126, "l": 0.439, "c": 0.034},
+      "subdued": {"hue": 126, "l": 0.44, "c": 0.027},
+      "vivid": {"hue": 129, "l": 0.59, "c": 0.188}
+    },
+    "green": {
+      "color": {"hue": -146, "l": 0.494, "c": 0.041},
+      "subdued": {"hue": -146, "l": 0.495, "c": 0.034},
+      "vivid": {"hue": -108.5, "l": 0.616, "c": 0.152}
+    },
+    "blue": {
+      "color": {"hue": -15, "l": 0.426, "c": 0.076},
+      "subdued": {"hue": -15, "l": 0.427, "c": 0.061},
+      "vivid": {"hue": -13, "l": 0.625, "c": 0.122}
+    }
+  },
+  "rolesDescription": "The lean grey roles, light and dark. k is the share of the base's colorfulness the role takes (of min(base c, chromaCap) × tint); hue is ink (the base's hue) or paper (base + paperHue).",
+  "roles": {
+    "bg-low": {"light": {"l": 0.936, "k": 0.09, "hue": "paper"}, "dark": {"l": 0.159, "k": 0.22, "hue": "ink"}},
+    "bg": {"light": {"l": 0.967, "k": 0.087, "hue": "paper"}, "dark": {"l": 0.199, "k": 0.23, "hue": "ink"}},
+    "bg-high": {"light": {"l": 0.982, "k": 0.043, "hue": "paper"}, "dark": {"l": 0.255, "k": 0.21, "hue": "ink"}},
+    "bg-higher": {"light": {"l": 1, "k": 0, "hue": "ink"}, "dark": {"l": 0.351, "k": 0.27, "hue": "ink"}},
+    "text-strong": {"light": {"l": 0.443, "k": 1, "hue": "ink"}, "dark": {"l": 0.967, "k": 0.087, "hue": "paper"}},
+    "text": {"light": {"l": 0.443, "k": 1, "hue": "ink"}, "dark": {"l": 0.838, "k": 0.12, "hue": "ink"}},
+    "text-muted": {"light": {"l": 0.517, "k": 0.85, "hue": "ink"}, "dark": {"l": 0.724, "k": 0.12, "hue": "ink"}},
+    "text-faint": {"light": {"l": 0.678, "k": 0.5, "hue": "ink"}, "dark": {"l": 0.551, "k": 0.17, "hue": "ink"}},
+    "line": {"light": {"l": 0.873, "k": 0.36, "hue": "paper"}, "dark": {"l": 0.258, "k": 0.06, "hue": "ink"}},
+    "line-strong": {"light": {"l": 0.75, "k": 0.16, "hue": "ink"}, "dark": {"l": 0.4, "k": 0.33, "hue": "ink"}}
+  }
+}
