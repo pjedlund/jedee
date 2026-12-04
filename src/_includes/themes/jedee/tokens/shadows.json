@@ -1,189 +1,237 @@
 {
   "$type": "shadow",
-  "$description": "The site's shadow recipes, stored as layers because that is how design files hold them \u2014 offsetX / offsetY / blur / spread / color, with 8-digit hex so the alpha travels. panel/popup/chip are two-layer (tight contact plus wide soft); `panel` lifts the mega-menu; `popup` is the same recipe scaled down for the place-map popup and tooltips; `chip` is smaller again, for inline code and the webmention avatars. `thumb` is Tobias Ahlin's five equal layers (1\u201316px) for images and covers lying on the page, tinted blue-gray in light; `thumb-cast` is the same five layers for an object lit from the top left, falling right by half the drop and stronger in light (the pamphlet; its dark twin equals thumb-dark); picked in _local/generated/demos/Reference - Shadow lab. All go deeper on dark. tailwind.config.js composes the layers into --box-shadow-*; the design file keeps each as a light and a dark effect style, which npm run figcraft:tokens does not sync. `lift` / `lift-raised` are a matched five-layer pair for something that rises on hover (the cover grid): same layer count, so the shadow grows smoothly instead of swapping.",
-  "panel": {
+  "$description": "The site's three shadow levels plus the pamphlet's cast shadow, stored as layers because that is how design files hold them (offsetX / offsetY / blur / spread / color, 8-digit hex so the alpha travels). ⚠ The site draws from `--shadow-low` / `--shadow` / `--shadow-high` in variables.css, which mix one `--shadow-ink`; these are copies of those values, tuned in the :8090 panel 2026-12-04, so change both together. Light is blue-grey #414958 at 42% of dark's black. `thumb-cast` is five layers for an object lit from the top left (the pamphlet). tailwind.config.js composes the layers into --box-shadow-*; FigCraft's effect styles are set by hand.",
+  "low": {
     "$value": [
       {
         "offsetX": "0",
-        "offsetY": "2",
-        "blur": "6",
-        "spread": "-4",
-        "color": "#0000000F"
+        "offsetY": "0.13",
+        "blur": "0.13",
+        "spread": "0",
+        "color": "#41495806"
       },
       {
         "offsetX": "0",
-        "offsetY": "10",
-        "blur": "28",
-        "spread": "-14",
-        "color": "#00000029"
-      }
-    ]
-  },
-  "panel-dark": {
-    "$value": [
-      {
-        "offsetX": "0",
-        "offsetY": "4",
-        "blur": "10",
-        "spread": "-4",
-        "color": "#00000059"
+        "offsetY": "0.25",
+        "blur": "0.25",
+        "spread": "0",
+        "color": "#41495806"
       },
       {
         "offsetX": "0",
-        "offsetY": "18",
-        "blur": "40",
-        "spread": "-12",
-        "color": "#0000008C"
-      }
-    ]
-  },
-  "popup": {
-    "$value": [
-      {
-        "offsetX": "0",
-        "offsetY": "1",
-        "blur": "3",
-        "spread": "-2",
-        "color": "#00000014"
+        "offsetY": "0.5",
+        "blur": "0.5",
+        "spread": "0",
+        "color": "#41495806"
       },
-      {
-        "offsetX": "0",
-        "offsetY": "6",
-        "blur": "16",
-        "spread": "-10",
-        "color": "#0000002E"
-      }
-    ]
-  },
-  "popup-dark": {
-    "$value": [
-      {
-        "offsetX": "0",
-        "offsetY": "2",
-        "blur": "6",
-        "spread": "-3",
-        "color": "#00000066"
-      },
-      {
-        "offsetX": "0",
-        "offsetY": "10",
-        "blur": "24",
-        "spread": "-10",
-        "color": "#00000080"
-      }
-    ]
-  },
-  "chip": {
-    "$value": [
-      {
-        "offsetX": "0",
-        "offsetY": "1",
-        "blur": "2",
-        "spread": "-1",
-        "color": "#00000014"
-      },
-      {
-        "offsetX": "0",
-        "offsetY": "3",
-        "blur": "8",
-        "spread": "-5",
-        "color": "#00000024"
-      }
-    ]
-  },
-  "chip-dark": {
-    "$value": [
-      {
-        "offsetX": "0",
-        "offsetY": "1",
-        "blur": "3",
-        "spread": "-1",
-        "color": "#00000059"
-      },
-      {
-        "offsetX": "0",
-        "offsetY": "4",
-        "blur": "10",
-        "spread": "-5",
-        "color": "#00000066"
-      }
-    ]
-  },
-  "thumb": {
-    "$value": [
       {
         "offsetX": "0",
         "offsetY": "1",
         "blur": "1",
         "spread": "0",
-        "color": "#41495813"
+        "color": "#41495806"
       },
       {
         "offsetX": "0",
         "offsetY": "2",
         "blur": "2",
         "spread": "0",
-        "color": "#41495813"
-      },
-      {
-        "offsetX": "0",
-        "offsetY": "4",
-        "blur": "4",
-        "spread": "0",
-        "color": "#41495813"
-      },
-      {
-        "offsetX": "0",
-        "offsetY": "8",
-        "blur": "8",
-        "spread": "0",
-        "color": "#41495813"
-      },
-      {
-        "offsetX": "0",
-        "offsetY": "16",
-        "blur": "16",
-        "spread": "0",
-        "color": "#41495813"
+        "color": "#41495806"
       }
     ]
   },
-  "thumb-dark": {
+  "low-dark": {
     "$value": [
+      {
+        "offsetX": "0",
+        "offsetY": "0.13",
+        "blur": "0.13",
+        "spread": "0",
+        "color": "#0000000f"
+      },
+      {
+        "offsetX": "0",
+        "offsetY": "0.25",
+        "blur": "0.25",
+        "spread": "0",
+        "color": "#0000000f"
+      },
+      {
+        "offsetX": "0",
+        "offsetY": "0.5",
+        "blur": "0.5",
+        "spread": "0",
+        "color": "#0000000f"
+      },
       {
         "offsetX": "0",
         "offsetY": "1",
         "blur": "1",
         "spread": "0",
-        "color": "#0000002E"
+        "color": "#0000000f"
       },
       {
         "offsetX": "0",
         "offsetY": "2",
         "blur": "2",
         "spread": "0",
-        "color": "#0000002E"
+        "color": "#0000000f"
+      }
+    ]
+  },
+  "default": {
+    "$value": [
+      {
+        "offsetX": "0",
+        "offsetY": "0.44",
+        "blur": "0.44",
+        "spread": "0",
+        "color": "#41495815"
       },
       {
         "offsetX": "0",
-        "offsetY": "4",
-        "blur": "4",
+        "offsetY": "0.88",
+        "blur": "0.88",
         "spread": "0",
-        "color": "#0000002E"
+        "color": "#41495815"
       },
       {
         "offsetX": "0",
-        "offsetY": "8",
-        "blur": "8",
+        "offsetY": "1.75",
+        "blur": "1.75",
         "spread": "0",
-        "color": "#0000002E"
+        "color": "#41495815"
       },
       {
         "offsetX": "0",
-        "offsetY": "16",
-        "blur": "16",
+        "offsetY": "3.5",
+        "blur": "3.5",
         "spread": "0",
-        "color": "#0000002E"
+        "color": "#41495815"
+      },
+      {
+        "offsetX": "0",
+        "offsetY": "7",
+        "blur": "7",
+        "spread": "0",
+        "color": "#41495815"
+      }
+    ]
+  },
+  "default-dark": {
+    "$value": [
+      {
+        "offsetX": "0",
+        "offsetY": "0.44",
+        "blur": "0.44",
+        "spread": "0",
+        "color": "#00000031"
+      },
+      {
+        "offsetX": "0",
+        "offsetY": "0.88",
+        "blur": "0.88",
+        "spread": "0",
+        "color": "#00000031"
+      },
+      {
+        "offsetX": "0",
+        "offsetY": "1.75",
+        "blur": "1.75",
+        "spread": "0",
+        "color": "#00000031"
+      },
+      {
+        "offsetX": "0",
+        "offsetY": "3.5",
+        "blur": "3.5",
+        "spread": "0",
+        "color": "#00000031"
+      },
+      {
+        "offsetX": "0",
+        "offsetY": "7",
+        "blur": "7",
+        "spread": "0",
+        "color": "#00000031"
+      }
+    ]
+  },
+  "high": {
+    "$value": [
+      {
+        "offsetX": "0",
+        "offsetY": "0.91",
+        "blur": "0.91",
+        "spread": "0",
+        "color": "#4149581a"
+      },
+      {
+        "offsetX": "0",
+        "offsetY": "1.81",
+        "blur": "1.81",
+        "spread": "0",
+        "color": "#4149581a"
+      },
+      {
+        "offsetX": "0",
+        "offsetY": "3.63",
+        "blur": "3.63",
+        "spread": "0",
+        "color": "#4149581a"
+      },
+      {
+        "offsetX": "0",
+        "offsetY": "7.25",
+        "blur": "7.25",
+        "spread": "0",
+        "color": "#4149581a"
+      },
+      {
+        "offsetX": "0",
+        "offsetY": "14.5",
+        "blur": "14.5",
+        "spread": "0",
+        "color": "#4149581a"
+      }
+    ]
+  },
+  "high-dark": {
+    "$value": [
+      {
+        "offsetX": "0",
+        "offsetY": "0.91",
+        "blur": "0.91",
+        "spread": "0",
+        "color": "#0000003d"
+      },
+      {
+        "offsetX": "0",
+        "offsetY": "1.81",
+        "blur": "1.81",
+        "spread": "0",
+        "color": "#0000003d"
+      },
+      {
+        "offsetX": "0",
+        "offsetY": "3.63",
+        "blur": "3.63",
+        "spread": "0",
+        "color": "#0000003d"
+      },
+      {
+        "offsetX": "0",
+        "offsetY": "7.25",
+        "blur": "7.25",
+        "spread": "0",
+        "color": "#0000003d"
+      },
+      {
+        "offsetX": "0",
+        "offsetY": "14.5",
+        "blur": "14.5",
+        "spread": "0",
+        "color": "#0000003d"
       }
     ]
   },
@@ -262,162 +310,6 @@
         "blur": "16",
         "spread": "0",
         "color": "#0000002E"
-      }
-    ]
-  },
-  "lift": {
-    "$value": [
-      {
-        "offsetX": "0",
-        "offsetY": "0.5",
-        "blur": "0.5",
-        "spread": "0",
-        "color": "#41495814"
-      },
-      {
-        "offsetX": "0",
-        "offsetY": "1",
-        "blur": "1",
-        "spread": "0",
-        "color": "#41495814"
-      },
-      {
-        "offsetX": "0",
-        "offsetY": "1.5",
-        "blur": "1.5",
-        "spread": "0",
-        "color": "#41495814"
-      },
-      {
-        "offsetX": "0",
-        "offsetY": "2",
-        "blur": "2",
-        "spread": "0",
-        "color": "#41495814"
-      },
-      {
-        "offsetX": "0",
-        "offsetY": "3",
-        "blur": "3",
-        "spread": "0",
-        "color": "#41495814"
-      }
-    ]
-  },
-  "lift-dark": {
-    "$value": [
-      {
-        "offsetX": "0",
-        "offsetY": "0.5",
-        "blur": "0.5",
-        "spread": "0",
-        "color": "#00000038"
-      },
-      {
-        "offsetX": "0",
-        "offsetY": "1",
-        "blur": "1",
-        "spread": "0",
-        "color": "#00000038"
-      },
-      {
-        "offsetX": "0",
-        "offsetY": "1.5",
-        "blur": "1.5",
-        "spread": "0",
-        "color": "#00000038"
-      },
-      {
-        "offsetX": "0",
-        "offsetY": "2",
-        "blur": "2",
-        "spread": "0",
-        "color": "#00000038"
-      },
-      {
-        "offsetX": "0",
-        "offsetY": "3",
-        "blur": "3",
-        "spread": "0",
-        "color": "#00000038"
-      }
-    ]
-  },
-  "lift-raised": {
-    "$value": [
-      {
-        "offsetX": "0",
-        "offsetY": "1",
-        "blur": "1",
-        "spread": "0",
-        "color": "#41495824"
-      },
-      {
-        "offsetX": "0",
-        "offsetY": "2",
-        "blur": "2",
-        "spread": "0",
-        "color": "#41495824"
-      },
-      {
-        "offsetX": "0",
-        "offsetY": "4",
-        "blur": "4",
-        "spread": "0",
-        "color": "#41495824"
-      },
-      {
-        "offsetX": "0",
-        "offsetY": "8",
-        "blur": "8",
-        "spread": "0",
-        "color": "#41495824"
-      },
-      {
-        "offsetX": "0",
-        "offsetY": "18",
-        "blur": "18",
-        "spread": "0",
-        "color": "#41495824"
-      }
-    ]
-  },
-  "lift-raised-dark": {
-    "$value": [
-      {
-        "offsetX": "0",
-        "offsetY": "1",
-        "blur": "1",
-        "spread": "0",
-        "color": "#00000059"
-      },
-      {
-        "offsetX": "0",
-        "offsetY": "2",
-        "blur": "2",
-        "spread": "0",
-        "color": "#00000059"
-      },
-      {
-        "offsetX": "0",
-        "offsetY": "4",
-        "blur": "4",
-        "spread": "0",
-        "color": "#00000059"
-      },
-      {
-        "offsetX": "0",
-        "offsetY": "8",
-        "blur": "8",
-        "spread": "0",
-        "color": "#00000059"
-      },
-      {
-        "offsetX": "0",
-        "offsetY": "18",
-        "blur": "18",
-        "spread": "0",
-        "color": "#00000059"
       }
     ]
   }

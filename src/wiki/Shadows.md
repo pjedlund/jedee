@@ -1,7 +1,7 @@
 ---
 description: "Layered box-shadows that look like real shadows, one light source for the whole site, tinting and dark mode, and keeping an object's painted light from fighting the shadow it casts."
 date: 2026-10-24
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 A single `box-shadow` is a blurred copy of the element's outline, moved and colored. It has one offset, one blur and one color, so it falls off in a straight ramp: either a tight dark edge or a wide gray haze, never the dense-near, soft-far shape of a shadow in a room. The fix that has become standard is to stack several shadows on the same element, each larger and fainter than the last.
@@ -57,21 +57,21 @@ Since 2026-12-03 the site has three shadow levels, defined in `global/base/varia
 ```css
 --shadow-ink: light-dark(rgb(65 73 88 / 0.42), rgb(0 0 0));
 --shadow:
-  0 1px 1px color-mix(in srgb, var(--shadow-ink) 18%, transparent),
-  /* … 2, 4, 8 and 16px the same way */;
+  0 0.44px 0.44px color-mix(in srgb, var(--shadow-ink) 19.2%, transparent),
+  /* … 0.88, 1.75, 3.5 and 7px the same way */;
 ```
 
-`color-mix()` with `transparent` scales the ink's opacity, so 18% of the dark ink is black at 0.18 a layer and 18% of the light ink is the blue-gray at 0.075, the same numbers `thumb` had in each theme. The ratio between the themes (2.4) lives in the ink's light alpha, so no component needs a dark-theme rule for its shadow; seven such rules were deleted. The rule in `DESIGN.md` is that nothing invents a shadow: a component takes one of the three levels.
+`color-mix()` with `transparent` scales the ink's opacity, so 19.2% of the dark ink is black at 0.19 a layer and 19.2% of the light ink is the blue-gray at 0.08. The ratio between the themes (2.4) lives in the ink's light alpha, so no component needs a dark-theme rule for its shadow; seven such rules were deleted. The rule in `DESIGN.md` is that nothing invents a shadow: a component takes one of the three levels.
 
 | Level | Reach, strength | Used by |
 |---|---|---|
-| `--shadow-low` | 3px, 7.8% | cover tiles at rest (see [[Duotone]]), inline code (see [[Syntax highlighting]]) |
-| `--shadow` | 16px, 7.5% | every prose image, the place map, the YouTube embed, the book's cover, cover tiles on hover |
-| `--shadow-high` | 32px, 6% | the mega-menu, the search panel, tooltips (see [[Tooltips]]), the map popup, pull-to-refresh, the book's back cover |
+| `--shadow-low` | 2px, 2.5% | cover tiles at rest (see [[Duotone]]), inline code (see [[Syntax highlighting]]) |
+| `--shadow` | 7px, 8% | every prose image, the place map, the YouTube embed, the book's cover, cover tiles on hover |
+| `--shadow-high` | 14.5px, 10% | the mega-menu, the search panel, tooltips (see [[Tooltips]]), the map popup, pull-to-refresh, the book's back cover |
 
-Strength is the light theme's opacity per layer; dark is 2.4 times that, in black. The values are a starting point: the tweak panel on `:8090` has a Shadows section that overrides the three levels on the real page, with sliders for reach, strength, the dark factor and the tint.
+Strength is the light theme's opacity per layer; dark is 2.4 times that, in black. The first values (3, 16 and 32px) were tuned by eye on 2026-12-04 in the tweak panel on `:8090`, whose Shadows section overrides the three levels on the real page with sliders for reach, strength, the dark factor and the tint. All three came out tighter and closer to the page; the low level is barely a contact line.
 
-The shadows used to be separate recipes in `src/_includes/themes/jedee/tokens/shadows.json` (`panel`, `popup`, `chip`, `thumb`, `lift`, `lift-raised`), stored as Penpot-shaped layers and composed into `--box-shadow-*` custom properties by `dtcgShadowToTailwind()` (see [[Tailwind]]), each with a `-dark` twin that a dark-theme rule swapped in. `panel`, `popup` and `chip` were two layers, a tight contact shadow plus a wide soft one. Only `thumb-cast` is still read from that file, by the pamphlet.
+The shadows used to be separate recipes in `src/_includes/themes/jedee/tokens/shadows.json` (`panel`, `popup`, `chip`, `thumb`, `lift`, `lift-raised`), stored as Penpot-shaped layers and composed into `--box-shadow-*` custom properties by `dtcgShadowToTailwind()` (see [[Tailwind]]), each with a `-dark` twin that a dark-theme rule swapped in. `panel`, `popup` and `chip` were two layers, a tight contact shadow plus a wide soft one. Since 2026-12-04 the file holds the three levels as layers (`low`, `default`, `high`, each with a `-dark` twin) for the Design System page and the design file, plus `thumb-cast`, which the pamphlet still reads. ⚠ They are copies of the CSS values, so a change to one needs the other.
 
 `thumb` was picked from a local comparison page that put Ahlin's layers, Comeau's low, medium and high, Brumm's eased layers, the existing `popup` and a value from the Penpot file on six album covers from near-black to near-white, two photos and two plain squares, in both themes. In light mode it is tinted with `#414958`, a dark blue-gray from the site's text color, at 0.075 a layer; in dark mode it is black at 0.18 a layer.
 
