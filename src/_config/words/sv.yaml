@@ -79,6 +79,7 @@ draft: utkast
 readInSwedish: Läs på svenska
 readInEnglish: Read in English
 dateMeta: 'D MMM YYYY'
+dateEvent: 'D MMMM YYYY'
 updated: uppdaterad
 onGitHub: "På GitHub:"
 activityOrienteering: Orientering
