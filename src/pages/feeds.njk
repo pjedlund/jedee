@@ -1,0 +1,34 @@
+---
+layout: page
+permalink: /feeds/index.html
+date: 2026-12-04
+tags: ["searchable"]
+redirectFrom: ["/follow/", "/subscribe/"]
+eleventyComputed:
+  title: "{{ words.feedsTitle }}"
+  description: "{{ words.feedsDescription }}"
+---
+{# Ignored by eleventy.config.js when the feeds switch is off. A type is listed only when its feed is built: switched on and with posts, the same test its feed files use. #}
+<p>{{ words.feedsIntro }}</p>
+
+<h2>{{ words.feedsAll }}</h2>
+<p>{{ meta.blog.description }}</p>
+<p class="cluster gutter-xs-s">
+  {% for feedLink in meta.blog.feedLinks %}
+    <a href="{{ feedLink.url }}" type="{{ feedLink.type }}">{{ feedLink.title }}</a>
+  {% endfor %}
+</p>
+
+<h2>{{ words.feedsByType }}</h2>
+{% for type in feedList %}
+  {% if collections[type.collection].length %}
+    {% set name = words['feed' + type.key] %}
+    <h3>{{ name }}</h3>
+    <p>{{ words['feed' + type.key + 'Description'] }}</p>
+    <p class="cluster gutter-xs-s">
+      {% if type.atom %}<a href="{{ type.atom }}" type="application/atom+xml"><span class="visually-hidden">{{ name }}: </span>{{ words.feedAtom }}</a>{% endif %}
+      {% if type.json %}<a href="{{ type.json }}" type="application/json"><span class="visually-hidden">{{ name }}: </span>{{ words.feedJson }}</a>{% endif %}
+      {% if type.podcast %}<a href="{{ type.podcast }}" type="application/rss+xml"><span class="visually-hidden">{{ name }}: </span>{{ words.feedPodcast }}</a>{% endif %}
+    </p>
+  {% endif %}
+{% endfor %}

@@ -19,6 +19,12 @@ searchEmpty: Nothing found.
 feedAtom: Atom Feed
 feedJson: JSON Feed
 feedRss: RSS Feed
+feedPodcast: Podcast Feed
+feedsTitle: Feeds
+feedsDescription: Follow this site in a feed reader, all of it or one kind of post.
+feedsIntro: Paste one of these addresses into a feed reader to get new posts as they come. The main feed has everything; the others carry one kind of post each.
+feedsAll: Everything
+feedsByType: By kind of post
 tagSingle: Tag
 tagPlural: Tags
 tagMore: 'More tags:'

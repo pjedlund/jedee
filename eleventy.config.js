@@ -259,6 +259,7 @@ export default async function(eleventyConfig) {
   if (!switches.feeds) {
     eleventyConfig.ignores.add('src/common/feed-*.njk');
     eleventyConfig.ignores.add('src/feeds/**');
+    eleventyConfig.ignores.add('src/pages/feeds.njk');
   }
   if (!switches.serviceWorker) eleventyConfig.ignores.add('src/common/serviceworker.njk');
 

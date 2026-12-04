@@ -86,7 +86,7 @@ test('on by default: the header, menu button area and footer are not empty', asy
   assert.match(header, /id="theme-toggle"/)
   const footer = site.read(PAGE).match(/<footer class="site-footer[^>]*>([\s\S]*?)<\/footer>/)[1]
   assert.match(footer, /footer-links/)
-  assert.match(footer, /feed\.xml/)
+  assert.match(footer, /href="\/feeds\/"/)
   assert.match(footer, /rel="me"/)
 })
 
@@ -142,8 +142,10 @@ test('feeds off: no feed files and no links to them', async t => {
   const feeds = readdirSync(path.join(site.dir, 'dist'), { recursive: true }).filter(file => /(^|\/)feed\.(xml|json)$/.test(file))
   assert.deepEqual(feeds, [])
   assert.ok(!site.exists('notes/feed.xml'), 'the notes feed is still built')
+  assert.ok(!site.exists('feeds/index.html'), 'the feeds page is still built')
   const page = site.read(PAGE)
   assert.ok(!page.includes('feed.xml') && !page.includes('feed.json'), 'a link to a feed is left')
+  assert.ok(!page.includes('href="/feeds/"'), 'the footer still links to the feeds page')
 })
 
 test('feeds on: the feed files are built', async t => {
@@ -151,6 +153,9 @@ test('feeds on: the feed files are built', async t => {
   t.after(() => site.cleanup())
   await site.build()
   for (const file of ['feed.xml', 'feed.json', 'notes/feed.xml']) assert.ok(site.exists(file), `${file} is missing`)
+  const list = site.read('feeds/index.html')
+  assert.ok(list.includes('href="/notes/feed.xml"'), 'the feeds page leaves out the notes feed')
+  assert.ok(!list.includes('href="/articles/feed.xml"'), 'the feeds page lists a type with no posts')
 })
 
 test('serviceWorker off: no file, no registration; on: both', async t => {
