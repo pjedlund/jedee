@@ -26,6 +26,8 @@ The footer's row of color dots; each dot is a radio painted in the accent it pic
   }
 
   .accent-picker input {
+    --focus-offset: 5px;
+
     appearance: none;
     margin: 0;
     inline-size: var(--accent-picker-dot);
@@ -40,9 +42,5 @@ The footer's row of color dots; each dot is a radio painted in the accent it pic
     box-shadow:
       0 0 0 2px var(--color-bg),
       0 0 0 4px var(--accent-picker-ring);
-  }
-
-  .accent-picker input:focus-visible {
-    outline-offset: 5px;
   }
 }
