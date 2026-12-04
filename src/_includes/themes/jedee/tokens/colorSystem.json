@@ -1,11 +1,12 @@
 {
   "title": "Color system",
-  "description": "One base color drives the theme's colors. Everything is OKLCH: l is lightness (0–1), c is colorfulness (chroma), hue is in degrees and counted from the base's hue. Each role keeps its own lightness, so contrast holds whatever base is picked. `npm run colors` works out the palette's starting colors from this file (base-darkest, the gray and orange ramps, red/green/blue with their subdued and vivid twins, and the role-matched greys) and writes colors.json; colorsBase.json keeps only the colors typed by hand. Plan: _local/generated/Plan - Base color system.md.",
+  "description": "One base color drives the theme's colors. Everything is OKLCH: l is lightness (0–1), c is colorfulness (chroma), hue is in degrees and counted from the base's hue. Each role keeps its own lightness, so contrast holds whatever base is picked. `npm run colors` works out the palette's starting colors from this file (base-darkest, the gray and orange ramps, red/green/blue with their subdued and vivid twins, and the role-matched greys) and writes colors.json; colorsBase.json keeps only the colors typed by hand. The Tailwind plugin also writes these settings as custom properties (--color-base, --hue-accent, --l-bg-light …), and variables.css builds the theme colors from them with relative colors. shadow is the light theme's shadow ink, a darker ink at an alpha. Plan: _local/generated/Plan - Base color system.md.",
   "base": "#495464",
   "tint": 1,
   "chromaCap": 0.06,
   "paperHue": -151,
   "accent": {"hue": 149.4, "l": 0.621, "c": 0.158, "text": {"hue": 144, "l": 0.501, "cRatio": 0.96}},
+  "shadow": {"hue": 5.3, "l": 0.404, "k": 0.916, "alpha": 0.42},
   "family": {
     "red": {
       "color": {"hue": 126, "l": 0.439, "c": 0.034},
