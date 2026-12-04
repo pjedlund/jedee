@@ -40,6 +40,11 @@ function collectRootVars(css) {
 		const close = matchBrace(css, open);
 		const body = css.slice(open + 1, close);
 		const inDarkMedia = stack.some(s => /prefers-color-scheme\s*:\s*dark/.test(s));
+		// ⚠ The color system's formulas sit in @supports (color: oklch(from …)); the plain values outside it are the ones this format can carry.
+		if (/^@supports.*\bfrom\b/.test(prelude)) {
+			i = close + 1;
+			continue;
+		}
 		if (prelude.startsWith('@')) {
 			stack.push(prelude);
 			const inner = collectScoped(body, inDarkMedia || /prefers-color-scheme\s*:\s*dark/.test(prelude));
@@ -113,7 +118,7 @@ const colorValue = (theme, name) => {
 /* ── tokens.json ───────────────────────────────────────────────────── */
 
 // ⚠ The syntax-highlighting tokens are Prism internals built with color-mix(), which this format drops — they are not tokens anyone tunes here.
-const SKIP = /^--color-(code-|border-height)/;
+const SKIP = /^--color-(code-|border-height|fixed-)/;
 
 const USAGE = {
 	'--color-bg': 'Page surface. Reads as paper rather than UI.',
