@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-04] ingest | Everything follows the base, and what stays put
+
+[[Dark mode]] adds step 3 of the base color system: the gray and orange ramps and the slate greys are formulas from the base too, and the activity colors, the route line and start dot and the cover tiles stay fixed (`--color-fixed-*`), Johan's call by eye. [[Duotone]] and [[The place map]] say why those stay put. [[Design token sync]] records that `npm run colors` now writes the flattened JSON copies and that the first run found the mega-menu copy out of date. [[Tailwind]] lists the new properties.
+
 ## [2026-12-04] ingest | One base color in CSS
 
 [[Dark mode]] gains a section on the base color system: the theme colors in `variables.css` are relative colors from `--color-base` inside `@supports`, with the old `light-dark()` values kept outside as the fallback. [[Tailwind]] notes that the plugin writes `colorSystem.json`'s settings as custom properties and recounts the token files; [[Shadows]] says the light ink comes from the base too.
