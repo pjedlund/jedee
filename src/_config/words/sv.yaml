@@ -18,6 +18,7 @@ searchMore: fler träffar
 searchEmpty: Inget hittades.
 feedAtom: Atom-flöde
 feedJson: JSON-flöde
+feedRss: RSS-flöde
 tagSingle: Etikett
 tagPlural: Etiketter
 tagMore: 'Fler etiketter:'
