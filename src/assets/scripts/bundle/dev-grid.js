@@ -46,11 +46,14 @@ for (const name of Object.values(keys)) {
   if (sessionStorage.getItem(name)) root.dataset[name] = '';
 }
 
+// Only fields that take typed text swallow the shortcuts; a checkbox or button keeps focus after a click and must not.
+const typing = 'input:not([type=checkbox], [type=radio], [type=button], [type=submit], [type=reset], [type=range], [type=color], [type=file], [type=image]), textarea, select, [contenteditable]';
+
 // Esc turns both off, but only once nothing else is open to close: a dialog, the search, a menu or a text field takes it first.
 document.addEventListener('keydown', event => {
   if (event.key !== 'Escape' || event.defaultPrevented) return;
   if (!Object.values(keys).some(name => name in root.dataset)) return;
-  if (event.target.closest('input, textarea, select, [contenteditable]')) return;
+  if (event.target.closest(typing)) return;
   if (document.querySelector('dialog[open], [aria-expanded="true"]')) return;
   for (const name of Object.values(keys)) {
     delete root.dataset[name];
@@ -62,7 +65,7 @@ document.addEventListener('keydown', event => {
   // event.code, because on a Mac ⌥G arrives as event.key "©".
   const name = keys[event.code];
   if (!name || !event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
-  if (event.target.closest('input, textarea, select, [contenteditable]')) return;
+  if (event.target.closest(typing)) return;
   event.preventDefault();
   if (name in root.dataset) {
     delete root.dataset[name];

@@ -19,10 +19,13 @@ if (opener && matchMedia('(hover: hover) and (pointer: fine)').matches) {
   opener.addEventListener('click', () => dialog.showModal());
 }
 
+// Only fields that take typed text swallow the shortcuts; a checkbox or button keeps focus after a click and must not.
+const typing = 'input:not([type=checkbox], [type=radio], [type=button], [type=submit], [type=reset], [type=range], [type=color], [type=file], [type=image]), textarea, select, [contenteditable]';
+
 document.addEventListener('keydown', event => {
   // event.code, because on a Mac ⌥L arrives as event.key "¬".
   if (event.code !== 'KeyL' || !event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
-  if (event.target.closest('input, textarea, select, [contenteditable]')) return;
+  if (event.target.closest(typing)) return;
   event.preventDefault();
   if (dialog.open) dialog.close();
   else dialog.showModal();
