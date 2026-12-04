@@ -54,9 +54,13 @@ export const semanticFlat = (system, theme) => Object.fromEntries(['bg-low', 'bg
 export const buttonFlat = (system, theme) => {
   const {text, bg, accent, secondary, green, light, dark} = themeColors(system, theme);
   const tertiary = mixHex(green, 20, bg);
+  // The default button swaps between themes: pale with slate text in light, slate with pale text in dark.
+  const defaultBg = theme === 'light' ? mixHex(text, 10, bg) : system.base;
+  const defaultText = theme === 'light' ? text : mixHex(system.base, 10, roleColor(system, 'text-strong', 'dark'));
   return {
-    'button.default.text': upper(mixHex(text, 10, bg)),
-    'button.default.bg-hover': upper(mixHex(text, 90, bg)),
+    'button.default.bg': upper(defaultBg),
+    'button.default.text': upper(defaultText),
+    'button.default.bg-hover': upper(mixHex(defaultBg, 90, defaultText)),
     'button.primary.text': upper(mixHex(accent, 5, light)),
     'button.primary.bg-hover': upper(mixHex(accent, 90, bg)),
     'button.secondary.text': upper(mixHex(secondary, 5, light)),
