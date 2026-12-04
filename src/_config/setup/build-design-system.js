@@ -14,6 +14,7 @@ import {dirname, resolve, basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {settings} from '../../_data/meta.js';
 import {TOKENS_DIR, loadTokens, themeDir, themeName} from '../utils/theme.js';
+import {roleColor} from '../utils/color-system.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(HERE, '../../..');
@@ -110,9 +111,13 @@ function resolve1(map, value, depth = 0) {
 
 const HEX = /^#[0-9a-f]{3,8}$/i;
 const expand = h => (h.length === 4 ? '#' + [...h.slice(1)].map(c => c + c).join('') : h);
+// Roles built with color-mix() in the fallback CSS take their value from colorSystem.json instead, since the format drops color-mix().
+const colorSystem = await readJSON('colorSystem.json');
 const colorValue = (theme, name) => {
 	const v = resolve1(themeVars[theme], themeVars[theme][name] ?? '');
-	return HEX.test(v) ? expand(v.toLowerCase()) : v;
+	if (HEX.test(v)) return expand(v.toLowerCase());
+	const role = name.replace('--color-', '');
+	return colorSystem.roles?.[role] ? roleColor(colorSystem, role, theme) : v;
 };
 
 /* ── tokens.json ───────────────────────────────────────────────────── */
@@ -140,6 +145,12 @@ const USAGE = {
 	'--color-route-line': 'Orienteering course on the activity map — reads on every tile set.',
 	'--color-route-start': 'Route start dot. A saturated green of its own, because the accent green reads grey on a map.',
 	'--color-light': 'Lightest neutral, for text on a dark fill.',
+	'--color-base': 'The base color the whole theme is worked out from (colorSystem.json).',
+	'--color-accent': 'The accent: the base turned 149°, or the visitor\'s pick in the footer.',
+	'--color-accent-text': 'The accent as text, lighter in dark so it clears 4.5:1 on every surface.',
+	'--color-secondary': 'The calmer second color, blue: secondary buttons and selection.',
+	'--color-text-lit': 'A dim link lighting up on hover: accent text in light, white with a glow in dark.',
+	'--color-logo-icon-hover': 'The logomark and header icons on hover.',
 	'--color-dark': 'Darkest neutral, for fills and scrims.',
 	'--color-mid': 'Mid neutral for muted marks.'
 };
@@ -151,6 +162,7 @@ const paletteUsage = name => {
 	if (/^base-/.test(n)) return `Foundation tone, composed into the semantic roles.`;
 	if (/-vivid$/.test(n)) return `Saturated ${n.replace('-vivid', '')}, for marks that must read on a map or photo.`;
 	if (/-subdued$/.test(n)) return `Chroma-reduced ${n.replace('-subdued', '')} for dark theme.`;
+	if (/^activity-/.test(n)) return `Activity color for ${n.replace('activity-', '').replaceAll('-', ' ')}; fixed whatever the base, since it works as a legend.`;
 	return `Accent hue used for category cues.`;
 };
 
