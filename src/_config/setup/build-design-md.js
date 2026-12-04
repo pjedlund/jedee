@@ -1,5 +1,5 @@
 // Regenerates DESIGN.md's YAML front matter from the design tokens; the markdown body is left untouched, since people own the prose.
-// Workflow: edit the active theme's tokens/ (run `npm run colors` after colorSystem.json or colorsBase.json) → `npm run design:md` (or `penpot:tokens`, which runs both) → review the diff.
+// Workflow: edit the active theme's tokens/ → `npm run design:md` (or `penpot:tokens`, which runs both) → review the diff. Colors are worked out from colorSystem.json (utils/color-tokens.js).
 // Mapping:
 //   semantic roles  -> the SEMANTIC_ROLES map below; edit it to rebrand
 //   surfaces        -> semanticColors.json; dark values get a `-dark` suffix
@@ -12,6 +12,7 @@ import {dirname, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {dump as yamlDump, load as yamlLoad} from 'js-yaml';
 import {TOKENS_DIR, loadTokens, themeDir, themeName} from '../utils/theme.js';
+import {computedColorTokens} from '../utils/color-tokens.js';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const OUTPUT_PATH = resolve(REPO_ROOT, themeDir(), 'DESIGN.md');
@@ -160,15 +161,14 @@ function paletteHex(name, colors) {
 // =============================================================================
 
 async function build() {
-	const [colors, fonts, spacing, textSizes, textLeading, textWeights, borderRadius, semanticColors, typographyJson] = await Promise.all([
-		readJSON('colors.json'),
+	const {colors, semanticColors} = computedColorTokens();
+	const [fonts, spacing, textSizes, textLeading, textWeights, borderRadius, typographyJson] = await Promise.all([
 		readJSON('fonts.json'),
 		readJSON('spacing.json'),
 		readJSON('textSizes.json'),
 		readJSON('textLeading.json'),
 		readJSON('textWeights.json'),
 		readJSON('borderRadius.json'),
-		readJSON('semanticColors.json'),
 		readJSON('typography.json'),
 	]);
 

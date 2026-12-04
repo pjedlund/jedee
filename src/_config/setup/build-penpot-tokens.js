@@ -1,5 +1,5 @@
 // Builds a DTCG JSON of the design tokens for Penpot's Tokens panel; full mapping notes in _local/penpot/penpot-tokens.md.
-// Workflow: edit the active theme's tokens/ (run `npm run colors` after colorSystem.json or colorsBase.json) → `npm run penpot:tokens` → import `_local/penpot/penpot-tokens.dtcg.json` in Penpot.
+// Workflow: edit the active theme's tokens/ → `npm run penpot:tokens` → import `_local/penpot/penpot-tokens.dtcg.json` in Penpot. Colors are worked out from colorSystem.json here (utils/color-tokens.js), so they match the site even before `npm run colors`.
 // Mapping:
 //   nesting            -> dot names (gray.100 -> color.gray.100)
 //   fluid { min, max } -> the max, in px
@@ -12,6 +12,7 @@ import {mkdir, writeFile} from 'node:fs/promises';
 import {dirname, resolve} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {loadTokens} from '../utils/theme.js';
+import {computedColorTokens} from '../utils/color-tokens.js';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 // The test points PENPOT_TOKENS_OUT at a temp file so it never overwrites the real export.
@@ -57,8 +58,8 @@ function remToPx(v) {
 }
 
 export async function build() {
-	const [colors, fonts, spacing, textSizes, textLeading, textWeights, borderRadius, borderWidth, shadows, viewports, semanticColors, typography, buttonColors, megamenuColors, audioPlayerColors, themeVisibility] = await Promise.all([
-		readJSON('colors.json'),
+	const {colors, semanticColors, buttonColors, megamenuColors} = computedColorTokens();
+	const [fonts, spacing, textSizes, textLeading, textWeights, borderRadius, borderWidth, shadows, viewports, typography, audioPlayerColors, themeVisibility] = await Promise.all([
 		readJSON('fonts.json'),
 		readJSON('spacing.json'),
 		readJSON('textSizes.json'),
@@ -68,10 +69,7 @@ export async function build() {
 		readJSON('borderWidth.json'),
 		readJSON('shadows.json'),
 		readJSON('viewports.json'),
-		readJSON('semanticColors.json'),
 		readJSON('typography.json'),
-		readJSON('buttonColors.json'),
-		readJSON('megamenuColors.json'),
 		readJSON('audioPlayerColors.json'),
 		readJSON('themeVisibility.json'),
 	]);
