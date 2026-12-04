@@ -355,7 +355,7 @@ colorGroups:
       <ul role="list" class="color-system-hues">
         <li>
           <div style="background-color: {{ cs.base.hex }}; background-color: var(--color-base)"></div>
-          <p><strong>Base</strong><br /><code>{{ cs.base.hex }}</code><br />Hue {{ cs.base.hue }}°, colorfulness {{ cs.base.chroma }}</p>
+          <p><strong>Base</strong><br />{{ cs.base.hex }}<br />Hue {{ cs.base.hue }}°, colorfulness {{ cs.base.chroma }}</p>
         </li>
         {%- for h in cs.hues %}
         <li>
