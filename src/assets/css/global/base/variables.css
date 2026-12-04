@@ -57,8 +57,8 @@
   --color-bg: light-dark(var(--color-base-lightest), var(--color-gray-900));
 
   --color-accent-orange: var(--color-orange-500);
-  /* orange-500 is 3.5:1 on the light bg; text that carries meaning needs 4.5:1. */
-  --color-accent-orange-text: light-dark(var(--color-orange-600), var(--color-orange-500));
+  /* orange-500 is 3.5:1 on the light bg and 2.9:1 on dark cards; text that carries meaning needs 4.5:1, so light uses 600 and dark 400. */
+  --color-accent-orange-text: light-dark(var(--color-orange-600), var(--color-orange-400));
   --color-accent-blue: light-dark(var(--color-blue), var(--color-blue-subdued));
   --color-accent-green: light-dark(var(--color-green), var(--color-green-subdued));
 
@@ -123,7 +123,7 @@
     /* The accent's hue: the base's plus the accent angle, or the visitor's pick (--accent-pick, an absolute hue set on <html> by accent-picker.js). ⚠ `h` only means something inside oklch(from …), so use --accent-h nowhere else. */
     --accent-h: var(--accent-pick, calc(h + var(--hue-accent)));
     --color-accent-orange: oklch(from var(--color-base) var(--l-accent) var(--c-accent) var(--accent-h));
-    --color-accent-orange-text: light-dark(oklch(from var(--color-base) var(--l-accent-text) calc(var(--c-accent) * var(--k-accent-text)) calc(var(--accent-h) + var(--hue-accent-text) - var(--hue-accent))), var(--color-accent-orange));
+    --color-accent-orange-text: light-dark(oklch(from var(--color-base) var(--l-accent-text) calc(var(--c-accent) * var(--k-accent-text)) calc(var(--accent-h) + var(--hue-accent-text) - var(--hue-accent))), oklch(from var(--color-base) var(--l-accent-text-dark) calc(var(--c-accent) * var(--k-accent-text-dark)) var(--accent-h)));
 
     /* ⚠ These replace the palette's --color-red/green/blue from colors.json, which stay as the fallback. */
     --color-red: oklch(from var(--color-base) var(--l-red) var(--c-red) calc(h + var(--hue-red)));
