@@ -54,4 +54,15 @@ The ten lean roles, the accent and its text color, the family colors, the gray a
 
 **Changing the base.** Try it first in the tuner on `:8090` (the Base color section), which starts from `colorSystem.json`, overrides only the settings variables so the site's formulas do the work, stops a move that would push a text pair under 4.5:1, and saves a round as new values for the file. Then set them in `colorSystem.json`, run `npm run colors`, and restart the dev server (it keeps the old settings in memory). Check the contrast scan in both themes: at a teal accent the primary button's light text falls to 2.83:1.
 
+**The visitor's accent.** A row of dots in the footer, after Juxtopposed's VLC redesign, lets a visitor turn the accent to another hue; the greys and the family colors stay with the base. The picker sets one custom property, `--accent-pick`, an absolute hue on `<html>`, and `variables.css` reads it in one place:
+
+```css
+--accent-h: var(--accent-pick, calc(h + var(--hue-accent)));
+--color-accent-orange: oklch(from var(--color-base) var(--l-accent) var(--c-accent) var(--accent-h));
+```
+
+The accent text color and the orange ramp count from `--accent-h` as well, so the logomark, link underlines, buttons and everything else on the accent follow. ⚠ `h` means something only inside `oklch(from …)`, so `--accent-h` is used nowhere else. The hues on offer are `picker.hues` in `colorSystem.json`; at build time `pickerHues()` in `color-system.js` keeps only those that clear 4.5:1 as text and 3:1 as a graphic on every surface where the default accent clears them, and `src/_data/accentPicker.js` hands the survivors to the templates. With the slate base that is red, amber, blue, violet, purple and pink: green and teal miss 4.5:1 as light accent text at the accent's lightness. No hue there clears 4.5:1 as dark-theme text on `bg-high` or `bg-higher`, the default orange included, so those two pairings are left out of the check.
+
+`bundle/accent-picker.js` works like the theme toggle ([[The theme toggle]]): inlined in `<head>`, it reads `accent-preference` from `localStorage` and sets the hue before the body renders, so nothing flashes, and it follows a pick made in another open tab. The markup (`partials/accent-picker.njk`) is a `<fieldset>` of radio buttons with a visually hidden legend and a name for each hue; the chosen dot gets a ring in the text color, so the choice never rests on color alone. The fieldset ships `hidden` and the script unhides it only where relative colors work, so without JavaScript, or in an older browser, there is no picker and the default accent stays. Each dot's tooltip sits on its label, which is why the tooltip selector also matches `:has(:focus-visible)` ([[Tooltips]]). `settings.switches.accentPicker` turns it off.
+
 Raw source: `src/_raw/dev-notes/How the base color system works.md`

@@ -1,7 +1,7 @@
 ---
 description: "A label that appears on hover or focus; why its text must never be the control's only accessible name, and why CSS alone is enough for the decorative case."
 date: 2026-09-02
-updated: 2026-11-17
+updated: 2026-12-04
 ---
 
 A tooltip is a small label that appears when a pointer rests on a control or the control takes keyboard focus. On the web it comes in three forms, and they are not interchangeable.
@@ -43,7 +43,7 @@ The common failure in copy-and-paste tooltip CSS is a `:hover`-only selector. A 
 [data-tooltip]:is(:hover, :focus-visible)::after { opacity: 1; visibility: visible; }
 ```
 
-`:focus-visible` rather than `:focus`, so a mouse click on the control doesn't leave the tooltip stuck open afterwards.
+`:focus-visible` rather than `:focus`, so a mouse click on the control doesn't leave the tooltip stuck open afterwards. When the tooltip sits on a `<label>` wrapped around its control, the label is never focused itself, so jedee's selector adds `:has(:focus-visible)`; the footer's accent picker dots work this way ([[Base color system]]).
 
 Touch is the third case, and the honest answer is that a hover tooltip does not exist there — a tap fires neither `:hover` nor `:focus-visible` in any useful way. That is another reason the content has to be redundant.
 
