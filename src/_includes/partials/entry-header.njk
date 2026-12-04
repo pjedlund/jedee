@@ -38,7 +38,7 @@
   {%- if draft -%}
     <span class="button" data-small-button data-button-variant="tertiary">{{ words.draft }}</span>
   {%- endif %}
-  {# Activity pages only: the activity type with its own glyph, to the left of the date. activityType is set only on activity posts, so this block never renders on other types. Small local icon+label map — the site's four types ("Gym" is the weight-training label). #}
+  {# Activity pages only: the activity type with its own glyph, then the day of the event itself, unlinked (no GitHub dates). activityType is set only on activity posts, so this block never renders on other types. Small local icon+label map — the site's four types ("Gym" is the weight-training label). #}
   {%- if activityType %}
     {%- set activityMeta = {
       "orienteering": {"icon": "compass", "label": words.activityOrienteering},
@@ -48,14 +48,14 @@
     } -%}
     {%- set at = activityMeta[activityType] -%}
     {%- if at %}
-      <span class="meta-item" data-activity="{{ activityType | slugify }}">{% svg 'posts/' + at.icon, '', 'meta-icon' %}{{ at.label }}</span>
+      <span class="meta-item" data-activity="{{ activityType | slugify }}">{% svg 'posts/' + at.icon, '', 'meta-icon' %}{{ at.label }}{% if date %}, <time class="dt-published" datetime="{{ date | toIsoString }}">{{ date | formatDate(words.dateEvent) }}</time>{% endif %}</span>
     {%- endif %}
   {%- endif %}
   {# The dates linked to GitHub, as one unbreakable item (meta-dates.njk, shared with wiki.njk); types that are logged rather than revised show no update date. #}
   {%- set loggedTypes = ['activity', 'bookmark', 'jam', 'like', 'repost', 'reply', 'rsvp'] %}
   {%- set hideUpdate = category in loggedTypes %}
   {%- set revision = page.inputPath | gitRevision(date) %}
-  {% if date %}
+  {% if date and not (activityType and at) %}
     {%- set mf2 = true %}{% include "partials/meta-dates.njk" %}
   {% endif %}
   {% if scoreMy %}
