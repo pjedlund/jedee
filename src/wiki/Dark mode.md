@@ -52,6 +52,23 @@ Everything else that changes between themes is on its own page: the tinted shado
 
 Also on 2026-11-17, the color tokens moved to `light-dark()`: every theme color in `variables.css`, and the theme colors in six local stylesheets (`code.css`, `main-nav.css`, `search.css`, `search-results.css`, `search-field.css`, `activity-colors.css`). The site looks the same as before: a comparison of the computed colors of every element on the 28 sample pages, before and after, in eight situations (system light or dark, × no choice, chose light, chose dark, plus no JavaScript in each scheme), found no change for any visitor with JavaScript. Without JavaScript in dark mode, two things changed for the better. Several search colors had only been set under `[data-theme='dark']`, which is absent without a script, so they kept their light values. And the two dark blocks had disagreed on the table-header tint (4% against 15%): the 15% that script-running visitors saw is now the only value.
 
+### One base color (2026-12-04)
+
+Since 2026-12-04 the theme colors in `variables.css` are worked out from one base color in OKLCH, so changing `--color-base` recolors the greys, the accent, the red, green and blue and the light shadow ink together. Each role keeps its own lightness, and the base gives only its hue and colorfulness. The pairs still go through `light-dark()`, now holding relative colors, inside a `@supports` block:
+
+```css
+@supports (color: oklch(from red l c h)) {
+  :root {
+    --color-bg: light-dark(
+      oklch(from var(--color-base) var(--l-bg-light) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-bg-light)) calc(h + var(--hue-bg-light))),
+      oklch(from var(--color-base) var(--l-bg-dark) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-bg-dark)) calc(h + var(--hue-bg-dark)))
+    );
+  }
+}
+```
+
+`l` is the role's lightness, `k` its share of the base's colorfulness (capped at `--chroma-cap`), and the hue is either the base's own (ink) or `--hue-paper` away from it (the light theme's warm surfaces). The numbers come from `colorSystem.json` through the Tailwind plugin (see [[Tailwind]]), so nothing is typed twice. The plain `light-dark()` declarations above stay outside the block as the fallback for a browser without relative colors (all major browsers have had them since 2024). With the slate `#495464` as the base the formulas give back the old colors within one step of 255: a snapshot of every element's colors and shadows on five pages in both themes, before and after, found no larger difference, and with the block removed the fallback matched exactly.
+
 ⚠ `light-dark()` reads `color-scheme`, not `data-theme`. On a site whose toggle does not also set `color-scheme`, the move silently stops the toggle from changing any color, so the `color-scheme` rules have to come first.
 
 What still uses a pair of blocks, and why:

@@ -42,6 +42,8 @@ plugin(function ({addComponents, config}) {
 
 `addComponents` rather than a stylesheet, so the block lands in Tailwind's `components` output and can be placed in a cascade layer of the project's choosing.
 
+Since 2026-12-04 the same plugin also writes the color system's settings from `colorSystem.json` (the base, tint, angles and each role's lightness), under their full names instead of a group prefix: `--color-base`, `--tint`, `--hue-accent`, `--l-bg-light` and so on. `variables.css` builds the theme colors from them (see [[Dark mode]]).
+
 A second plugin generates a small family of utilities that set CUBE CSS custom properties rather than declaring styles — `flow-space-*`, `region-space-*` and `gutter-*`, one class per spacing token. These are the exception to "no utility classes in markup": they exist so a composition's knob can be turned from a class instead of an inline style. See [[Configuring a layout composition]].
 
 ## Three authors, and who added what
@@ -62,7 +64,7 @@ jedee's divergence is the adapter between the tokens and the config. EE 4.0 flat
 - `dtcgFluidToTailwind()` — same, but converts a fluid `{min, max}` pair into a `clamp()` string. Used for spacing and font sizes, which is how the Utopia scales reach the stylesheet.
 - `dtcgShadowToTailwind()` — composes Penpot-shaped shadow layers into one `box-shadow` string, because the tokens are stored in Penpot's layered form and CSS is the derived shape. See [[Design token sync]].
 
-Ten of the fifteen token files feed the config (counted 2026-10-27); the other five (`colorsBase`, `semanticColors`, `buttonColors`, `megamenuColors`, `typography`) feed the palette script (`create-colors.js`) and the Penpot, Figma and `DESIGN.md` exports instead. The output is what [[Undefined custom properties]] is about: every `var(--color-…)` in the hand-written CSS resolves against this block, and a name that is not in it fails silently.
+Eleven of the sixteen token files feed the config (counted 2026-12-04; `colorSystem` feeds both the config and the palette script); the other five (`colorsBase`, `semanticColors`, `buttonColors`, `megamenuColors`, `typography`) feed the palette script (`create-colors.js`) and the Penpot, Figma and `DESIGN.md` exports instead. The output is what [[Undefined custom properties]] is about: every `var(--color-…)` in the hand-written CSS resolves against this block, and a name that is not in it fails silently.
 
 Tailwind runs inside an Eleventy event rather than a separate build step — `src/_config/events/build-css.js` pipes each stylesheet through PostCSS with `postcss-import`, `tailwindcss`, `autoprefixer` and `cssnano`. Since EE 4.9.1, `postcss-import` expands the `*` in `@import 'compositions/*.css'` itself, through a `resolve` function that sorts Node's `fs.globSync` results; before that a separate `postcss-import-ext-glob` plugin and an `@import-glob` rule did it. The build writes `global.css` and every `local/*.css` into `src/_includes/css/`. There is no `postcss.config.js`; the plugin list lives in that file. (The generated output landing inside `_includes/` is the precondition for [[Watch loops]].)
 
