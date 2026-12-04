@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-04] ingest | A lighter dark accent text
+
+[[Base color system]] records the dark theme's own accent-text lightness (0.75, orange-400 at the default), which lets every offered accent hue clear 4.5:1 on all four dark surfaces; before, dark used the accent itself and missed on the two raised ones.
+
 ## [2026-12-04] ingest | The visitor's accent picker
 
 [[Base color system]] gains the footer's accent picker: `--accent-pick` feeds one `--accent-h`, the offered hues are filtered by contrast at build time, and the choice is stored and applied before first paint like the theme toggle. [[Tooltips]] notes the `:has(:focus-visible)` case for a tooltip on a label. Written by Claude Code.
