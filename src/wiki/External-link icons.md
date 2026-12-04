@@ -24,7 +24,7 @@ An SVG used as `background-image` keeps the colors written into its file; it can
 
 ```css
 a::after {
-  background-color: color-mix(in oklab, currentColor 45%, transparent);
+  background-color: color-mix(in oklab, var(--color-accent) 60%, transparent);
   mask: url('/external.svg') no-repeat right top / 0.5em;
 }
 
@@ -87,7 +87,7 @@ If the dim color is mixed from `currentColor`, a link whose color changes on hov
 
 Eleventy Excellent ships an `external-link.css` that marks every outbound link on the site except buttons, as an absolutely positioned `inline-block` from `/assets/images/template/external.svg`, with visually hidden text "(external link)" read out as its alternative. jedee replaced it with a decorative arrow scoped to body text: links open in the same tab, so nothing is announced.
 
-The rule is `src/assets/css/local/external-link.css`, scoped to `:is(.prose, .design-system)` and using EE's SVG as a mask. At rest the arrow is `currentColor` at 45%, like the dimmed dots under an [[Abbreviations|abbreviation]]; on hover it turns `--color-accent-orange`, the link text's hover color, and lifts `--external-lift` (0.1em, about 2px) up and to the right by moving the mask. The lift eases in like a plane leaving a runway and settles back with `--ease-out-quad`; with reduced motion only the color changes (see [[Choreographing CSS animations]] for the site's other motion). `.no-indicator` opts a link out, for links whose content is a picture rather than words.
+The rule is `src/assets/css/local/external-link.css`, scoped to `:is(.prose, .design-system)` and using EE's SVG as a mask. At rest the arrow is the accent at 60% (`--external-color`), so it goes with the accent underline beneath the link, and follows the visitor's accent pick; until 2026-12-04 it was `currentColor` at 45%, like the dimmed dots under an [[Abbreviations|abbreviation]]. On hover it turns the full accent, and lifts `--external-lift` (0.1em, about 2px) up and to the right by moving the mask. The lift eases in like a plane leaving a runway and settles back with `--ease-out-quad`; with reduced motion only the color changes (see [[Choreographing CSS animations]] for the site's other motion). `.no-indicator` opts a link out, for links whose content is a picture rather than words.
 
 Since 2026-11-21 the arrow is for running text only: links inside `li`, `td`, `th`, `figcaption` and `.footnotes` go without it. A link that ends in an inline code chip (`code.css`) pulls the arrow back by the chip's `--space-xs` end padding, onto its corner.
 
