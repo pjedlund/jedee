@@ -26,7 +26,7 @@ const SYSTEM = themeName();
 const readJSON = async f => loadTokens(f);
 const globalCss = await readFile(resolve(REPO_ROOT, 'src/_includes/css/global.css'), 'utf8');
 
-/* ── Resolve the site's own custom properties, per theme ───────────── */
+/* ── Resolve the site's custom properties, per theme ───────────── */
 
 // Brace-walk the compiled CSS collecting :root declarations, so a value here is the one the browser would use rather than a guess. Dark comes from both the media query and the explicit attribute.
 function collectRootVars(css) {
@@ -76,7 +76,7 @@ function matchBrace(s, open) {
 	return s.length;
 }
 
-// ⚠ These pieces carry their own :root variables, not in global.css any more, and the tokens still list them.
+// ⚠ These pieces set :root variables in their files, not in global.css any more, and the tokens still list them.
 let pieceCss = '';
 for (const name of ['activity-colors', 'code', 'main-nav', 'place-map', 'tooltip']) pieceCss += await readFile(resolve(REPO_ROOT, 'src/_includes/css', `${name}.css`), 'utf8');
 const raw = collectRootVars(globalCss + pieceCss);
@@ -143,7 +143,7 @@ const USAGE = {
 	'--color-accent-green': 'Desaturated companion for category cues and the conic logo.',
 	'--color-logo-icon': 'The logomark in the breadcrumb. One value in both themes so it holds 3:1 either way.',
 	'--color-route-line': 'Orienteering course on the activity map — reads on every tile set.',
-	'--color-route-start': 'Route start dot. A saturated green of its own, because the accent green reads grey on a map.',
+	'--color-route-start': 'Route start dot. A separate saturated green, because the accent green reads gray on a map.',
 	'--color-light': 'Lightest neutral, for text on a dark fill.',
 	'--color-base': 'The base color the whole theme is worked out from (colorSystem.json).',
 	'--color-accent': 'The accent: the base turned 149°, or the visitor\'s pick in the footer.',
@@ -296,8 +296,8 @@ await mkdir(resolve(OUT, 'fonts'), {recursive: true});
 
 await writeFile(resolve(OUT, 'tokens.json'), JSON.stringify(tokens, null, 2));
 
-// The site's own stylesheet rides in as bundle.css, which the type preloads into every preview — so a preview is styled by the real CSS, not a reconstruction. ⚠ Fonts sit a level up from components/.
-// ⚠ custom-card, the chrome and the small pieces ship as per-page bundles, not in global.css — a preview linking its own stylesheet would be inert here, so they are concatenated in.
+// The site's stylesheet rides in as bundle.css, which the type preloads into every preview — so a preview is styled by the real CSS, not a reconstruction. ⚠ Fonts sit a level up from components/.
+// ⚠ custom-card, the chrome and the small pieces ship as per-page bundles, not in global.css — a preview linking a separate stylesheet would be inert here, so they are concatenated in.
 const localBundles = ['custom-card', 'activity-colors', 'button', 'code', 'external-link', 'prose-rhythm', 'prose', 'seperator', 'skip-link', 'nav-menu-cls', 'breadcrumb-leaf', 'breadcrumb', 'main-nav', 'site-header', 'site-logo', 'sun-and-moon', 'theme-toggle', 'site-footer', 'tooltip', 'kbd', 'section', 'textgradient'].map(name => `${name}.css`);
 let localCss = '';
 for (const f of localBundles) localCss += `\n${await readFile(resolve(REPO_ROOT, 'src/_includes/css', f), 'utf8')}`;
@@ -341,9 +341,9 @@ for (const c of COMPONENTS) {
 	let html = await inlineIcons(await readFile(resolve(THEME_DS, 'previews', c.src), 'utf8'));
 	html = html
 		.replace(/^<!-- @dsCard[^>]*-->\n/, '')
-		// The frame preloads tokens.css, bundle.css and the fonts; a preview that links its own would be inert anyway.
+		// The frame preloads tokens.css, bundle.css and the fonts; a preview that links one would be inert anyway.
 		.replace(/\t*<link rel="stylesheet"[^>]*>\n/g, '')
-		// Page chrome belongs to a standalone page, not to a card: the card carries its own title and the page its own theme control.
+		// Page chrome belongs to a standalone page, not to a card: the card carries a title and the page a theme control.
 		.replace(/\t*<div class="repel">\s*<h1[^>]*>.*?<\/h1>\s*<button class="button" data-small-button[^>]*>.*?<\/button>\s*<\/div>\n/s, '')
 		.replace(/\t*<h1 class="text-step-4">.*?<\/h1>\n/s, '')
 		.replace(/\t*<script>\s*(?:const toggle = )?document\.getElementById\('theme'\)[\s\S]*?<\/script>\n/g, '')
