@@ -2,15 +2,17 @@
 
 @layer blocks {
 .button {
-  --button-bg: var(--color-text);
-  --button-color: color-mix(in oklab, var(--button-bg) 10%, var(--color-bg));
-  --button-hover-bg: color-mix(in oklab, var(--button-bg) 90%, var(--color-bg));
+  /* Light theme: a pale button with slate text; dark theme: the slate button with pale text. */
+  --button-bg: light-dark(color-mix(in oklab, var(--color-text) 10%, var(--color-bg)), var(--color-base));
+  --button-color: light-dark(var(--color-text), color-mix(in oklab, var(--color-base) 10%, var(--color-text-strong)));
+  --button-hover-mix: var(--button-color); /* hover moves the background a tenth toward this */
+  --button-hover-bg: color-mix(in oklab, var(--button-bg) 90%, var(--button-hover-mix));
   --button-hover-color: var(--button-color);
   --button-border-width: var(--border-thickness);
   --button-border-style: solid;
   --button-border-color: color-mix(in oklab, var(--button-bg) 80%, var(--color-text));
-  --button-radius: var(--border-radius-pill);
-  --button-corner: round; /* pills and circles stay round; squircle only on cornered variants */
+  --button-radius: var(--border-radius-medium);
+  --button-corner: squircle;
   --button-gap: var(--space-2xs);
   --button-padding: var(--space-xs) var(--space-m);
   --button-font-family: var(--font-base);
@@ -18,7 +20,9 @@
   --button-font-size: var(--size-step-0);
   --button-text-transform: none;
   --button-tracking: normal;
-  --focus-color: var(--color-text); /* ⚠ not the default currentColor: that is the button text, nearly the page color, so the ring vanished */
+  --focus-color: var(--color-text); /* ⚠ not the default currentColor: on a filled variant that is the button text, nearly the page color, so the ring vanished */
+  --external-color-rest: color-mix(in oklab, currentColor 60%, transparent); /* the ↗ of an outbound button (external-link.css) follows the button text, not the accent */
+  --external-color-hover: currentColor;
 
   display: inline-flex;
   align-items: center;
@@ -62,18 +66,21 @@
 
 /* Variants */
 .button[data-button-variant='primary'] {
+  --button-hover-mix: var(--color-bg);
   --button-bg: var(--color-accent);
   --button-color: var(--color-light);
   --button-color: color-mix(in oklab, var(--color-accent) 5%, var(--color-light));
 }
 
 .button[data-button-variant='secondary'] {
+  --button-hover-mix: var(--color-bg);
   --button-bg: var(--color-secondary);
   --button-color: var(--color-light);
   --button-color: color-mix(in oklab, var(--color-secondary) 5%, var(--color-light));
 }
 
 .button[data-button-variant='tertiary'] {
+  --button-hover-mix: var(--color-bg);
   /* Draft badge. Tint the page bg with accent green — soft green in light, dark green in dark; --color-text flips to match, keeping AA contrast in both. */
   --button-bg: color-mix(in oklab, var(--color-accent-green) 20%, var(--color-bg));
   --button-color: var(--color-text);
@@ -96,15 +103,18 @@
 /* Geometry and type match `.menu-toggle` in main-nav.css, so the small button and the nav trigger read as one family — keep the two in step. Color is deliberately not copied: this keeps the .button colors so `data-button-variant` still works. */
 .button[data-small-button] {
   --button-border-width: var(--border-thickness);
-  --button-radius: var(--border-radius-medium);
-  --button-corner: squircle;
   --button-font-size: var(--size-step-min-2);
   --button-font-weight: var(--font-bold);
   --button-padding: var(--space-xs) var(--space-s);
   --button-text-transform: uppercase;
   --button-tracking: var(--tracking-wide);
 }
-/* Radius variants */
+/* Radius variants: every button has squircle medium corners unless it asks for a pill or square ones. */
+.button[data-button-radius='pill'] {
+  --button-radius: var(--border-radius-pill);
+  --button-corner: round;
+}
+
 .button[data-button-radius='hard'] {
   --button-radius: 0;
 }
@@ -117,7 +127,9 @@
   --button-border-color: var(--color-bg);
   --button-color: var(--color-text);
   --button-hover-color: var(--color-accent);
+  --button-hover-mix: var(--color-bg);
   --button-radius: 50%;
+  --button-corner: round;
   aspect-ratio: 1;
   min-block-size: var(--button-icon-min-size);
   min-inline-size: var(--button-icon-min-size);

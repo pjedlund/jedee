@@ -14,9 +14,7 @@ Running text only: links in lists, tables, captions and footnotes get no arrow, 
   content: '\2060';
   padding-inline: 0.44em var(--external-lift); /* ⚠ Start narrower than the 0.5em mask on purpose: it clips the SVG's blank left margin; below ~0.42em it clips the arrow. The end padding is the take-off room. */
   margin-inline-end: calc(-0.06em - var(--external-lift)); /* Gives the take-off room back, and trims half the SVG's blank right margin so a following period sits close. */
-  --external-color: color-mix(in oklab, var(--color-accent) 60%, transparent);
-
-  background-color: var(--external-color);
+  background-color: var(--external-color-rest, color-mix(in oklab, var(--color-accent) 60%, transparent)); /* a block can set both --external-color-* on the link, as button.css does */
   /* ⚠ The second, transparent layer covers the whole box: Safari leaves the part of an inline box outside a no-repeat mask tile visible, so without it the arrow sits on a grey block. */
   mask:
     url('/assets/images/template/external.svg') no-repeat right var(--external-lift) top var(--external-top) / 0.5em,
@@ -30,7 +28,7 @@ Running text only: links in lists, tables, captions and footnotes get no arrow, 
 }
 
 :is(.prose, .design-system) a[href^='http']:hover::after {
-  background-color: var(--color-accent);
+  background-color: var(--external-color-hover, var(--color-accent));
 }
 
 @media (prefers-reduced-motion: no-preference) {
