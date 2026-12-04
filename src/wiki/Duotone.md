@@ -46,7 +46,7 @@ The duotone ends come from the family's tokens: the dark end is the bright token
 --cover-duo-light: var(--cover-vivid);
 ```
 
-The colors are palette values on purpose: the site has semantic tokens for blue and green (`--color-secondary` for blue, `--color-accent-green`) but none for red, and its orange (`--color-accent`) follows the accent rather than the family.
+The colors are fixed on purpose. Since 2026-12-04 the site's palette turns with one base color ([[Dark mode]]), but a tile's family names its cover's own hue, measured against fixed reference hues (below), so the tiles read `--color-fixed-*` values that stay at the slate colors whatever the base: red, orange, green, blue and gray, each a tile tone per theme and a bright end for the duotone. They are set in `colorSystem.json` under `fixed`.
 
 ### Picking the color family
 

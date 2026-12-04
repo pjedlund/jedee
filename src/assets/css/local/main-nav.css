@@ -2,7 +2,7 @@
 MAIN NAV — post-type mega-menu
 A "Menu ⌄" button drops a two-column, table-of-contents-style panel of every post type (icon · name · leader dots · count). Progressive enhancement per the nav-accessible skill: plain <a> list → <ul role="list"> → <nav> landmark → JS-injected toggle button. Without JS the panel is a static row of pills.
 
-⚠ The panel colors below (the surface and dots via their lean tokens in variables.css) are mirrored as flat hexes in the theme's tokens/megamenuColors.json, for the design file. Change a percentage here and the mirror drifts — reflatten and re-run `npm run figcraft:tokens`.
+⚠ The panel colors below (the surface and dots via their lean tokens in variables.css) are mirrored as flat hexes in the theme's tokens/megamenuColors.json, for the design file. `npm run colors` writes them (create-colors.js): change a percentage here, change it there too, then run `npm run figcraft:tokens`.
 */
 @layer blocks {
 .mainnav {

@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import { roleColor, accentColor, offsetColor, shadowInk, colorSystemProperties } from '../src/_config/utils/color-system.js'
+import { roleColor, accentColor, offsetColor, shadowInk, colorSystemProperties, rampColor, greyColor, mixHex } from '../src/_config/utils/color-system.js'
 
 const system = JSON.parse(fs.readFileSync(new URL('../src/_includes/themes/jedee/tokens/colorSystem.json', import.meta.url)))
 const channels = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16))
@@ -39,8 +39,32 @@ test('light shadow ink matches today', () => {
 test('every setting the CSS formulas read is written as a custom property', () => {
   const props = colorSystemProperties(system)
   const css = fs.readFileSync(new URL('../src/assets/css/global/base/variables.css', import.meta.url), 'utf8')
-  const used = new Set([...css.matchAll(/var\(--((?:l|k|c|hue|alpha)-[a-z-]+|color-base|tint|chroma-cap)\)/g)].map(m => m[1]))
+  const used = new Set([...css.matchAll(/var\(--((?:l|k|c|hue|alpha)-[a-z0-9-]+|color-base|tint|chroma-cap)\)/g)].map(m => m[1]))
   for (const name of used) assert.ok(name in props, `--${name} is read by variables.css but not written`)
+  const fixedUsed = new Set()
+  for (const file of fs.readdirSync(new URL('../src/assets/css/local/', import.meta.url))) {
+    for (const m of fs.readFileSync(new URL(`../src/assets/css/local/${file}`, import.meta.url), 'utf8').matchAll(/var\(--(color-fixed-[a-z0-9-]+)\)/g)) fixedUsed.add(m[1])
+  }
+  assert.ok(fixedUsed.size > 0, 'no fixed colors found in the local CSS')
+  for (const theme of ['jedee', 'sample']) {
+    const themed = colorSystemProperties(JSON.parse(fs.readFileSync(new URL(`../src/_includes/themes/${theme}/tokens/colorSystem.json`, import.meta.url))))
+    for (const name of [...used, ...fixedUsed]) assert.ok(name in themed, `the ${theme} theme has no --${name}`)
+  }
   assert.equal(props['hue-bg-light'], 'var(--hue-paper)')
   assert.equal(props['hue-bg-dark'], 0)
+})
+
+test('the gray and orange ramps and the slate greys match today', () => {
+  const want = {
+    gray: { 100: '#f7f8fb', 200: '#e3e5e7', 300: '#acaeb1', 400: '#7d8085', 500: '#606368', 600: '#44484d', 700: '#383b3f', 800: '#2b2e32', 900: '#141619' },
+    orange: { 100: '#ffece1', 200: '#ffdec3', 300: '#ffb789', 400: '#f68f5a', 500: '#d0621e', 600: '#a73c00', 700: '#8c2100', 800: '#711a00', 900: '#320100' }
+  }
+  for (const [ramp, stepsWanted] of Object.entries(want)) for (const [step, hex] of Object.entries(stepsWanted)) close(rampColor(system, ramp, step), hex, `${ramp}-${step}`)
+  for (const [name, hex] of Object.entries({ 'base-dark': '#bbbfca', 'base-light': '#dddee8', 'base-subdued': '#576374' })) close(greyColor(system, name), hex, name)
+})
+
+test('mixHex works like color-mix(in oklab)', () => {
+  assert.equal(mixHex('#000000', 100, '#ffffff'), '#000000')
+  assert.equal(mixHex('#000000', 0, '#ffffff'), '#ffffff')
+  close(mixHex('#495464', 90, '#f4f4f2'), '#586371', 'default button hover')
 })

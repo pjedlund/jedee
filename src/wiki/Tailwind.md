@@ -42,7 +42,7 @@ plugin(function ({addComponents, config}) {
 
 `addComponents` rather than a stylesheet, so the block lands in Tailwind's `components` output and can be placed in a cascade layer of the project's choosing.
 
-Since 2026-12-04 the same plugin also writes the color system's settings from `colorSystem.json` (the base, tint, angles and each role's lightness), under their full names instead of a group prefix: `--color-base`, `--tint`, `--hue-accent`, `--l-bg-light` and so on. `variables.css` builds the theme colors from them (see [[Dark mode]]).
+Since 2026-12-04 the same plugin also writes the color system's settings from `colorSystem.json` (the base, tint, angles and each role's lightness), under their full names instead of a group prefix: `--color-base`, `--tint`, `--hue-accent`, `--l-bg-light`, the ramp steps (`--l-gray-500`, `--k-orange-300`) and the colors that stay put whatever the base (`--color-fixed-red-vivid` and so on). `variables.css` builds the theme colors from them (see [[Dark mode]]).
 
 A second plugin generates a small family of utilities that set CUBE CSS custom properties rather than declaring styles — `flow-space-*`, `region-space-*` and `gutter-*`, one class per spacing token. These are the exception to "no utility classes in markup": they exist so a composition's knob can be turned from a class instead of an inline style. See [[Configuring a layout composition]].
 

@@ -7,6 +7,11 @@ export const oklchHex = (l, c, h) => {
   return '#' + color.coords.map(value => Math.round(Math.min(Math.max(value * 255, 0), 255)).toString(16).padStart(2, '0')).join('');
 };
 
+const srgbHex = color => '#' + color.to('srgb').coords.map(value => Math.round(Math.min(Math.max(value * 255, 0), 255)).toString(16).padStart(2, '0')).join('');
+
+// CSS color-mix(in oklab, a share%, b), as hex.
+export const mixHex = (a, share, b) => srgbHex(Color.mix(a, b, 1 - share / 100, {space: 'oklab'}));
+
 export const baseOklch = system => {
   const [l, c, h] = new Color(system.base).to('oklch').coords;
   return {l, c, h};
@@ -30,6 +35,22 @@ export const roleColor = (system, role, theme) => {
   return oklchHex(l, Math.min(base.c, system.chromaCap) * k * system.tint, h);
 };
 
+// One of the slate greys that match no role.
+export const greyColor = (system, name) => {
+  const base = baseOklch(system);
+  const {l, k, hue} = system.greys[name];
+  return oklchHex(l, Math.min(base.c, system.chromaCap) * k * system.tint, base.h + hue);
+};
+
+// A step of the gray (base hue) or orange (accent hue) ramp.
+export const rampColor = (system, ramp, step) => {
+  const base = baseOklch(system);
+  const {hue, steps} = system.ramps[ramp];
+  const {l, k} = steps[step];
+  if (ramp === 'orange') return oklchHex(l, system.accent.c * k, base.h + system.accent.hue + hue);
+  return oklchHex(l, Math.min(base.c, system.chromaCap) * k * system.tint, base.h + hue);
+};
+
 // The light shadow ink: a darker, slightly bluer ink at an alpha.
 export const shadowInk = system => {
   const base = baseOklch(system);
@@ -46,6 +67,12 @@ export const colorSystemProperties = system => {
   Object.assign(props, {'hue-shadow': system.shadow.hue, 'l-shadow': system.shadow.l, 'k-shadow': system.shadow.k, 'alpha-shadow': system.shadow.alpha});
   for (const [family, shades] of Object.entries(system.family)) {
     for (const [shade, value] of Object.entries(shades)) color(shade === 'color' ? family : `${family}-${shade}`, value);
+  }
+  for (const [name, hex] of Object.entries(system.fixed ?? {})) props[`color-fixed-${name}`] = hex;
+  for (const [name, {l, k, hue}] of Object.entries(system.greys ?? {})) Object.assign(props, {[`l-${name}`]: l, [`k-${name}`]: k, [`hue-${name}`]: hue});
+  for (const [ramp, {hue, steps}] of Object.entries(system.ramps ?? {})) {
+    props[`hue-${ramp}`] = hue;
+    for (const [step, {l, k}] of Object.entries(steps)) Object.assign(props, {[`l-${ramp}-${step}`]: l, [`k-${ramp}-${step}`]: k});
   }
   for (const [role, themes] of Object.entries(system.roles)) {
     for (const [theme, {l, k, hue}] of Object.entries(themes)) {

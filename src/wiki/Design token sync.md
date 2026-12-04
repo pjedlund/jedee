@@ -75,6 +75,8 @@ A color the site computes — `color-mix()`, a tint over the page color — has 
 
 The check that catches it measures the site instead: load a built page in a headless browser, in each theme, read the color each element is actually drawn with, and compare that with the token. A canvas converts whatever the browser computes (`oklab()`, `color(srgb …)`) to plain RGB. A token that is a reference to another token cannot drift this way, which is the argument for writing one wherever the value really is another token, as with a menu icon that rests in the same color as the count beside it.
 
+Where the value really is computed, the other cure is to let a generator redo the arithmetic. In jedee, since 2026-12-04 `npm run colors` writes the flat hexes in `semanticColors.json`, `buttonColors.json` and `megamenuColors.json` from `colorSystem.json`, mixing in OKLab as `color-mix(in oklab, …)` does. The first run found the mega-menu copy two changes behind `main-nav.css`: the count and both border colors had moved in the stylesheet and not in the copy. The mixes are still written twice, in the CSS and in the script, so a changed percentage has to change in both.
+
 ## Two variable sets for one design system
 
 Importing a design file that uses a separate library file can bring in two sets of variables with the same names: one from the library, linked by its components, and one from the file, linked by its pages. They start with the same values and then drift, because a change made in one is invisible in the other, and a theme switch has to be made twice.
