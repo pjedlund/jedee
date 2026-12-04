@@ -51,12 +51,14 @@ The dim date line under a post or wiki title, its dates linked to GitHub (partia
   text-wrap-mode: inherit;
 }
 
-/* Centres a 1em icon on the capital height, the optical middle of the label. */
+/* Centres the icon on the capital height, the optical middle of the label, whatever its size. */
 .meta-icon {
+  --meta-icon-size: 1em;
+
   color: currentColor;
-  inline-size: 1em;
-  block-size: 1em;
-  vertical-align: calc(0.5cap - 0.5em);
+  inline-size: var(--meta-icon-size);
+  block-size: var(--meta-icon-size);
+  vertical-align: calc(0.5cap - 0.5 * var(--meta-icon-size));
   margin-inline-end: calc(0.35em - 1px);
 }
 
@@ -72,8 +74,10 @@ The dim date line under a post or wiki title, its dates linked to GitHub (partia
   }
 }
 
-/* Activity pages: the type's icon in its map color (activity-colors.css). */
+/* Activity pages: the type's icon in its map color (activity-colors.css), sized to stand to its label as the breadcrumb's logo mark does to the trail (about 1.75 × the capital height). */
 [data-activity] > .meta-icon {
+  --meta-icon-size: 1.43em;
+
   color: var(--activity-color);
 }
 
