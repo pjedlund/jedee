@@ -86,7 +86,7 @@ test('on by default: the header, menu button area and footer are not empty', asy
   assert.match(header, /id="theme-toggle"/)
   const footer = site.read(PAGE).match(/<footer class="site-footer[^>]*>([\s\S]*?)<\/footer>/)[1]
   assert.match(footer, /footer-links/)
-  assert.match(footer, /href="\/feeds\/"/)
+  assert.match(footer, /href="\/feed\.xml" rel="alternate"/, 'while the feeds page is a draft the footer links to the main feed') // @until the feeds text is written — then expect href="/feeds/"
   assert.match(footer, /rel="me"/)
 })
 
@@ -153,7 +153,15 @@ test('feeds on: the feed files are built', async t => {
   t.after(() => site.cleanup())
   await site.build()
   for (const file of ['feed.xml', 'feed.json', 'notes/feed.xml']) assert.ok(site.exists(file), `${file} is missing`)
+  assert.ok(!site.exists('feeds/index.html'), 'the feeds page is a draft and must not reach production') // @until the feeds text is written
+})
+
+test('feeds page, drafts built: lists only types with posts, and the footer links to it', async t => {
+  const site = await makeTempSite({ files: { 'src/posts/notes/a-small-note.md': NOTE } })
+  t.after(() => site.cleanup())
+  await site.build({ BUILD_DRAFTS: '1' })
   const list = site.read('feeds/index.html')
+  assert.match(list, /href="\/feeds\/"/, 'the footer does not link to the built feeds page')
   assert.ok(list.includes('href="/notes/feed.xml"'), 'the feeds page leaves out the notes feed')
   assert.ok(!list.includes('href="/articles/feed.xml"'), 'the feeds page lists a type with no posts')
 })

@@ -21,8 +21,8 @@ feedJson: JSON Feed
 feedRss: RSS Feed
 feedPodcast: Podcast Feed
 feedsTitle: Feeds
-feedsDescription: Follow this site in a feed reader, all of it or one kind of post.
-feedsIntro: Paste one of these addresses into a feed reader to get new posts as they come. The main feed has everything; the others carry one kind of post each.
+feedsDescription: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+feedsIntro: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
 feedsAll: Everything
 feedsByType: By kind of post
 tagSingle: Tag
