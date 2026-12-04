@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-04] ingest | Older text names onto the lean set
+
+[[Figures]] and [[Tables]] quote the lean names the CSS now uses: captions on `--color-text-muted`, and the table head on a tint kept in `table.css`, with its text in `--color-text` because muted text drops below 4.5:1 there.
+
 ## [2026-12-04] ingest | Shadows tuned by eye
 
 [[Shadows]] quotes the tuned levels: reach 2, 7 and 14.5px (was 3, 16 and 32) at 2.5, 8 and 10% a layer in light, from a round in the `:8090` tweak panel. It also records that `shadows.json` now holds the three levels as layers again, as copies of the CSS values.

@@ -25,7 +25,7 @@ The maximize button and the modal overlay it opens; part of place-map.css, inclu
   cursor: pointer;
 }
 .place-map-maximize:hover {
-  color: var(--color-headline);
+  color: var(--color-text-strong);
   border-color: var(--color-text-faint);
 }
 
@@ -99,6 +99,6 @@ The maximize button and the modal overlay it opens; part of place-map.css, inclu
 }
 
 .place-map-overlay-close:hover {
-  color: var(--color-headline);
+  color: var(--color-text-strong);
   border-color: var(--color-text-faint);
 }

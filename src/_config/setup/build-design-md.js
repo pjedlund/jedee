@@ -44,7 +44,7 @@ const SURFACE_KEYS = [
 	['surface-accent-2', 'line-strong'],
 	['on-surface', 'text'],
 	['on-surface-accent', 'text-accent'],
-	['headline', 'headline'],
+	['headline', 'text-strong'],
 ];
 
 // Component map — values are token references resolved by DESIGN.md consumers.
@@ -199,7 +199,7 @@ async function build() {
 		const hex = String(ref).startsWith('{') ? resolveColorRef(ref, colors) : ref;
 		if (hex) out.colors[outKey] = hex;
 	}
-	out.colors['border-top'] = paletteHex('base-light', colors);
+	out.colors['border-top'] = lightTheme['bg-low'];
 
 	for (const [outKey, themeKey] of SURFACE_KEYS) {
 		const ref = darkTheme[themeKey];
@@ -207,7 +207,7 @@ async function build() {
 		const hex = String(ref).startsWith('{') ? resolveColorRef(ref, colors) : ref;
 		if (hex) out.colors[outKey + '-dark'] = hex;
 	}
-	out.colors['border-top-dark'] = paletteHex('orange-900', colors);
+	out.colors['border-top-dark'] = darkTheme['bg-low'];
 
 	// ---- colors: accents (light/dark colors with subdued siblings) ----
 	out.colors['accent-orange'] = paletteHex('orange-500', colors);

@@ -83,7 +83,7 @@ Every vertical gap in prose, and every line box that is not body text, is a whol
   .prose pre {
     padding-block: var(--line-3q);
     border: none;
-    box-shadow: inset 0 0 0 var(--code-border-size) var(--code-border-color);
+    box-shadow: inset 0 0 0 var(--code-border-size) var(--color-line);
   }
 
   /* FIGURES

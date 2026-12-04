@@ -54,7 +54,7 @@ pre {
   /* Was `border-size: var(--button-border-size)` — no such property or variable, so --code-border-size above was never consumed. */
   border-width: var(--code-border-size);
   border-style: var(--code-border-style);
-  border-color: var(--code-border-color);
+  border-color: var(--color-line);
 
   /* Scroll cues, as on tables (see the wiki page Tables): covers scroll with the code and hide each edge shadow once that edge is reached. */
   background:

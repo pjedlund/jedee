@@ -127,8 +127,6 @@ const USAGE = {
 	'--color-line-strong': 'Field borders, heading lines, the rules in prose.',
 	'--color-text': 'Body text on the page surface.',
 	'--color-text-accent': 'Metadata, captions and secondary text.',
-	'--color-headline': 'Headings, set in the display serif.',
-	'--color-border-top': 'The 1rem band across the top of every page.',
 	'--color-accent-orange': 'The single saturated driver — link underlines, the blockquote rule, active states.',
 	'--color-accent-orange-text': 'Orange where it has to carry meaning as text and clear 4.5:1.',
 	'--color-accent-blue': 'Desaturated companion for category cues and the conic logo.',

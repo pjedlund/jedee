@@ -3,7 +3,7 @@
 .table-wrapper {
   /* The look of every table: tweak here. Cells inherit these from the wrapper. */
   --table-bg: var(--color-bg);
-  --table-head-bg: var(--color-bg-head); /* opaque on purpose: a sticky head cell shows the scrolled rows through a translucent one */
+  --table-head-bg: light-dark(color-mix(in srgb, var(--color-base-dark) 35%, var(--color-bg)), color-mix(in srgb, var(--color-base-dark) 15%, var(--color-bg))); /* ⚠ opaque on purpose: a sticky head cell shows the scrolled rows through a translucent one. In srgb: it stands in for a 40% alpha wash. */
   --table-stripe: transparent; /* off, after Rutter and Barker; color-mix(in oklab, var(--color-text) 4%, transparent) turns them on */
   --table-rule-color: var(--color-line);
   --table-rule: var(--border-thickness) solid var(--table-rule-color);
@@ -11,7 +11,7 @@
   --table-radius: var(--border-radius-medium);
   --table-font-size: 1em; /* body cells at the text size: Rutter warns against shrinking a table to fit */
   --table-head-size: var(--size-step-min-1); /* type.table.header sets the head a step below the body text, not level with it */
-  --table-head-color: var(--color-text-subdued);
+  --table-head-color: var(--color-text); /* ⚠ not text-muted: that is 4.26:1 on the tinted head in light */
   --table-head-caps: normal; /* small caps instead: all-small-caps here, and --table-head-tracking carries the extra letter-spacing they want */
   --table-head-transform: none;
   --table-head-weight: var(--font-regular); /* small caps replace bold rather than add to it (Butterick) */

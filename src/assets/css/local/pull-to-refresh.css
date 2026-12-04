@@ -15,7 +15,7 @@ Home Screen app only. pull-to-refresh.js sets data-ptr (ios|android), data-pull 
   inset-block-start: calc(env(safe-area-inset-top) + var(--space-s));
   inline-size: 1.75rem;
   translate: -50% 0;
-  color: var(--color-text-subdued);
+  color: var(--color-text-muted);
   opacity: var(--p);
 }
 :root[data-ptr='ios'] .arc { display: none; }
