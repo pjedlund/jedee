@@ -8,7 +8,7 @@
   </label>
   {%- for hue in accentPicker.hues %}
   <label data-tooltip="{{ words.accentColors[hue.name] }}" data-tooltip-position="top">
-    <input type="radio" name="accent" value="{{ hue.hue }}">
+    <input type="radio" name="accent" value="{{ hue.hue }}"{% if hue.l %} data-l="{{ hue.l }}"{% endif %}>
     <span class="visually-hidden">{{ words.accentColors[hue.name] }}</span>
   </label>
   {%- endfor %}

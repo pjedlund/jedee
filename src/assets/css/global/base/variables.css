@@ -120,9 +120,9 @@
     --color-line: light-dark(oklch(from var(--color-base) var(--l-line-light) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-line-light)) calc(h + var(--hue-line-light))), oklch(from var(--color-base) var(--l-line-dark) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-line-dark)) calc(h + var(--hue-line-dark))));
     --color-line-strong: light-dark(oklch(from var(--color-base) var(--l-line-strong-light) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-line-strong-light)) calc(h + var(--hue-line-strong-light))), oklch(from var(--color-base) var(--l-line-strong-dark) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-line-strong-dark)) calc(h + var(--hue-line-strong-dark))));
 
-    /* The accent's hue: the base's plus the accent angle, or the visitor's pick (--accent-pick, an absolute hue set on <html> by accent-picker.js). ⚠ `h` only means something inside oklch(from …), so use --accent-h nowhere else. */
+    /* The accent's hue: the base's plus the accent angle, or the visitor's pick (--accent-pick, an absolute hue set on <html> by accent-picker.js, with --accent-pick-l when that hue needs a lightness of its own). ⚠ `h` only means something inside oklch(from …), so use --accent-h nowhere else. */
     --accent-h: var(--accent-pick, calc(h + var(--hue-accent)));
-    --color-accent-orange: oklch(from var(--color-base) var(--l-accent) var(--c-accent) var(--accent-h));
+    --color-accent-orange: oklch(from var(--color-base) var(--accent-pick-l, var(--l-accent)) var(--c-accent) var(--accent-h));
     --color-accent-orange-text: light-dark(oklch(from var(--color-base) var(--l-accent-text) calc(var(--c-accent) * var(--k-accent-text)) calc(var(--accent-h) + var(--hue-accent-text) - var(--hue-accent))), oklch(from var(--color-base) var(--l-accent-text-dark) calc(var(--c-accent) * var(--k-accent-text-dark)) var(--accent-h)));
 
     /* ⚠ These replace the palette's --color-red/green/blue from colors.json, which stay as the fallback. */
