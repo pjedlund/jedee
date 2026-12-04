@@ -18,6 +18,7 @@ searchMore: more matches
 searchEmpty: Nothing found.
 feedAtom: Atom Feed
 feedJson: JSON Feed
+feedRss: RSS Feed
 tagSingle: Tag
 tagPlural: Tags
 tagMore: 'More tags:'
