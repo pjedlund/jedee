@@ -6,8 +6,8 @@
   "chromaCap": 0.06,
   "paperHue": -24,
   "accent": {"hue": 64.818, "l": 0.62, "c": 0.138, "text": {"hue": 64.903, "l": 0.499, "cRatio": 1}},
-  "pickerDescription": "The hues the footer's accent picker offers visitors, in absolute OKLCH degrees (not counted from the base). Each keeps the accent's lightness and colorfulness; a hue is left out at build time if it misses the contrast the default accent clears (pickerHues in color-system.js). Names are the keys of accentColors in the words files.",
-  "picker": {"hues": {"red": 25, "amber": 75, "green": 145, "teal": 195, "blue": 262, "violet": 290, "purple": 320, "pink": 350}},
+  "pickerDescription": "The hues the footer's accent picker offers visitors, in absolute OKLCH degrees (not counted from the base). Each keeps the accent's lightness and colorfulness, unless it is given as {hue, l} with a lightness of its own for the accent (not its text); a hue is left out at build time if it misses the contrast the default accent clears (pickerHues in color-system.js). Names are the keys of accentColors in the words files.",
+  "picker": {"hues": {"red": 25, "amber": 90, "green": {"hue": 145, "l": 0.6}, "teal": 195, "blue": 262, "violet": 290, "purple": 320, "pink": 350}},
   "shadow": {"hue": 73.726, "l": 0.404, "k": 0.456, "alpha": 0.42},
   "family": {
     "red": {

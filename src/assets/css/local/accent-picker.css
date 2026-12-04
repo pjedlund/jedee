@@ -33,7 +33,7 @@ The footer's row of color dots; each dot is a radio painted in the accent it pic
     inline-size: var(--accent-picker-dot);
     block-size: var(--accent-picker-dot);
     border-radius: 50%;
-    background: oklch(from var(--color-base) var(--l-accent) var(--c-accent) var(--swatch-h, calc(h + var(--hue-accent))));
+    background: oklch(from var(--color-base) var(--swatch-l, var(--l-accent)) var(--c-accent) var(--swatch-h, calc(h + var(--hue-accent))));
     cursor: pointer;
   }
 

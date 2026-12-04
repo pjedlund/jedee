@@ -89,9 +89,9 @@ export const colorSystemProperties = system => {
 // WCAG 2.1 contrast between two hex colors.
 export const contrast = (a, b) => new Color(a).contrast(new Color(b), 'WCAG21');
 
-// The accent and its text color at an absolute hue, keeping the accent's lightness and colorfulness.
-export const accentAtHue = (system, hue) => ({
-  accent: oklchHex(system.accent.l, system.accent.c, hue),
+// The accent and its text color at an absolute hue, keeping the accent's lightness (unless l is given) and colorfulness.
+export const accentAtHue = (system, hue, l = system.accent.l) => ({
+  accent: oklchHex(l, system.accent.c, hue),
   text: oklchHex(system.accent.text.l, system.accent.c * system.accent.text.cRatio, hue + system.accent.text.hue - system.accent.hue),
   textDark: oklchHex(darkText(system).l, system.accent.c * darkText(system).cRatio, hue)
 });
@@ -113,7 +113,10 @@ export const pickerHues = system => {
   const picker = system.picker?.hues ?? {};
   const defaults = accentPairings(system, {accent: accentColor(system), text: accentTextColor(system), textDark: accentTextDarkColor(system)});
   return Object.entries(picker)
-    .map(([name, hue]) => ({name, hue, ...accentAtHue(system, hue)}))
+    .map(([name, value]) => {
+      const {hue, l} = typeof value === 'number' ? {hue: value} : value;
+      return {name, hue, ...(l === undefined ? {} : {l}), ...accentAtHue(system, hue, l)};
+    })
     .filter(candidate =>
       accentPairings(system, candidate).every((pair, i) => defaults[i].ratio < pair.needs || pair.ratio >= pair.needs)
     );
