@@ -48,7 +48,7 @@ Two rules do it. `global-styles.css` sets the shape on everything, and `variable
 
 ⚠ The 1.5× values are written out, not computed: a custom property can't refer to itself, so the override can't say "the token times 1.5". A change to `borderRadius.json` has to be repeated here by hand, or the two drift with no error.
 
-The round exceptions restate `corner-shape: round`: the pill buttons and round icon buttons through a `--button-corner` custom property on `.button` (the small, square-cornered button variant sets it to `squircle`), the [[Webmentions]] avatars, and the Android pull-to-refresh disc. The two radii written as plain values rather than tokens, the pamphlet's 7px and one `0.2em`, became squircles without the extra size, so they read a little tighter than before.
+The round exceptions restate `corner-shape: round`: round icon buttons and pill buttons through a `--button-corner` custom property on `.button` (since 2026-12-04 every button has squircle medium corners, and `data-button-radius="pill"` or `data-icon` set it back to `round`), the [[Webmentions]] avatars, and the Android pull-to-refresh disc. The two radii written as plain values rather than tokens, the pamphlet's 7px and one `0.2em`, became squircles without the extra size, so they read a little tighter than before.
 
 The token file keeps the round values, so the design file does not know about squircles: [[Design token sync]] carries the radius tokens to FigCraft and Penpot as 3px and 4.8px with plain round corners.
 
