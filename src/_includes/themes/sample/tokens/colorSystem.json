@@ -24,6 +24,15 @@
       "vivid": {"hue": 58.629, "l": 0.603, "c": 0.125}
     }
   },
+  "greys": {
+    "base-dark": {"l": 0.79, "k": 0.424, "hue": -2.1},
+    "base-light": {"l": 0.902, "k": 0.236, "hue": -3.3},
+    "base-subdued": {"l": 0.51, "k": 0.981, "hue": 0.1}
+  },
+  "ramps": {
+    "gray": {"hue": 15, "steps": {"100": {"l": 0.98, "k": 0.047}, "200": {"l": 0.92, "k": 0.055}, "300": {"l": 0.75, "k": 0.055}, "400": {"l": 0.6, "k": 0.098}, "500": {"l": 0.5, "k": 0.118}, "600": {"l": 0.4, "k": 0.137}, "700": {"l": 0.35, "k": 0.118}, "800": {"l": 0.3, "k": 0.106}, "900": {"l": 0.2, "k": 0.098}}},
+    "orange": {"hue": 0, "steps": {"100": {"l": 0.96, "k": 0.19}, "200": {"l": 0.94, "k": 0.45}, "300": {"l": 0.86, "k": 0.78}, "400": {"l": 0.75, "k": 0.9}, "500": {"l": 0.62, "k": 1}, "600": {"l": 0.5, "k": 1}, "700": {"l": 0.42, "k": 1}, "800": {"l": 0.36, "k": 0.85}, "900": {"l": 0.2, "k": 0.55}}}
+  },
   "rolesDescription": "The lean grey roles, light and dark. k is the share of the base's colorfulness the role takes (of min(base c, chromaCap) × tint); hue is ink (the base's hue) or paper (base + paperHue).",
   "roles": {
     "bg-low": {"light": {"l": 0.9473, "k": 0.0418, "hue": "paper"}, "dark": {"l": 0.1604, "k": 0.0814, "hue": "ink"}},

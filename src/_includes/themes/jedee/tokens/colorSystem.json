@@ -24,6 +24,25 @@
       "vivid": {"hue": -13, "l": 0.625, "c": 0.122}
     }
   },
+  "greysDescription": "Three slate greys that match no role (the Color Hunt greys the site started from). Like the roles: l is fixed, k is the share of min(base c, chromaCap) × tint, hue is counted from the base's hue.",
+  "greys": {
+    "base-dark": {"l": 0.805, "k": 0.537, "hue": 12.3},
+    "base-light": {"l": 0.903, "k": 0.455, "hue": 23.9},
+    "base-subdued": {"l": 0.496, "k": 1.039, "hue": -0.6}
+  },
+  "rampsDescription": "The 100–900 ramps. Each step has a fixed l. gray takes k × min(base c, chromaCap) × tint at the base's hue; orange takes k × the accent's c at the accent's hue. A ramp's hue shifts it from there.",
+  "ramps": {
+    "gray": {"hue": 0, "steps": {
+      "100": {"l": 0.98, "k": 0.12}, "200": {"l": 0.92, "k": 0.14}, "300": {"l": 0.75, "k": 0.14},
+      "400": {"l": 0.6, "k": 0.25}, "500": {"l": 0.5, "k": 0.3}, "600": {"l": 0.4, "k": 0.35},
+      "700": {"l": 0.35, "k": 0.3}, "800": {"l": 0.3, "k": 0.27}, "900": {"l": 0.2, "k": 0.25}
+    }},
+    "orange": {"hue": 0, "steps": {
+      "100": {"l": 0.96, "k": 0.19}, "200": {"l": 0.94, "k": 0.45}, "300": {"l": 0.86, "k": 0.78},
+      "400": {"l": 0.75, "k": 0.9}, "500": {"l": 0.62, "k": 1}, "600": {"l": 0.5, "k": 1},
+      "700": {"l": 0.42, "k": 1}, "800": {"l": 0.36, "k": 0.85}, "900": {"l": 0.2, "k": 0.55}
+    }}
+  },
   "rolesDescription": "The lean grey roles, light and dark. k is the share of the base's colorfulness the role takes (of min(base c, chromaCap) × tint); hue is ink (the base's hue) or paper (base + paperHue).",
   "roles": {
     "bg-low": {"light": {"l": 0.936, "k": 0.09, "hue": "paper"}, "dark": {"l": 0.159, "k": 0.22, "hue": "ink"}},
