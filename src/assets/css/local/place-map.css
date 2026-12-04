@@ -258,6 +258,6 @@ place-map > .place-map-live + :not(script, link) {
   cursor: pointer;
 }
 [data-place-map-canvas].maplibregl-map .place-map-tiles select:hover {
-  color: var(--color-headline);
+  color: var(--color-text-strong);
   border-color: var(--color-text-faint);
 }

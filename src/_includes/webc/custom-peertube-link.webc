@@ -4,7 +4,7 @@
     --flow-space: var(--line-quarter, 1em);
     --caption-icon-size: var(--size-step-0);
     --caption-icon-gap: var(--space-xs);
-    --caption-icon-color: var(--color-text-subdued);
+    --caption-icon-color: var(--color-text-muted);
     --caption-icon-stroke: 0.2ex;
     display: block;
     padding-inline-start: calc(var(--caption-icon-size) + var(--caption-icon-gap));

@@ -19,14 +19,14 @@
 @media (prefers-color-scheme: dark) {
   .gradient-text,
   .gradient-text-linear {
-    color: var(--color-headline);
+    color: var(--color-text-strong);
     background-image: none;
   }
 }
 
 :root[data-theme='dark'] .gradient-text,
 :root[data-theme='dark'] .gradient-text-linear {
-  color: var(--color-headline);
+  color: var(--color-text-strong);
   background-image: none;
 }
 }

@@ -91,7 +91,7 @@ Build-time static render of received webmentions on article, note, and photo pag
 }
 
 .webmention :is(time, .separator) {
-  color: var(--color-text-dim);
+  color: var(--color-text-muted);
 }
 
 /* The author link is a flex box, so its ↗ is a flex item and would sit a whole gap away from the name. */

@@ -12,7 +12,7 @@ hgroup > p {
   font-style: italic;
   font-size: var(--size-step-2);
   line-height: round(nearest, calc(1em * var(--leading-fine)), var(--line-quarter, 1px));
-  color: var(--color-headline);
+  color: var(--color-text-strong);
   text-wrap: balance;
 }
 

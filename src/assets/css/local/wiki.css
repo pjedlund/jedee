@@ -4,7 +4,7 @@ The "part of the AI wiki" banner at the top of every wiki page. Reads like a cod
 */
 .wiki-eyebrow {
   --wiki-eyebrow-bg: var(--color-bg-low);
-  --wiki-eyebrow-border: var(--code-border-color);
+  --wiki-eyebrow-border: var(--color-line);
 
   display: flow-root; /* holds the floated icon when the text is a single line */
   font-size: var(--size-step-min-1);
