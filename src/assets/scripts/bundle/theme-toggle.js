@@ -126,8 +126,14 @@ function setPreference() {
   updateMetaThemeColor();
 }
 
+// Transitions are off for two frames so link colors switch at once instead of fading (the `.preload-transitions` rule in global-styles.css).
 function reflectPreference() {
-  document.firstElementChild.setAttribute('data-theme', theme.value);
+  const root = document.firstElementChild;
+  root.classList.add('preload-transitions');
+  root.setAttribute('data-theme', theme.value);
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => root.classList.remove('preload-transitions'));
+  });
 }
 
 function updateMetaThemeColor() {
