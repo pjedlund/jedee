@@ -103,7 +103,7 @@ colorGroups:
 
       <p>
         Fluid type and space scales were
-        <a href="{{ designTokens.textSizes.$extensions.scaleGenerator }}">generated with Utopia</a>.
+        <a href="{{ designTokens.textSizes.$extensions.scaleGenerator }}" data-external-tuck>generated with Utopia</a>.
       </p>
 
       <div class="table-wrapper" role="region" tabindex="0" aria-labelledby="table-sizes" data-table-layout="fixed">
@@ -486,7 +486,7 @@ colorGroups:
 
     <p>
       Fluid type and space scales were
-      <a href="{{ designTokens.spacing.$extensions.scaleGenerator }}">generated with Utopia</a>.
+      <a href="{{ designTokens.spacing.$extensions.scaleGenerator }}" data-external-tuck>generated with Utopia</a>.
     </p>
 
     <div class="table-wrapper" role="region" tabindex="0" aria-labelledby="table-spacing" data-table-layout="fixed">
@@ -525,7 +525,7 @@ colorGroups:
   </header>
   <section class="flow region">
     <h3 class="heading-line">Post types</h3>
-    <p>Icons are filled, to match the solid logo mark. They come from <a href="https://phosphoricons.com/">Phosphor</a>'s fill weight, drawn on a 256 grid and colored by <code>currentColor</code>, so an icon takes the color of the text beside it. Each file sits in <code>src/assets/svg/</code> under its old name, and <code>{% raw %}{% svg %}{% endraw %}</code> inlines it.</p>
+    <p>Icons are filled, to match the solid logo mark. They come from <a href="https://phosphoricons.com/">Phosphor's</a> fill weight, drawn on a 256 grid and colored by <code>currentColor</code>, so an icon takes the color of the text beside it. Each file sits in <code>src/assets/svg/</code> under its old name, and <code>{% raw %}{% svg %}{% endraw %}</code> inlines it.</p>
     <ul class="icon-specimens | grid" role="list">
       {%- for t in navigation.postTypes %}
         <li>{% svg 'posts/' + t.icon %}<span>{{ t.text }}</span><code>{{ t.icon }}</code></li>
@@ -542,7 +542,7 @@ colorGroups:
   </section>
   <section class="flow region">
     <h3 class="heading-line">Platforms</h3>
-    <p>Platform logos come from <a href="https://simpleicons.org/">Simple Icons</a>, each brand's own mark in one color. Phosphor has no mark for several of them, and two sets side by side in the footer would differ in size.</p>
+    <p>Platform logos come from <a href="https://simpleicons.org/" data-external-tuck>Simple Icons</a>, each brand's own mark in one color. Phosphor has no mark for several of them, and two sets side by side in the footer would differ in size.</p>
     <ul class="icon-specimens | grid" role="list">
       {%- for key, url in personal.platforms %}
         <li>{% svg 'platform/' + key %}<code>{{ key }}</code></li>
@@ -624,7 +624,7 @@ colorGroups:
     <h2 id="tokens" tabindex="-1">Tokens</h2>
   </header>
   <section class="flow region">
-    <p>Every value on this page starts in a <a href="{{ settings.repos.site }}/tree/main/src/_includes/themes/{{ meta.theme }}/tokens">design token file</a>, in the <a href="https://www.designtokens.org/">W3C design tokens format</a>. The build turns them into the CSS custom properties the site uses, token files for Penpot and Figma, and <code>DESIGN.md</code>, a written summary for people and tools.</p>
+    <p>Every value on this page starts in a <a href="{{ settings.repos.site }}/tree/main/src/_includes/themes/{{ meta.theme }}/tokens" data-external-tuck>design token file</a>, in the <a href="https://www.designtokens.org/" data-external-tuck>W3C design tokens format</a>. The build turns them into the CSS custom properties the site uses, token files for Penpot and Figma, and <code>DESIGN.md</code>, a written summary for people and tools.</p>
   </section>
 </article>
 

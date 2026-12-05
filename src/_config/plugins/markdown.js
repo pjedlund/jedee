@@ -71,6 +71,22 @@ export const markdownLib = markdownIt({
       }
     }
   ])
+  // An outbound link followed straight by a comma or period gets data-external-tuck, so external-link.css can tuck the mark under the arrow.
+  .use(md => {
+    md.core.ruler.push('external_tuck', state => {
+      for (const block of state.tokens) {
+        if (block.type !== 'inline' || !block.children) continue;
+        let open = null;
+        block.children.forEach((t, i, all) => {
+          if (t.type === 'link_open') open = t;
+          if (t.type !== 'link_close' || !open) return;
+          const next = all[i + 1];
+          if (/^https?:\/\//.test(open.attrGet('href') || '') && next?.type === 'text' && /^[.,…]/.test(next.content)) open.attrSet('data-external-tuck', '');
+          open = null;
+        });
+      }
+    });
+  })
   .use(markdownItEmoji)
   .use(markdownItFootnote)
   .use(markdownitMark)
