@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-05] lint | The accent picker drops amber, red moves to 15°
+
+[[Base color system]]: the picker's hues are red (15°, was 25°), green, blue, violet, purple and pink. Amber went because it falls outside sRGB at the accent's colorfulness and came out a dull mustard with the weakest contrast.
+
 ## [2026-12-05] lint | The orange tokens are the accent ramp
 
 The ramp named orange always followed the accent and the footer pick, so it is now `--color-accent-100…900`, with `--color-accent` and `--color-accent-text` as the accent itself (the `-orange` names are gone). The ramp's hue offset is `--hue-ramp-accent` (and the gray's `--hue-ramp-gray`), since `--hue-accent` is the accent's angle. Token names updated on [[Base color system]], [[Tailwind]], [[The theme toggle]], [[Icons]], [[Typographic conventions]], [[The place map]], [[Undefined custom properties]], [[Open Graph images]] and five mockup sources; nothing on screen changed.
