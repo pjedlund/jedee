@@ -25,6 +25,12 @@ All major browsers have supported relative colors since 2024. A browser without 
 
 Some colors should not turn at all. A legend means a color stands for something (an activity type on a map); a color picked to match an image names that image's hue. Those stay fixed.
 
+## Where the rule bends
+
+**Exact for greys, close for colors.** [WCAG contrast](https://www.w3.org/TR/WCAG22/#dfn-contrast-ratio) is worked out from relative luminance (Y), and for a grey, OKLCH lightness and luminance are tied exactly: Y = L³. Text at L 0.443 has Y 0.087, so on white it measures (1 + 0.05) / (0.087 + 0.05) = 7.69:1, whatever the base's hue, as long as the greys stay nearly grey. A colorful color loosens the tie, because at the same L some hues give off more light than others. An accent at L 0.621 and colorfulness 0.158 measures from 3.33:1 against white (teal, 195°) to 3.92:1 (purple, 320°). Several hues offered at one lightness therefore still need a contrast check per hue.
+
+**What the screen can show.** OKLCH can describe colors outside sRGB, and how much colorfulness fits depends on hue and lightness: blues and purples hold a lot, yellows and teals little, and everything thins out towards white and black. At L 0.621 sRGB holds 0.298 for purple (320°) but 0.127 for amber (90°) and 0.106 for teal (195°). Ask for more and the color is mapped back in, which can move its hue as well: amber asked for at 90° and 0.158 came out near 84°, a dull mustard. The light and dark ends of a ramp meet the same wall. Two things follow. A hex fallback worked out at build time is the build tool's gamut mapping, not necessarily the browser's. And on a wide-gamut screen (Display P3) the browser can draw an out-of-sRGB formula more vivid than the hex beside it.
+
 ## In jedee
 
 Built 2026-12-04 in five steps (plan: `_local/generated/Plan - Base color system.md`); Eleventy Excellent has nothing like it, so all of this belongs to jedee. Its color script and `colorsBase.json` were the starting point: the stock script already makes 100–900 ramps in OKLCH, from one color each.
@@ -44,7 +50,7 @@ Built 2026-12-04 in five steps (plan: `_local/generated/Plan - Base color system
 }
 ```
 
-The ten lean roles, the accent and its text color, the family colors, the gray and accent ramps, the slate greys and the light shadow ink ([[Shadows]]) are all written this way. The `light-dark()` pairs work as described in [[Dark mode]].
+The ten lean roles, the accent and its text color, the family colors, the gray and accent ramps, the slate greys and the light shadow ink ([[Shadows]]) are all written this way. A ramp step reads `--l-<ramp>-<step>` and `--k-<ramp>-<step>`, and the ramp's hue offset `--hue-ramp-<ramp>`. ⚠ Not `--hue-<ramp>`: when the orange ramp was renamed `accent` on 2026-12-05, its offset of 0 would have been written as `--hue-accent` and overwritten the accent's own angle, turning every accent color to the base's hue. The `light-dark()` pairs work as described in [[Dark mode]].
 
 **The fallback.** Outside the `@supports` block the same names keep plain hex values, worked out at build time from the same file by `npm run colors` (`create-colors.js` → `colors.json`). A browser without relative colors gets today's colors, not the browser defaults. With the slate base the formulas give back the old hand-picked colors within one step of 255 per channel, which is how steps 1 to 3 were checked: a snapshot of every element's colors and shadows on five pages in both themes, before and after.
 

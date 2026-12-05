@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-05] ingest | Where the base color rule bends
+
+[[Base color system]] gains a section on the limits of "a fixed lightness keeps the contrast": exact for greys (Y = L³; L 0.443 → 7.69:1 on white), close for colors (an accent at L 0.621 spans 3.33–3.92:1 on white across hues), and the sRGB gamut, which trims amber and teal at the accent's colorfulness and can shift hue. In jedee: the ⚠ on `--hue-ramp-*`, named so a ramp called `accent` can't overwrite `--hue-accent`. Source: the color system review of the same day.
+
 ## [2026-12-05] lint | The accent picker drops amber, red moves to 15°
 
 [[Base color system]]: the picker's hues are red (15°, was 25°), green, blue, violet, purple and pink. Amber went because it falls outside sRGB at the accent's colorfulness and came out a dull mustard with the weakest contrast.
