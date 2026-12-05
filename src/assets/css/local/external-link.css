@@ -1,6 +1,6 @@
 /*
 EXTERNAL LINK
-A small ↗ after outbound text links in prose and on the design-system page; it is the accent at 60% at rest, like the underline beneath it, and takes off up and to the right in the full accent on hover. Internal links are relative (/about/), so they never match href^='http'. Decorative — links open in the same tab, so no extra announcement.
+A small ↗ after outbound text links in prose and on the design-system page; it is the accent at 80% at rest in light and 60% in dark, like the underline beneath it, and takes off up and to the right in the full accent on hover. Internal links are relative (/about/), so they never match href^='http'. Decorative — links open in the same tab, so no extra announcement.
 `__SITE_DOMAIN__` is swapped for the host name of settings.identity.website when the CSS is built.
 `.no-indicator` opts a link out — use it for any link whose content isn't words (an image-only link would draw a stray arrow under the picture).
 Running text only: links in lists, tables, captions and footnotes get no arrow, since there they are mostly all outbound and the arrow repeats without telling anything.
@@ -16,7 +16,7 @@ Running text only: links in lists, tables, captions and footnotes get no arrow, 
   content: '\2060';
   padding-inline: var(--external-lead) var(--external-lift); /* the end padding is the take-off room */
   margin-inline-end: calc(var(--external-advance) - var(--external-lead) - var(--external-lift));
-  background-color: var(--external-color-rest, color-mix(in oklab, var(--color-accent) 60%, transparent)); /* a block can set both --external-color-* on the link, as button.css does */
+  background-color: var(--external-color-rest, light-dark(color-mix(in oklab, var(--color-accent) 80%, transparent), color-mix(in oklab, var(--color-accent) 60%, transparent))); /* stronger in light, where 60% looked paler than the underline; a block can set both --external-color-* on the link, as button.css does */
   /* ⚠ The second, transparent layer covers the whole box: Safari leaves the part of an inline box outside a no-repeat mask tile visible, so without it the arrow sits on a grey block. */
   mask:
     url('/assets/images/template/external.svg') no-repeat right var(--external-lift) top var(--external-top) / 0.5em,
