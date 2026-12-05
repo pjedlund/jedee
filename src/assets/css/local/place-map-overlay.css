@@ -47,7 +47,7 @@ The maximize button and the modal overlay it opens; part of place-map.css, inclu
 .place-map-overlay-frame {
   position: relative;
   block-size: 100%;
-  border: 1px solid var(--color-line-strong);
+  border: var(--border-thickness) solid var(--color-line-strong);
   border-radius: var(--border-radius-small);
   overflow: hidden;
   isolation: isolate; /* keeps the map's z-indexes below the close button */

@@ -98,7 +98,7 @@
   <is-land on:visible class="video-wrapper">
     <lite-youtube
       :videoid="slug"
-      :js-api="jsapi !== 'undefined' ? '' : false"
+      :js-api="typeof jsapi !== 'undefined' ? '' : false"
       :params="start ? `start=${start}` : false"
       :playlabel="`${$data.words.play}${label ? `: ${label}` : ''}`"
       :style="`--yt-poster-img-url-lazy: url('${poster || getPosterImage(slug)}'); background-image: var(--yt-poster-img-url, linear-gradient(transparent, transparent));`"

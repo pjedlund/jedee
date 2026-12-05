@@ -10,7 +10,7 @@
 
 .section blockquote {
   font-weight: var(--font-bold);
-  line-height: 1;
+  line-height: var(--leading-flat);
   font-size: var(--size-step-4);
   letter-spacing: var(--tracking-s);
 }
