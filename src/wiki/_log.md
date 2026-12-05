@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-05] lint | Gray ramp nine steps, accent ramp three
+
+[[Base color system]]: gray-250 left the gray ramp (it was the dark text role filed under gray) and the accent ramp keeps only 400–600, the steps the old-browser fallback uses; no page color changes in current browsers. [[Dark mode]]'s example now shows gray-200 as the fallback's dark text, and [[The theme toggle]]'s orange table notes the removed steps.
+
 ## [2026-12-05] enrich | Spacing the external-link arrow
 
 [[External-link icons]] has a new section on spacing the arrow into the line: the next word comes in under the arrow's empty lower right, a comma or period goes under its tail, and taller marks keep the normal spacing. CSS can't see the next character, so a Markdown rule marks those links when the page is built. Measured on a 44px mock-up and on `/design-system/` before writing it down.

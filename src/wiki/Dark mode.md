@@ -26,7 +26,7 @@ The traditional way to write a dark theme with a toggle needs every dark value t
 
 ```css
 :root {
-  --color-text: light-dark(var(--color-base-darkest), var(--color-gray-250));
+  --color-text: light-dark(var(--color-base-darkest), var(--color-gray-200));
   --color-bg: light-dark(var(--color-base-lightest), var(--color-gray-900));
 }
 ```
