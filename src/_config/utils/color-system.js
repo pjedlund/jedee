@@ -46,12 +46,12 @@ export const greyColor = (system, name) => {
   return oklchHex(l, Math.min(base.c, system.chromaCap) * k * system.tint, base.h + hue);
 };
 
-// A step of the gray (base hue) or orange (accent hue) ramp.
+// A step of the gray (base hue) or accent (accent hue) ramp.
 export const rampColor = (system, ramp, step) => {
   const base = baseOklch(system);
   const {hue, steps} = system.ramps[ramp];
   const {l, k} = steps[step];
-  if (ramp === 'orange') return oklchHex(l, system.accent.c * k, base.h + system.accent.hue + hue);
+  if (ramp === 'accent') return oklchHex(l, system.accent.c * k, base.h + system.accent.hue + hue);
   return oklchHex(l, Math.min(base.c, system.chromaCap) * k * system.tint, base.h + hue);
 };
 
@@ -75,7 +75,7 @@ export const colorSystemProperties = system => {
   for (const [name, hex] of Object.entries(system.fixed ?? {})) props[`color-fixed-${name}`] = hex;
   for (const [name, {l, k, hue}] of Object.entries(system.greys ?? {})) Object.assign(props, {[`l-${name}`]: l, [`k-${name}`]: k, [`hue-${name}`]: hue});
   for (const [ramp, {hue, steps}] of Object.entries(system.ramps ?? {})) {
-    props[`hue-${ramp}`] = hue;
+    props[`hue-ramp-${ramp}`] = hue; // ⚠ not hue-${ramp}: --hue-accent is the accent's angle
     for (const [step, {l, k}] of Object.entries(steps)) Object.assign(props, {[`l-${ramp}-${step}`]: l, [`k-${ramp}-${step}`]: k});
   }
   for (const [role, themes] of Object.entries(system.roles)) {

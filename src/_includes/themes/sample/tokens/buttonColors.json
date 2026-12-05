@@ -3,7 +3,7 @@
   "$penpotCoreSet": "core/button",
   "$description": "Button colors for the design file's ten Button variants, synced by npm run figcraft:tokens. They live here, not only in the design file, so the repo stays the source. Two tiers: `core` holds the six plain references, the same in both modes — NOT under the color.* prefix, because the design file's bindings name them button.* ($penpotCoreSet only matters to the frozen Penpot export). `themes` holds the nine genuine color-mix() results from src/assets/css/local/button.css, flattened per theme, so those hexes drift if the palette moves. All still clear AA.",
   "core": {
-    "button.primary.bg": "{color.orange.500}",
+    "button.primary.bg": "{color.accent.500}",
     "button.secondary.bg": "{color.semantic.blue}",
     "button.tertiary.text": "{color.text}",
     "button.ghost.bg": "{color.bg}",

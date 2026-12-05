@@ -1,6 +1,6 @@
 {
   "title": "Color system",
-  "description": "One base color drives the theme's colors. Everything is OKLCH: l is lightness (0–1), c is colorfulness (chroma), hue is in degrees and counted from the base's hue. Each role keeps its own lightness, so contrast holds whatever base is picked. `npm run colors` works out the palette's starting colors from this file (base-darkest, the gray and orange ramps, red/green/blue with their subdued and vivid twins, and the role-matched greys) and writes colors.json; colorsBase.json keeps only the colors typed by hand. The Tailwind plugin also writes these settings as custom properties (--color-base, --hue-accent, --l-bg-light …), and variables.css builds the theme colors from them with relative colors. shadow is the light theme's shadow ink, a darker ink at an alpha. Plan: _local/generated/Plan - Base color system.md. The sample theme values were fitted on 2026-12-04 to give back its earlier colors within one step of 255.",
+  "description": "One base color drives the theme's colors. Everything is OKLCH: l is lightness (0–1), c is colorfulness (chroma), hue is in degrees and counted from the base's hue. Each role keeps its own lightness, so contrast holds whatever base is picked. `npm run colors` works out the palette's starting colors from this file (base-darkest, the gray and accent ramps, red/green/blue with their subdued and vivid twins, and the role-matched greys) and writes colors.json; colorsBase.json keeps only the colors typed by hand. The Tailwind plugin also writes these settings as custom properties (--color-base, --hue-accent, --l-bg-light …), and variables.css builds the theme colors from them with relative colors. shadow is the light theme's shadow ink, a darker ink at an alpha. Plan: _local/generated/Plan - Base color system.md. The sample theme values were fitted on 2026-12-04 to give back its earlier colors within one step of 255.",
   "base": "#1f5f5b",
   "tint": 1,
   "chromaCap": 0.06,
@@ -34,7 +34,7 @@
   },
   "ramps": {
     "gray": {"hue": 15, "steps": {"100": {"l": 0.98, "k": 0.047}, "200": {"l": 0.92, "k": 0.055}, "300": {"l": 0.75, "k": 0.055}, "400": {"l": 0.6, "k": 0.098}, "500": {"l": 0.5, "k": 0.118}, "600": {"l": 0.4, "k": 0.137}, "700": {"l": 0.35, "k": 0.118}, "800": {"l": 0.3, "k": 0.106}, "900": {"l": 0.2, "k": 0.098}}},
-    "orange": {"hue": 0, "steps": {"100": {"l": 0.96, "k": 0.19}, "200": {"l": 0.94, "k": 0.45}, "300": {"l": 0.86, "k": 0.78}, "400": {"l": 0.75, "k": 0.9}, "500": {"l": 0.62, "k": 1}, "600": {"l": 0.5, "k": 1}, "700": {"l": 0.42, "k": 1}, "800": {"l": 0.36, "k": 0.85}, "900": {"l": 0.2, "k": 0.55}}}
+    "accent": {"hue": 0, "steps": {"100": {"l": 0.96, "k": 0.19}, "200": {"l": 0.94, "k": 0.45}, "300": {"l": 0.86, "k": 0.78}, "400": {"l": 0.75, "k": 0.9}, "500": {"l": 0.62, "k": 1}, "600": {"l": 0.5, "k": 1}, "700": {"l": 0.42, "k": 1}, "800": {"l": 0.36, "k": 0.85}, "900": {"l": 0.2, "k": 0.55}}}
   },
   "rolesDescription": "The lean grey roles, light and dark. k is the share of the base's colorfulness the role takes (of min(base c, chromaCap) × tint); hue is ink (the base's hue) or paper (base + paperHue).",
   "roles": {

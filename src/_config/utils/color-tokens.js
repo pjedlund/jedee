@@ -19,7 +19,7 @@ export const paletteTokens = (system, colorsBase) => {
   const palette = paletteOrder.map(name => ({name, value: derivedPalette[name] ?? colorsBase.palette.find(color => color.name === name)?.value}));
   const tokens = {'$type': 'color'};
 
-  // The gray and orange ramps — nested groups e.g. { gray: { "100": { $value: "#..." } } }
+  // The gray and accent ramps — nested groups e.g. { gray: { "100": { $value: "#..." } } }
   for (const ramp of Object.keys(system.ramps)) {
     tokens[ramp] = {};
     for (const step of Object.keys(system.ramps[ramp].steps)) tokens[ramp][step] = {'$value': rampColor(system, ramp, step)};

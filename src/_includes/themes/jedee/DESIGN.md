@@ -25,7 +25,7 @@ colors:
   on-surface-accent-dark: '#e3e5e7'
   headline-dark: '#f4f4f2'
   border-top-dark: '#0b0d10'
-  accent-orange: '#d0621e'
+  accent: '#d0621e'
   accent-blue: '#245375'
   accent-green: '#626449'
   accent-blue-subdued: '#2f536e'
@@ -42,15 +42,15 @@ colors:
   gray-700: '#383b3f'
   gray-800: '#2b2e32'
   gray-900: '#141619'
-  orange-100: '#ffece1'
-  orange-200: '#ffdec3'
-  orange-300: '#ffb78a'
-  orange-400: '#f68f5a'
-  orange-500: '#d0621e'
-  orange-600: '#a73c00'
-  orange-700: '#8c2100'
-  orange-800: '#711a00'
-  orange-900: '#320100'
+  accent-100: '#ffece1'
+  accent-200: '#ffdec3'
+  accent-300: '#ffb78a'
+  accent-400: '#f68f5a'
+  accent-500: '#d0621e'
+  accent-600: '#a73c00'
+  accent-700: '#8c2100'
+  accent-800: '#711a00'
+  accent-900: '#320100'
   base-darkest: '#495464'
   base-dark: '#bbbfca'
   base-light: '#dddee8'
@@ -165,15 +165,15 @@ components:
     textColor: '{colors.headline}'
   link:
     textColor: '{colors.on-surface}'
-    underlineColor: '{colors.accent-orange}'
+    underlineColor: '{colors.accent}'
   link-hover:
-    textColor: '{colors.accent-orange}'
-    underlineColor: '{colors.accent-orange}'
+    textColor: '{colors.accent}'
+    underlineColor: '{colors.accent}'
   blockquote:
     backgroundColor: '{colors.surface}'
     textColor: '{colors.on-surface}'
     typography: '{typography.blockquote}'
-    borderInlineStartColor: '{colors.accent-orange}'
+    borderInlineStartColor: '{colors.accent}'
     padding: '{spacing.m-l}'
   code-block:
     backgroundColor: '{colors.surface-accent}'
@@ -297,7 +297,7 @@ The page itself. Sets the default font, color, and background; renders the top a
 | `backgroundColor` | `colors.surface` | `colors.surface-dark` |
 | `textColor` | `colors.on-surface` | `colors.on-surface-dark` |
 | `borderTop` | 1 rem `colors.border-top` | 1 rem `colors.border-top-dark` |
-| `accentColor` | `colors.accent-orange` | `colors.accent-orange` |
+| `accentColor` | `colors.accent` | `colors.accent` |
 
 ### Headings (h1–h3)
 
@@ -305,12 +305,12 @@ Set in Source Serif 4 at 700, with tight letter-spacing. `h1` uses `heading-1` (
 
 ### Links
 
-Inline anchors are styled at 0.2 ex underline thickness, offset 0.3 ch from the baseline. Underlines are `accent-orange` in both themes and at rest and hover alike; on hover the text shifts to `accent-orange` too. Color transitions over 200 ms.
+Inline anchors are styled at 0.2 ex underline thickness, offset 0.3 ch from the baseline. Underlines are `accent` in both themes and at rest and hover alike; on hover the text shifts to `accent` too. Color transitions over 200 ms.
 
 | State | textColor | underlineColor |
 |---|---|---|
-| Default | `colors.on-surface` | `colors.accent-orange` |
-| Hover | `colors.accent-orange` | `colors.accent-orange` |
+| Default | `colors.on-surface` | `colors.accent` |
+| Hover | `colors.accent` | `colors.accent` |
 | Focus-visible | inherited | + 3 px outline at `currentColor` |
 
 ### Blockquote
@@ -318,13 +318,13 @@ Inline anchors are styled at 0.2 ex underline thickness, offset 0.3 ch from the 
 A pulled, indented quote with a heavy left rule.
 
 - Padding: `spacing.m-l` (fluid 14 → 31 px)
-- Border-inline-start: 0.5 rem solid `colors.accent-orange`
+- Border-inline-start: 0.5 rem solid `colors.accent`
 - Type: `typography.blockquote` (44 px max), with the last child rendered as `typography.citation` (35 px max) for attribution
 - Stack rhythm: paragraph children separated by `spacing.m-l`
 
 ### Inputs
 
-Text inputs and textareas inherit body type. The caret is colored `accent-orange`. Surface and corners follow `surface-accent` and `rounded.md` when explicit container styling is applied.
+Text inputs and textareas inherit body type. The caret is colored `accent`. Surface and corners follow `surface-accent` and `rounded.md` when explicit container styling is applied.
 
 ### Horizontal rule
 

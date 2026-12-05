@@ -1,6 +1,6 @@
 {
   "title": "Color system",
-  "description": "One base color drives the theme's colors. Everything is OKLCH: l is lightness (0–1), c is colorfulness (chroma), hue is in degrees and counted from the base's hue. Each role keeps its own lightness, so contrast holds whatever base is picked. `npm run colors` works out the palette's starting colors from this file (base-darkest, the gray and orange ramps, red/green/blue with their subdued and vivid twins, and the role-matched greys) and writes colors.json; colorsBase.json keeps only the colors typed by hand. The Tailwind plugin also writes these settings as custom properties (--color-base, --hue-accent, --l-bg-light …), and variables.css builds the theme colors from them with relative colors. accent.text is the light theme's accent text; accent.text.dark is the dark theme's, lighter so it clears 4.5:1 on all four dark surfaces (at the default it equals orange-400). shadow is the light theme's shadow ink, a darker ink at an alpha. Plan: _local/generated/Plan - Base color system.md.",
+  "description": "One base color drives the theme's colors. Everything is OKLCH: l is lightness (0–1), c is colorfulness (chroma), hue is in degrees and counted from the base's hue. Each role keeps its own lightness, so contrast holds whatever base is picked. `npm run colors` works out the palette's starting colors from this file (base-darkest, the gray and accent ramps, red/green/blue with their subdued and vivid twins, and the role-matched greys) and writes colors.json; colorsBase.json keeps only the colors typed by hand. The Tailwind plugin also writes these settings as custom properties (--color-base, --hue-accent, --l-bg-light …), and variables.css builds the theme colors from them with relative colors. accent.text is the light theme's accent text; accent.text.dark is the dark theme's, lighter so it clears 4.5:1 on all four dark surfaces (at the default it equals accent-400). shadow is the light theme's shadow ink, a darker ink at an alpha. Plan: _local/generated/Plan - Base color system.md.",
   "base": "#495464",
   "tint": 1,
   "chromaCap": 0.06,
@@ -34,14 +34,14 @@
     "base-light": {"l": 0.903, "k": 0.455, "hue": 23.9},
     "base-subdued": {"l": 0.496, "k": 1.039, "hue": -0.6}
   },
-  "rampsDescription": "The 100–900 ramps. Each step has a fixed l. gray takes k × min(base c, chromaCap) × tint at the base's hue; orange takes k × the accent's c at the accent's hue. A ramp's hue shifts it from there.",
+  "rampsDescription": "The 100–900 ramps. Each step has a fixed l. gray takes k × min(base c, chromaCap) × tint at the base's hue; accent takes k × the accent's c at the accent's hue. A ramp's hue shifts it from there.",
   "ramps": {
     "gray": {"hue": 0, "steps": {
       "100": {"l": 0.98, "k": 0.12}, "200": {"l": 0.92, "k": 0.14}, "300": {"l": 0.75, "k": 0.14},
       "400": {"l": 0.6, "k": 0.25}, "500": {"l": 0.5, "k": 0.3}, "600": {"l": 0.4, "k": 0.35},
       "700": {"l": 0.35, "k": 0.3}, "800": {"l": 0.3, "k": 0.27}, "900": {"l": 0.2, "k": 0.25}
     }},
-    "orange": {"hue": 0, "steps": {
+    "accent": {"hue": 0, "steps": {
       "100": {"l": 0.96, "k": 0.19}, "200": {"l": 0.94, "k": 0.45}, "300": {"l": 0.86, "k": 0.78},
       "400": {"l": 0.75, "k": 0.9}, "500": {"l": 0.62, "k": 1}, "600": {"l": 0.5, "k": 1},
       "700": {"l": 0.42, "k": 1}, "800": {"l": 0.36, "k": 0.85}, "900": {"l": 0.2, "k": 0.55}

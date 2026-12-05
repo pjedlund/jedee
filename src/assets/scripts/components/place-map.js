@@ -237,7 +237,7 @@ function dotLayers(mapObj, features) {
         type: 'circle',
         source: 'places',
         paint: {
-          'circle-color': ['coalesce', ['get', 'color'], mapObj.color('--color-accent-orange')],
+          'circle-color': ['coalesce', ['get', 'color'], mapObj.color('--color-accent')],
           'circle-opacity': 0.9,
           'circle-stroke-color': mapObj.color('--map-dot-stroke'),
           'circle-stroke-width': 2,

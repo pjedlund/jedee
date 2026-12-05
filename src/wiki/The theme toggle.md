@@ -100,7 +100,7 @@ The choice lives in `localStorage` under `theme-preference` and is applied as `d
 
 Since 2026-11-29 the sun is orange again, but the text orange: `--color-accent-text` (`#a73c00`), which clears 4.5:1 on the light page where the brighter accent only reached 3.50. One declaration, `light-dark(var(--color-accent-text), var(--color-text-muted))`, gives the sun that orange and leaves the moon at the dim header grey; both brighten to `--color-text-strong` on hover and keyboard focus. From 2026-10-26 to 11-29 both glyphs rested at the dim grey. The rest of this section is how the earlier colors were chosen, kept because the contrast reasoning still holds for any colored icon in this header.
 
-The **sun** was `--color-accent-orange` (`#d0621e`), the same orange as the breadcrumb logomark at the other end of the header, and hover only deepened it — `color-mix(in oklab, var(--color-accent-orange) 82%, var(--color-text))`. Mixing toward the *text* color rather than a fixed second color is what lets one declaration work in both themes: it darkens on the light page and lightens on the dark one, which is the direction that preserves contrast each way.
+The **sun** was `--color-accent` (`#d0621e`), the same orange as the breadcrumb logomark at the other end of the header, and hover only deepened it — `color-mix(in oklab, var(--color-accent) 82%, var(--color-text))`. Mixing toward the *text* color rather than a fixed second color is what lets one declaration work in both themes: it darkens on the light page and lightens on the dark one, which is the direction that preserves contrast each way.
 
 The **moon** was not orange — a night-sky object rather than a warm one. It was `--color-text` cooled by 12% `--color-blue-vivid` (`#b9c3cd`), with the accent orange kept for its hover. So the two glyphs did not share a color, and the dark override was where that was expressed.
 
@@ -117,24 +117,24 @@ Table: Blue mixed into the dark theme's text color: contrast and chroma
 | 20% blue-vivid | `#aebfcd` | 9.58 | 0.027 |
 | 30% blue-vivid | `#a1b9cd` | 8.91 | 0.039 |
 
-Fixing the logomark to match found two live contrast failures on every page but the start page, where the trail's home crumb takes `--color-logo-icon` rather than the `aria-current` orange: that token was `--color-base-dark` (`#bbbfca`) in light, measuring **1.67**, and `--color-orange-700` (`#8c2100`) in dark, measuring **2.01**. Both are now the one accent orange, and the `aria-current` special case is gone with them — the home crumb no longer differs from anywhere else.
+Fixing the logomark to match found two live contrast failures on every page but the start page, where the trail's home crumb takes `--color-logo-icon` rather than the `aria-current` orange: that token was `--color-base-dark` (`#bbbfca`) in light, measuring **1.67**, and `--color-accent-700` (`#8c2100`) in dark, measuring **2.01**. Both are now the one accent orange, and the `aria-current` special case is gone with them — the home crumb no longer differs from anywhere else.
 
 A yellower, lighter sun was the design intent and is not reachable. The sun only ever appears in the light theme, on `#f4f4f2`, and [WCAG 1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) wants 3:1 for a graphic you need in order to operate a control — which an icon-only button's icon is, notwithstanding its `aria-hidden` (that attribute governs the accessibility *tree*, not what a sighted user has to see). Measured against that background, the palette's lighter oranges are nowhere close:
 
 Table: Contrast of the lighter oranges on each theme's background
 | | on `#f4f4f2` | on `#141619` |
 |---|---|---|
-| orange-200 `#ffdec3` | 1.16 | 14.23 |
-| orange-300 `#ffb78a` | 1.54 | 10.70 |
-| orange-400 `#f68f5a` | 2.12 | 7.76 |
-| **orange-500 `#d0621e`** | **3.50** | **4.70** |
+| accent-200 `#ffdec3` | 1.16 | 14.23 |
+| accent-300 `#ffb78a` | 1.54 | 10.70 |
+| accent-400 `#f68f5a` | 2.12 | 7.76 |
+| **accent-500 `#d0621e`** | **3.50** | **4.70** |
 
 <figure class="popout" data-wiki-mockup>
   <img eleventy:formats="webp,png" src="/assets/images/wiki/theme-toggle-sun-colors.png" alt="The same sun glyph four times on the site's light page color, in progressively deeper oranges. The first, at 1.16 to 1, is a pale cream barely separable from the background; the second at 1.54 and the third at 2.12 are legible but faint; only the fourth, at 3.50 to 1, reads as a solid mark." width="1264" height="128">
-  <figcaption>The table above, drawn: <code>orange-200</code> to <code>orange-500</code> on the light page. Only the last, at 3.50:1, is enough for a control.</figcaption>
+  <figcaption>The table above, drawn: <code>accent-200</code> to <code>accent-500</code> on the light page. Only the last, at 3.50:1, is enough for a control.</figcaption>
 </figure>
 
-This is a general constraint, not a palette flaw: a light background and a yellow object cannot both be true at 3:1, which is why yellow suns live on dark headers. orange-500 is the lightest shade that clears the bar in the theme where the sun is shown.
+This is a general constraint, not a palette flaw: a light background and a yellow object cannot both be true at 3:1, which is why yellow suns live on dark headers. accent-500 is the lightest shade that clears the bar in the theme where the sun is shown.
 
 The eight states as shipped, measured on the resolved colors against each theme's page color (re-measured 2026-10-28, after the 10-26 recolor). The icon now clears 4.5:1 in every state, the logomark clears 3:1:
 
