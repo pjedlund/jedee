@@ -1,6 +1,6 @@
 {
   "$type": "color",
-  "$description": "Semantic color tokens that swap between light and dark themes. Names mirror the --color-* CSS variables in src/assets/css/global/base/variables.css. Values reference palette tokens from colors.json via {curly.brackets} so any palette change cascades automatically. `accent-orange` is deliberately the same value in both themes — variables.css sets it from orange-500 in light and dark alike, unlike accent-blue and accent-green, whose theme pair already reaches the design tools as the light_dark colors from colors.json. Synced to the design file's Light and Dark modes by npm run figcraft:tokens. `bg-head`, `text-header-dim` and dark `border-top` are flat hex rather than references: variables.css builds them with color-mix, which has no token equivalent, so these mirror the resolved values and have to be re-resolved by hand if a mix changes.",
+  "$description": "Semantic color tokens that swap between light and dark themes. Names mirror the --color-* CSS variables in src/assets/css/global/base/variables.css. Values reference palette tokens from colors.json via {curly.brackets} so any palette change cascades automatically. `accent` is deliberately the same value in both themes — variables.css sets it from accent-500 in light and dark alike, unlike accent-blue and accent-green, whose theme pair already reaches the design tools as the light_dark colors from colors.json. Synced to the design file's Light and Dark modes by npm run figcraft:tokens. `bg-head`, `text-header-dim` and dark `border-top` are flat hex rather than references: variables.css builds them with color-mix, which has no token equivalent, so these mirror the resolved values and have to be re-resolved by hand if a mix changes.",
   "themes": {
     "light": {
       "bg":          "{color.base.lightest}",
@@ -14,8 +14,8 @@
       "text-header-dim": "#5e7274",
       "text-strong": "{color.base.darkest}",
       "headline":    "{color.base.darkest}",
-      "logo-icon":   "{color.orange.500}",
-      "accent-orange": "{color.orange.500}",
+      "logo-icon":   "{color.accent.500}",
+      "accent": "{color.accent.500}",
       "border-top":  "{color.base.light}"
     },
     "dark": {
@@ -30,8 +30,8 @@
       "text-header-dim": "#878b8b",
       "text-strong": "{color.base.lightest}",
       "headline":    "{color.gray.200}",
-      "logo-icon":   "{color.orange.500}",
-      "accent-orange": "{color.orange.500}",
+      "logo-icon":   "{color.accent.500}",
+      "accent": "{color.accent.500}",
       "border-top":  "#0c0f0f"
     }
   }

@@ -56,7 +56,7 @@ Two carry live behavior rather than a picture of it. **Nav** runs the site's com
 
 ## Rules for building with this
 
-- Use the semantic tokens (`--color-text`, `--color-bg`, `--color-bg-higher`) — not the palette tokens (`--color-orange-500`). The semantic layer is what flips in dark theme.
+- Use the semantic tokens (`--color-text`, `--color-bg`, `--color-bg-higher`) — not the palette tokens (`--color-accent-500`). The semantic layer is what flips in dark theme.
 - Never hard-code a hex, a size, or a space value. If there isn't a token, that's a design decision, not a license to inline a number.
 - Layout comes from compositions — `.flow`, `.wrapper`, `.cluster`, `.repel`, `.grid`, `.sidebar` — not from bespoke flexbox.
 - Variants are data attributes (`data-button-variant="primary"`), never modifier classes.

@@ -137,8 +137,8 @@ const USAGE = {
 	'--color-line-strong': 'Field borders, heading lines, the rules in prose.',
 	'--color-text': 'Body text on the page surface.',
 	'--color-text-accent': 'Metadata, captions and secondary text.',
-	'--color-accent-orange': 'The single saturated driver — link underlines, the blockquote rule, active states.',
-	'--color-accent-orange-text': 'Orange where it has to carry meaning as text and clear 4.5:1.',
+	'--color-accent': 'The single saturated driver — link underlines, the blockquote rule, active states.',
+	'--color-accent-text': 'The accent where it has to carry meaning as text and clear 4.5:1.',
 	'--color-accent-blue': 'Desaturated companion for category cues and the conic logo.',
 	'--color-accent-green': 'Desaturated companion for category cues and the conic logo.',
 	'--color-logo-icon': 'The logomark in the breadcrumb. One value in both themes so it holds 3:1 either way.',
@@ -158,7 +158,7 @@ const USAGE = {
 const paletteUsage = name => {
 	const n = name.replace('--color-', '');
 	if (/^gray-/.test(n)) return `Neutral scale step ${n.split('-')[1]}, generated in OKLCH from one base.`;
-	if (/^orange-/.test(n)) return `Orange scale step ${n.split('-')[1]}, generated in OKLCH from one base.`;
+	if (/^accent-\d/.test(n)) return `Accent scale step ${n.split('-')[1]}, generated in OKLCH from the accent hue.`;
 	if (/^base-/.test(n)) return `Foundation tone, composed into the semantic roles.`;
 	if (/-vivid$/.test(n)) return `Saturated ${n.replace('-vivid', '')}, for marks that must read on a map or photo.`;
 	if (/-subdued$/.test(n)) return `Chroma-reduced ${n.replace('-subdued', '')} for dark theme.`;

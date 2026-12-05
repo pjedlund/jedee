@@ -16,7 +16,7 @@ colorRoles:
   - {token: line, role: Line, use: 'Hairlines between table rows, code borders and the --stroke border.'}
   - {token: line-strong, role: Strong line, use: 'Field borders, heading lines and the rules in prose.'}
   - {token: text-accent, role: Strong secondary text, use: 'Labels, metadata and captions that still need 4.5:1.'}
-  - {token: accent-orange, role: Accent, use: 'Link underlines, the logo mark, focus and form accents. The same in both themes.'}
+  - {token: accent, role: Accent, use: 'Link underlines, the logo mark, focus and form accents. The same in both themes.'}
   - {token: logo-icon, role: Logo mark, use: 'The mark in the header and breadcrumb.'}
 uiIcons:
   - {file: arrow-left, use: 'Previous image in a gallery.'}
@@ -33,7 +33,7 @@ customColors:
   - property: '--color-bg'
   - property: '--color-bg-higher'
   - property: '--color-line-strong'
-  - property: '--color-accent-orange'
+  - property: '--color-accent'
   - property: '--color-accent-blue'
   - property: '--color-accent-green'
 customGradients:
@@ -57,8 +57,8 @@ colorGroups:
     description: 'The gray ramp, worked out from the base color in OKLCH. Includes the standalone gray-250.'
     prefix: 'gray'
   - heading: 'Accent shades'
-    description: 'The accent ramp, worked out from the accent hue in OKLCH. The tokens are still named orange, but the swatches follow the accent picked in the footer; the hex values are the default orange.'
-    prefix: 'orange'
+    description: 'The accent ramp, worked out from the accent hue in OKLCH. The swatches follow the accent picked in the footer; the hex values are the default orange.'
+    prefix: 'accent'
   - heading: 'Family colors'
     description: 'Red, blue and green turn with the base color, not with the picked accent. Each has a subdued twin for the dark theme and a vivid one.'
     prefixes: ['red', 'blue', 'green']
@@ -244,7 +244,7 @@ colorGroups:
 
     <div class="flow">
       <h4>List markers</h4>
-      <p>List numbers take old-style figures, like the text around them; left alone, the browser sets them lining. They are tabular, so 9 and 10 line up. Numbers and hollow bullets share <code>--color-accent-orange-text</code>: <code>orange-600</code> in light mode, so the numbers pass 4.5:1, and <code>orange-500</code> in dark.</p>
+      <p>List numbers take old-style figures, like the text around them; left alone, the browser sets them lining. They are tabular, so 9 and 10 line up. Numbers and hollow bullets share <code>--color-accent-text</code>: <code>accent-600</code> in light mode, so the numbers pass 4.5:1, and <code>accent-400</code> in dark.</p>
       <div class="grid" data-layout="50-50">
         <div class="type-sample prose | flow" data-sample="plain">
           <p class="type-sample-label">Plain</p>

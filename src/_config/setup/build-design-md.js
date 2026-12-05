@@ -30,10 +30,10 @@ const META = {
 		'src/_config/setup/build-design-md.js — edit the JSON tokens, not the YAML.',
 };
 
-// Maps DESIGN.md semantic role names → palette short names in colors.json. "blue" / "green" / "red" reach the top-level keys; "gray-500" / "orange-500" reach a nested shade; "base-darkest" reaches a hyphenated top-level key.
+// Maps DESIGN.md semantic role names → palette short names in colors.json. "blue" / "green" / "red" reach the top-level keys; "gray-500" / "accent-500" reach a nested shade; "base-darkest" reaches a hyphenated top-level key.
 const SEMANTIC_ROLES = {
 	primary: 'base-darkest',
-	secondary: 'orange-500',
+	secondary: 'accent-500',
 	tertiary: 'blue',
 	neutral: 'base-lightest',
 };
@@ -73,17 +73,17 @@ const COMPONENTS = {
 	},
 	link: {
 		textColor: '{colors.on-surface}',
-		underlineColor: '{colors.accent-orange}',
+		underlineColor: '{colors.accent}',
 	},
 	'link-hover': {
-		textColor: '{colors.accent-orange}',
-		underlineColor: '{colors.accent-orange}',
+		textColor: '{colors.accent}',
+		underlineColor: '{colors.accent}',
 	},
 	blockquote: {
 		backgroundColor: '{colors.surface}',
 		textColor: '{colors.on-surface}',
 		typography: '{typography.blockquote}',
-		borderInlineStartColor: '{colors.accent-orange}',
+		borderInlineStartColor: '{colors.accent}',
 		padding: '{spacing.m-l}',
 	},
 	'code-block': {
@@ -210,7 +210,7 @@ async function build() {
 	out.colors['border-top-dark'] = darkTheme['bg-low'];
 
 	// ---- colors: accents (light/dark colors with subdued siblings) ----
-	out.colors['accent-orange'] = paletteHex('orange-500', colors);
+	out.colors['accent'] = paletteHex('accent-500', colors);
 	out.colors['accent-blue'] = paletteHex('blue', colors);
 	out.colors['accent-green'] = paletteHex('green', colors);
 	out.colors['accent-blue-subdued'] = colors.blue?.subdued?.$value;
@@ -223,7 +223,7 @@ async function build() {
 		if (colors.gray?.[k]?.$value) out.colors[`gray-${k}`] = colors.gray[k].$value;
 	}
 	for (const k of ['100', '200', '300', '400', '500', '600', '700', '800', '900']) {
-		if (colors.orange?.[k]?.$value) out.colors[`orange-${k}`] = colors.orange[k].$value;
+		if (colors.accent?.[k]?.$value) out.colors[`accent-${k}`] = colors.accent[k].$value;
 	}
 	for (const k of ['darkest', 'dark', 'light', 'lightest']) {
 		if (colors[`base-${k}`]?.$value) out.colors[`base-${k}`] = colors[`base-${k}`].$value;
