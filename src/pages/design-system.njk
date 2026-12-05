@@ -54,13 +54,13 @@ colorGroups:
     description: 'Foundational theme tones. Composed into the semantic theme variables in variables.css.'
     prefix: 'base'
   - heading: 'Neutral shades'
-    description: 'Gray scale generated from a single base in OKLCH space. Includes the standalone gray-250.'
+    description: 'The gray ramp, worked out from the base color in OKLCH. Includes the standalone gray-250.'
     prefix: 'gray'
-  - heading: 'Vibrant shades'
-    description: 'Orange scale generated from a single base in OKLCH space.'
+  - heading: 'Accent shades'
+    description: 'The accent ramp, worked out from the accent hue in OKLCH. The tokens are still named orange, but the swatches follow the accent picked in the footer; the hex values are the default orange.'
     prefix: 'orange'
-  - heading: 'Accent colors'
-    description: 'Each has a chroma-reduced subdued variant used in dark theme.'
+  - heading: 'Family colors'
+    description: 'Red, blue and green turn with the base color, not with the picked accent. Each has a subdued twin for the dark theme and a vivid one.'
     prefixes: ['red', 'blue', 'green']
 ---
 
@@ -420,12 +420,7 @@ colorGroups:
             {%- if (group.prefix and bracket == group.prefix) or (group.prefixes and bracket in group.prefixes) -%}
               <li>
                 <div style="background-color: var(--color-{{ slug }})"></div>
-                <p>
-                  <code
-                    >#{{ color.value | slugify }}<br />
-                    var(--color-{{ slug }})</code
-                  >
-                </p>
+                <p><strong>{{ slug }}</strong><br />#{{ color.value | slugify }}<br /><code>--color-{{ slug }}</code></p>
               </li>
             {%- endif -%}
           {%- endfor -%}
@@ -439,9 +434,7 @@ colorGroups:
         {%- for color in customColors -%}
           <li>
             <div style="background-color: var({{ color.property }})"></div>
-            <p>
-              <code>{{ color.property }}</code>
-            </p>
+            <p><strong>{{ color.property | replace('--color-', '') }}</strong><br /><code>{{ color.property }}</code></p>
           </li>
         {%- endfor -%}
       </ul>
@@ -452,12 +445,7 @@ colorGroups:
         {%- for gradient in customGradients -%}
           <li>
             <div style="background-image: var({{ gradient.property }})"></div>
-
-            <p>
-              <code>{{ gradient.property }}</code>
-              <br />
-              <!-- <code>{{ color.value }}</code> -->
-            </p>
+            <p><strong>{{ gradient.property | replace('--gradient-', '') }}</strong><br /><code>{{ gradient.property }}</code></p>
           </li>
         {%- endfor -%}
       </ul>

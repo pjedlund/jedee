@@ -50,7 +50,7 @@
 }
 
 .design-system .colors ul {
-  --min: 10ch;
+  --min: min(11rem, 45%);
   --gap: var(--space-s-m);
 
   display: grid;
@@ -59,20 +59,42 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min)), 1fr));
 }
 
+/* A swatch card, after a paint-chip card: the color on top, a raised label panel below; subgrid keeps the panels level across a row. */
 .design-system .colors li {
+  --swatch-panel: var(--color-bg-higher);
+
   display: grid;
-  gap: var(--space-xs);
   grid-row: span 2;
   grid-template-rows: subgrid;
+  gap: 0;
+  overflow: clip;
+  background-color: var(--swatch-panel);
+  border-radius: var(--border-radius-small);
+  box-shadow: var(--shadow-low);
 }
 
 .design-system .colors li div {
-  max-inline-size: var(--max-img-width, 100%);
-  block-size: auto;
-  aspect-ratio: 16/9;
-  object-fit: cover;
-  object-position: center;
-  border: var(--stroke);
+  aspect-ratio: 4/3;
+  border-block-end: var(--stroke);
+}
+
+.design-system .colors li p {
+  padding: var(--space-xs) var(--space-s) var(--space-s);
+  font-size: var(--size-step-min-2);
+  line-height: var(--leading-flat);
+  overflow-wrap: anywhere;
+}
+
+.design-system .colors li strong {
+  font-size: var(--size-step-min-1);
+}
+
+/* The panel is already raised, so token names drop the inline-code chip. */
+.design-system .colors li code {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--color-text-muted);
 }
 
 .design-system .type-sample {
