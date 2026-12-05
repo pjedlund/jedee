@@ -1,7 +1,7 @@
 ---
 description: "Searching a static site without a server or a search library: a JSON index written at build time, fetched once and filtered in the browser."
 date: 2026-09-02
-updated: 2026-11-17
+updated: 2026-12-05
 ---
 
 A static site has no server to ask, so search has to happen somewhere else. Three places are available, and the choice is mostly about how many entries there are.
@@ -121,7 +121,7 @@ The clear button was the same shape of mistake one property along. It ships with
 .search-clear[hidden] { display: none; }  /* the line that was missing */
 ```
 
-`[hidden]` is a *UA* rule of `display: none`, and an author rule beats a UA rule at equal specificity — the class does not have to outrank it, only to exist. Any component that sets `display` in its class has to restate `[hidden]`, or its `hidden` attribute is decoration. Here it meant a dead X sat in the field from the moment the panel opened, clearing an already-empty input.
+`[hidden]` is a *UA* rule of `display: none`, and an author rule beats a UA rule at equal specificity — the class does not have to outrank it, only to exist. Here it meant a dead X sat in the field from the moment the panel opened, clearing an already-empty input. The first fix restated `[hidden]` for this one button, as above. Since 2026-11-13 the site's reset does it for every element instead, `[hidden]:not([hidden='until-found']) { display: none !important; }` in `base/reset.css`, so a class that sets `display` can no longer show a hidden element, and the `.search-clear[hidden]` line is gone.
 
 `input[type=search]` draws WebKit's cancel button as well, once there is a value. It works, but it is painted at a fixed pixel size and stops matching the row the moment the page is zoomed, while the styled button — sized in `em` — scales with everything else. Hiding it needs a separate rule, not a shared selector list: Firefox does not know `::-webkit-search-cancel-button`, and an unknown pseudo-element invalidates every selector it is grouped with.
 

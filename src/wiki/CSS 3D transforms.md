@@ -1,7 +1,7 @@
 ---
 description: "Building a solid-looking object out of flat layers with preserve-3d, perspective and transform-origin, faking light and shadow on it, and the choices that keep its shape at every size."
 date: 2026-10-23
-updated: 2026-11-19
+updated: 2026-12-05
 ---
 
 CSS can place elements in three dimensions. Each element is still a flat rectangle, but with [`transform-style: preserve-3d`](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-style) on a parent its children keep their depth instead of being flattened into the parent's plane, so a handful of positioned rectangles can be arranged into a box, a book or a stack of paper and turned as one object. Sebastien Castiel's [animated 3D book in CSS](https://dev.to/scastiel/create-an-animated-3d-book-in-css-step-by-step-26ic) is a clear walkthrough of the technique.
@@ -42,7 +42,7 @@ There is no lighting in CSS 3D, so the light is painted on:
 
 - **Light**: a pseudo-element over the top face with a gradient from a light tint in one corner to a shade in the opposite one. Plain semi-transparent white and brown layers work; `mix-blend-mode: soft-light` is almost invisible on a pale surface.
 - **Details**: a narrow gradient band does for a fold, a hardcover's groove beside the spine, or the darkening where a page block meets its boards. Alternating colors on stacked layers read as page edges.
-- **Shadow**: a `box-shadow` on the bottom layer lies in that layer's plane, so it reads as a shadow on the surface under the object. A separate blurred element behind it reads as the object hovering. jedee's book takes the site's `thumb` shadow, five equal layers from 1 to 16px after Tobias Ahlin, with a deeper `-dark` twin, because a light shadow vanishes on a near-black page. The pamphlet takes `thumb-cast`, the same layers pushed right to match its top-left light; on a light page the painted darkening on its cover is kept faint, so the shade falls on the page instead.
+- **Shadow**: a `box-shadow` on the bottom layer lies in that layer's plane, so it reads as a shadow on the surface under the object. A separate blurred element behind it reads as the object hovering. jedee's book takes the site's `--shadow` on its front board and `--shadow-high` on its back board, plus the pamphlet's cast shadow (`thumb-cast` in `shadows.json`) as three `drop-shadow()` filters on its wrapper, so the cast follows the turned book's outline; each has a deeper dark-mode twin, because a light shadow vanishes on a near-black page. The pamphlet takes `thumb-cast`, the same layers pushed right to match its top-left light; on a light page the painted darkening on its cover is kept faint, so the shade falls on the page instead.
 
 ## Motion
 

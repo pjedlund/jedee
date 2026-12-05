@@ -1,7 +1,7 @@
 ---
 description: "How the permalink pattern in each folder data file reconciles Obsidian filenames with clean web URLs."
 date: 2026-07-31
-updated: 2026-10-27
+updated: 2026-12-05
 ---
 
 The posts folder is an Obsidian vault as well as an Eleventy source, and the two want opposite things from a filename. Obsidian wants `Anna Karenina.md`, because `[[Anna Karenina]]` has to resolve by filename. The web wants `/reading/anna-karenina/`. The permalink pattern in each folder data file is what reconciles them.
@@ -20,11 +20,11 @@ The `nice-permalinks` skill documents an `{{ id }}`-based pattern. It does not a
 
 Three types allow a hand-written slug to win:
 
-```json
-"permalink": "/watching/{{ (slug or page.fileSlug) | slugify }}/index.html"
+```js
+permalink: '/watching/{{ (slug or page.fileSlug) | slugify }}/index.html',
 ```
 
-`jams`, `reading` and `watching` use this form. It exists because a title can be a bad URL. The only post currently using it is `O Brother, Where Art Thou.md`, whose front matter sets `slug: o-brother` — the filename keeps the full title for the wikilink, and the URL doesn't have to carry it.
+`jams`, `reading` and `watching` use this form, set in each folder's `.11tydata.js`. It exists because a title can be a bad URL. The only post currently using it is `O Brother, Where Art Thou.md`, whose front matter sets `slug: o-brother` — the filename keeps the full title for the wikilink, and the URL doesn't have to carry it.
 
 **Article is the exception, and it slugs from the wrong thing:**
 

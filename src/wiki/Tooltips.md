@@ -1,7 +1,7 @@
 ---
 description: "A label that appears on hover or focus; why its text must never be the control's only accessible name, and why CSS alone is enough for the decorative case."
 date: 2026-09-02
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 A tooltip is a small label that appears when a pointer rests on a control or the control takes keyboard focus. On the web it comes in three forms, and they are not interchangeable.
@@ -68,7 +68,7 @@ Fading a tooltip with `opacity` alone leaves it in the hit-testing and layout pi
 
 ## In jedee
 
-One CUBE block, `src/assets/css/local/tooltip.css`, about 55 lines. It and its script load only where something carries a label: the header, the footer, the shortcuts dialog, or a `data-tooltip` in the page's content, and not at all with the `tooltips` switch off. The block itself is CSS only; a control may opt into one extra behavior with one extra line of script (see "Dismissing after use" below). Not Eleventy Excellent stock — EE ships no tooltip. Adapted from the header tooltip on [arielsalminen.com](https://arielsalminen.com/), retokenized and given the triggers below.
+One CUBE block, `src/assets/css/local/tooltip.css`. It and its script load only where something carries a label: the header, the footer, the shortcuts dialog, or a `data-tooltip` in the page's content, and not at all with the `tooltips` switch off. The block itself is CSS only; a control may opt into one extra behavior with one extra line of script (see "Dismissing after use" below). Not Eleventy Excellent stock — EE ships no tooltip. Adapted from the header tooltip on [arielsalminen.com](https://arielsalminen.com/), retokenized and given the triggers below.
 
 Nine controls use it. In the header, only the light/dark toggle (see [[The theme toggle]]). The breadcrumb logomark (`Home`) and the search magnifier had one until 2026-11-17 and lost it: a site's logomark at the start of the breadcrumb is where people expect the way home, and a magnifier reads as search, both without a label, and the guidance on tooltips treats one on an icon-only button as a nice extra whose absence costs little. The toggle kept its tooltip because its icon shows the theme you are in, and the tooltip is the only thing that says what a click will do. In the footer, the whole icon row — the Atom feed link and seven platform links, all of them icon-only with a `visually-hidden` label. The header controls that had a tooltip previously carried a `title`, which was removed: with `data-tooltip` in place the browser draws its native tooltip alongside the styled one. The star rating on book and film posts and cards (`partials/rating.njk`) uses the block too, on a `<span>` that also carries a visually hidden "Rated … out of 5".
 

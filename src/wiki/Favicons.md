@@ -1,7 +1,7 @@
 ---
 description: "The small set of icon files a site hands to browsers and operating systems, and the rule that decides how each one is drawn: whether the surface frames the icon for you."
 date: 2026-09-03
-updated: 2026-10-31
+updated: 2026-12-05
 ---
 
 A favicon is no longer one file. A site that wants to look right in a tab, on an iOS home screen, in an Android launcher and on a PWA splash screen ships a small set, and the members differ in more than size. Evil Martians' [How to Favicon](https://evilmartians.com/chronicles/how-to-favicon-in-2021-six-files-that-fit-most-needs) (2021, kept current since) is the reference most projects work from, Eleventy Excellent included, and it argues for the smallest set that covers real usage rather than the several dozen files older generators emitted.
@@ -86,7 +86,7 @@ Table: The four icon shapes, side by side
 
 The last two look identical here and that is the point: baked corners would become transparent notches inside the shape the OS cuts.
 
-**The theme colors.** Three color exports in `src/_data/meta.js`, one consumer each: `themeColor` (`#495464`) reaches only the manifest's `theme_color`, so it paints the splash and the app-switcher card; `themeLight` (`#F4F4F2`) does `<meta name="theme-color">` in light mode and the manifest's `background_color`; `themeDark` does the meta tag in dark mode and now references `themeColor`, having been `#bbbfca` — the old logo gray, which put a pale band over the near-black dark page ([[The theme toggle]]).
+**The theme colors.** Three values in the theme's `src/_includes/themes/jedee/theme.json`, passed on by `src/_data/meta.js`, one consumer each: `themeColor` (`#495464`) reaches only the manifest's `theme_color`, so it paints the splash and the app-switcher card; `themeLight` (`#F4F4F2`) does `<meta name="theme-color">` in light mode and the manifest's `background_color`; `themeDark` (`#495464`, the same value as `themeColor` but set separately) does the meta tag in dark mode, having been `#bbbfca` — the old logo gray, which put a pale band over the near-black dark page ([[The theme toggle]]).
 
 Because `background_color` is `themeLight`, a light plate on the manifest icons would have been invisible on the splash. That is why they are the dark tile instead — and it makes the install prompt show the same object as the home screen it leads to. The other half of the installed-app experience is [[The service worker's three strategies]].
 

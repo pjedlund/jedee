@@ -2,6 +2,7 @@
 description: "The community and building blocks behind independent publishing — microformats, Webmention, Micropub, IndieAuth, POSSE — and the on-ramp problem that keeps the movement made of developers."
 searchTerms: "indieweb"
 date: 2026-09-06
+updated: 2026-12-05
 ---
 
 The IndieWeb is a community and a set of building blocks, not an organization or a single protocol. It started with [IndieWebCamp](https://indieweb.org/IndieWebCamp) in Portland in 2011 — Tantek Çelik, Aaron Parecki, Amber Case and Crystal Beasley — around the position that your content, your identity and your metadata should live at a domain you control. [[Personal websites]] covers that argument on its terms; this page is about the machinery built to act on it, and about who can actually use it.
@@ -51,7 +52,7 @@ Every block above is wired here. That bears the criticism out rather than answer
 - **Webmentions received** through a hosted endpoint and fetched at build time, with Bridgy backfeed — see [[Webmentions]].
 - **Micropub live** at `/api/micropub`, a Netlify Function that turns an incoming `h-entry` into a shape-correct markdown file committed to the repo — see [[Micropub]]. Posting from a phone with the laptop off, which is the one thing a static site otherwise cannot do.
 - **IndieAuth** via a hosted provider, with `authorization_endpoint` and `token_endpoint` discovery links in the head next to `rel="micropub"`.
-- **`rel="me"`** on all seven platform links in the footer.
+- **`rel="me"`** on six of the seven platform links in the footer: each profile in `settings.yaml` says whether it gets one (`relMe: true`), and X does not; the whole set follows the `switches.relMe` switch.
 - **Feeds** per post type — see [[Per-type feeds]]. **POSSE** exists as the `syndication:` field and is used by one post.
 
 Getting there took a forked starter ([[Themes and starters]]), a Node build, a git workflow, a Netlify account and nine wiring points per post type ([[Anatomy of a post type]]). That is a description, not a defence: it is exactly the stack Böck says should not be the price of keeping your content under your domain.

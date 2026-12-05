@@ -1,6 +1,7 @@
 ---
 description: "Working out every theme color from one base color in OKLCH: two hues for ink and paper, angles for the accent and family colors, a fixed lightness per role, a fallback for older browsers, and how jedee does it."
 date: 2026-12-04
+updated: 2026-12-05
 ---
 
 A base color system derives a site's colors from one color instead of keeping a list of hand-picked values. Change the base and the greys, the accent and the family colors (red, green, blue) all turn with it, the way a type scale is driven by a base size and a ratio.
@@ -35,7 +36,7 @@ Some colors should not turn at all. A legend means a color stands for something 
 
 Built 2026-12-04 in five steps (plan: `_local/generated/Plan - Base color system.md`); Eleventy Excellent has nothing like it, so all of this belongs to jedee. Its color script and `colorsBase.json` were the starting point: the stock script already makes 100–900 ramps in OKLCH, from one color each.
 
-**The settings file.** `src/_includes/themes/jedee/tokens/colorSystem.json` holds every number: the base (`#495464`, the slate), `tint` and `chromaCap` (0.06), `paperHue` (−151°), the accent (+149.4°, lightness 0.621, colorfulness 0.158) and its text twin, red (+126°), green (−146°) and blue (−15°) with their subdued and vivid shades, the gray and orange ramp steps, the three slate greys, and `roles`: each lean role's lightness, share of colorfulness and hue (ink or paper) in light and dark. The Design System page (`/design-system/`) draws this file as a table of hues and lightness.
+**The settings file.** `src/_includes/themes/jedee/tokens/colorSystem.json` holds every number: the base (`#495464`, the slate), `tint` and `chromaCap` (0.06), `paperHue` (−151°), the accent (+149.4°, lightness 0.621, colorfulness 0.158) and its text twin, red (+126°), green (−146°) and blue (−15°) with their subdued and vivid shades, the gray and accent ramp steps, the three slate greys, and `roles`: each lean role's lightness, share of colorfulness and hue (ink or paper) in light and dark. The Design System page (`/design-system/`) draws this file as a table of hues and lightness.
 
 **Into CSS.** The Tailwind plugin writes every setting as a custom property (`--color-base`, `--tint`, `--chroma-cap`, `--hue-paper`, `--l-text-muted-light`, `--k-text-muted-light` …; see [[Tailwind]]). `variables.css` builds the colors from them inside one `@supports` block:
 

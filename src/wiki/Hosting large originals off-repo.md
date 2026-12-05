@@ -1,7 +1,7 @@
 ---
 description: "Why write-once binaries do not belong in git, and how jedee serves multi-megabyte photo originals from a Cloudflare R2 bucket the build never touches."
 date: 2026-07-31
-updated: 2026-11-27
+updated: 2026-12-05
 ---
 
 Git stores every version of every file forever. That is exactly the behavior you want for text and exactly the one you don't want for large binaries: a 150 MB scan committed once is 150 MB in the repository permanently, and replacing it adds another 150 MB rather than a diff. Everyone who clones pays for all of it, and the repository stops being cheap to copy — which is most of what makes git pleasant to use.
@@ -48,10 +48,10 @@ photo:
 ```jinja2
 {%- if lbox and lbox.url and lbox.width and lbox.height -%}
   <photo-lightbox @href="{{ lbox.url }}" @width="{{ lbox.width }}" @height="{{ lbox.height }}">
-    {% image photo.src, photo.alt, … %}
+    {% imageKeys {"src": photo.src, "alt": photo.alt, …, "keepMetadata": true} %}
   </photo-lightbox>
 {%- else -%}
-  {% image photo.src, photo.alt, … %}
+  {% imageKeys {"src": photo.src, "alt": photo.alt, …, "keepMetadata": true} %}
 {%- endif -%}
 ```
 

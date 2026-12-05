@@ -1,7 +1,7 @@
 ---
 description: "Spacing a page in fractions of its body text's line-height, how far CSS can hold headings, lists, figures, tables and small text to that beat, its musical side, Ariel Salminen's Scale.css, and a quarter-line system for jedee tried on the style guide."
 date: 2026-09-30
-updated: 2026-11-13
+updated: 2026-12-05
 ---
 
 **Vertical rhythm** is spacing a page in measured intervals of one unit, the line-height of its body text, so that the text resumes on the same beat after every interruption: a heading, a list, a figure, a table. Bringhurst puts it as a musical analogy: "Space in typography is like time in music. It is infinitely divisible, but a few proportional intervals can be much more useful than a limitless choice of arbitrary quantities." His rule for it is to [add and delete vertical space in measured intervals](http://webtypography.net/2.2.2).
@@ -273,7 +273,7 @@ body {
 
 The unit sits on `body` rather than `.prose` since 2026-10-12, so the page chrome can use it too (see "The page above the prose" below). Body and prose share a font size, so the value is the same. It changes no token, and `flow.css` is untouched: it works through `--flow-space`, the published property of the flow composition ([[Configuring a layout composition]]).
 
-⚠ **Global CSS is in cascade layers; page-level stylesheets are not, so they win whatever their selector.** A component whose stylesheet sets the same property as the rhythm keeps its value, so each such component takes the line steps in its file, with the old value as the fallback outside prose: `table.css` (cell and caption padding, band rules painted into the cells), `media-meta.css`, `activity.css`, `event-status.css`, `post.css` (the subtitle and the 16:9 featured image), and the two video-link components. The `--line` registration still works from inside a layer.
+⚠ **Global CSS is in cascade layers; an unlayered page-level stylesheet wins whatever its selector.** Not every page-level file is unlayered: the block files moved out of the global bundle (`prose.css`, `prose-rhythm.css`, `button.css` and others) wrap themselves in `@layer blocks` to keep their old place. The components below are unlayered. A component whose stylesheet sets the same property as the rhythm keeps its value, so each such component takes the line steps in its file, with the old value as the fallback outside prose: `table.css` (cell and caption padding, band rules painted into the cells), `media-meta.css`, `activity.css`, `event-status.css`, `post.css` (the subtitle and the 16:9 featured image), and the two video-link components. The `--line` registration still works from inside a layer.
 
 **A length line-height inherits as a length.** Anything inside prose that sets its font size without a line-height gets the body's line: the wiki's eyebrow and the entry footer's `text-step-min-*` lines came out at 1.9. They are on the small-text list now; a new small element inside an article needs the same.
 

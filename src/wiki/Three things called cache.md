@@ -1,7 +1,7 @@
 ---
 description: "The unrelated stores that share the name cache — build, browser, service worker — which of them ever reach a visitor, and jedee's inlining approach to cache-busting."
 date: 2026-07-31
-updated: 2026-10-29
+updated: 2026-12-05
 ---
 
 *Cache* is among the most overloaded words in web development. On a single site it can name several unrelated stores, living in different places, run by different parties and cleared in completely different ways. Conflating them makes debugging miserable, because "clear the cache" then has several possible meanings and usually only one of them is the one that would help.
@@ -33,10 +33,10 @@ Each build fetches things from the open web. Re-downloading them every deploy wo
 [[plugins]]
 package = "netlify-plugin-cache"
   [plugins.inputs]
-  paths = [ ".cache", "dist/assets/images" ]
+  paths = [ ".cache", "dist/assets/images", "dist/img" ]
 ```
 
-`.cache/` is `@11ty/eleventy-fetch`'s store. Two build steps fill it: remote cover images pulled in and self-hosted by the image transform (see [[Self-hosting remote images at build time]]), and webmentions fetched by `src/_data/webmentions.js`. Until 2026-10-29 a third filled it too: a static map picture per photo and audio post from Geoapify. The second path, `dist/assets/images/`, is eleventy-img's output for local images, which it skips re-encoding when the file already exists; see [[Netlify]].
+`.cache/` is `@11ty/eleventy-fetch`'s store. Two build steps fill it: remote cover images pulled in and self-hosted by the image transform (see [[Self-hosting remote images at build time]]), and webmentions fetched by `src/_data/webmentions.js`. Until 2026-10-29 a third filled it too: a static map picture per photo and audio post from Geoapify. The other two paths, `dist/assets/images/` and `dist/img/`, are eleventy-img's output, which it skips re-encoding when the file already exists; the build command empties the rest of `dist/` but leaves these two, see [[Netlify]].
 
 **The cache is excluded from Netlify's secret scanning.** The old Geoapify URLs carry `MAP_API_KEY` in their query string, eleventy-fetch stores request URLs verbatim, and the persisted cache keeps those entries after the maps were retired. Netlify scans build-generated files for leaked secrets and would flag them:
 
@@ -58,7 +58,7 @@ for = "*.woff2"
   Cache-Control = "max-age=31536000,public,must-revalidate"
 ```
 
-The fonts get a year, and so do `/img/*` (eleventy-img's output) and `/bundle/*`, as `public, max-age=31536000, immutable`, because their filenames change with their content. **Everything else** — pages, images, feeds, the favicon — falls to Netlify's default of `public, max-age=0, must-revalidate` plus an ETag. The component scripts (`/assets/scripts/components/*.js`) once shared the fonts' year-long header but no longer do; they now carry an explicit `max-age=0,public,must-revalidate`, for the reason in the next section.
+The fonts get a year, and so do `/img/*` and `/assets/images/covers/*` (eleventy-img's output) and `/bundle/*`, as `public, max-age=31536000, immutable`, because their filenames change with their content. **Everything else** — pages, images, feeds, the favicon — falls to Netlify's default of `public, max-age=0, must-revalidate` plus an ETag. The component scripts (`/assets/scripts/components/*.js`) once shared the fonts' year-long header but no longer do; they now carry an explicit `max-age=0,public,must-revalidate`, for the reason in the next section.
 
 `max-age=0, must-revalidate` reads like "don't cache", and isn't. The browser keeps its copy and revalidates cheaply: it sends the ETag, and the server answers `304 Not Modified` with no body if nothing changed. So an unchanged page costs a round-trip, not a download. The year-long files skip even that. For the next page, a hover prefetch removes the round-trip too: see [[Prefetching]].
 

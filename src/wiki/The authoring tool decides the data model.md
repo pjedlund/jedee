@@ -1,6 +1,7 @@
 ---
 description: "Why the tool that writes a file decides its data model, not the templates that read it — with the four times it happened on jedee."
 date: 2026-07-31
+updated: 2026-12-05
 ---
 
 Data models are usually designed from the consuming end. Someone works out what the templates, the queries or the API responses would like to receive, writes that shape down, and treats anything that doesn't match it as work still to do. On a system where content is *captured* rather than typed — by a browser clipper, a bulk import, a mobile endpoint, a form — that gets the causality backwards, because the shape is not actually up for negotiation. **Whatever writes the file decides the data model.**
@@ -40,6 +41,6 @@ The activities archive was imported in bulk from a Strava export, so its front m
 
 ### The escape hatch: compute it at build
 
-When a field genuinely has to exist and no tool can write it, the answer is a build-time computation, not a manual step. Photo posts need EXIF, which nothing in the authoring path emits — so `photos.11tydata.js` computes `photoExif` during the build instead, the only type configured in JavaScript rather than JSON ([[Anatomy of a post type]]). Same move as pushing async work into a Nunjucks filter when a component can't do it.
+When a field genuinely has to exist and no tool can write it, the answer is a build-time computation, not a manual step. Photo posts need EXIF, which nothing in the authoring path emits — so `photos.11tydata.js` computes `photoExif` during the build instead, one of six types configured in JavaScript rather than JSON ([[Anatomy of a post type]]). Same move as pushing async work into a Nunjucks filter when a component can't do it.
 
 **What this is not** is an argument that the tool is always right. It's an argument for finding out what the tool does *before* writing the spec — all three clipper cases above were specified first and discovered second, and two of them left planned templates that were never built and briefly looked like a backlog.

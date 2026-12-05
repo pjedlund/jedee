@@ -1,7 +1,7 @@
 ---
 description: "The book-typography rules for figures, small caps, capitals, captions, line breaks, superscripts, ordinals, dates, list markers, subtitles, kerning, hyphenation and hard spaces, where they come from, and what each costs in accessibility."
 date: 2026-09-10
-updated: 2026-11-21
+updated: 2026-12-05
 ---
 
 Typography carries a set of conventions older than the web, most of them written down in two books. Robert Bringhurst's *The Elements of Typographic Style* (1992; 4th edition 2012) is adapted rule by rule for CSS at [webtypography.net](http://webtypography.net/). Matthew Butterick's *Practical Typography* is a free online book. The two agree more than they differ, and where they differ Butterick is the milder. This page covers the part CSS can switch on, given fonts that carry the features; the switches themselves are on [[OpenType features]].
@@ -150,7 +150,7 @@ Dates under a title read `14 Jul 2026` since 2026-11-21, the same short form the
 
 ### List markers
 
-In `.prose` (since 2026-09-14), ordered-list numbers take old-style tabular figures. The marker reads `--nums-figure`, so a list inside `.lining-nums` gets lining numbers. Numbers and bullets share `--color-accent-text`: `accent-600` in light mode (5.8:1 on the page) and `accent-500` in dark (4.7:1). Other orange text that carries meaning can use the same variable.
+In `.prose` (since 2026-09-14), ordered-list numbers take old-style tabular figures. The marker reads `--nums-figure`, so a list inside `.lining-nums` gets lining numbers. Numbers and bullets share `--color-accent-text`. Since 2026-12-04 it is worked out from the base color with a lightness of its own in each theme ([[Base color system]]), falling back to `accent-600` in light mode and `accent-400` in dark; with the default base it measures 5.8:1 on the light page and 7.8:1 on the dark one (2026-12-05). Other accent text that carries meaning can use the same variable.
 
 The bullet is a hollow ring, Butterick's subtler kind. Its marker is `'◦\2009\2008 '`: the ring, a thin space, a punctuation space and a word space. The last two copy the numbers' ". ", and the thin space makes up half the difference between a digit and the ring, so the ring centers over the numbers' last digit. ◦ and • were added to the Source Sans subset by hand; ‣ and ▪ are still missing, so either needs the same step ([[Font subsetting]]).
 

@@ -2,7 +2,7 @@
 description: "Keeping a design file's tokens in step with the code that holds them: importing versus writing variables directly, what does not survive the trip, and how copies drift."
 searchTerms: "DTCG"
 date: 2026-08-22
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 A **design token** is a named design value — a color, a spacing step, a radius — held somewhere both a stylesheet and a design tool can read. **Design token sync** is keeping those two copies in agreement. The interchange format is [DTCG](https://tr.designtokens.org/format/), a W3C community-group JSON schema that [Tokens Studio](https://tokens.studio/) popularized and that Figma, Penpot and others now import. A tool that a script can drive offers a second route: read its variables and write the differences, with no file in between.
@@ -137,7 +137,7 @@ Until 2026-11-17 the design file was in [Penpot](https://penpot.app), fed by `np
 
 **The near-miss.** Twelve button colors — `button.tertiary.bg` plus five `button.*.bg-hover`, in each theme — existed only inside Penpot, inside `theme/light` and `theme/dark`, both of which the build regenerates. The generated sets held 9 tokens against Penpot's 15. Importing would have replaced 15 with 9 and deleted the other six, twice; ten Button variants bind their fill to them, so the component would have broken with no error anywhere. `src/_includes/themes/jedee/tokens/buttonColors.json` now holds them and the build emits them, so the import replaces 15 with an identical 15.
 
-Two details in that fix are load-bearing. The names are emitted **verbatim**, without the `color.*` prefix the `semanticColors` entries get, because the existing Penpot bindings reference `button.tertiary.bg` — a prefix would read as a delete plus an unused new token. And the values are flattened `color-mix()` results, so they can still drift; the CSS recomputes `color-mix(in oklab, var(--button-bg) 90%, var(--color-bg))` on every theme change while the JSON does not. `tests/penpot-button-tokens.test.js` guards the first; the second is open.
+Two details in that fix are load-bearing. The names are emitted **verbatim**, without the `color.*` prefix the `semanticColors` entries get, because the existing Penpot bindings reference `button.tertiary.bg` — a prefix would read as a delete plus an unused new token. And the values are flattened `color-mix()` results: the CSS recomputes `color-mix(in oklab, var(--button-bg) 90%, var(--button-hover-mix))` on every theme change, and since 2026-12-04 `npm run colors` rewrites the JSON copies from `colorSystem.json` (above), so they no longer drift on their own; only a changed percentage still has to change in both places. `tests/penpot-button-tokens.test.js` guards the first.
 
 `core/button` was the accidental case for a while — ten Penpot-only tokens that survived every import because the build emitted no set by that name. It is now emitted too, from the same `buttonColors.json`, declared through a `$penpotCoreSet` field so the emit loop stays generic. Safe by accident became safe by construction.
 

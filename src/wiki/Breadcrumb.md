@@ -1,7 +1,7 @@
 ---
 description: "A breadcrumb trail as an ordered list of links in a labeled nav, the BreadcrumbList structured data that mirrors it, and how jedee builds both from one computed list."
 date: 2026-09-28
-updated: 2026-11-28
+updated: 2026-12-05
 ---
 
 A breadcrumb shows where the current page sits in the site's hierarchy: home, then each section above the page, then the page itself. It is secondary navigation, never the only way to reach a page, and on a shallow site it is mostly orientation: it tells a visitor who arrived from a search result or a shared link what kind of page this is and where its siblings live.
@@ -22,7 +22,7 @@ Search engines read a breadcrumb from structured data rather than from the visib
 
 ## In jedee
 
-The breadcrumb is jedee's; Eleventy Excellent has none. It replaced the logo in the top-left of the header, with the logomark as the home crumb, and the classic logo comes back when `breadcrumb: false` is set in `settings.yaml`.
+The breadcrumb is jedee's; Eleventy Excellent has none. It replaced the logo in the top-left of the header, with the logomark as the home crumb, and the classic logo comes back when `switches.breadcrumb` is set to `false` in `settings.yaml`.
 
 **One list, two outputs.** `breadcrumbs` in `src/_data/eleventyComputed.js` derives the trail from the page URL: home first, one crumb per path segment, and the page's `title` as the last label. Pagination segments (`page-2`) are dropped. Every post URL is a single segment under a section that has an archive, so the trail never invents a crumb that would be a dead link. `partials/breadcrumb.njk` renders the visible trail from it, and `schemas/BreadcrumbList.njk` renders the JSON-LD from the same entries, skipping the home page, whose trail is only the home crumb. Labels go through `dump` so a title with quotes cannot break the JSON. See [[One JSON-LD envelope for sixteen types]] for the other structured data.
 
@@ -51,8 +51,8 @@ The breadcrumb is jedee's; Eleventy Excellent has none. It replaced the logo in 
 }
 ```
 
-The mark rests orange on every page in both themes (since 2026-11-28). On inner pages the hover color sweeps in on hover or keyboard focus (0.6 s), then back out on leave (0.35 s); the hover color is `--color-text-strong`, the same one the search toggle's magnifier takes (since 2026-11-29), so it is near-black in light mode and near-white in dark. On the home page the mark sits full orange and stays orange on hover (since 2026-11-29: there the hover types the site name in beside it instead, see below), and the same sweep plays once on load, timed to finish just as the name reveal below starts typing. With reduced motion the end color shows at once. Forced-colors mode drops background gradients, so there the mark is painted solid in `CanvasText`. The logo's shape lives in one place, `--logo-mask` in `variables.css`, which the breadcrumb and the map preloader share.
+The mark rests in the accent on every page in both themes (since 2026-11-28; orange by default, and a visitor can turn it to another hue with the accent picker, see [[Base color system]]). On inner pages the hover color sweeps in on hover or keyboard focus (0.6 s), then back out on leave (0.35 s); the hover color is `--color-text-strong`, the same one the search toggle's magnifier takes (since 2026-11-29), so it is near-black in light mode and near-white in dark. On the home page the mark sits in the full accent and keeps it on hover (since 2026-11-29: there the hover types the site name in beside it instead, see below), and the same sweep plays once on load, timed to finish just as the name reveal below starts typing. With reduced motion the end color shows at once. Forced-colors mode drops background gradients, so there the mark is painted solid in `CanvasText`. The logo's shape lives in one place, `--logo-mask` in `variables.css`, which the breadcrumb and the map preloader share.
 
-**The name reveal.** On the home page the site name types itself out beside the logomark and disappears again; hovering or focusing the logomark types it in again. That animation is a decorative, `aria-hidden` copy of the name (the real one is a visually hidden label on the home link), loaded as a local stylesheet on the home page only, and switched with `nameReveal` in `settings.yaml`. [[Choreographing CSS animations]] covers how it is sequenced.
+**The name reveal.** On the home page the site name types itself out beside the logomark and disappears again; hovering or focusing the logomark types it in again. That animation is a decorative, `aria-hidden` copy of the name (the real one is a visually hidden label on the home link), loaded as a local stylesheet on the home page only, and switched with `switches.nameReveal` in `settings.yaml`. [[Choreographing CSS animations]] covers how it is sequenced.
 
 Raw source: `src/_raw/dev-notes/How the breadcrumb works.md`, `src/_raw/dev-notes/How the breadcrumb logomark fills.md`
