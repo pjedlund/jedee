@@ -9,11 +9,13 @@ Running text only: links in lists, tables, captions and footnotes get no arrow, 
 :is(.prose, .design-system) a[href^='http']:where(:not([href*='__SITE_DOMAIN__'], [href*='localhost'], .no-indicator, :is(li, td, th, figcaption, .footnotes) a))::after { /* ⚠ :where() keeps the exclusions out of specificity, or this rule beats the hover and motion rules below */
   --external-lift: 0.1em; /* how far the arrow takes off on hover */
   --external-top: 0.22em;
+  --external-lead: 0.48em; /* ⚠ the room before the arrow; keep it under the 0.5em mask, which clips the SVG's blank left margin, and above ~0.42em, which clips the arrow */
+  --external-advance: 0.32em; /* where the text after the link starts, from its last letter; less than the arrow's width, so the next word comes in under the arrow's empty lower right */
 
   /* ⚠ An inline box holding a word joiner, not an empty inline-block: an atomic box can wrap alone onto the next line, the joiner glues the arrow to the link's last letter. ⚠ So no transform either; the take-off moves the mask instead. */
   content: '\2060';
-  padding-inline: 0.44em var(--external-lift); /* ⚠ Start narrower than the 0.5em mask on purpose: it clips the SVG's blank left margin; below ~0.42em it clips the arrow. The end padding is the take-off room. */
-  margin-inline-end: calc(-0.06em - var(--external-lift)); /* Gives the take-off room back, and trims half the SVG's blank right margin so a following period sits close. */
+  padding-inline: var(--external-lead) var(--external-lift); /* the end padding is the take-off room */
+  margin-inline-end: calc(var(--external-advance) - var(--external-lead) - var(--external-lift));
   background-color: var(--external-color-rest, color-mix(in oklab, var(--color-accent) 60%, transparent)); /* a block can set both --external-color-* on the link, as button.css does */
   /* ⚠ The second, transparent layer covers the whole box: Safari leaves the part of an inline box outside a no-repeat mask tile visible, so without it the arrow sits on a grey block. */
   mask:
@@ -25,6 +27,11 @@ Running text only: links in lists, tables, captions and footnotes get no arrow, 
 /* A link that ends in a code chip: the arrow tucks back over the chip's top-right corner instead of trailing after its padding. */
 :is(.prose, .design-system) a[href^='http']:has(> code:last-child)::after {
   margin-inline-start: calc(var(--space-xs) * -1);
+}
+
+/* A comma or period right after the link tucks in under the arrow's tail; the Markdown build marks those links (markdown.js), HTML pages mark them by hand. */
+:is(.prose, .design-system) a[href^='http'][data-external-tuck]::after {
+  --external-advance: 0.16em;
 }
 
 :is(.prose, .design-system) a[href^='http']:hover::after {

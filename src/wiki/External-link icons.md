@@ -1,5 +1,5 @@
 ---
-description: "A small arrow after a link that leaves the site: when it needs announcing, where it earns its place, how to draw it so it can change color, how to animate it without letting it wrap alone, and the specificity trap in its selector."
+description: "A small arrow after a link that leaves the site: when it needs announcing, where it earns its place, how to draw it so it can change color, how to space it so the text after it flows, how to animate it without letting it wrap alone, and the specificity trap in its selector."
 date: 2026-10-29
 updated: 2026-12-05
 ---
@@ -38,6 +38,28 @@ a:hover::after {
 An empty `inline-block` for the icon is an atomic box: the line can break before it, leaving the arrow alone at the start of the next line. A plain inline box that holds a word joiner (`content: '\2060'`) cannot, because the joiner glues it to the link's last letter. The width for the icon then comes from padding.
 
 The cost is motion. [`transform`](https://developer.mozilla.org/en-US/docs/Web/CSS/transform) does not apply to a non-replaced inline box, so the icon cannot be nudged with `translate`. Moving `mask-position` (or `background-position`) inside a box with a little spare padding does the same job, and the spare padding is handed back with a negative margin so the text after the link does not move.
+
+## Spacing it into the line
+
+The arrow is small and sits high, near the cap height, so the space below it looks empty. Given the full width it takes up, the word after the link looks pushed away, even when the measured gap is smaller than a word space. A negative end margin lets the text after the link start before the arrow's right edge, so the next word comes in under that empty corner.
+
+A comma or period can come in further, right under the arrow's tail, since both sit on the baseline. Not all the way to the link's last letter, though: a comma and a space together are narrower than the arrow, so the word after the comma would end up touching it. Brackets, colons, quotes and an apostrophe are tall enough to hit the arrow, so they keep the normal spacing.
+
+CSS cannot see which character comes after an element, so the tighter spacing needs a mark on the link, added when the page is built:
+
+```js
+md.core.ruler.push('external_tuck', state => {
+  // at each link_close: if the next token is text starting with . , or …, set data-external-tuck on the link_open
+});
+```
+
+```css
+a[href^='http'][data-external-tuck]::after {
+  --external-advance: 0.16em; /* where the text after the link starts */
+}
+```
+
+A possessive is better solved in the text: `[Phosphor's](…)` puts the arrow after the s, where `[Phosphor](…)'s` leaves it between the name and its ending.
 
 ## Next to a code chip
 
@@ -88,6 +110,8 @@ If the dim color is mixed from `currentColor`, a link whose color changes on hov
 Eleventy Excellent ships an `external-link.css` that marks every outbound link on the site except buttons, as an absolutely positioned `inline-block` from `/assets/images/template/external.svg`, with visually hidden text "(external link)" read out as its alternative. jedee replaced it with a decorative arrow scoped to body text: links open in the same tab, so nothing is announced.
 
 The rule is `src/assets/css/local/external-link.css`, scoped to `:is(.prose, .design-system)` and using EE's SVG as a mask. At rest the arrow is the accent at 60% (`--external-color-rest`), so it goes with the accent underline beneath the link, and follows the visitor's accent pick; until 2026-12-04 it was `currentColor` at 45%, like the dimmed dots under an [[Abbreviations|abbreviation]]. On hover it turns the full accent (`--external-color-hover`), and lifts `--external-lift` (0.1em, about 2px) up and to the right by moving the mask. The lift eases in like a plane leaving a runway and settles back with `--ease-out-quad`; with reduced motion only the color changes (see [[Choreographing CSS animations]] for the site's other motion). A block can set both properties on its links: `button.css` makes an outbound button's arrow follow the button text instead of the accent. `.no-indicator` opts a link out, for links whose content is a picture rather than words.
+
+The spacing comes from two properties on the `::after`: `--external-lead` (0.48em, the room between the link's last letter and the arrow) and `--external-advance` (0.32em, where the text after the link starts). Since 2026-12-05 the `external_tuck` rule in `src/_config/plugins/markdown.js` marks Markdown links followed by `,`, `.` or `…` with `data-external-tuck`, which sets the advance to 0.16em; links written as HTML in templates and posts carry the attribute by hand. Tested in `tests/external-tuck.test.js`.
 
 Since 2026-11-21 the arrow is for running text only: links inside `li`, `td`, `th`, `figcaption` and `.footnotes` go without it. A link that ends in an inline code chip (`code.css`) pulls the arrow back by the chip's `--space-xs` end padding, onto its corner.
 

@@ -8,7 +8,7 @@ updated: 2026-12-05
 
 The range is old and consistent across sources:
 
-- [Emil Ruder](https://en.wikipedia.org/wiki/Emil_Ruder)'s *Typographie* (1967) gives 50–60 characters.
+- [Emil Ruder's](https://en.wikipedia.org/wiki/Emil_Ruder) *Typographie* (1967) gives 50–60 characters.
 - Bringhurst's *The Elements of Typographic Style*, as quoted in [The Elements of Typographic Style Applied to the Web](http://webtypography.net/2.1.2), calls 45–75 satisfactory and 66 ideal.
 - [WCAG 1.4.8 Visual Presentation](https://www.w3.org/WAI/WCAG21/Understanding/visual-presentation.html) (level AAA) sets a ceiling of **80 characters**, 40 for Chinese, Japanese and Korean.
 
