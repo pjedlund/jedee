@@ -11,5 +11,5 @@
   background: var(--color-line-strong);
   margin-block-start: auto;
   transform: translateY(-0.25em);
-  margin-left: var(--space-s);
+  margin-inline-start: var(--space-s);
 }

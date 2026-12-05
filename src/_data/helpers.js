@@ -11,12 +11,11 @@ export function getLinkActiveState(itemUrl, pageUrl) {
 
   // Ensure pageUrl is a string before proceeding
   if (typeof pageUrl === 'string') {
+    // ⚠ aria-current="page" only on the exact page; a section ancestor gets data-state alone (nav-accessible: one current page).
     if (itemUrl === pageUrl) {
       response = ' aria-current="page"';
-    }
-
-    if (itemUrl.length > 1 && pageUrl.startsWith(itemUrl.replace('/page-0/', ''))) {
-      response += ' aria-current="page" data-state="active"';
+    } else if (itemUrl.length > 1 && pageUrl.startsWith(itemUrl.replace('/page-0/', ''))) {
+      response = ' data-state="active"';
     }
   }
 
