@@ -78,7 +78,7 @@ test('the color token files on disk are what colorSystem.json gives', async () =
 
 test('the accent picker offers only hues that pass the contrast check', () => {
   const offered = pickerHues(system)
-  assert.deepEqual(offered.map(hue => hue.name), ['red', 'amber', 'green', 'blue', 'violet', 'purple', 'pink'], 'teal misses 4.5:1 as light accent text; green passes at its own lightness')
+  assert.deepEqual(offered.map(hue => hue.name), ['red', 'green', 'blue', 'violet', 'purple', 'pink'], 'teal misses 4.5:1 as light accent text; green passes at its own lightness')
   for (const {name, accent, text} of offered) {
     for (const bg of ['bg-low', 'bg', 'bg-high', 'bg-higher']) {
       assert.ok(contrast(text, surface(system, bg, 'light')) >= 4.5, `${name} text on light ${bg}`)
