@@ -150,7 +150,7 @@ Dates under a title read `14 Jul 2026` since 2026-11-21, the same short form the
 
 ### List markers
 
-In `.prose` (since 2026-09-14), ordered-list numbers take old-style tabular figures. The marker reads `--nums-figure`, so a list inside `.lining-nums` gets lining numbers. Numbers and bullets share `--color-accent-orange-text`: `orange-600` in light mode (5.8:1 on the page) and `orange-500` in dark (4.7:1). Other orange text that carries meaning can use the same variable.
+In `.prose` (since 2026-09-14), ordered-list numbers take old-style tabular figures. The marker reads `--nums-figure`, so a list inside `.lining-nums` gets lining numbers. Numbers and bullets share `--color-accent-text`: `accent-600` in light mode (5.8:1 on the page) and `accent-500` in dark (4.7:1). Other orange text that carries meaning can use the same variable.
 
 The bullet is a hollow ring, Butterick's subtler kind. Its marker is `'◦\2009\2008 '`: the ring, a thin space, a punctuation space and a word space. The last two copy the numbers' ". ", and the thin space makes up half the difference between a digit and the ring, so the ring centers over the numbers' last digit. ◦ and • were added to the Source Sans subset by hand; ‣ and ▪ are still missing, so either needs the same step ([[Font subsetting]]).
 
