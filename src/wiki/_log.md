@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-05] ingest | An instant theme switch without fading links
+
+[[The theme toggle]] gains a ⚠ point: the switch that skips the circle (reduced motion, no view transitions, a system or other-tab change) faded link colors for 0.2s through their hover transition; `reflectPreference()` now sets `.preload-transitions` on `<html>` for two frames. Taken from Eleventy Excellent after 4.10.
+
 ## [2026-12-04] lint | The design system's mixed roles
 
 [[Base color system]] notes that `npm run design:system` takes the four roles whose fallback is a `color-mix()` from `colorSystem.json`, as the lint of the generator fix asked.

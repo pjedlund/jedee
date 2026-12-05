@@ -1,7 +1,7 @@
 ---
 description: "The three states a theme control has to represent, the blocking script that prevents a flash of the wrong one, jedee's single SVG masked from sun to moon, and the circle the new theme grows from."
 date: 2026-07-31
-updated: 2026-11-19
+updated: 2026-12-05
 ---
 
 Dark mode reaches a page two ways. [`prefers-color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme) reports the operating system's setting and handles most visitors with no interface at all. A toggle exists for everyone else — someone whose system is dark but who wants this one site light — and the moment a site has one it has three states to represent rather than two: light, dark, and *follow the system*, which is not the same as either of the others.
@@ -73,6 +73,8 @@ What the view transition costs, and why it stays cheap:
 - **Clicks go to the picture for half a second.** While a view transition runs, the page underneath does not take pointer input. At 0.5s this is not noticeable, but ⚠ the button still hears a `pointerleave` when the picture covers it, though the pointer never moved. That used to clear the tooltip's dismissal, so the tooltip popped back up under a still pointer when the circle finished; the button now ignores a `pointerleave` while `data-theme-reveal` is set.
 
 It does nothing for visitors who ask for reduced motion: the script checks `prefers-reduced-motion: no-preference` before starting the transition, and the CSS sits inside the same media query. A browser without `startViewTransition` (support: Chrome and Edge 111, Safari 18, Firefox 144) gets the instant switch. A change coming from the system setting or from another open tab stays instant too; only a click on the button has a place for the circle to start from.
+
+⚠ **An instant switch still fades whatever has a `transition`.** Links carry a 0.2s color transition for their hover, so until 2026-12-05 every instant switch faded the link colors while everything else snapped. `reflectPreference()` now puts the `.preload-transitions` class on `<html>` (`transition: none !important` on everything inside) and takes it off two animation frames later, once the new colors have been painted. The fix comes from Eleventy Excellent after 4.10, where Lene added the same thing as `data-preload-transitions`. JEDEE reuses a class it already had, which nothing had been setting.
 
 ### No flash of the wrong theme
 
@@ -154,4 +156,4 @@ The name is a fixed "Toggle dark mode". It has to be: on a toggle button the sta
 
 The markup carries no `data-tooltip`; the script adds it. That keeps a wrong string from ever existing, and costs nothing, because the button is already hidden until its island upgrades. The `title` attribute that used to serve this purpose was removed, or the browser would draw its native tooltip beside the styled one.
 
-Raw source: `src/_raw/dev-notes/How the theme toggle works.md`, `src/_raw/dev-notes/How the Safari arrow and pamphlet fixes were found.md`
+Raw source: `src/_raw/dev-notes/How the theme toggle works.md`, `src/_raw/dev-notes/How the Safari arrow and pamphlet fixes were found.md`, `src/_raw/dev-notes/How the instant theme switch stopped fading links.md`
