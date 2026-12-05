@@ -48,29 +48,7 @@ npm run dev:mem            # The dev server with a memory log, for chasing its l
 
 ## Directory Structure
 
-```
-src/
-  _config/         # Eleventy config modules (collections, filters, plugins, shortcodes, events, setup)
-  _data/           # Global data (settings.yaml = identity, profiles, dials; meta.js = site metadata built from it; personal.js = EE's personal.* names filled from settings.yaml)
-  _includes/       # Partials, CSS, JS, WebC components, head fragments, schemas, and themes/ (see Themes below)
-  _layouts/        # Nunjucks layouts, one per post type + base/page/tags
-  _obsidian/       # Obsidian vault tooling (local, except the tracked clipper/ templates)
-  _raw/            # Raw import source texts (local only, not site content)
-  assets/          # Images, SVGs, OG images
-  common/          # Shared pages (pa11y test config, service worker, redirects, etc.)
-  feeds/           # Atom / JSON feeds, per type
-  pages/           # Static pages (about, per-type indexes, the design system page, etc.)
-  posts/           # All content, one folder per post type (see Content Types below)
-  wiki/            # The LLM wiki (see below)
-  search.json.11ty.js  # The site search index
-admin/             # Sveltia CMS (index.html, config.yml)
-netlify/           # Netlify Functions (micropub, health-export)
-tests/             # Unit tests (*.test.js), their helpers (lib/), the build comparison (compare-builds.mjs and compare-allowed.json), the bare-page report (bare-page.mjs) and site-files.json, the list of files that belong to this site alone
-dist/              # Build output (local only)
-_local/            # ALL local-only project material (see below)
-```
-
-**What's tracked:** `src/`, `admin/`, `netlify/`, `tests/`, the root config files, `readme.md`, `LICENSE`, and this `AGENTS.md`. That's the whole public repo — the site, its tests and the instructions for building it, nothing else. `AGENTS.md` is public, so keep anything personal out of it; that goes in the local `SITE.md`.
+**What's tracked:** `src/`, `admin/`, `netlify/`, `tests/`, `docs/`, the root config files, `readme.md`, `LICENSE`, and this `AGENTS.md`. That's the whole public repo — the site, its tests and the instructions for building it, nothing else. `AGENTS.md` is public, so keep anything personal out of it; that goes in the local `SITE.md`.
 
 **The comparison:** `npm run compare` checks a build in `dist/` against a saved build in `_local/baseline/` (page addresses, markup, feeds and text files; with `-- --shots`, pictures of 20 sample pages too). `tests/compare-allowed.json` lists the differences that are meant, each with a reason; anything else fails. `_local/baseline/` is not in git, so a fresh clone has to build it first. `npm run rebuild` is the build to compare with: it clears `dist/` except the image folders and builds with drafts and hidden things on.
 
@@ -112,20 +90,7 @@ A page's CSS is loaded by what the page uses: the header, footer, menu, prose, b
 
 ## Starting a new site from a copy
 
-A new site or app starts as a plain copy of this project, re-styled, with the parts it doesn't need deleted by hand. There is no link between copies. This order was tried twice for real (a one-page app with push notifications, and a one-page site in a repo that already had files); a build after each step shows what broke.
-
-0. **Node and Netlify first.** Switch to the Node version in `.nvmrc` (`nvm use`) before any `npm` command: an older npm quietly rewrites `package-lock.json` (it drops the `libc` lines). If the site goes on Netlify, create the project now, so the real address is known in step 2; the name you want may be taken, and the share image in step 3 prints the address.
-1. **Copy.** `mkdir ../newsite`, then `git archive HEAD | tar -x -C ../newsite` hands over the files that are in git and nothing else. In the new folder: `git init -b main`, a first commit, `npm ci`.
-   - **Into a folder that already has files:** compare `git ls-files` in both with capitals ignored first (⚠ the Mac treats `readme.md` and `README.md` as one file, so a copy overwrites it without a word). Leave `readme.md`, `LICENSE` and `.gitignore` out of the copy (`git archive HEAD | tar -x -C ../there --exclude=readme.md --exclude=LICENSE --exclude=.gitignore`) and join them by hand. ⚠ The Eleventy Excellent (ISC) and Cube Boilerplate (MIT) notices at the end of `LICENSE` must travel with the code: put them in a separate file, such as `credits.txt`. ⚠ Check the folder's `.gitignore` doesn't hide `AGENTS.md`, and write a top-level-only ignore as `/DESIGN.md`, since every theme keeps a `DESIGN.md` in git.
-2. **Settings.** Rewrite `src/_data/settings.yaml`: `identity` (`name`, `email`, `website` as a full address, `description`, `tagline`, `ogAlt`), `profiles: {}`, `site`, `postTypes` (`[]` for none), every switch the site doesn't need set to `false` (the older flags `nameReveal`, `viewRepo`, `hideFeatured`, `hideNav` and `noindexSite` sit in the same block), `wiki: {visibility: private}` and `search: {enabled: false}`. Remove `repos` and `analytics`. ⚠ `profiles` and `wiki` must stay even when unused, or the build stops.
-3. **The look.** Copy `src/_includes/themes/sample` to a folder named after the site, set `theme:`, delete `themes/jedee`, and change "sample" to the new name in its `DESIGN.md`. Put the logo in the theme's `logo.svg` (keep `viewBox="0 0 100 100"`, a `fill` on the `<svg>` tag and a path with `d="…"`). A logo that isn't square has to be redrawn into that box: scale its path coordinates to fit the longer side and centre the shorter one, and keep the original in a separate file. Then run `npm run favicons` and `npm run og:default` straight away: until then the copy carries the old site's icons and share image, which are in git.
-4. **Delete the old site's content.** These, most of them listed in `tests/site-files.json`: `src/posts`, `src/wiki`, `src/assets/og-images`, the picture folders, `netlify/functions/health-export.js`, `src/_data/jamSocial.json`, `src/_data/genreDescriptions.json`, `src/_data/navigation.js`, and the pages in `src/pages` except `index.njk` and `offline.md`. ⚠ Empty `src/_data/featured.yaml` to `posts: []`; deleting it stops the build. ⚠ Pick files to delete from `git ls-files`, never from `ls`, which on the Mac pads names with spaces so a "keep these" filter misses.
-5. **Delete what a switch leaves behind.** A switch removes a part from the pages, not its files from the build. If the site doesn't use them: `admin/` (or it publishes a CMS page that points at this repo), `netlify/functions/micropub.js`, `src/assets/audio`, `video` and `map`, the files in `src/assets/scripts/components/` (each is published on every build), `src/_obsidian`, `src/assets/obsidian`, `src/common/carbon.njk` and `llms.njk`, and the fixed line in `src/common/_redirects.njk`.
-6. **Rewrite what names the old site.** `src/common/humans.njk` (its "Developer" line takes the site's name), `tests.pa11y.customPaths` in `src/_data/meta.js` (⚠ a page that doesn't exist passes the accessibility test), `package.json` (name, description, repository, scripts for deleted parts and their setup files), `readme.md`, `LICENSE`, `.env-sample`, and this file; keep or rewrite its "End-of-session deliverables" section, since the `end-of-session` skill reads it. Check `offline.md` and `404.md`: their email comes from the settings, so they may need nothing.
-7. **For an app.** Under `pwa:` set `workerPath`, `keepCaches`, `push` and `precache`. The page is `src/pages/index.njk` with `layout: base`; its script goes in `src/assets/scripts/components/`. Rules that the page and a function share go in one file directly in `src/assets/scripts/` (not in `components/`, where every file is published): the page script imports it and the build writes it in, and a function in `netlify/functions/` imports it by path. Functions answer under `/api/`, which the worker never caches. Keys go in `.env` and Netlify, never in git. To see the worker at work locally, build, run `npx netlify dev --dir dist` and open `http://<any-name>.localhost:8888`; the worker steps aside on plain `localhost`.
-8. **Tests.** These tests are about this project with all its parts, and most fail once parts are deleted. Keep `tests/lib/` (`temp-site.mjs` builds the site in a temp folder, `worker.mjs` runs a built worker in a made-up browser), delete the tests for parts that are gone, and write a few for the new site. Make each new test fail once on purpose before trusting it. `npm run bare` measures the active theme once `sample` is gone.
-9. **Netlify.** `netlify link` ties the folder to the project from step 0. Connecting the GitHub repo is done on Netlify's page (Project configuration → Build & deploy → Link repository), with Base directory empty: the build command, the `dist` publish folder and the headers come from `netlify.toml`, and the Node version from `.nvmrc`. After that every push to `main` deploys.
-10. **Later, or never.** The templates, CSS and scripts of switched-off parts stay in `src/` and cost nothing on the page, as do the few library files `eleventy.config.js` copies in. Delete them a few at a time with a build between.
+A new site or app starts as a plain copy of this project. The step-by-step procedure, tried twice for real, is in `docs/new-site-from-copy.md`: read it before copying.
 
 ## Design Tokens
 
