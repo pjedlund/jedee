@@ -41,7 +41,7 @@ The cost is motion. [`transform`](https://developer.mozilla.org/en-US/docs/Web/C
 
 ## Next to a code chip
 
-When the link text is inline code drawn as a chip (padding, background, rounded corners), the chip's end padding plus the icon's own lead-in leave a visible gap, and the arrow seems to float free of the link. A negative start margin the size of the chip's padding pulls it back over the chip's top-right corner, like a small badge. The `::after` comes after the `<code>`, so it paints on top:
+When the link text is inline code drawn as a chip (padding, background, rounded corners), the chip's end padding plus the icon's lead-in leave a visible gap, and the arrow seems to float free of the link. A negative start margin the size of the chip's padding pulls it back over the chip's top-right corner, like a small badge. The `::after` comes after the `<code>`, so it paints on top:
 
 ```css
 a[href^='http']:has(> code:last-child)::after {

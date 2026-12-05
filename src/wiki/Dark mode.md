@@ -1,7 +1,7 @@
 ---
 description: "How a site offers a dark theme: the system setting, a toggle that overrides it, what color-scheme hands to the browser, light-dark(), and how jedee wires all of it."
 date: 2026-11-17
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 A dark theme can reach a page by two routes. The visitor's operating system reports its setting through the [`prefers-color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme) media query, which needs no interface at all and covers most visitors. A toggle on the site lets someone override that for one site: dark on a light system, or the other way round. Most of what is hard about dark mode comes from keeping these two routes in step.
@@ -39,15 +39,15 @@ A toggle has three states to represent, not two: light, dark, and *follow the sy
 
 ## In jedee
 
-Most of the machinery is Eleventy Excellent stock: the `color-scheme: light dark` rule, the meta tag, the inline script that applies a saved choice before the first paint (see [[The theme toggle]]), and, until 2026-11-17, the doubled `@media` and `[data-theme='dark']` blocks in `variables.css`. Lene Saile considered `light-dark()` for Eleventy Excellent 4.0 and left it out because browser support was still too low; in January 2025 it had been Baseline for only eight months. The reason was the date, not accessibility. Her theme documentation calls dark mode an accessibility feature in its own right and asks that a changed switch keep its accessible name.
+Most of the machinery is Eleventy Excellent stock: the `color-scheme: light dark` rule, the meta tag, the inline script that applies a saved choice before the first paint (see [[The theme toggle]]), and, until 2026-11-17, the doubled `@media` and `[data-theme='dark']` blocks in `variables.css`. Lene Saile considered `light-dark()` for Eleventy Excellent 4.0 and left it out because browser support was still too low; in January 2025 it had been Baseline for only eight months. The reason was the date, not accessibility. Her theme documentation calls dark mode an accessibility feature in itself and asks that a changed switch keep its accessible name.
 
-jedee's own additions, all from 2026-11-17:
+jedee's additions, all from 2026-11-17:
 
-- **`color-scheme` follows the toggle.** Two rules in `global-styles.css`, `html[data-theme='light'] { color-scheme: light }` and the same for dark, carry the choice to the browser's own drawing. Stock Eleventy Excellent still leaves it to the system.
+- **`color-scheme` follows the toggle.** Two rules in `global-styles.css`, `html[data-theme='light'] { color-scheme: light }` and the same for dark, carry the choice to the browser's drawing. Stock Eleventy Excellent still leaves it to the system.
 - **A choice that matches the system is cleared.** `setPreference()` in `theme-toggle.js` removes the saved value instead of storing it, and both `theme-color` tags follow the toggle, so the browser bar changes with the page.
 - **The audio player stays dark in both themes.** `audio { color-scheme: dark }`. Chrome's light player is `#F1F3F4`, all but invisible on the light page's `#F4F4F2`. It only came to light once `color-scheme` followed the toggle: on a dark system with the site set to light, the player had been dark by accident. [[Design token sync]] carries the same dark pair for both themes.
 
-Everything else that changes between themes is on its own page: the tinted shadows in [[Shadows]], code colors in [[Syntax highlighting]], the map's color properties in [[The place map]], the tooltip's shadow in [[Tooltips]], and icons drawn in `currentColor` in [[Icons]]. [[Figures]] covers the one thing a toggle cannot reach: a `<picture>` that switches screenshots with a media query follows the system setting only. [[The accessibility test]] explains why pa11y checks light mode only and how dark mode is checked separately.
+Everything else that changes between themes has a separate page: the tinted shadows in [[Shadows]], code colors in [[Syntax highlighting]], the map's color properties in [[The place map]], the tooltip's shadow in [[Tooltips]], and icons drawn in `currentColor` in [[Icons]]. [[Figures]] covers the one thing a toggle cannot reach: a `<picture>` that switches screenshots with a media query follows the system setting only. [[The accessibility test]] explains why pa11y checks light mode only and how dark mode is checked separately.
 
 ### The light-dark() rework
 
@@ -62,7 +62,7 @@ Since 2026-12-04 the `light-dark()` pairs in `variables.css` hold relative color
 What still uses a pair of blocks, and why:
 
 - **Values that are not colors**: the shadow tiers and the link glow in `variables.css`, and the shadows, opacity, `display`, blend modes and transforms in `tooltip.css`, `book.css`, `pamphlet.css`, `wiki.css`, `textgradient.css`, `sun-and-moon.css`, `dev-grid.css`, `design-system.css` and the inline-code chip in `code.css`. `light-dark()` takes colors only.
-- **The place map** (`place-map.css`, `place-map-places.css`). `place-map.js` caches each probed color by the property's text, and a `light-dark()` value reads the same in both themes. Keeping the map's own properties in pairs did not avoid that: several are built from tokens that now use `light-dark()` (`--map-land: var(--color-bg)`), and the `var()` brings the `light-dark()` text along. After a flip the land, roads and labels kept the old theme's colors while water and buildings, which have separate dark values, changed. Since 2026-11-17 the cache keys on the page theme as well (see [[The place map]]). Any script that caches a computed color by its text has the same problem.
+- **The place map** (`place-map.css`, `place-map-places.css`). `place-map.js` caches each probed color by the property's text, and a `light-dark()` value reads the same in both themes. Keeping the map's properties in pairs did not avoid that: several are built from tokens that now use `light-dark()` (`--map-land: var(--color-bg)`), and the `var()` brings the `light-dark()` text along. After a flip the land, roads and labels kept the old theme's colors while water and buildings, which have separate dark values, changed. Since 2026-11-17 the cache keys on the page theme as well (see The place map). Any script that caches a computed color by its text has the same problem.
 
 A browser that does not know `light-dark()` (before Chrome 123, Firefox 120 or Safari 17.5) drops every token written with it and shows the browser's default black on white. The `design:system` script reads both halves of a `light-dark()` pair, so the design-system tokens did not change.
 

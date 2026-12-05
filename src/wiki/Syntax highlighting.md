@@ -152,6 +152,6 @@ Two things differ from the table version:
 
 The cue only shows when there is some way to scroll. A block that overflows by less than the 4em cover still has the cover sitting over most of its glow: on [[Vertical rhythm]] one block overflows by 21px at a 375px window and shows almost nothing. The blocks on this page, [[The interlinker's second render pass]] and [[The accessibility test]] overflow by hundreds of pixels and show it clearly.
 
-Related: [[The interlinker's second render pass]] — the other thing in this pipeline that rewrites content mid-build, and a reminder that markdown plugin order is load-bearing. [[Wikilinks]] — the interlinker deliberately ignores wikilinks inside code blocks, the other place fenced content gets special treatment.
+Related: The interlinker's second render pass — the other thing in this pipeline that rewrites content mid-build, and a reminder that markdown plugin order is load-bearing. [[Wikilinks]] — the interlinker deliberately ignores wikilinks inside code blocks, the other place fenced content gets special treatment.
 
 Raw source: `src/_raw/dev-notes/How njk code blocks got syntax highlighting.md`; `src/_raw/dev-notes/How the inline-code nudge was measured.md` (the nudge table, 2026-09-15)

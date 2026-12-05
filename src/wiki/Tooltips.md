@@ -55,7 +55,7 @@ The vertical version of the same thing is easier to miss: a tooltip *below* a co
 
 <figure class="popout" data-wiki-mockup>
   <img eleventy:formats="webp,png" src="/assets/images/wiki/tooltip-edge-anchors.png" alt="Two frames standing in for a page, one above the other. In the upper frame, labeled &quot;centred and below on every control&quot;, three dark tooltips are cut off by the frame edges: a Home label clipped at the left, a &quot;Show dark mode&quot; label clipped mid-word at the right, and an Atom feed label clipped at the bottom. In the lower frame, labeled &quot;align=start, align=end, position=top&quot;, the same three labels sit fully inside the frame — the first two anchored to the controls' edges, the third opening upwards above its control." width="1040" height="884">
-  <figcaption>Above, every tooltip centered below its control, three of them leaving the page. Below, <code>align=start</code>, <code>align=end</code> and <code>position=top</code> keep all three in. ⚠ A real page does not clip; it grows a scrollbar.</figcaption>
+  <figcaption>Above, every tooltip centered below its control, three of them leaving the page. Below, <code>align=start</code>, <code>align=end</code> and <code>position=top</code> keep all three in. A real page does not clip; it grows a scrollbar.</figcaption>
 </figure>
 
 Without the CSS Anchor Positioning API (not yet broadly available) the cheap fix is explicit placement exceptions, chosen in the markup by whoever places the control: anchor the label to the control's leading or trailing edge instead of its center, and flip it above the control instead of below.
@@ -116,13 +116,13 @@ The gap between control and label is bridged by the arrow. Its box now reaches a
 
 ### The arrow
 
-Since 2026-11-09 a small triangle (`::before`, 0.75 × 0.375rem, the tooltip's own background) points at the control, and the gap grew from `--space-2xs` to `--space-xs` to hold it. It is positioned on the control, not on the tooltip: always at the control's horizontal centre, on the side the tooltip opens. An `align` exception slides the box sideways but leaves the arrow where it is, so the six align × position combinations need one extra rule (for `top`, which flips the triangle) rather than six. It overlaps the box by half a pixel so no hairline shows at the seam, and it shows and hides with the same selectors as the label.
+Since 2026-11-09 a small triangle (`::before`, 0.75 × 0.375rem, the tooltip's background) points at the control, and the gap grew from `--space-2xs` to `--space-xs` to hold it. It is positioned on the control, not on the tooltip: always at the control's horizontal centre, on the side the tooltip opens. An `align` exception slides the box sideways but leaves the arrow where it is, so the six align × position combinations need one extra rule (for `top`, which flips the triangle) rather than six. It overlaps the box by half a pixel so no hairline shows at the seam, and it shows and hides with the same selectors as the label.
 
 ### What is not built
 
 No `bottom`/`left`/`right` placements beyond the three that a real control needed, no delay knob, no JS repositioning — nothing measures the viewport, so placement is the author's call rather than automatic. The MENU button briefly had a tooltip and lost it — it already carries a visible label, so the tooltip was pure decoration there. It left the padding behind (`var(--space-xs) var(--space-s)`, taken from `.menu-toggle`) so the label reads at the same density as the header's one bordered control.
 
-Related: [[Accessibility]] — where this page sits among the site's accessibility work. [[The theme toggle]] — the other half of the header's right-hand cluster, and the control the first tooltip was built for. [[Focus rings and paint containment]] — the other case where a decoration positioned outside a control's box gets clipped or overflows by surprise.
+Related: [[Accessibility]] — where this page sits among the site's accessibility work. The theme toggle — the other half of the header's right-hand cluster, and the control the first tooltip was built for. [[Focus rings and paint containment]] — the other case where a decoration positioned outside a control's box gets clipped or overflows by surprise.
 
 The figure is `src/wiki/_sources/tooltips.html`, drawn with real controls against the site's compiled `global.css` — the offsets, the two nudge properties and all three placement exceptions are the block's rather than a redrawing. The one thing the mockup overrides is visibility: a tooltip exists only on `:hover` / `:focus-visible`, and a screenshot has neither.
 

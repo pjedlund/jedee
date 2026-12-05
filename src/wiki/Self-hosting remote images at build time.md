@@ -57,7 +57,7 @@ The activities feed is the worked example. An activity's race map is a photograp
 
 Capping there changed the feed's 22 covers from ~2 MB each to a 9.3 MB total, and changed the page not at all — the page renders the same file through `{% imageKeys %}` in `activity.njk`, which asks for `[900, null]` so [[The PhotoSwipe lightbox]] still gets the full scan, and cuts the page's thumbnail as a separate cropped detail ([[The activities archive]]). **Two routes over one source file can want different sizes**, and each states what it wants. eleventy-img never upscales, so a cap is a ceiling and not a resize — smaller maps stay at their width.
 
-**Where the files land: `eleventy:output`.** The transform counts a remote URL as a relative path, so without it every cover is written beside the page that shows it: a post's cover into its folder, and every card's cover loose in the listing's folder (`dist/jams/` held 312 images). Since 2026-11-27 each cover `<img>`, on the eight card partials and post layouts, carries `eleventy:output="/assets/images/covers/"`, so all covers share one folder, next to the lightbox's full-size copies. The folder also rides along in Netlify's build cache (`dist/assets/images`) and gets the year-long immutable header, since its file names change with their content ([[Netlify]]). ⚠ A new cover `<img>` without the attribute puts its files back beside its page.
+**Where the files land: `eleventy:output`.** The transform counts a remote URL as a relative path, so without it every cover is written beside the page that shows it: a post's cover into its folder, and every card's cover loose in the listing's folder (`dist/jams/` held 312 images). Since 2026-11-27 each cover `<img>`, on the eight card partials and post layouts, carries `eleventy:output="/assets/images/covers/"`, so all covers share one folder, next to the lightbox's full-size copies. The folder also rides along in Netlify's build cache (`dist/assets/images`) and gets the year-long immutable header, since its file names change with their content ([[Netlify]]). A new cover `<img>` without the attribute puts its files back beside its page.
 
 ### Bundling was considered and declined — twice
 
@@ -109,8 +109,8 @@ export const youtubePoster = async slug => {
 - **Always `try`/`catch` a build-time fetch and degrade to the remote URL.** One flaky third-party host shouldn't be able to fail a deploy.
 - **End on the size variant that always exists.** Try the best size first and fall back: YouTube's `maxresdefault` is crisper but 404s on older videos, while `hqdefault` exists for every video and gets covered into the frame. A missing image on some posts is worse than a softer one on a few.
 
-⚠ `netlify-plugin-cache` keeps eleventy-fetch's `.cache` warm between deploys. Removing it makes every deploy re-fetch every remote image.
+`netlify-plugin-cache` keeps eleventy-fetch's `.cache` warm between deploys. Removing it makes every deploy re-fetch every remote image.
 
-See also [[The YouTube embed]] and [[Hosting large originals off-repo]] — the opposite case, where a file deliberately stays *out* of the build.
+See also [[The YouTube embed]] and Hosting large originals off-repo — the opposite case, where a file deliberately stays *out* of the build.
 
 Raw sources: `src/_raw/dev-notes/How the YouTube embed loads.md`, `src/_raw/dev-notes/How the photo originals are hosted.md`

@@ -65,7 +65,7 @@ The plugin's console dead-link report stays on and is the build-time warning tha
 
 **Counting bracket pairs in the tree overstates this, and earlier figures here did.** The plugin reads a page's **body only** — front matter is never scanned. The Jam front-matter wikilinks (artist, genre) that dominate any file-level count have therefore never been detected, never produced a backlink, and never appeared in the dead-link report. A grep answers a different question than "what does the plugin see".
 
-Recounted 2026-08-03 across the markdown in `src/`: **483 bracket pairs, 219 distinct titles**, of which 16 pairs (11 titles) sit inside code and are now excluded from detection ([[Link checking]]). Neither figure is the number of *live* links, for the front-matter reason above. The number that actually matters is the dead-link report, which is **0** — so the plain-text fallback above is a net with nothing currently falling into it.
+Recounted 2026-08-03 across the markdown in `src/`: **483 bracket pairs, 219 distinct titles**, of which 16 pairs (11 titles) sit inside code and are now excluded from detection (Link checking). Neither figure is the number of *live* links, for the front-matter reason above. The number that actually matters is the dead-link report, which is **0** — so the plain-text fallback above is a net with nothing currently falling into it.
 
 See also [[The interlinker's second render pass]] — the same plugin's more dangerous side effect.
 

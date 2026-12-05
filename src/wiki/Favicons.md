@@ -24,7 +24,7 @@ Size is the obvious variable and the least interesting one. The one that decides
 
 A browser tab does not. The icon sits on chrome the site does not control, at 16 CSS pixels, next to a title. It needs transparency, and it needs nearly the whole box — padding at that size is space taken from an already tiny mark.
 
-Every other destination frames it. iOS rounds the home-screen icon to its squircle. Android masks the launcher icon to whatever shape the launcher uses. The install sheet and the splash screen draw it on their ground. These can afford a generous inset, because the OS is going to add its margin around whatever it is given.
+Every other destination frames it. iOS rounds the home-screen icon to its [[Squircle corners|squircle]]. Android masks the launcher icon to whatever shape the launcher uses. The install sheet and the splash screen draw it on their ground. These can afford a generous inset, because the OS is going to add its margin around whatever it is given.
 
 That split produces three rules that are easy to get backwards:
 
@@ -59,7 +59,7 @@ const TILE_RADIUS = 0.22;
 const tile = (size) => padded(svgBuffer, size, TILE_PAD, iconGround);
 ```
 
-The ground is `iconGround` in the theme's `theme.json`, not a color pulled from the logo: the gradient mark has no single fill to invert, which is what the earlier flat logo's tiles did (the mark knocked out of a solid orange ground). The share cards still use the flat `logo.svg` ([[Open Graph images]]).
+The ground is `iconGround` in the theme's `theme.json`, not a color pulled from the logo: the gradient mark has no single fill to invert, which is what the earlier flat logo's tiles did (the mark knocked out of a solid orange ground). The share cards still use the flat `logo.svg` (Open Graph images).
 
 The two manifest icons get corners composited with `dest-in`; `apple-touch-icon` and `maskable-icon` stay square for the reasons above. The radius is a proportion rather than one of the project's radius tokens ([[Design token sync]]), which are sized for UI — a fixed px radius would vanish at 512 and swamp the 192.
 

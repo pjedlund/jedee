@@ -49,8 +49,8 @@ Taken together the criticism is not that the blocks are badly designed. It is th
 Every block above is wired here. That bears the criticism out rather than answering it: what it took is spelled out after the list.
 
 - **microformats2** on all sixteen post-type layouts, including the response types that carry `u-like-of` and `in-reply-to`.
-- **Webmentions received** through a hosted endpoint and fetched at build time, with Bridgy backfeed — see [[Webmentions]].
-- **Micropub live** at `/api/micropub`, a Netlify Function that turns an incoming `h-entry` into a shape-correct markdown file committed to the repo — see [[Micropub]]. Posting from a phone with the laptop off, which is the one thing a static site otherwise cannot do.
+- **Webmentions received** through a hosted endpoint and fetched at build time, with Bridgy backfeed — see Webmentions.
+- **Micropub live** at `/api/micropub`, a Netlify Function that turns an incoming `h-entry` into a shape-correct markdown file committed to the repo — see Micropub. Posting from a phone with the laptop off, which is the one thing a static site otherwise cannot do.
 - **IndieAuth** via a hosted provider, with `authorization_endpoint` and `token_endpoint` discovery links in the head next to `rel="micropub"`.
 - **`rel="me"`** on six of the seven platform links in the footer: each profile in `settings.yaml` says whether it gets one (`relMe: true`), and X does not; the whole set follows the `switches.relMe` switch.
 - **Feeds** per post type — see [[Per-type feeds]]. **POSSE** exists as the `syndication:` field and is used by one post.

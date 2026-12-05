@@ -1,6 +1,7 @@
 ---
 description: "Who a recording is credited to depends on the genre: one artist for most music, composer, work and performers for classical. What schema.org and Apple's two music sites carry, and how jedee's jams store it."
 date: 2026-11-28
+updated: 2026-12-05
 ---
 
 Most recorded music is credited to its **artist**: the person or band who made and performs it. A split release or a collaboration names two or more; a guest is usually written into the track title as "feat.", which is how streaming services print it. Jazz names a leader and leaves the rest of the band to the liner notes. A film score has a composer.
@@ -9,7 +10,7 @@ Classical music splits the credit three ways. The **composer** wrote the work, o
 
 ## What the pages carry
 
-[schema.org](https://schema.org/) models the split directly. A `MusicAlbum` has `byArtist`; each `MusicRecording` (a track) can point at the piece it records with [`recordingOf`](https://schema.org/recordingOf), a [`MusicComposition`](https://schema.org/MusicComposition) that carries its own `name` and `composer`. `byArtist` is a plain list of performers. It has no way to say which of them conducted.
+[schema.org](https://schema.org/) models the split directly. A `MusicAlbum` has `byArtist`; each `MusicRecording` (a track) can point at the piece it records with [`recordingOf`](https://schema.org/recordingOf), a [`MusicComposition`](https://schema.org/MusicComposition) that carries a separate `name` and `composer`. `byArtist` is a plain list of performers. It has no way to say which of them conducted.
 
 Apple runs two public sites over the same catalogue, and their JSON-LD differs:
 

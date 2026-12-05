@@ -1,7 +1,7 @@
 ---
 description: "Shipping only the characters and styles a site needs from a web font, and how a missing character falls back to another font while a missing style is faked."
 date: 2026-09-10
-updated: 2026-11-19
+updated: 2026-12-05
 ---
 
 **Subsetting** a font means keeping only the characters a site needs and dropping the rest, so the file is a fraction of the full family's size. A complete Source Sans 3 carries Latin, Greek, Cyrillic, arrows and much more; a site written in English and Swedish needs about two hundred characters of it. The standard tool is fontTools' [`pyftsubset`](https://fonttools.readthedocs.io/en/latest/subset/), which glyphhanger and most build-time subsetting wrap. The other half of the technique is CSS [`unicode-range`](https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/unicode-range), which tells the browser which characters a face covers, so it can skip downloading a file the page has no characters for.
@@ -92,7 +92,7 @@ Table: The shipped font files, their character counts and their sources
 
 The fallback faces behind each are the metric-matched Georgia, Arial and Courier New described on [[Layout shift]], so a fallen-back character is at least the right size.
 
-**Cyrillic** (2026-09-14) came from one Russian word on the *A Confession* reading page, drawn letter by letter in Arial. Rather than grow the files every page loads, the two Cyrillic faces cover U+0400–045F (Russian, Ukrainian, Serbian and the rest of modern Cyrillic) plus the pre-1918 letters ѣ, ѳ and ѵ. Since 2026-11-19 they are a family of their own, `Source Sans Cyrillic`, with a `unicode-range`, and only text marked `lang="ru"` reaches it: a `:lang(ru)` rule in `fonts.css` sets `'Source Sans', 'Source Sans Cyrillic', 'Source Sans Fallback', sans-serif`. Only a page with marked Russian downloads the files: 22 KB upright, 16 KB italic. Cyrillic that is not marked falls back to Arial, and the checker below greys it out. Source Serif has no Cyrillic, so a Russian word in a heading still falls back.
+**Cyrillic** (2026-09-14) came from one Russian word on the *A Confession* reading page, drawn letter by letter in Arial. Rather than grow the files every page loads, the two Cyrillic faces cover U+0400–045F (Russian, Ukrainian, Serbian and the rest of modern Cyrillic) plus the pre-1918 letters ѣ, ѳ and ѵ. Since 2026-11-19 they are a separate family, `Source Sans Cyrillic`, with a `unicode-range`, and only text marked `lang="ru"` reaches it: a `:lang(ru)` rule in `fonts.css` sets `'Source Sans', 'Source Sans Cyrillic', 'Source Sans Fallback', sans-serif`. Only a page with marked Russian downloads the files: 22 KB upright, 16 KB italic. Cyrillic that is not marked falls back to Arial, and the checker below greys it out. Source Serif has no Cyrillic, so a Russian word in a heading still falls back.
 
 **Why not in every font list.** Until 2026-11-19 the Cyrillic faces sat under the main family name, and before that change was undone they were tried as a separate family in the main list. Both cost Safari its link underline gaps on every page without Cyrillic: Safari stops skipping descenders when any web font in an element's font list has not downloaded, and a `unicode-range` face a page never needs never downloads. Chrome and Firefox skip descenders regardless. See [[Typographic conventions]] for the underline.
 

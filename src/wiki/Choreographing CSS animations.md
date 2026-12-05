@@ -1,7 +1,7 @@
 ---
 description: "Sequencing a multi-step animation in CSS alone — a delay chain expressed as named step times, fill modes, clip-path wipes, and a caret that tracks the wipe edge."
 date: 2026-08-28
-updated: 2026-11-13
+updated: 2026-11-29
 ---
 
 A multi-step animation — wipe something away, reveal something else, blink, wipe again — does not need JavaScript to sequence it. CSS gives every element one animation clock, and several animations can run on it at once, comma-separated, each with its duration, easing and delay. Chaining the delays is the whole technique.
@@ -46,7 +46,7 @@ To make the edge visible as a text cursor, put a bar inside the wiped element, a
 
 `translate: -100% 0` then pulls the bar back inside the clip edge instead of straddling it, so it is never half-clipped mid-wipe.
 
-⚠ **A percentage offset on an absolutely positioned child resolves against the parent's padding box.** So a bar pinned at `inset-inline-start: 100%` sits with its *right* edge on the padding-box edge, and its width eats any gap you tried to open with padding. The padding has to carry both:
+**A percentage offset on an absolutely positioned child resolves against the parent's padding box.** So a bar pinned at `inset-inline-start: 100%` sits with its *right* edge on the padding-box edge, and its width eats any gap you tried to open with padding. The padding has to carry both:
 
 ```css
 padding-inline-end: calc(var(--caret-gap) + var(--caret-width));

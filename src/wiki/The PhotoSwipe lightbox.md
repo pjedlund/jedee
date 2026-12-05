@@ -1,7 +1,7 @@
 ---
 description: "What a lightbox has to get right — a no-JS fallback, trapped focus, a responsive zoom target — and jedee's PhotoSwipe shortcode built on the Eleventy Image pipeline."
 date: 2026-07-31
-updated: 2026-11-29
+updated: 2026-12-05
 ---
 
 A lightbox shows a larger version of an image in an overlay above the page. The pattern is old and easy to do badly, and the failures share one root: the overlay is a piece of application UI assembled out of elements that were never a dialog.
@@ -102,7 +102,7 @@ this.lightbox = new PhotoSwipeLightbox({
 
 <figure class="popout" data-wiki-mockup>
   <img eleventy:formats="webp,png" src="/assets/images/wiki/photoswipe-overlay.png" alt="A browser-sized frame showing the lightbox open: the page dimmed behind a dark scrim, the full race map scan fitted to the height of the frame, and a zoom and a close button in the top right corner." width="1400" height="874">
-  <figcaption>The overlay open over the page it came from, drawn in a frame of its own since it covers the whole window. The image opens fitted, and the scrim leaves the page faintly visible rather than replacing it.</figcaption>
+  <figcaption>The overlay open over the page it came from, drawn in a separate frame since it covers the whole window. The image opens fitted, and the scrim leaves the page faintly visible rather than replacing it.</figcaption>
 </figure>
 
 Adding a component that keeps its custom-element tag (`webc:root webc:keep`) requires a **single top-level node** in the `.webc` file, or the element renders doubled and initializes twice. Give the kept tag a different name from the component, too: a same-named root with `webc:root webc:keep` nests in itself even when it is the only node ([[WebC]]). Keep component styles in a `local` bundle, not a sibling `<style>`.

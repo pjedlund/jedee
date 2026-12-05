@@ -59,4 +59,4 @@ The URL came out of the file: `/reading/drottningar-i-kungahalla-selma-lagerlof/
 
 Renaming a file breaks its URL. EE ships the fix: `redirectFrom: ['/old-path/']` in a post's front matter, which `_redirects.njk` collects into a single Netlify redirects file at build. Never hand-edit the generated file — see the `netlify` skill.
 
-Related: [[Anatomy of a post type]] · [[Wikilinks]]
+Related: [[Wikilinks]]

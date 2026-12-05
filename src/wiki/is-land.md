@@ -63,13 +63,13 @@ Anything inside `<template data-island>` does not exist until hydration — whic
 
 ### Two ways to hide a control that cannot work yet, and they are not equivalent
 
-`is-land:not(:defined)` is the natural hook and it is what [[The theme toggle]] and [[Site search]] use — the element is undefined until the runtime defines it, so the control never flashes up dead. Both are pure enhancement with no no-JS story, so hiding them is the whole design.
+`is-land:not(:defined)` is the natural hook and it is what The theme toggle and Site search use — the element is undefined until the runtime defines it, so the control never flashes up dead. Both are pure enhancement with no no-JS story, so hiding them is the whole design.
 
-[[The YouTube embed]] tried the same rule and had to move it to `<noscript>` instead. The difference is that the embed *is* reserving space: `is-land:not(:defined)` matches during exactly the window the reservation exists to cover, so the rule hid the box for the moment it was most needed. `<noscript>` applies only when scripting is genuinely off, which is the condition that was actually meant. Worth knowing which of the two you want, because the selectors read as interchangeable and are not.
+The YouTube embed tried the same rule and had to move it to `<noscript>` instead. The difference is that the embed *is* reserving space: `is-land:not(:defined)` matches during exactly the window the reservation exists to cover, so the rule hid the box for the moment it was most needed. `<noscript>` applies only when scripting is genuinely off, which is the condition that was actually meant. Worth knowing which of the two you want, because the selectors read as interchangeable and are not.
 
 ### The breakout has to go on the `<is-land>`, not the component
 
-A WebC component whose template is `<is-land …><my-thing webc:root>` puts the island between the grid and the component, so `webc:root` merging a class onto the invocation lands it on a grid *grand*child. [[Layout breakouts]] only work on a direct child. `place-map.webc` routes the class onto the `<is-land>` through a prop instead; the full trap, including why the fallback has to be `|| ''` and not `|| false`, is on [[The place map]].
+A WebC component whose template is `<is-land …><my-thing webc:root>` puts the island between the grid and the component, so `webc:root` merging a class onto the invocation lands it on a grid *grand*child. [[Layout breakouts]] only work on a direct child. `place-map.webc` routes the class onto the `<is-land>` through a prop instead; the full trap, including why the fallback has to be `|| ''` and not `|| false`, is on The place map.
 
 ### The autoinit import, now gone everywhere
 
