@@ -64,7 +64,6 @@ accentPicker: Accent color
 accentColors:
   default: Default
   red: Red
-  amber: Amber
   green: Green
   teal: Teal
   blue: Blue

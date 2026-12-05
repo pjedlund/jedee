@@ -64,7 +64,6 @@ accentPicker: Accentfärg
 accentColors:
   default: Standard
   red: Röd
-  amber: Bärnsten
   green: Grön
   teal: Blågrön
   blue: Blå
