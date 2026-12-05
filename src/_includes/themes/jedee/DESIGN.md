@@ -34,7 +34,6 @@ colors:
   accent-red-subdued: '#614d4b'
   gray-100: '#f7f8fb'
   gray-200: '#e3e5e7'
-  gray-250: '#c8cacc'
   gray-300: '#acaeb1'
   gray-400: '#7d8085'
   gray-500: '#606368'
@@ -42,15 +41,9 @@ colors:
   gray-700: '#383b3f'
   gray-800: '#2b2e32'
   gray-900: '#141619'
-  accent-100: '#ffece1'
-  accent-200: '#ffdec3'
-  accent-300: '#ffb78a'
   accent-400: '#f68f5a'
   accent-500: '#d0621e'
   accent-600: '#a73c00'
-  accent-700: '#8c2100'
-  accent-800: '#711a00'
-  accent-900: '#320100'
   base-darkest: '#495464'
   base-dark: '#bbbfca'
   base-light: '#dddee8'
@@ -219,11 +212,11 @@ The palette is rooted in cool slate neutrals with a single warm-orange driver. A
 
 ### Dark theme
 
-The dark theme keeps the same accents and rotates the slate scale: the background falls to `gray-900` (#141619), surfaces lift to `gray-700`, and text rises to `gray-250` for readable contrast. The top border switches from warm limestone (`base-light`) to a deep ember (`orange-900`), preserving the single-orange-accent identity in inverted form. The dark-mode tokens use the `-dark` suffix in the YAML front matter and mirror the light tokens one-for-one.
+The dark theme keeps the same accents and rotates the slate scale: the background falls to `gray-900` (#141619), surfaces lift to `gray-700`, and text rises to a pale slate (#c8cacc, the dark `text` role) for readable contrast. The top border switches from warm limestone (`base-light`) to a deep ember (`orange-900`), preserving the single-orange-accent identity in inverted form. The dark-mode tokens use the `-dark` suffix in the YAML front matter and mirror the light tokens one-for-one.
 
 ### Design Tokens
 
-See the `colors` block in the front matter. The semantic roles (`primary`, `secondary`, `tertiary`, `neutral`, `surface`, `on-surface`, `headline`) map onto the CSS custom properties in `src/assets/css/global/base/variables.css`. The full grayscale and orange scales (`gray-100` … `gray-900`, `orange-100` … `orange-900`) are exposed for callers that need the underlying steps.
+See the `colors` block in the front matter. The semantic roles (`primary`, `secondary`, `tertiary`, `neutral`, `surface`, `on-surface`, `headline`) map onto the CSS custom properties in `src/assets/css/global/base/variables.css`. The gray scale (`gray-100` … `gray-900`) and the three accent steps (`accent-400` … `accent-600`) are exposed for callers that need the underlying steps.
 
 ## Typography
 
@@ -347,7 +340,7 @@ A 3 px solid `currentColor` outline, 0.3 ch offset. Reduced to 0.08 em on Firefo
 - **Do** keep Source Orange the only saturated accent on a screen. One highlight is more legible than three.
 - **Do** prefer paired spacing tokens (`s-m`, `m-l`) for vertical rhythm between sections; reserve fixed steps for inside-component padding.
 - **Do** let type carry hierarchy — change size and weight before changing color.
-- **Do** maintain WCAG AA contrast on body text (4.5:1) — the slate ink on warm limestone clears AA, and the dark theme's `gray-250` on `gray-900` clears AAA.
+- **Do** maintain WCAG AA contrast on body text (4.5:1) — the slate ink on warm limestone clears AA, and the dark theme's text (#c8cacc) on `gray-900` clears AAA.
 - **Don't** invent a shadow. Elevation is tonal by default; when something really does float, take `--shadow-low`, `--shadow` or `--shadow-high` rather than writing a new `box-shadow`.
 - **Don't** reach for accent-blue, accent-green, or accent-red as a call-to-action color. They are secondary cues for the conic logo and category accents only.
 - **Don't** mix corner radii on the same surface. A code block uses `rounded.sm`; the page itself uses none. Don't add `rounded.md` to inline code.

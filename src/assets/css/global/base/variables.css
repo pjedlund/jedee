@@ -53,7 +53,7 @@
 
 /* Theme colors: light-dark() picks by the used color-scheme, which the theme toggle sets (global-styles.css). ⚠ Colors only; non-color values stay in the paired blocks below. */
 :root {
-  --color-text: light-dark(var(--color-base-darkest), var(--color-gray-250));
+  --color-text: light-dark(var(--color-base-darkest), var(--color-gray-200));
   --color-bg: light-dark(var(--color-base-lightest), var(--color-gray-900));
 
   --color-accent: var(--color-accent-500);
@@ -96,7 +96,7 @@
   --color-bg-high: light-dark(color-mix(in oklab, var(--color-base-white) 45%, var(--color-bg)), color-mix(in oklab, var(--color-base-white) 7%, var(--color-bg)));
   --color-bg-higher: light-dark(var(--color-base-white), var(--color-gray-700));
   /* ⚠ The lowest mixes that keep 4.5:1 on all four surfaces: light is tightest on bg-low (4.65:1), dark on bg-higher (4.59:1). */
-  --color-text-muted: light-dark(color-mix(in oklab, var(--color-base-darkest) 86%, var(--color-base-lightest)), color-mix(in oklab, var(--color-gray-250) 82%, var(--color-gray-900)));
+  --color-text-muted: light-dark(color-mix(in oklab, var(--color-base-darkest) 86%, var(--color-base-lightest)), color-mix(in oklab, var(--color-gray-200) 73%, var(--color-gray-900)));
   --color-text-faint: color-mix(in oklab, var(--color-text) 55%, var(--color-bg));
   /* Hairline rules, warmer than the gray ramp so they sit on the warm page rather than cut across it. */
   --color-line: light-dark(var(--color-base-rule), var(--color-base-rule-dark));
@@ -144,15 +144,9 @@
     --color-gray-700: oklch(from var(--color-base) var(--l-gray-700) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-gray-700)) calc(h + var(--hue-ramp-gray)));
     --color-gray-800: oklch(from var(--color-base) var(--l-gray-800) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-gray-800)) calc(h + var(--hue-ramp-gray)));
     --color-gray-900: oklch(from var(--color-base) var(--l-gray-900) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-gray-900)) calc(h + var(--hue-ramp-gray)));
-    --color-accent-100: oklch(from var(--color-base) var(--l-accent-100) calc(var(--c-accent) * var(--k-accent-100)) calc(var(--accent-h) + var(--hue-ramp-accent)));
-    --color-accent-200: oklch(from var(--color-base) var(--l-accent-200) calc(var(--c-accent) * var(--k-accent-200)) calc(var(--accent-h) + var(--hue-ramp-accent)));
-    --color-accent-300: oklch(from var(--color-base) var(--l-accent-300) calc(var(--c-accent) * var(--k-accent-300)) calc(var(--accent-h) + var(--hue-ramp-accent)));
     --color-accent-400: oklch(from var(--color-base) var(--l-accent-400) calc(var(--c-accent) * var(--k-accent-400)) calc(var(--accent-h) + var(--hue-ramp-accent)));
     --color-accent-500: oklch(from var(--color-base) var(--l-accent-500) calc(var(--c-accent) * var(--k-accent-500)) calc(var(--accent-h) + var(--hue-ramp-accent)));
     --color-accent-600: oklch(from var(--color-base) var(--l-accent-600) calc(var(--c-accent) * var(--k-accent-600)) calc(var(--accent-h) + var(--hue-ramp-accent)));
-    --color-accent-700: oklch(from var(--color-base) var(--l-accent-700) calc(var(--c-accent) * var(--k-accent-700)) calc(var(--accent-h) + var(--hue-ramp-accent)));
-    --color-accent-800: oklch(from var(--color-base) var(--l-accent-800) calc(var(--c-accent) * var(--k-accent-800)) calc(var(--accent-h) + var(--hue-ramp-accent)));
-    --color-accent-900: oklch(from var(--color-base) var(--l-accent-900) calc(var(--c-accent) * var(--k-accent-900)) calc(var(--accent-h) + var(--hue-ramp-accent)));
     --color-base-darkest: var(--color-base);
     --color-base-dark: oklch(from var(--color-base) var(--l-base-dark) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-base-dark)) calc(h + var(--hue-base-dark)));
     --color-base-light: oklch(from var(--color-base) var(--l-base-light) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-base-light)) calc(h + var(--hue-base-light)));
@@ -160,7 +154,6 @@
     --color-base-lightest: oklch(from var(--color-base) var(--l-bg-light) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-bg-light)) calc(h + var(--hue-bg-light)));
     --color-base-rule: oklch(from var(--color-base) var(--l-line-light) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-line-light)) calc(h + var(--hue-line-light)));
     --color-base-rule-dark: oklch(from var(--color-base) var(--l-line-dark) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-line-dark)) calc(h + var(--hue-line-dark)));
-    --color-gray-250: oklch(from var(--color-base) var(--l-text-dark) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-text-dark)) calc(h + var(--hue-text-dark)));
 
     --shadow-ink: light-dark(oklch(from var(--color-base) var(--l-shadow) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-shadow)) calc(h + var(--hue-shadow)) / var(--alpha-shadow)), rgb(0 0 0));
   }

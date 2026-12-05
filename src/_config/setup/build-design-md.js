@@ -219,11 +219,8 @@ async function build() {
 	out.colors['accent-red-subdued'] = colors.red?.subdued?.$value;
 
 	// ---- colors: full scales ----
-	for (const k of ['100', '200', '250', '300', '400', '500', '600', '700', '800', '900']) {
-		if (colors.gray?.[k]?.$value) out.colors[`gray-${k}`] = colors.gray[k].$value;
-	}
-	for (const k of ['100', '200', '300', '400', '500', '600', '700', '800', '900']) {
-		if (colors.accent?.[k]?.$value) out.colors[`accent-${k}`] = colors.accent[k].$value;
+	for (const ramp of ['gray', 'accent']) {
+		for (const [k, token] of Object.entries(colors[ramp] ?? {})) if (token?.$value) out.colors[`${ramp}-${k}`] = token.$value;
 	}
 	for (const k of ['darkest', 'dark', 'light', 'lightest']) {
 		if (colors[`base-${k}`]?.$value) out.colors[`base-${k}`] = colors[`base-${k}`].$value;

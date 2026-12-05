@@ -96,7 +96,7 @@ A new site or app starts as a plain copy of this project. The step-by-step proce
 
 All tokens live in the active theme's `tokens/*.json` and are consumed by the Tailwind config to generate CSS custom properties and utility classes. The values below are the `jedee` theme's.
 
-**Colors** (`colorSystem.json` + `colorsBase.json` → `npm run colors` → `colors.json`): one base color in `colorSystem.json` drives the starting colors (base-darkest, the gray and accent ramps, red/green/blue and their twins, the role-matched greys); `colorsBase.json` keeps the few typed by hand. Plan: `_local/generated/Plan - Base color system.md`.
+**Colors** (`colorSystem.json` + `colorsBase.json` → `npm run colors` → `colors.json`): one base color in `colorSystem.json` drives the starting colors (base-darkest, the gray ramp 100–900 and accent steps 400–600, red/green/blue and their twins, the role-matched greys); `colorsBase.json` keeps the few typed by hand. Plan: `_local/generated/Plan - Base color system.md`.
 - `palette`: Base family — `darkest` `#495464`, `dark` `#bbbfca`, `light` `#dddee8`, `lightest` `#f4f4f2`. Composed into the semantic accent variables (`--color-accent, --color-accent-blue/green`) in `src/assets/css/global/base/variables.css`. Those three are CSS-only except `accent`, which also has an entry in `semanticColors.json` so the design tools get a swatch for it — `accent-blue`/`accent-green` reach them already as the light_dark colors in `colors.json`.
 The other token files (fonts, spacing, text sizes, leading, weights, radius, border width, shadows, semantic/button/megamenu colors, typography) hold their values directly; read them there.
 

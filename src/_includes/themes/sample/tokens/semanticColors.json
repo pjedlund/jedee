@@ -24,7 +24,7 @@
       "bg-accent-2": "{color.gray.600}",
       "rule":        "{color.base.rule-dark}",
       "bg-head": "#2a3131",
-      "text":        "{color.gray.250}",
+      "text":        "#c5cccb",
       "text-subdued": "{color.gray.300}",
       "text-accent": "{color.gray.200}",
       "text-header-dim": "#878b8b",

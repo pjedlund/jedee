@@ -131,7 +131,7 @@ Table: Contrast of the lighter oranges on each theme's background
 
 <figure class="popout" data-wiki-mockup>
   <img eleventy:formats="webp,png" src="/assets/images/wiki/theme-toggle-sun-colors.png" alt="The same sun glyph four times on the site's light page color, in progressively deeper oranges. The first, at 1.16 to 1, is a pale cream barely separable from the background; the second at 1.54 and the third at 2.12 are legible but faint; only the fourth, at 3.50 to 1, reads as a solid mark." width="1264" height="128">
-  <figcaption>The table above, drawn: <code>accent-200</code> to <code>accent-500</code> on the light page. Only the last, at 3.50:1, is enough for a control.</figcaption>
+  <figcaption>The table above, drawn: <code>accent-200</code> to <code>accent-500</code> on the light page. Only the last, at 3.50:1, is enough for a control. Steps 100–300 have since left the ramp (2026-12-05).</figcaption>
 </figure>
 
 This is a general constraint, not a palette flaw: a light background and a yellow object cannot both be true at 3:1, which is why yellow suns live on dark headers. accent-500 is the lightest shade that clears the bar in the theme where the sun is shown.

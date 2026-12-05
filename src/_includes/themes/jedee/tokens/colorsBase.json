@@ -1,6 +1,6 @@
 {
   "title": "Colors",
-  "description": "The palette colors typed by hand: white and black. Everything else in colors.json is worked out from colorSystem.json by `npm run colors`: base-darkest (the base), base-lightest, base-rule and base-rule-dark (the bg and line roles), the slate greys base-dark, base-light and base-subdued, the gray and orange ramps, gray-250 (dark theme's text role) and red, green and blue with their subdued and vivid twins.",
+  "description": "The palette colors typed by hand: white and black. Everything else in colors.json is worked out from colorSystem.json by `npm run colors`: base-darkest (the base), base-lightest, base-rule and base-rule-dark (the bg and line roles), the slate greys base-dark, base-light and base-subdued, the gray ramp, the accent steps 400–600 and red, green and blue with their subdued and vivid twins.",
   "palette": [
     { "name": "base-white", "value": "#ffffff" },
     { "name": "base-black", "value": "#000000" }

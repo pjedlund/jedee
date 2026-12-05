@@ -37,8 +37,6 @@ export const paletteTokens = (system, colorsBase) => {
     tokens[nameSlug(color.name)] = {'$value': color.value};
   }
 
-  // gray-250 is dark theme's text role, merged into the gray group.
-  tokens.gray['250'] = {'$value': roleColor(system, 'text', 'dark')};
   return tokens;
 };
 
@@ -49,7 +47,8 @@ const themeColors = (system, theme) => {
   return {role, text: role('text'), bg: role('bg'), accent: accentColor(system), secondary: family('blue'), green: family('green'), light: rampColor(system, 'gray', '100'), dark: rampColor(system, 'gray', '900')};
 };
 
-export const semanticFlat = (system, theme) => Object.fromEntries(['bg-low', 'bg-high', 'text-muted', 'text-faint'].map(name => [name, roleColor(system, name, theme)]));
+// Dark text is flat too: it is a role, not a ramp step (it was gray-250 until 2026-12-05).
+export const semanticFlat = (system, theme) => Object.fromEntries([...(theme === 'dark' ? ['text'] : []), 'bg-low', 'bg-high', 'text-muted', 'text-faint'].map(name => [name, roleColor(system, name, theme)]));
 
 export const buttonFlat = (system, theme) => {
   const {text, bg, accent, secondary, green, light, dark} = themeColors(system, theme);
