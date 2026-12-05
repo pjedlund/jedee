@@ -67,12 +67,5 @@
       "value": "#3f6b4a",
       "vivid": "#2f9455"
     }
-  ],
-  "standalone": [
-    {
-      "group": "gray",
-      "label": "250",
-      "value": "#c5cccb"
-    }
   ]
 }

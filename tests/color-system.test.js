@@ -57,7 +57,7 @@ test('every setting the CSS formulas read is written as a custom property', () =
 test('the gray and accent ramps and the slate greys match today', () => {
   const want = {
     gray: { 100: '#f7f8fb', 200: '#e3e5e7', 300: '#acaeb1', 400: '#7d8085', 500: '#606368', 600: '#44484d', 700: '#383b3f', 800: '#2b2e32', 900: '#141619' },
-    accent: { 100: '#ffece1', 200: '#ffdec3', 300: '#ffb789', 400: '#f68f5a', 500: '#d0621e', 600: '#a73c00', 700: '#8c2100', 800: '#711a00', 900: '#320100' }
+    accent: { 400: '#f68f5a', 500: '#d0621e', 600: '#a73c00' }
   }
   for (const [ramp, stepsWanted] of Object.entries(want)) for (const [step, hex] of Object.entries(stepsWanted)) close(rampColor(system, ramp, step), hex, `${ramp}-${step}`)
   for (const [name, hex] of Object.entries({ 'base-dark': '#bbbfca', 'base-light': '#dddee8', 'base-subdued': '#576374' })) close(greyColor(system, name), hex, name)

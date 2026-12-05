@@ -1,6 +1,6 @@
 {
   "$type": "color",
-  "$description": "Semantic color tokens that swap between light and dark themes. Names mirror the --color-* CSS variables in src/assets/css/global/base/variables.css. Values reference palette tokens from colors.json via {curly.brackets} so any palette change cascades automatically. `accent` is deliberately the same value in both themes — variables.css sets it from accent-500 in light and dark alike, unlike accent-blue and accent-green, whose theme pair already reaches the design tools as the light_dark colors from colors.json. Synced to the design file's Light and Dark modes by npm run figcraft:tokens. `bg-low`, `bg-high`, `text-muted` and `text-faint` are flat hex rather than references, written by `npm run colors` from colorSystem.json's roles; don't edit them by hand.",
+  "$description": "Semantic color tokens that swap between light and dark themes. Names mirror the --color-* CSS variables in src/assets/css/global/base/variables.css. Values reference palette tokens from colors.json via {curly.brackets} so any palette change cascades automatically. `accent` is deliberately the same value in both themes — variables.css sets it from accent-500 in light and dark alike, unlike accent-blue and accent-green, whose theme pair already reaches the design tools as the light_dark colors from colors.json. Synced to the design file's Light and Dark modes by npm run figcraft:tokens. `bg-low`, `bg-high`, `text-muted`, `text-faint` and dark `text` are flat hex rather than references, written by `npm run colors` from colorSystem.json's roles; don't edit them by hand.",
   "themes": {
     "light": {
       "bg-low": "#eaeae8",
@@ -25,7 +25,7 @@
       "bg-higher": "{color.gray.700}",
       "line-strong": "{color.gray.600}",
       "line": "{color.base.rule-dark}",
-      "text": "{color.gray.250}",
+      "text": "#c8cacc",
       "text-accent": "{color.gray.200}",
       "text-muted": "#a4a6a8",
       "text-faint": "#707275",
