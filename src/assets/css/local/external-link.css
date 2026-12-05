@@ -9,7 +9,9 @@ Running text only: links in lists, tables, captions and footnotes get no arrow, 
 :is(.prose, .design-system) a[href^='http']:where(:not([href*='__SITE_DOMAIN__'], [href*='localhost'], .no-indicator, :is(li, td, th, figcaption, .footnotes) a))::after { /* ⚠ :where() keeps the exclusions out of specificity, or this rule beats the hover and motion rules below */
   --external-lift: 0.1em; /* how far the arrow takes off on hover */
   --external-top: 0.22em;
-  --external-lead: 0.48em; /* ⚠ the room before the arrow; keep it under the 0.5em mask, which clips the SVG's blank left margin, and above ~0.42em, which clips the arrow */
+  --external-size: 0.44em; /* the arrow's drawing; it stays centered where a 0.5em arrow sat, so a smaller one leaves more space around it */
+  --external-inset: calc((0.5em - var(--external-size)) / 2);
+  --external-lead: 0.48em; /* ⚠ the room before the arrow; below ~0.42em it clips the arrow */
   --external-advance: 0.32em; /* where the text after the link starts, from its last letter; less than the arrow's width, so the next word comes in under the arrow's empty lower right */
 
   /* ⚠ An inline box holding a word joiner, not an empty inline-block: an atomic box can wrap alone onto the next line, the joiner glues the arrow to the link's last letter. ⚠ So no transform either; the take-off moves the mask instead. */
@@ -19,7 +21,7 @@ Running text only: links in lists, tables, captions and footnotes get no arrow, 
   background-color: var(--external-color-rest, light-dark(color-mix(in oklab, var(--color-accent) 80%, transparent), color-mix(in oklab, var(--color-accent) 60%, transparent))); /* stronger in light, where 60% looked paler than the underline; a block can set both --external-color-* on the link, as button.css does */
   /* ⚠ The second, transparent layer covers the whole box: Safari leaves the part of an inline box outside a no-repeat mask tile visible, so without it the arrow sits on a grey block. */
   mask:
-    url('/assets/images/template/external.svg') no-repeat right var(--external-lift) top var(--external-top) / 0.5em,
+    url('/assets/images/template/external.svg') no-repeat right calc(var(--external-lift) + var(--external-inset)) top calc(var(--external-top) + var(--external-inset)) / var(--external-size),
     linear-gradient(transparent 0 0);
   transition: background-color 0.2s ease-out;
 }
@@ -44,7 +46,7 @@ Running text only: links in lists, tables, captions and footnotes get no arrow, 
   }
 
   :is(.prose, .design-system) a[href^='http']:hover::after {
-    mask-position: right 0 top calc(var(--external-top) - var(--external-lift)), 0 0;
+    mask-position: right var(--external-inset) top calc(var(--external-top) + var(--external-inset) - var(--external-lift)), 0 0;
     transition-timing-function: ease-out, cubic-bezier(0.5, 0, 0.75, 0); /* eases in like a plane leaving the runway, lands softly on the way back */
   }
 }
