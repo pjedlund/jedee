@@ -1,7 +1,7 @@
 ---
 description: "Eleventy's single-file component format — what it emits, how its attributes and slots differ from a browser custom element, and the root rule that decides whether the host tag survives."
 date: 2026-09-19
-updated: 2026-10-27
+updated: 2026-12-05
 ---
 
 [WebC](https://github.com/11ty/webc) is a single-file component format for [Eleventy](https://www.11ty.dev/docs/languages/webc/): a `.webc` file holds markup, optional `<style>` and `<script>`, and is invoked from a template by writing its filename as a tag. It is easy to mistake for a browser [[Web components|web component]], and the confusion is worth clearing up first, because the two answer different questions.
@@ -98,4 +98,4 @@ The alternative the project already uses everywhere else is a `local` CSS bundle
 
 Invoked as `<custom-card clickable img-square>`, it emits `<custom-card clickable img-square class="flow no-indicator">` — the boolean attributes set, the classes concatenated rather than replaced. The tag survives here not because of `webc:keep` but because it *is* the root, and no script upgrades it; the attributes are CSS hooks, and they are attributes rather than modifier classes because that is how a CUBE CSS exception is written.
 
-Source: `src/_includes/webc/*.webc` and `eleventy.config.js`, checked against the built HTML and against upstream Eleventy Excellent at `/Users/johanedlund/Projects/eleventy-excellent`, 2026-09-19. Format documentation: WebC on 11ty.dev and the WebC readme.
+Source: `src/_includes/webc/*.webc` and `eleventy.config.js`, checked against the built HTML and against a local checkout of upstream Eleventy Excellent, 2026-09-19. Format documentation: WebC on 11ty.dev and the WebC readme.
