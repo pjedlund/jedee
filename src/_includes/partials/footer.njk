@@ -56,7 +56,7 @@
               class="no-indicator button"
               data-icon
               href="{{ value }}"
-              {% if meta.switches.relMe %}rel="me"{% endif %}
+              {% if meta.switches.relMe and value in meta.author.me %}rel="me"{% endif %}
               data-tooltip="{{ platformName }}"
               data-tooltip-position="top"
             >
