@@ -1,7 +1,7 @@
 ---
 description: "A label that appears on hover or focus; why its text must never be the control's only accessible name, and why CSS alone is enough for the decorative case."
 date: 2026-09-02
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 A tooltip is a small label that appears when a pointer rests on a control or the control takes keyboard focus. On the web it comes in three forms, and they are not interchangeable.
@@ -55,7 +55,7 @@ The vertical version of the same thing is easier to miss: a tooltip *below* a co
 
 <figure class="popout" data-wiki-mockup>
   <img eleventy:formats="webp,png" src="/assets/images/wiki/tooltip-edge-anchors.png" alt="Two frames standing in for a page, one above the other. In the upper frame, labeled &quot;centred and below on every control&quot;, three dark tooltips are cut off by the frame edges: a Home label clipped at the left, a &quot;Show dark mode&quot; label clipped mid-word at the right, and an Atom feed label clipped at the bottom. In the lower frame, labeled &quot;align=start, align=end, position=top&quot;, the same three labels sit fully inside the frame — the first two anchored to the controls' edges, the third opening upwards above its control." width="1040" height="884">
-  <figcaption>Above, every tooltip centered below its control, three of them leaving the page. Below, <code>align=start</code>, <code>align=end</code> and <code>position=top</code> keep all three in. ⚠ A real page does not clip; it grows a scrollbar.</figcaption>
+  <figcaption>Above, every tooltip centered below its control, three of them leaving the page. Below, <code>align=start</code>, <code>align=end</code> and <code>position=top</code> keep all three in. A real page does not clip; it grows a scrollbar.</figcaption>
 </figure>
 
 Without the CSS Anchor Positioning API (not yet broadly available) the cheap fix is explicit placement exceptions, chosen in the markup by whoever places the control: anchor the label to the control's leading or trailing edge instead of its center, and flip it above the control instead of below.
@@ -68,7 +68,7 @@ Fading a tooltip with `opacity` alone leaves it in the hit-testing and layout pi
 
 ## In jedee
 
-One CUBE block, `src/assets/css/local/tooltip.css`, about 55 lines. It and its script load only where something carries a label: the header, the footer, the shortcuts dialog, or a `data-tooltip` in the page's content, and not at all with the `tooltips` switch off. The block itself is CSS only; a control may opt into one extra behavior with one extra line of script (see "Dismissing after use" below). Not Eleventy Excellent stock — EE ships no tooltip. Adapted from the header tooltip on [arielsalminen.com](https://arielsalminen.com/), retokenized and given the triggers below.
+One CUBE block, `src/assets/css/local/tooltip.css`. It and its script load only where something carries a label: the header, the footer, the shortcuts dialog, or a `data-tooltip` in the page's content, and not at all with the `tooltips` switch off. The block itself is CSS only; a control may opt into one extra behavior with one extra line of script (see "Dismissing after use" below). Not Eleventy Excellent stock — EE ships no tooltip. Adapted from the header tooltip on [arielsalminen.com](https://arielsalminen.com/), retokenized and given the triggers below.
 
 Nine controls use it. In the header, only the light/dark toggle (see [[The theme toggle]]). The breadcrumb logomark (`Home`) and the search magnifier had one until 2026-11-17 and lost it: a site's logomark at the start of the breadcrumb is where people expect the way home, and a magnifier reads as search, both without a label, and the guidance on tooltips treats one on an icon-only button as a nice extra whose absence costs little. The toggle kept its tooltip because its icon shows the theme you are in, and the tooltip is the only thing that says what a click will do. In the footer, the whole icon row — the Atom feed link and seven platform links, all of them icon-only with a `visually-hidden` label. The header controls that had a tooltip previously carried a `title`, which was removed: with `data-tooltip` in place the browser draws its native tooltip alongside the styled one. The star rating on book and film posts and cards (`partials/rating.njk`) uses the block too, on a `<span>` that also carries a visually hidden "Rated … out of 5".
 
@@ -116,13 +116,13 @@ The gap between control and label is bridged by the arrow. Its box now reaches a
 
 ### The arrow
 
-Since 2026-11-09 a small triangle (`::before`, 0.75 × 0.375rem, the tooltip's own background) points at the control, and the gap grew from `--space-2xs` to `--space-xs` to hold it. It is positioned on the control, not on the tooltip: always at the control's horizontal centre, on the side the tooltip opens. An `align` exception slides the box sideways but leaves the arrow where it is, so the six align × position combinations need one extra rule (for `top`, which flips the triangle) rather than six. It overlaps the box by half a pixel so no hairline shows at the seam, and it shows and hides with the same selectors as the label.
+Since 2026-11-09 a small triangle (`::before`, 0.75 × 0.375rem, the tooltip's background) points at the control, and the gap grew from `--space-2xs` to `--space-xs` to hold it. It is positioned on the control, not on the tooltip: always at the control's horizontal centre, on the side the tooltip opens. An `align` exception slides the box sideways but leaves the arrow where it is, so the six align × position combinations need one extra rule (for `top`, which flips the triangle) rather than six. It overlaps the box by half a pixel so no hairline shows at the seam, and it shows and hides with the same selectors as the label.
 
 ### What is not built
 
 No `bottom`/`left`/`right` placements beyond the three that a real control needed, no delay knob, no JS repositioning — nothing measures the viewport, so placement is the author's call rather than automatic. The MENU button briefly had a tooltip and lost it — it already carries a visible label, so the tooltip was pure decoration there. It left the padding behind (`var(--space-xs) var(--space-s)`, taken from `.menu-toggle`) so the label reads at the same density as the header's one bordered control.
 
-Related: [[Accessibility]] — where this page sits among the site's accessibility work. [[The theme toggle]] — the other half of the header's right-hand cluster, and the control the first tooltip was built for. [[Focus rings and paint containment]] — the other case where a decoration positioned outside a control's box gets clipped or overflows by surprise.
+Related: [[Accessibility]] — where this page sits among the site's accessibility work. The theme toggle — the other half of the header's right-hand cluster, and the control the first tooltip was built for. [[Focus rings and paint containment]] — the other case where a decoration positioned outside a control's box gets clipped or overflows by surprise.
 
 The figure is `src/wiki/_sources/tooltips.html`, drawn with real controls against the site's compiled `global.css` — the offsets, the two nudge properties and all three placement exceptions are the block's rather than a redrawing. The one thing the mockup overrides is visibility: a tooltip exists only on `:hover` / `:focus-visible`, and a screenshot has neither.
 

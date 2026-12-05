@@ -2,7 +2,7 @@
 description: "What actually makes a site installable — HTTPS, a manifest and a service worker — and what changes when someone installs it, which is less than the name suggests."
 searchTerms: "PWA PWAs"
 date: 2026-09-04
-updated: 2026-11-13
+updated: 2026-12-05
 ---
 
 A **progressive web app** is an ordinary website that a browser will offer to install: it gets an icon on the home screen or in the launcher, opens without browser chrome, and — if it has cached anything — works with the network gone. There is no separate artifact, no store, no second codebase. The same URLs serve the same HTML to a browser tab and to the installed app.
@@ -66,17 +66,17 @@ jedee's only manifest divergence is `name`. EE writes `"{{ meta.siteName }} - {{
 
 **Two colors, and the manifest usually loses.** `theme_color` is the brand slate `#495464`, but the `<meta name="theme-color">` tags override it the moment a page renders. So the manifest's color only paints the surfaces that exist *before* any page does — the splash screen and the app-switcher card. Everything after that is `themeLight` or `themeDark`. [[Favicons]] has the full account, and the six device frames showing the icon on each of those surfaces.
 
-**The page runs to the edges of the screen, and pads itself back in.** The viewport tag in `base.njk` carries `viewport-fit=cover`, which lets an installed app draw under the clock, the notch and the home bar; without it the phone keeps the page inside those edges. The other half is one declaration on `body` in `global-styles.css`, `padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px)`. The phone reports those four sizes itself, so nothing is tuned to one model, and in a browser tab held upright they are zero. The padding is on `body`, not on `.wrapper`, so full-width parts stay clear as well and a phone held sideways looks as it did before the tag. Anything fixed to the screen is outside that padding and brings its own: the pull-to-refresh mark and the full-screen map both read the same `env()` values. `<meta name="apple-mobile-web-app-title">` in `meta-info.njk` sets the name under the icon on an iPhone. All three are jedee's; Eleventy Excellent ships none of them. Checked on an iPhone 13 mini on 13 November 2026 with a one-page trial copy of the site.
+**The page runs to the edges of the screen, and pads itself back in.** The viewport tag in `base.njk` carries `viewport-fit=cover`, which lets an installed app draw under the clock, the notch and the home bar; without it the phone keeps the page inside those edges. The other half is one declaration on `body` in `global-styles.css`, `padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px)`. The phone reports those four sizes itself, so nothing is tuned to one model, and in a browser tab held upright they are zero. The padding is on `body`, not on `.wrapper`, so full-width parts stay clear as well and a phone held sideways looks as it did before the tag. Anything fixed to the screen is outside that padding and handles the edges itself: the pull-to-refresh mark and the full-screen map both read the same `env()` values. `<meta name="apple-mobile-web-app-title">` in `meta-info.njk` sets the name under the icon on an iPhone. All three are jedee's; Eleventy Excellent ships none of them. Checked on an iPhone 13 mini on 13 November 2026 with a one-page trial copy of the site.
 
 <figure class="popout" data-wiki-mockup>
   <img eleventy:formats="webp,png" src="/assets/images/wiki/pwa-safe-areas.png" alt="Two phone frames showing the same page. On the left the phone is upright: a tinted band across the top holds the clock and the notch, a thinner one across the bottom holds the home bar, and the page's heading and text start below the top band. On the right the phone is held sideways: tinted bands run down the left and right edges, the notch sits in the left one, a thin band along the bottom holds the home bar, and the text sits between them." width="1536" height="940">
   <figcaption>Upright and sideways. The tinted bands are the padding on <code>body</code>, as wide as the phone reports for each side (an iPhone 13 mini's here).</figcaption>
 </figure>
 
-`/offline/` is a plain page precached on install, returned only for a URL that has never been visited; everything visited comes back from the runtime cache instead. [[The service worker's three strategies]] covers why.
+`/offline/` is a plain page precached on install, returned only for a URL that has never been visited; everything visited comes back from the runtime cache instead. The service worker's three strategies covers why.
 
 **What is deliberately absent:** no install-prompt UI — `beforeinstallprompt` is not intercepted anywhere, so the browser's prompt is the only affordance. Push notifications are off unless a site sets `pwa.push` to a file that the worker includes; no background sync, no share target, no `shortcuts`, and no `screenshots` array, which is what a richer install dialog would draw on. For a personal site that people mostly read in a tab, the installable path is a bonus rather than the intended one.
 
-Related: [[The service worker's three strategies]] — what the worker does with the requests it intercepts. [[Favicons]] — the icon set the manifest points at, and where each size is actually used. [[Three things called cache]] — the service-worker cache is only one of three.
+Related: The service worker's three strategies — what the worker does with the requests it intercepts. Favicons — the icon set the manifest points at, and where each size is actually used. [[Three things called cache]] — the service-worker cache is only one of three.
 
 Raw source: `src/_raw/dev-notes/How the site is a PWA.md`, and the clip `src/_raw/How to turn your website into a PWA.md` (Max Böck, 2017-07-07).

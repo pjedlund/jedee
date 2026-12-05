@@ -1,6 +1,7 @@
 ---
 description: "The text alternative on an image — what it is for, why an empty alt is a real answer rather than a missing one, and how jedee's cover images carry it."
 date: 2026-08-08
+updated: 2026-12-05
 ---
 
 The `alt` attribute gives an image a text alternative: what a person gets instead of the picture when the picture is not available to them. That covers a screen-reader user, a broken image URL, a text-only browser, and a search engine. It is the oldest accessibility feature in HTML and still the most frequently got wrong, because the correct value depends entirely on what the image is *doing* on the page, not on what it depicts.
@@ -31,11 +32,13 @@ Five post types render a cover image — activity, jam, reading, recipe, watchin
 
 That is jedee's code, not EE stock — these post types are jedee additions. The effect was that a cover image could not be described at all: the value was a generated sentence naming the post, identical on every post of that type.
 
-All nine now read an optional `coverAlt` and fall back to the string they used to emit:
+All nine now read an optional `coverAlt` and fall back to a generated sentence, which now comes from the site's word lists (`src/_config/words/en.yaml`, `coverFor: 'Cover for {title}'`) rather than being typed into each template:
 
 ```njk
-alt="{{ coverAlt | default('Cover for ' + title) }}"
+alt="{{ coverAlt | default(words.coverFor | replace('{title}', title)) }}"
 ```
+
+The wording follows the type: watching uses `words.posterFor` ("Poster for …"), and a recipe falls back to the bare title.
 
 ### ⚠ Use `default`, not `or`, when an empty value is meaningful
 

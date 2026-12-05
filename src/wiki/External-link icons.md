@@ -1,7 +1,7 @@
 ---
 description: "A small arrow after a link that leaves the site: when it needs announcing, where it earns its place, how to draw it so it can change color, how to animate it without letting it wrap alone, and the specificity trap in its selector."
 date: 2026-10-29
-updated: 2026-11-21
+updated: 2026-12-05
 ---
 
 An external-link icon is a small mark, usually ↗, after a link that leads to another site. It tells a reader before they click that they are about to leave. It is decoration when the link opens in the same tab. When a link opens a new tab or window, that has to be said in text, because the change of context is something a screen-reader user cannot see.
@@ -41,7 +41,7 @@ The cost is motion. [`transform`](https://developer.mozilla.org/en-US/docs/Web/C
 
 ## Next to a code chip
 
-When the link text is inline code drawn as a chip (padding, background, rounded corners), the chip's end padding plus the icon's own lead-in leave a visible gap, and the arrow seems to float free of the link. A negative start margin the size of the chip's padding pulls it back over the chip's top-right corner, like a small badge. The `::after` comes after the `<code>`, so it paints on top:
+When the link text is inline code drawn as a chip (padding, background, rounded corners), the chip's end padding plus the icon's lead-in leave a visible gap, and the arrow seems to float free of the link. A negative start margin the size of the chip's padding pulls it back over the chip's top-right corner, like a small badge. The `::after` comes after the `<code>`, so it paints on top:
 
 ```css
 a[href^='http']:has(> code:last-child)::after {
@@ -87,7 +87,7 @@ If the dim color is mixed from `currentColor`, a link whose color changes on hov
 
 Eleventy Excellent ships an `external-link.css` that marks every outbound link on the site except buttons, as an absolutely positioned `inline-block` from `/assets/images/template/external.svg`, with visually hidden text "(external link)" read out as its alternative. jedee replaced it with a decorative arrow scoped to body text: links open in the same tab, so nothing is announced.
 
-The rule is `src/assets/css/local/external-link.css`, scoped to `:is(.prose, .design-system)` and using EE's SVG as a mask. At rest the arrow is the accent at 60% (`--external-color`), so it goes with the accent underline beneath the link, and follows the visitor's accent pick; until 2026-12-04 it was `currentColor` at 45%, like the dimmed dots under an [[Abbreviations|abbreviation]]. On hover it turns the full accent, and lifts `--external-lift` (0.1em, about 2px) up and to the right by moving the mask. The lift eases in like a plane leaving a runway and settles back with `--ease-out-quad`; with reduced motion only the color changes (see [[Choreographing CSS animations]] for the site's other motion). `.no-indicator` opts a link out, for links whose content is a picture rather than words.
+The rule is `src/assets/css/local/external-link.css`, scoped to `:is(.prose, .design-system)` and using EE's SVG as a mask. At rest the arrow is the accent at 60% (`--external-color-rest`), so it goes with the accent underline beneath the link, and follows the visitor's accent pick; until 2026-12-04 it was `currentColor` at 45%, like the dimmed dots under an [[Abbreviations|abbreviation]]. On hover it turns the full accent (`--external-color-hover`), and lifts `--external-lift` (0.1em, about 2px) up and to the right by moving the mask. The lift eases in like a plane leaving a runway and settles back with `--ease-out-quad`; with reduced motion only the color changes (see [[Choreographing CSS animations]] for the site's other motion). A block can set both properties on its links: `button.css` makes an outbound button's arrow follow the button text instead of the accent. `.no-indicator` opts a link out, for links whose content is a picture rather than words.
 
 Since 2026-11-21 the arrow is for running text only: links inside `li`, `td`, `th`, `figcaption` and `.footnotes` go without it. A link that ends in an inline code chip (`code.css`) pulls the arrow back by the chip's `--space-xs` end padding, onto its corner.
 

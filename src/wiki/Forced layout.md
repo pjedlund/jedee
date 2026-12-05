@@ -1,6 +1,7 @@
 ---
 description: "What forces a browser to lay the page out in the middle of a script, why doing it in a loop freezes the page, and how to record a page load well enough to find the line responsible."
 date: 2026-10-07
+updated: 2026-11-18
 ---
 
 A browser normally batches its work. A script changes the DOM or a style, the browser notes that layout is out of date, and it recalculates styles and layout once, just before the next frame is painted. **Forced layout** (also called forced synchronous layout, or a reflow) is when a script asks a question that can only be answered with up-to-date layout — an element's size, its position, its computed style — while layout is out of date. The browser has to stop and do the whole recalculation right there, inside the script, before it can answer.

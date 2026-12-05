@@ -1,7 +1,7 @@
 ---
 description: "A disclosure menu built so the fallback is the base layer: the button is injected from a template, and the CSS detects its absence structurally rather than asking whether scripts can run."
 date: 2026-08-03
-updated: 2026-11-17
+updated: 2026-12-05
 ---
 
 A site menu that collapses behind a button is one of the few interface patterns that genuinely needs JavaScript, which makes it a standing test of whether a site's enhancement layers are real. The robust arrangement, set out in [Manuel Matuzović's *Building the main navigation for a website*](https://web.dev/articles/website-navigation), is to build the list first and add the button last: plain `<a>` elements, wrapped in `<ul role="list">`, inside a labeled `<nav>` landmark, with the toggle **injected by script from a `<template>`**. Nothing hides the list except a button that, by construction, only exists when the script that operates it has run.
@@ -55,11 +55,11 @@ The open panel is absolutely positioned under the button, so nothing in the page
 
 The columns are Every Layout's Grid: as many 15rem tracks as fit, stretched to share the rest. That gives two columns from a window of about 600px and one below it, without a breakpoint. The cap is the only fixed number, and it has to leave room for the tracks. At `min(30rem, 100%)` two 15rem tracks plus the `--space-l` gap and the panel's padding never fit, and the menu was one long column at every width.
 
-For one day the width came from the dev grid instead: five columns wide, snapped to the nearest column line. The grid's unit was derived from `100vw`, which counts a scrollbar the header row does not, and with an always-visible scrollbar the panel landed a column off, past the left edge of the window on narrow screens. That is written up on [[Viewport units]]. The [[Site search|search panel]] shares the header row and the same rule, at 30rem.
+For one day the width came from the dev grid instead: five columns wide, snapped to the nearest column line. The grid's unit was derived from `100vw`, which counts a scrollbar the header row does not, and with an always-visible scrollbar the panel landed a column off, past the left edge of the window on narrow screens. That is written up on [[Viewport units]]. The search panel shares the header row and the same rule, at 30rem.
 
 ### The no-JS layout
 
-Without the button the panel keeps its `<ul>` but becomes a row of wrapping pills in normal flow, on a line of its own under the breadcrumb and left-aligned with it — two rows at 1280px, seven at 375px. Each count is in parentheses, Articles (2), drawn by `::before` and `::after` on `.megamenu-count`: without the leader dots a bare number runs into the next pill's label. Until 2026-11-13 the pills were right-aligned beside the breadcrumb on a wide screen, which left them starting at a different point on every row. The leader dots are dropped (an empty flexible spacer only reads as a leader when every row shares a width) and the padding tightens.
+Without the button the panel keeps its `<ul>` but becomes a row of wrapping pills in normal flow, on a separate line under the breadcrumb and left-aligned with it — two rows at 1280px, seven at 375px. Each count is in parentheses, Articles (2), drawn by `::before` and `::after` on `.megamenu-count`: without the leader dots a bare number runs into the next pill's label. Until 2026-11-13 the pills were right-aligned beside the breadcrumb on a wide screen, which left them starting at a different point on every row. The leader dots are dropped (an empty flexible spacer only reads as a leader when every row shares a width) and the padding tightens.
 
 <figure class="feature" data-wiki-mockup>
   <img eleventy:formats="webp,png" src="/assets/images/wiki/main-menu-no-js.png" alt="Two browser windows side by side, both without JavaScript. In both, the post-type links sit under the breadcrumb, left-aligned with it: two lines of pills at 1280 pixels, seven at 375 pixels, each count in parentheses." width="1724" height="476">
@@ -86,10 +86,10 @@ The header row is a `.repel` holding the [[Breadcrumb|breadcrumb]] and a cluster
 }
 ```
 
-A basis of 100% sends the pill row to a line of its own at every width, so it never competes with the trail for space. Until 13 November 2026 the basis was 22rem, which let the row grow into what the trail left on a wide screen and wrap onto its own line only on a narrow one. The trail's truncation is the `-webkit-line-clamp` described in [[Text wrapping]].
+A basis of 100% sends the pill row to a separate line at every width, so it never competes with the trail for space. Until 13 November 2026 the basis was 22rem, which let the row grow into what the trail left on a wide screen and wrap onto a separate line only on a narrow one. The trail's truncation is the `-webkit-line-clamp` described in [[Text wrapping]].
 
 <figure class="popout" data-wiki-mockup>
-  <img eleventy:formats="webp,png" src="/assets/images/wiki/main-menu-breadcrumb-crush.png" alt="Two browser windows stacked, identical except for the header row's flex declarations. In the upper one the breadcrumb reads Photos then a single truncated letter; in the lower one it reads Photos then Pier 4, Ribersborg in full, with the pills on a line of their own below it." width="1284" height="776">
+  <img eleventy:formats="webp,png" src="/assets/images/wiki/main-menu-breadcrumb-crush.png" alt="Two browser windows stacked, identical except for the header row's flex declarations. In the upper one the breadcrumb reads Photos then a single truncated letter; in the lower one it reads Photos then Pier 4, Ribersborg in full, with the pills on a separate line below it." width="1284" height="776">
   <figcaption>Both 1280px, no JavaScript. Above, the cluster relaxed to <code>flex: 1 1 auto</code> crushes the breadcrumb; below, as shipped.</figcaption>
 </figure>
 
@@ -101,7 +101,7 @@ The `:has(.mainnav)` guard is load-bearing: during the soft launch the header om
 
 Until 2026-12-03 the count numbers were `color-mix(in oklab, var(--color-text) 80%, var(--color-bg))`, calibrated against the panel's lifted surface. The pills sit on the plain page background, where that same mix measured **4.43:1** in light mode, so the fallback overrode it to 88%. No color value changed; the surface under it did, and that was enough to fail AA.
 
-Since 2026-12-03 counts and labels rest on `--color-text-muted` (`--megamenu-row-color: var(--megamenu-count-rest)`, and the rest value is the token), one value for the panel and the pills. It was tuned to clear 4.5:1 on all four surfaces rather than one, so the surface can change under it: 5.09:1 light and 7.39:1 dark on the page, 5.32:1 and 6.42:1 on the panel. Hover, keyboard focus and the current section raise label and count to `--color-text`. The icons then needed a fixed rest color of their own ([[Icons]]).
+Since 2026-12-03 counts and labels rest on `--color-text-muted` (`--megamenu-row-color: var(--megamenu-count-rest)`, and the rest value is the token), one value for the panel and the pills. It was tuned to clear 4.5:1 on all four surfaces rather than one, so the surface can change under it: 5.09:1 light and 7.39:1 dark on the page, 5.32:1 and 6.42:1 on the panel. Hover, keyboard focus and the current section raise label and count to `--color-text`. The icons then needed a separate fixed rest color ([[Icons]]).
 
 ### Accessibility details worth copying
 

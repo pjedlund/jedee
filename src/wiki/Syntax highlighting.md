@@ -1,7 +1,7 @@
 ---
 description: "How a static site colors its code blocks at build time with Prism, and what happens to a fence whose language the highlighter has never heard of."
 date: 2026-08-23
-updated: 2026-11-30
+updated: 2026-12-05
 ---
 
 Syntax highlighting on a static site is a build-time job. The markdown processor hands each fenced code block to a highlighter, which wraps the interesting substrings in `<span class="token …">` elements; a stylesheet colors those classes. No JavaScript reaches the browser, and the highlighting is part of the HTML.
@@ -96,7 +96,7 @@ Table: The weakest color pair in each palette under simulated color blindness
 | jedee light, before the tint | gold / text 8.7 | gold / gray 9.5 |
 | GitHub light, color-blind | tag / class name 2.3 | tag / class name 2.4 |
 
-On the page each color is then mixed with 20% of the site's orange accent (`--code-tint` and `--code-tint-amount`), so code sits in the site's palette rather than beside it. The mix pulls colors together, so the light theme's base colors were retuned for it: a darker orange, a deeper brown gold, a slate blue and a lighter purple. Measured after the mix, the weakest pairs are 7.2 in dark mode (blue / purple, deuteranopia) and 7.6 in light (orange / gray, deuteranopia), and every color clears 5.3:1 against the code background. A 15% mix of the slate text color was tried first and measured about the same; the orange was chosen instead. Any change to either knob moves every pair, and a darker orange in light mode quickly merges with the gold, so re-measure the rendered colors after a change.
+On the page each color is then mixed with 20% of the site's accent (`--code-tint` and `--code-tint-amount`), so code sits in the site's palette rather than beside it. `--code-tint` is `--color-accent`, so since 2026-12-04 the tint follows the base color and turns with the visitor's accent picker ([[Base color system]]); orange is only the default. The mix pulls colors together, so the light theme's base colors were retuned for it: a darker orange, a deeper brown gold, a slate blue and a lighter purple. Measured after the mix, the weakest pairs are 7.2 in dark mode (blue / purple, deuteranopia) and 7.6 in light (orange / gray, deuteranopia), and every color clears 5.3:1 against the code background. A 15% mix of the slate text color was tried first and measured about the same; the orange was chosen instead. Any change to either knob moves every pair, and a darker orange in light mode quickly merges with the gold, so re-measure the rendered colors after a change. All the figures here were measured with the default orange; the picker's other hues have not been measured.
 
 Before the rework, jedee's weakest pairs were 5.8 in light mode and 6.0 in dark mode. Plain text was not in that check. Adding it showed that the old dark-mode blue, a near-white at 95% lightness, was 1.5 from the text color, so attribute names looked like their values to every reader. Every color now also clears 5:1 against the code block background in both themes, measured on the page. Two limits: the simulation models the most severe form of each condition, and a distance says nothing about which colors a reader with the condition finds comfortable. The check is kept, local-only, at `_local/generated/scripts/cvd-check.mjs`; run it after any change to the palette.
 
@@ -152,6 +152,6 @@ Two things differ from the table version:
 
 The cue only shows when there is some way to scroll. A block that overflows by less than the 4em cover still has the cover sitting over most of its glow: on [[Vertical rhythm]] one block overflows by 21px at a 375px window and shows almost nothing. The blocks on this page, [[The interlinker's second render pass]] and [[The accessibility test]] overflow by hundreds of pixels and show it clearly.
 
-Related: [[The interlinker's second render pass]] — the other thing in this pipeline that rewrites content mid-build, and a reminder that markdown plugin order is load-bearing. [[Wikilinks]] — the interlinker deliberately ignores wikilinks inside code blocks, the other place fenced content gets special treatment.
+Related: The interlinker's second render pass — the other thing in this pipeline that rewrites content mid-build, and a reminder that markdown plugin order is load-bearing. [[Wikilinks]] — the interlinker deliberately ignores wikilinks inside code blocks, the other place fenced content gets special treatment.
 
 Raw source: `src/_raw/dev-notes/How njk code blocks got syntax highlighting.md`; `src/_raw/dev-notes/How the inline-code nudge was measured.md` (the nudge table, 2026-09-15)

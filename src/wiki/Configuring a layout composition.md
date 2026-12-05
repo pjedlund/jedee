@@ -1,7 +1,7 @@
 ---
 description: "Layout compositions are meant to be configured through published custom properties rather than overridden from outside — and the two traps that come with using a custom property as the knob: it inherits into nested instances, and it loses to a hard declaration on the same element."
 date: 2026-08-23
-updated: 2026-11-05
+updated: 2026-12-05
 ---
 
 A layout composition is a reusable arrangement — a row that pushes its two items apart, a group that wraps, a stack with consistent vertical rhythm — held in one file and applied by class name. [Every Layout](https://every-layout.dev) is the canonical set of them; [CUBE CSS](https://cube.fyi) makes them its **C** layer, the one that decides how elements sit relative to each other, deliberately above and before any component styling.
@@ -74,7 +74,7 @@ The site header row is one element: `<div class="repel ontop gutter-s breadcrumb
 ```css
 .mainnav > .megamenu:first-child {
   --gutter: var(--space-3xs) var(--space-2xs);
-  --cluster-horizontal-alignment: flex-end;
+  --cluster-horizontal-alignment: flex-start;
   --cluster-wrap: wrap;
   visibility: visible;
   opacity: 1;

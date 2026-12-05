@@ -1,7 +1,7 @@
 ---
 description: "Eleventy's single-file component format — what it emits, how its attributes and slots differ from a browser custom element, and the root rule that decides whether the host tag survives."
 date: 2026-09-19
-updated: 2026-10-27
+updated: 2026-12-05
 ---
 
 [WebC](https://github.com/11ty/webc) is a single-file component format for [Eleventy](https://www.11ty.dev/docs/languages/webc/): a `.webc` file holds markup, optional `<style>` and `<script>`, and is invoked from a template by writing its filename as a tag. It is easy to mistake for a browser [[Web components|web component]], and the confusion is worth clearing up first, because the two answer different questions.
@@ -67,7 +67,7 @@ All three of jedee's components are written the same way, and the comment at the
 
 Checked in the built HTML: `<place-map` and `<sortable-table` each appear exactly once on `/activities/`, despite both files opening with an explanatory HTML comment. The comment is not an element and does not trigger the wrapper.
 
-**The breakout consequence.** Because `webc:root` is on the *inner* element, a `class="popout"` written on the invocation merges onto that inner element — a grid *grand*child, since the `<is-land>` wraps it, and [[Layout breakouts|breakout classes]] only work on a direct grid child. So the class silently does nothing. `place-map` takes a `@breakout` prop instead and applies it to the `<is-land>`, which is the real grid child. The `|| ''` in `:class="breakout || ''"` is load-bearing in a way worth remembering: a bare `:class="breakout"` throws at build time for every caller that omits the prop, and `|| false` renders a literal `class="false"`, because WebC stringifies a falsy `:class` rather than dropping the attribute. Only `''` omits it cleanly. Measured and written up on [[The place map]].
+**The breakout consequence.** Because `webc:root` is on the *inner* element, a `class="popout"` written on the invocation merges onto that inner element — a grid *grand*child, since the `<is-land>` wraps it, and breakout classes only work on a direct grid child. So the class silently does nothing. `place-map` takes a `@breakout` prop instead and applies it to the `<is-land>`, which is the real grid child. The `|| ''` in `:class="breakout || ''"` is load-bearing in a way worth remembering: a bare `:class="breakout"` throws at build time for every caller that omits the prop, and `|| false` renders a literal `class="false"`, because WebC stringifies a falsy `:class` rather than dropping the attribute. Only `''` omits it cleanly. Measured and written up on [[The place map]].
 
 ### Where a component's CSS goes, and the one that got away
 
@@ -98,4 +98,4 @@ The alternative the project already uses everywhere else is a `local` CSS bundle
 
 Invoked as `<custom-card clickable img-square>`, it emits `<custom-card clickable img-square class="flow no-indicator">` — the boolean attributes set, the classes concatenated rather than replaced. The tag survives here not because of `webc:keep` but because it *is* the root, and no script upgrades it; the attributes are CSS hooks, and they are attributes rather than modifier classes because that is how a CUBE CSS exception is written.
 
-Source: `src/_includes/webc/*.webc` and `eleventy.config.js`, checked against the built HTML and against upstream Eleventy Excellent at `/Users/johanedlund/Projects/eleventy-excellent`, 2026-09-19. Format documentation: WebC on 11ty.dev and the WebC readme.
+Source: `src/_includes/webc/*.webc` and `eleventy.config.js`, checked against the built HTML and against a local checkout of upstream Eleventy Excellent, 2026-09-19. Format documentation: WebC on 11ty.dev and the WebC readme.

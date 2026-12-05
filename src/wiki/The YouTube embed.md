@@ -38,7 +38,7 @@ export const youtubePoster = async slug => {
 };
 ```
 
-- **It's a filter, not part of the component, on purpose.** WebC's `webc:setup` can't run `async` code or `import()`, and you can't `await` inside a WebC attribute expression — so async work happens in a filter and the finished URL is handed in via `@poster`. Because markdown runs through Nunjucks here, the same filter works in a raw markdown embed too. See [[Self-hosting remote images at build time]].
+- **It's a filter, not part of the component, on purpose.** WebC's `webc:setup` can't run `async` code or `import()`, and you can't `await` inside a WebC attribute expression — so async work happens in a filter and the finished URL is handed in via `@poster`. Because markdown runs through Nunjucks here, the same filter works in a raw markdown embed too. See Self-hosting remote images at build time.
 - **The biggest size that exists, falling back.** `maxresdefault` is 1280×720 and fills the feature-width player sharply, but it doesn't exist for many videos — every older *This Is My Jam* import 404s on it — so the filter tries `sddefault` (640×480) and then `hqdefault` (480×360), which exists for every video. The two smaller ones are 4:3 with letterbox bars; the CSS covers them into the 16:9 frame, trimming the bars off. On 2026-11-09 the split was 73 at 1280, 17 at 640 and the rest at 480.
 - **The `catch` degrades instead of failing**, so a network hiccup at build can't break the whole build.
 - **Verify a slug with oEmbed before committing it.** A removed video doesn't fail the build — the filter degrades to hotlinking `hqdefault.jpg` — but for a dead video that thumbnail is gone too, so the result is a broken poster over a play button that opens an unavailable video. YouTube's [oEmbed endpoint](https://oembed.com/) is the cheap pre-commit check: `https://www.youtube.com/oembed?url=…/watch?v=<slug>&format=json` returns `200` with the video's `title` and `author_name` (its channel) when the video is live and embeddable, and `404` when it is removed, private, or has embedding disabled. Reading `author_name` also separates official uploads (`… - Topic`, VEVO, the artist's channel) from fan re-uploads — worth preferring, since a fan copy of a label's track is the kind that later gets pulled or geo-blocked. It's the same signal the import's `youtube_ok` used; see [[Rebuilding an archive from the Wayback Machine]].
@@ -75,6 +75,6 @@ Checking the fade for accessibility turned up an unrelated pre-existing bug: the
 is-land lite-youtube .lyt-playbtn { --focus-offset: -4px; }
 ```
 
-The generalized rule has a separate page: [[Focus rings and paint containment]].
+The generalized rule has a separate page: Focus rings and paint containment.
 
 Raw source: `src/_raw/dev-notes/How the YouTube embed loads.md`

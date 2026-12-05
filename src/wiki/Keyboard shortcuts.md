@@ -1,7 +1,7 @@
 ---
 description: "Keyboard shortcuts on a website: which key combinations WCAG allows, the browser keys a site must not take, why an Option shortcut has to be read from the key's position, and a shortcuts list in a native dialog."
 date: 2026-10-07
-updated: 2026-10-31
+updated: 2026-12-01
 ---
 
 A website can listen for key presses and give them meaning: <kbd>/</kbd> or <kbd><kbd>⌘</kbd><kbd>K</kbd></kbd> to search, <kbd>j</kbd> and <kbd>k</kbd> to move between posts. Done carelessly it takes keys away from the people who need them most, so WCAG sets a rule and the browsers set a few more.

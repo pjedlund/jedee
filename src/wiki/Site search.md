@@ -1,7 +1,7 @@
 ---
 description: "Searching a static site without a server or a search library: a JSON index written at build time, fetched once and filtered in the browser."
 date: 2026-09-02
-updated: 2026-11-17
+updated: 2026-12-05
 ---
 
 A static site has no server to ask, so search has to happen somewhere else. Three places are available, and the choice is mostly about how many entries there are.
@@ -50,7 +50,7 @@ search:
 
 Activities are the one type where the whole collection is the wrong unit, so `only` narrows them by a front-matter key: 113 of 180 are orienteering, with real event and forest names worth looking up months later, while the rest carry Strava's defaults including 24 posts called "Morning Run". `only` is deliberately a general key/value match rather than an orienteering flag — it is the same few lines either way, and it keeps the answer to "what is searchable?" inside the dial.
 
-`fields` (shortened above; the file has one list per type) adds a type's front-matter values to `keywords`, because several types keep their most searched words outside the body: a jam's artist, a book's author and translator, a film's director and cast, a photo's film stock, an event's venue, a recording's gear, an orienteering race's club and region. A dotted path reaches into an object (`photo.caption`, `event.location`), and lists and wikilinks are flattened like the body. ⚠ Until 2026-11-26 none of these were indexed: *Kapten Röd* found nothing, because the artist lives only in `artist: "[[Kapten Röd]]"`. A new post type with its own fields needs its list here too.
+`fields` (shortened above; the file has one list per type) adds a type's front-matter values to `keywords`, because several types keep their most searched words outside the body: a jam's artist, a book's author and translator, a film's director and cast, a photo's film stock, an event's venue, a recording's gear, an orienteering race's club and region. A dotted path reaches into an object (`photo.caption`, `event.location`), and lists and wikilinks are flattened like the body. ⚠ Until 2026-11-26 none of these were indexed: *Kapten Röd* found nothing, because the artist lives only in `artist: "[[Kapten Röd]]"`. A new post type with new fields needs its list here too.
 
 Standalone prose pages are not in any post collection, so they opt in with `tags: ["searchable"]`, which gives a real `collections.searchable` the index can list beside the post types. `searchable` has to join `SYSTEM_TAGS` in `src/_config/collections.js` in the same edit — every other tag on this site is a public page, and without that one word `/tags/searchable/` quietly appears in the tag index.
 
@@ -67,9 +67,9 @@ eleventyImport: {collections: search.types}
 
 Each entry carries `url`, `title`, `type`, `date`, a ~140-character `text` excerpt, and a lowercased `keywords` string holding title, description, tags, the type's `fields` and the whole body. Only `keywords` is matched against; the rest is for rendering.
 
-The type's name is in every post too. `search.json.11ty.js` passes `navigation.postTypes` to the builder, which adds the collection key and the menu label (`jam Jams`, `watching Watching`) to each post's `keywords` and `terms`, and adds one entry per archive page (*Jams*, `/jams/`), dated a millisecond after its newest post so it leads. Before 2026-11-29 *jam* found only *Jamie* in a title and pages mentioning jams in passing, because no post says its own type.
+The type's name is in every post too. `search.json.11ty.js` passes `navigation.postTypes` to the builder, which adds the collection key and the menu label (`jam Jams`, `watching Watching`) to each post's `keywords` and `terms`, and adds one entry per archive page (*Jams*, `/jams/`), dated a millisecond after its newest post so it leads. Before 2026-11-29 *jam* found only *Jamie* in a title and pages mentioning jams in passing, because no post names its type.
 
-A page can add words it never says itself with a `searchTerms:` front matter field, a string or a list. It joins `keywords`, and is copied to a short `terms` field that ranks with the title, so it is never shown. The wiki uses it for acronyms: *Progressive web apps* carries `PWA`, *Accessibility* carries `a11y WCAG ARIA`, *Eleventy* carries `11ty`. ⚠ In `keywords` alone it would not be enough: results rank title matches first and the rest newest first, and on 2026-11-13 *pwa* put the September PWA page below seventy newer pages that mention PWA, or *upward*, in passing.
+A page can add words it never says itself with a `searchTerms:` front matter field, a string or a list. It joins `keywords`, and is copied to a short `terms` field that ranks with the title, so it is never shown. The wiki uses it for acronyms: *Progressive web apps* carries `PWA`, *Accessibility* carries `a11y WCAG ARIA`, *Eleventy* carries `11ty`. In `keywords` alone it would not be enough: results rank title matches first and the rest newest first, and on 2026-11-13 *pwa* put the September PWA page below seventy newer pages that mention PWA, or *upward*, in passing.
 
 ### What `rawInput` still contains
 
@@ -121,7 +121,7 @@ The clear button was the same shape of mistake one property along. It ships with
 .search-clear[hidden] { display: none; }  /* the line that was missing */
 ```
 
-`[hidden]` is a *UA* rule of `display: none`, and an author rule beats a UA rule at equal specificity — the class does not have to outrank it, only to exist. Any component that sets `display` in its class has to restate `[hidden]`, or its `hidden` attribute is decoration. Here it meant a dead X sat in the field from the moment the panel opened, clearing an already-empty input.
+`[hidden]` is a *UA* rule of `display: none`, and an author rule beats a UA rule at equal specificity — the class does not have to outrank it, only to exist. Here it meant a dead X sat in the field from the moment the panel opened, clearing an already-empty input. The first fix restated `[hidden]` for this one button, as above. Since 2026-11-13 the site's reset does it for every element instead, `[hidden]:not([hidden='until-found']) { display: none !important; }` in `base/reset.css`, so a class that sets `display` can no longer show a hidden element, and the `.search-clear[hidden]` line is gone.
 
 `input[type=search]` draws WebKit's cancel button as well, once there is a value. It works, but it is painted at a fixed pixel size and stops matching the row the moment the page is zoomed, while the styled button — sized in `em` — scales with everything else. Hiding it needs a separate rule, not a shared selector list: Firefox does not know `::-webkit-search-cancel-button`, and an unknown pseudo-element invalidates every selector it is grouped with.
 
@@ -135,7 +135,7 @@ The search panel and the mega-menu both anchor to the header row (`.repel.ontop`
 
 `search.css` redeclares the panel surface rather than reading the nav's `--megamenu-surface`, because that property is declared on `.mainnav` — which does not exist at all in a production build while the soft-launch dial hides the nav. An inherited custom property that is only sometimes in scope is the failure in [[Undefined custom properties]].
 
-⚠ The panel only stays on top while nothing between it and the page makes a new layer. In the Home Screen app on an iPad, taps on results did nothing until 2026-11-27: pull to refresh (`pull-to-refresh.js`) set `data-pull` at the end of every tap at the top of the page, and its `translate` on each child of `body` gave `<main>` a layer of its own, later in the page than the header and so painted above the panel, at the moment the tap landed. A tap that never travels more than 10px is now ignored by it ([[Progressive web apps]] has the rest of the installed app).
+The panel only stays on top while nothing between it and the page makes a new layer. In the Home Screen app on an iPad, taps on results did nothing until 2026-11-27: pull to refresh (`pull-to-refresh.js`) set `data-pull` at the end of every tap at the top of the page, and its `translate` on each child of `body` gave `<main>` a separate layer, later in the page than the header and so painted above the panel, at the moment the tap landed. A tap that never travels more than 10px is now ignored by it ([[Progressive web apps]] has the rest of the installed app).
 
 The panel also had no `font-size` at first, so it inherited the header's ~26px and every `em`-sized icon scaled off that: the magnifier rendered at 34px beside the theme toggle's 21px. The result rows now sit on `--size-step-min-1`, and since 2026-11-09 their icons are `1.35em` of that, the same as the open mega-menu's (`main-nav.css`). The field is laid out like a row — the same inline padding, the same icon box with the smaller magnifier centred in it, the same gap — so the magnifier sits over the type icons and the typed text starts where the titles do.
 
@@ -143,12 +143,12 @@ The panel also had no `font-size` at first, so it inherited the header's ~26px a
 
 The excerpt color cleared 4.5:1 against the panel at `color-mix(… 80%, …)` and then failed at **4.31** on the *highlighted* row, whose 4% tint darkens the ground beneath it. A `color-mix()` is only valid on the surface it was tuned on, and a row that changes background on hover is two surfaces. Shipped 84% in light, 72% in dark — light and dark run out of headroom at different percentages, so one number does not fix both. Since 2026-12-03 the excerpt, the placeholder and the "more results" link take `--color-text-muted` instead, a token tuned to clear 4.5:1 on all four surfaces; the 4% hover tint stays a mix, because it darkens in light and lightens in dark.
 
-Since 2026-11-17 the result titles rest in that excerpt color too, set once on the link as `--search-result-text-color` (rest value `--search-result-text-rest`), and hover, keyboard focus and the arrow-key selection raise title and excerpt to `--color-text`, matching [[The main menu]]. At rest the pair measures 5.32:1 in light and 6.42:1 in dark on the panel. The icons rest on `--search-result-text-rest` with a 0.2s fade of their own rather than `currentColor`, which flashed bright on mouse-out once the titles started fading ([[Icons]]).
+Since 2026-11-17 the result titles rest in that excerpt color too, set once on the link as `--search-result-text-color` (rest value `--search-result-text-rest`), and hover, keyboard focus and the arrow-key selection raise title and excerpt to `--color-text`, matching The main menu. At rest the pair measures 5.32:1 in light and 6.42:1 in dark on the panel. The icons rest on `--search-result-text-rest` with a separate 0.2s fade rather than `currentColor`, which flashed bright on mouse-out once the titles started fading ([[Icons]]).
 
 Measure these with an oklab→sRGB conversion, not a regex over `getComputedStyle().color`. Chromium serializes an oklab mix as `oklab(L a b)`, and a parser expecting `rgb()` reads those three floats as channels and reports a confident pass — it scored the failing values above as 1.00 and 2.73 before the conversion went in.
 
 pa11y only ever sees the panel closed, since it does not click ([[The accessibility test]]). The combobox, the listbox and the options exist only in the open state and have to be checked by hand.
 
-Related: [[The main menu]] — the other header disclosure, whose surface, shadow, drop distance and reduced-motion gate this one reuses. [[The activities archive]] — the type the `only` map exists for, and where the 113 orienteering entries come from.
+Related: The main menu — the other header disclosure, whose surface, shadow, drop distance and reduced-motion gate this one reuses. [[The activities archive]] — the type the `only` map exists for, and where the 113 orienteering entries come from.
 
 Raw sources: `src/_raw/Building Search Index with Eleventy.md`, `src/_raw/dev-notes/How the search panel opens and clears.md`

@@ -62,7 +62,7 @@ Three details carry weight. Fences are stripped first, so the inline pass cannot
 
 **This is a monkey-patch of plugin internals, not a supported hook.** Three things about it are worth knowing before touching it:
 
-1. **The resolver is the wrong place**, which is where the work started. A resolving function decides how to *render* a link that has already been found — it runs after detection and after the dead link has been recorded, so it cannot suppress anything. See [[Wikilinks]] for what the resolver legitimately does.
+1. **The resolver is the wrong place**, which is where the work started. A resolving function decides how to *render* a link that has already been found — it runs after detection and after the dead link has been recorded, so it cannot suppress anything. See Wikilinks for what the resolver legitimately does.
 2. **A deep import throws.** `import … from '@photogabble/eleventy-plugin-interlinker/src/wikilink-parser.js'` fails with `ERR_PACKAGE_PATH_NOT_EXPORTED`: the package's `exports` map publishes only `./index.js`, which does not re-export the parser classes. Loading them by *file path* works, because `exports` constrains package specifiers and not file URLs — and it resolves to the same absolute path the plugin imports internally, so it is the same module instance and the prototype patch is visible to the plugin.
 3. **There are two parsers.** Patching only the wikilink one took 13 warnings to 3; the rest were `href=` matches from `HTMLLinkParser`, blind in exactly the same way.
 
@@ -72,7 +72,7 @@ The patch throws a named error if `find` is ever missing, so an interlinker upgr
 
 The built output was the check, not the warning count: with code stripping, all 361 pages were byte-identical except `/reading/anna-karenina/` losing its two wiki backlinks; with templated hrefs, all 361 were identical with no exceptions, and tag links still render and resolve. Dead-link warnings went 13 → 0.
 
-⚠ **The plugin reads a page's *body* only — front matter is never scanned.** So the wikilinks in jam front matter (artist, genre) have never been detected, never produced a backlink, and never appeared in the report. Counting "wikilinks on the site" by grepping files overstates what the plugin actually sees, and [[Wikilinks]] carried a figure that made that mistake.
+⚠ **The plugin reads a page's *body* only — front matter is never scanned.** So the wikilinks in jam front matter (artist, genre) have never been detected, never produced a backlink, and never appeared in the report. Counting "wikilinks on the site" by grepping files overstates what the plugin actually sees, and Wikilinks carried a figure that made that mistake.
 
 See also [[The interlinker's second render pass]] — the same plugin's other structural surprise, where link resolution is coupled to render timing.
 

@@ -1,7 +1,7 @@
 ---
 description: "The small set of icon files a site hands to browsers and operating systems, and the rule that decides how each one is drawn: whether the surface frames the icon for you."
 date: 2026-09-03
-updated: 2026-10-31
+updated: 2026-12-05
 ---
 
 A favicon is no longer one file. A site that wants to look right in a tab, on an iOS home screen, in an Android launcher and on a PWA splash screen ships a small set, and the members differ in more than size. Evil Martians' [How to Favicon](https://evilmartians.com/chronicles/how-to-favicon-in-2021-six-files-that-fit-most-needs) (2021, kept current since) is the reference most projects work from, Eleventy Excellent included, and it argues for the smallest set that covers real usage rather than the several dozen files older generators emitted.
@@ -24,7 +24,7 @@ Size is the obvious variable and the least interesting one. The one that decides
 
 A browser tab does not. The icon sits on chrome the site does not control, at 16 CSS pixels, next to a title. It needs transparency, and it needs nearly the whole box — padding at that size is space taken from an already tiny mark.
 
-Every other destination frames it. iOS rounds the home-screen icon to its squircle. Android masks the launcher icon to whatever shape the launcher uses. The install sheet and the splash screen draw it on their ground. These can afford a generous inset, because the OS is going to add its margin around whatever it is given.
+Every other destination frames it. iOS rounds the home-screen icon to its [[Squircle corners|squircle]]. Android masks the launcher icon to whatever shape the launcher uses. The install sheet and the splash screen draw it on their ground. These can afford a generous inset, because the OS is going to add its margin around whatever it is given.
 
 That split produces three rules that are easy to get backwards:
 
@@ -59,7 +59,7 @@ const TILE_RADIUS = 0.22;
 const tile = (size) => padded(svgBuffer, size, TILE_PAD, iconGround);
 ```
 
-The ground is `iconGround` in the theme's `theme.json`, not a color pulled from the logo: the gradient mark has no single fill to invert, which is what the earlier flat logo's tiles did (the mark knocked out of a solid orange ground). The share cards still use the flat `logo.svg` ([[Open Graph images]]).
+The ground is `iconGround` in the theme's `theme.json`, not a color pulled from the logo: the gradient mark has no single fill to invert, which is what the earlier flat logo's tiles did (the mark knocked out of a solid orange ground). The share cards still use the flat `logo.svg` (Open Graph images).
 
 The two manifest icons get corners composited with `dest-in`; `apple-touch-icon` and `maskable-icon` stay square for the reasons above. The radius is a proportion rather than one of the project's radius tokens ([[Design token sync]]), which are sized for UI — a fixed px radius would vanish at 512 and swamp the 192.
 
@@ -86,7 +86,7 @@ Table: The four icon shapes, side by side
 
 The last two look identical here and that is the point: baked corners would become transparent notches inside the shape the OS cuts.
 
-**The theme colors.** Three color exports in `src/_data/meta.js`, one consumer each: `themeColor` (`#495464`) reaches only the manifest's `theme_color`, so it paints the splash and the app-switcher card; `themeLight` (`#F4F4F2`) does `<meta name="theme-color">` in light mode and the manifest's `background_color`; `themeDark` does the meta tag in dark mode and now references `themeColor`, having been `#bbbfca` — the old logo gray, which put a pale band over the near-black dark page ([[The theme toggle]]).
+**The theme colors.** Three values in the theme's `src/_includes/themes/jedee/theme.json`, passed on by `src/_data/meta.js`, one consumer each: `themeColor` (`#495464`) reaches only the manifest's `theme_color`, so it paints the splash and the app-switcher card; `themeLight` (`#F4F4F2`) does `<meta name="theme-color">` in light mode and the manifest's `background_color`; `themeDark` (`#495464`, the same value as `themeColor` but set separately) does the meta tag in dark mode, having been `#bbbfca` — the old logo gray, which put a pale band over the near-black dark page ([[The theme toggle]]).
 
 Because `background_color` is `themeLight`, a light plate on the manifest icons would have been invisible on the splash. That is why they are the dark tile instead — and it makes the install prompt show the same object as the home screen it leads to. The other half of the installed-app experience is [[The service worker's three strategies]].
 

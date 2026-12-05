@@ -2,7 +2,7 @@
 description: "Keeping a design file's tokens in step with the code that holds them: importing versus writing variables directly, what does not survive the trip, and how copies drift."
 searchTerms: "DTCG"
 date: 2026-08-22
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 A **design token** is a named design value — a color, a spacing step, a radius — held somewhere both a stylesheet and a design tool can read. **Design token sync** is keeping those two copies in agreement. The interchange format is [DTCG](https://tr.designtokens.org/format/), a W3C community-group JSON schema that [Tokens Studio](https://tokens.studio/) popularized and that Figma, Penpot and others now import. A tool that a script can drive offers a second route: read its variables and write the differences, with no file in between.
@@ -121,7 +121,7 @@ jedee website
 
 **What it leaves alone.** Letter spacing: FigCraft draws text like the browser (widths within 0.5%), so its text styles use the site's measured tracking (label 1.35, wide 2.37, headings −2.32 / −1.47 / −0.95) rather than `typography.json`'s by-eye Penpot values. `type.*`: FigCraft holds those as 22 text styles measured from the live site. `shadow.*`: effect styles. A text style can link its font family and size to variables, but not its line height (px only) or weight, so those variables are reference values nothing links to.
 
-**The first run found stale copies on both sides.** The library's set still linked `button.default.bg` to `color.gray.800` instead of `color.text`; `megamenu.icon` differed in Dark; the light audio player was the old light Chrome player. Eleven values changed. Comparing the result with the site then showed the repo's own `megamenu.icon` was out of date: the menu icons have rested in the count color since 2026-11-17, so the token became `{megamenu.count}`.
+**The first run found stale copies on both sides.** The library's set still linked `button.default.bg` to `color.gray.800` instead of `color.text`; `megamenu.icon` differed in Dark; the light audio player was the old light Chrome player. Eleven values changed. Comparing the result with the site then showed the repo's `megamenu.icon` was out of date: the menu icons have rested in the count color since 2026-11-17, so the token became `{megamenu.count}`.
 
 **Two sets became one.** The Penpot import brought "jedee design tokens" (the library, linked by the Components page) and "jedee website" (linked by the other pages). 783 layer links and 44 text-style links moved to "jedee website", none were left on the old set, and pictures of all 21 boards matched pixel for pixel in Dark and Light before it was deleted. A text style's links show in `style.list` as `bound`; a layer's in `node.get` as `boundVariables`. The leftover `Themes/` prefix, Penpot's theme group, was dropped from the 118 names that had it; links follow the variable, not its name.
 
@@ -129,7 +129,7 @@ jedee website
 
 **The second window shows up in Recent files.** Each run's temporary copy lands in `recent_files` in `~/Library/Application Support/FigCraft/state.json`, and the quitting window writes that file as it exits. The script waits for the window's process to end and then removes every path under its temporary-folder prefix.
 
-⚠ **`pgrep -f "--control 7979"` never finds the process.** A pattern that starts with `--` is read as an option, `pgrep` prints its usage and exits 2, and a check that treats any non-zero exit as "not running" moves on at once — here, tidying `state.json` before the window had written its own copy over it. `pgrep -f -- "--control 7979"` works.
+⚠ **`pgrep -f "--control 7979"` never finds the process.** A pattern that starts with `--` is read as an option, `pgrep` prints its usage and exits 2, and a check that treats any non-zero exit as "not running" moves on at once — here, tidying `state.json` before the window had written its copy over it. `pgrep -f -- "--control 7979"` works.
 
 ## In Penpot (frozen 2026-11-18)
 
@@ -137,7 +137,7 @@ Until 2026-11-17 the design file was in [Penpot](https://penpot.app), fed by `np
 
 **The near-miss.** Twelve button colors — `button.tertiary.bg` plus five `button.*.bg-hover`, in each theme — existed only inside Penpot, inside `theme/light` and `theme/dark`, both of which the build regenerates. The generated sets held 9 tokens against Penpot's 15. Importing would have replaced 15 with 9 and deleted the other six, twice; ten Button variants bind their fill to them, so the component would have broken with no error anywhere. `src/_includes/themes/jedee/tokens/buttonColors.json` now holds them and the build emits them, so the import replaces 15 with an identical 15.
 
-Two details in that fix are load-bearing. The names are emitted **verbatim**, without the `color.*` prefix the `semanticColors` entries get, because the existing Penpot bindings reference `button.tertiary.bg` — a prefix would read as a delete plus an unused new token. And the values are flattened `color-mix()` results, so they can still drift; the CSS recomputes `color-mix(in oklab, var(--button-bg) 90%, var(--color-bg))` on every theme change while the JSON does not. `tests/penpot-button-tokens.test.js` guards the first; the second is open.
+Two details in that fix are load-bearing. The names are emitted **verbatim**, without the `color.*` prefix the `semanticColors` entries get, because the existing Penpot bindings reference `button.tertiary.bg` — a prefix would read as a delete plus an unused new token. And the values are flattened `color-mix()` results: the CSS recomputes `color-mix(in oklab, var(--button-bg) 90%, var(--button-hover-mix))` on every theme change, and since 2026-12-04 `npm run colors` rewrites the JSON copies from `colorSystem.json` (above), so they no longer drift by themselves; only a changed percentage still has to change in both places. `tests/penpot-button-tokens.test.js` guards the first.
 
 `core/button` was the accidental case for a while — ten Penpot-only tokens that survived every import because the build emitted no set by that name. It is now emitted too, from the same `buttonColors.json`, declared through a `$penpotCoreSet` field so the emit loop stays generic. Safe by accident became safe by construction.
 

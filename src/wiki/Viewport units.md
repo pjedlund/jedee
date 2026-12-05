@@ -52,6 +52,6 @@ The fix removed the grid from both panels rather than correcting its unit. Each 
 }
 ```
 
-Checked from 320 to 1600px with real scrollbars: both panels stay inside the row at every width. How the mega-menu's columns fit inside the 40rem is on [[The main menu]].
+Checked from 320 to 1600px with real scrollbars: both panels stay inside the row at every width. How the mega-menu's columns fit inside the 40rem is on The main menu.
 
 Raw source: `src/_raw/dev-notes/How the header panels' width broke on classic scrollbars.md`

@@ -27,7 +27,7 @@ The site's public [accessibility statement](/accessibility/) targets **WCAG 2.1 
 
 ### What is tested
 
-`npm run test:a11y` runs pa11y-ci with HTML_CodeSniffer's `WCAG2AA` rules over the paths listed in `meta.js`. Three limits, each written up on [[The accessibility test]]:
+`npm run test:a11y` runs pa11y-ci with HTML_CodeSniffer's `WCAG2AA` rules over the paths listed in `meta.js`. Three limits, each written up on The accessibility test:
 
 - It is a spot check of **ten pages**, chosen to cover the layout shapes, not the whole site.
 - It sees **light mode only**. Dark mode is checked by a separate script, `tests/a11y-nojs.js`, which also covers the no-JavaScript rendering pa11y cannot load.

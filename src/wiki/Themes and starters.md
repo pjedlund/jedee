@@ -51,7 +51,7 @@ The trade against Hugo is not one-sided. A forked starter is uglier to upgrade, 
 
 jedee is a fork of Eleventy Excellent, not an installation of it. The consequences follow directly from the above:
 
-- **Upgrades are a git merge**, handled by hand, and the seam between stock and fork exists only as a written record — [[What jedee kept from Eleventy Excellent]] is that record.
+- **Upgrades are a git merge**, handled by hand, and the seam between stock and fork exists only as a written record — What jedee kept from Eleventy Excellent is that record.
 - **The folder structure carries no layer boundary between the starter and the fork**, which is what makes it read as untidy next to Hugo's. Nothing in `src/` marks which files came from the starter and which belong to this site; the line between shared files and site files is drawn in `tests/site-files.json` instead.
 - **One genuine piece of mess is EE's choice, not Eleventy's**: compiled CSS and JS are written into `src/_includes/css/` and `src/_includes/scripts/` so a template can inline them, which puts build output inside a source directory. That arrangement is the precondition for the rebuild loop described in [[Watch loops]].
 - **The underscore convention is inconsistent** — `_data` and `_includes` are marked, `assets` and `posts` are not, and nothing in the tree explains the difference.

@@ -1,7 +1,7 @@
 ---
 description: "The figure and figcaption elements, images that follow the site's light or dark theme, and where a caption sits relative to the text around it."
 date: 2026-09-29
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 A `<figure>` holds content that the text refers to but that could move elsewhere without breaking the reading order: an image, a diagram, a code listing, a table. Its `<figcaption>` labels it, and becomes the figure's accessible name, so a screen reader announces the caption when it reaches the figure ([MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/figure)). The caption is not a replacement for the image's `alt`: the alt says what the image shows, the caption says why it is there. See [[Alt text]].
@@ -31,7 +31,7 @@ Eleventy Excellent ships one `figcaption` rule in `global/base/global-styles.css
 
 ### Muted text, no icon
 
-Since 2026-11-13 a caption has no icon: it was an info glyph drawn in CSS and floated at the start of the first line, and it is gone. The caption is set in `--color-text-muted` instead, which reads as secondary text in both themes. The YouTube and PeerTube links under a video keep their own filled icons ([[The YouTube embed]]), set in their own files.
+Since 2026-11-13 a caption has no icon: it was an info glyph drawn in CSS and floated at the start of the first line, and it is gone. The caption is set in `--color-text-muted` instead, which reads as secondary text in both themes. The YouTube and PeerTube links under a video keep their filled icons ([[The YouTube embed]]), set in separate files.
 
 ```css
 figcaption {
@@ -43,7 +43,7 @@ figcaption {
 }
 ```
 
-Inline `code` in a caption is sized in `em`, at 0.8 of the caption's text, the same ratio it has to body text. The chip used to be a fixed `--size-step-min-1`, which is the caption's own size, so in a caption it came out a fifth too big. The rule lives in `local/code.css` and covers every inline chip: body, caption, heading, table cell.
+Inline `code` in a caption is sized in `em`, at 0.8 of the caption's text, the same ratio it has to body text. The chip used to be a fixed `--size-step-min-1`, which is the caption's size, so in a caption it came out a fifth too big. The rule lives in `local/code.css` and covers every inline chip: body, caption, heading, table cell.
 
 ### As wide as the image
 
@@ -96,7 +96,7 @@ Wiki captions also stop at the paragraphs' `54ch` measure, so a caption's right 
 .prose figcaption { max-inline-size: var(--wiki-prose-measure); }
 ```
 
-Measured on [[Layout breakouts]] at a 1440px window on 2026-10-01: both the paragraphs and the captions run from x = 208 to 959, inside a figure from 176 to 1264.
+Measured on Layout breakouts at a 1440px window on 2026-10-01: both the paragraphs and the captions run from x = 208 to 959, inside a figure from 176 to 1264.
 
 **What a panel shows is said in the caption, not written into the picture.** Since 2026-11-13 a mockup carries no heading or label above its panels (a selector, a width, "before" and "after"); the caption names each one by position instead, above and below or left and right. Text in a PNG is not read out, not found by search, and shrinks with the image. Two kinds stay. Row names that a caption could only list without pinning them to their rows: the feature names down the side of the [[OpenType features]] tables. And text in a picture that can no longer be re-shot: the two drift charts on [[Vertical rhythm]], frozen because the CSS they compare is gone. A filmstrip's timestamps, a ruler's track sizes and a swatch's hex value all go in the caption, in reading order.
 
@@ -126,7 +126,7 @@ On the site, a markdown preprocessor in `eleventy.config.js` (`wiki-dark-figures
 
 This only works for a mockup whose colors come from the site's stylesheet. A color written into the mockup by hand stays a light-theme color in the dark shot. The accent tokens are a subtler case: in dark mode `--color-accent-blue` and `--color-accent-green` become muted surface colors that disappear as text, so the breakouts, tooltips and layout-shift mockups carry a dark-only rule that swaps their labels to `--color-blue-vivid` and `--color-green-vivid`, about 5:1 on the dark page. A caption dimmed with `opacity` also dims any colored word inside it, so those captions dim by mixing their color with the background instead. Look at every dark PNG before opting a mockup in.
 
-A mockup with its hand-picked palette, like the specimen cards on [[OpenType features]], can still have a twin: its palette variables get a second set of values under `[data-theme="dark"]`, taken from the site's dark tokens, and the rewrite flips them like anything else. A shot whose subject is the light theme itself opts back out with `data-light-only` on its `[data-shot]`: the sun colors on [[The theme toggle]], measured against the light page, and three of the phones on [[Favicons]]. The splash stays light because the manifest has one `background_color` for both themes, and the running-light and running-dark pair are already one shot per theme. The other drawn phones, including both on [[Progressive web apps]], show the site in the theme the reader is using.
+A mockup with its hand-picked palette, like the specimen cards on OpenType features, can still have a twin: its palette variables get a second set of values under `[data-theme="dark"]`, taken from the site's dark tokens, and the rewrite flips them like anything else. A shot whose subject is the light theme itself opts back out with `data-light-only` on its `[data-shot]`: the sun colors on The theme toggle, measured against the light page, and three of the phones on [[Favicons]]. The splash stays light because the manifest has one `background_color` for both themes, and the running-light and running-dark pair are already one shot per theme. The other drawn phones, including both on [[Progressive web apps]], show the site in the theme the reader is using.
 
 ### The panel behind a shot
 

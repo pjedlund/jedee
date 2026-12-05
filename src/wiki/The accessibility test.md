@@ -2,7 +2,7 @@
 description: "What a rule engine can and cannot check, why coverage matters more than the tool, and how jedee runs pa11y-ci against a locally served build."
 searchTerms: "a11y pa11y WCAG"
 date: 2026-07-31
-updated: 2026-10-31
+updated: 2026-12-05
 ---
 
 Automated accessibility testing runs a rule engine over rendered pages and reports violations of machine-checkable [WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/) criteria: missing alt text, insufficient contrast, unlabeled form controls, a missing `lang` on the `<html>` element ([[The lang attribute]]), broken heading order. Two engines do most of the work in practice — [axe-core](https://github.com/dequelabs/axe-core) and HTML CodeSniffer. [pa11y](https://pa11y.org/) is a command-line wrapper that drives a headless browser and runs one of them; `pa11y-ci` is the batch version, taking a list of URLs and exiting non-zero when any of them fails.
@@ -166,4 +166,4 @@ An automated WCAG2AA pass is a floor. The failure documented in [[Focus rings an
 
 The no-JS section was added 2026-08-04 from a session that built the check; everything in it was measured, not inferred. The two warnings above it — the dead path that passes, and the missing browser that fails — were added 2026-08-08 after both were hit in one run, and the path list was corrected to five at the same time. It has grown since — six by 2026-08-15, nine by 2026-09-06, ten by 2026-09-11 — so the count in this page's prose is the one thing here worth re-checking against `meta.js` rather than trusting.
 
-Source: `tests.md` in `/Users/johanedlund/Projects/eleventy-excellent/src/docs/` (tag `4.6.1`, dated 2026-03-30), checked against jedee's `src/common/pa11y.njk`, `src/_data/meta.js` and `eleventy.config.js` on 2026-07-31. See [[What jedee kept from Eleventy Excellent]] for the full stock-versus-fork inventory.
+Source: `tests.md` in Eleventy Excellent's `src/docs/` (tag `4.6.1`, dated 2026-03-30), checked against jedee's `src/common/pa11y.njk`, `src/_data/meta.js` and `eleventy.config.js` on 2026-07-31. See [[What jedee kept from Eleventy Excellent]] for the full stock-versus-fork inventory.
