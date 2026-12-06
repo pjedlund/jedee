@@ -314,9 +314,25 @@ Every line box and gap on the page is a whole number of quarter lines, as in pro
     --region-space-top: var(--line);
   }
 
+  /* A part starts four lines below the last section: three here, one from the section's padding. */
   .design-system .part {
+    --region-space-top: calc(3 * var(--line));
     --region-space-bottom: 0;
     --flow-space: 0;
+  }
+
+  .design-system .intro {
+    --region-space-bottom: var(--line);
+  }
+
+  /* Color's part heading sits inside its band; its first section starts as far below it as in the other parts. */
+  .design-system section > .part + * {
+    margin-block-start: calc(1.75 * var(--line));
+  }
+
+  /* A second section heading inside one section is spaced like a section break. */
+  .design-system section > :not(header) + h3 {
+    margin-block-start: calc(2.5 * var(--line));
   }
 
   /* SECTIONS: a line of padding each side and half a line between, so the gap between sections is two and a half lines. A band gets two lines inside it. */
@@ -345,8 +361,9 @@ Every line box and gap on the page is a whole number of quarter lines, as in pro
     margin-block-end: 0;
   }
 
+  /* The palette's group labels, spaced like the groups under a small heading. */
   .design-system .mt-l-xl {
-    margin-block-start: round(nearest, var(--space-l-xl), var(--line-quarter));
+    margin-block-start: var(--line-1h);
   }
 
   .design-system :is(h1, h2, h3, h4):not(.prose *) {
