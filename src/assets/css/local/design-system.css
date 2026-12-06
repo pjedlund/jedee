@@ -310,13 +310,34 @@ Every line box and gap on the page is a whole number of quarter lines, as in pro
   }
 
   .design-system section {
-    --region-space-bottom: round(nearest, var(--space-l-xl), var(--line-quarter));
-    --region-space-top: round(nearest, var(--space-l-xl), var(--line-quarter));
+    --region-space-bottom: var(--line);
+    --region-space-top: var(--line);
   }
 
   .design-system .part {
     --region-space-bottom: 0;
     --flow-space: 0;
+  }
+
+  /* SECTIONS: a line of padding each side and half a line between, so the gap between sections is two and a half lines. A band gets two lines inside it. */
+  .design-system > section + :is(section, .section),
+  .design-system > .section + section {
+    margin-block-start: var(--line-half);
+  }
+
+  .design-system .section__inner {
+    --region-space-top: var(--line-2);
+    --region-space-bottom: var(--line-2);
+  }
+
+  /* A group under a small heading inside a section stands off its intro by a line and a half. */
+  .design-system section > * + .flow:has(> h4:first-child) {
+    margin-block-start: var(--line-1h);
+  }
+
+  /* ⚠ The type samples set their own size, so a line-height inherited as a length would let them overflow the table; ⚠ under 1.3em the letters themselves overflow it, and it scrolls. Half lines, so a sample centered in its row stays on a quarter line. */
+  .design-system .sizes-example p {
+    line-height: round(up, 1.3em, var(--line-half));
   }
 
   /* Lists get the flow gap and none of the browser's 1em under them. */
