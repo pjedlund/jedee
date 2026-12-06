@@ -33,6 +33,11 @@
   letter-spacing: var(--tracking-wide);
 }
 
+/* Each numbered part is a full-width band; odd parts sit on the lowered surface, so the bands alternate down the page. */
+.design-system .ds-part:nth-child(odd of .ds-part) {
+  background-color: var(--spot-color);
+}
+
 /* A numbered part: the number in the accent, the part's name at heading size, sitting close above its first section. */
 .design-system .part {
   --region-space-bottom: 0;
