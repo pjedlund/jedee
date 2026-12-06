@@ -435,15 +435,14 @@ Every line box and gap on the page is a whole number of quarter lines, as in pro
     padding-block: var(--line-quarter) var(--line-half);
   }
 
-  /* The name is a line of its own, half a line tall, so the hex sits a quarter line closer under it. */
-  .design-system .colors li strong {
-    display: block;
-    line-height: var(--line-half);
+  /* Every line of a swatch label the same height: its leading rounded up to a quarter line, half a line on a laptop, three quarters on a phone. */
+  .design-system .colors li p {
+    line-height: round(up, 1.25em, var(--line-quarter));
   }
 
-  /* ⚠ As a block the name already ends its line; the <br> after it would add an empty one. */
-  .design-system .colors li strong + br {
-    display: none;
+  /* ⚠ The name is set larger than its label; with a line-height of its own it stretches the line by a pixel or two. */
+  .design-system .colors li strong {
+    line-height: 0;
   }
 
   /* The 48px tap target, rounded up to a whole quarter line. */
@@ -474,7 +473,7 @@ Every line box and gap on the page is a whole number of quarter lines, as in pro
   }
 
   /* SMALL TEXT: four lines of it take three of body text, as in prose. */
-  .design-system :is(.part-number, pre, figcaption, caption, .font[data-font='mono'], li p:has(code), .colors li p, .type-sample-label, .type-caps, .breakout-band, .icon-specimens li, .color-lightness-hue):not(.prose *) {
+  .design-system :is(.part-number, pre, figcaption, caption, .font[data-font='mono'], li p:has(code):not(.colors *), .type-sample-label, .type-caps, .breakout-band, .icon-specimens li, .color-lightness-hue):not(.prose *) {
     line-height: var(--line-3q);
   }
 
