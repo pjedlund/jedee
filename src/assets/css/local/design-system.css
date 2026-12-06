@@ -314,31 +314,53 @@ Every line box and gap on the page is a whole number of quarter lines, as in pro
     --region-space-top: var(--line);
   }
 
-  /* A part starts four lines below the last section: three here, one from the section's padding. */
+  /* THE LADDER: 0.75 lines between blocks, 1.5 between groups, 3 between sections, 6 above a part, each counted from the text or band edge above. */
+
+  /* A part starts six lines below the last section: five here, one from the section's padding. */
   .design-system .part {
-    --region-space-top: calc(3 * var(--line));
+    --region-space-top: calc(5 * var(--line));
     --region-space-bottom: 0;
     --flow-space: 0;
+  }
+
+  /* After a band or the breakout bands there is no section padding, so the part takes all six. */
+  .design-system > :is(.section, .breakout-demo) + .part {
+    --region-space-top: calc(6 * var(--line));
   }
 
   .design-system .intro {
     --region-space-bottom: var(--line);
   }
 
-  /* Color's part heading sits inside its band; its first section starts as far below it as in the other parts. */
+  /* A part title sits a line and a half above its first section, half a line here and one from the section's padding. */
+  .design-system > .part + * {
+    margin-block-start: var(--line-half);
+  }
+
+  /* Color's part heading sits inside its band, where the first section has no padding of its own. */
   .design-system section > .part + * {
-    margin-block-start: calc(1.75 * var(--line));
+    margin-block-start: var(--line-1h);
   }
 
   /* A second section heading inside one section is spaced like a section break. */
   .design-system section > :not(header) + h3 {
-    margin-block-start: calc(2.5 * var(--line));
+    margin-block-start: calc(3 * var(--line));
   }
 
-  /* SECTIONS: a line of padding each side and half a line between, so the gap between sections is two and a half lines. A band gets two lines inside it. */
-  .design-system > section + :is(section, .section),
+  /* SECTIONS: a line of padding each side and one between, so the gap between sections is three lines. */
+  .design-system > section + section {
+    margin-block-start: var(--line);
+  }
+
+  /* BANDS: three lines outside, two inside, so a band's text stays with the band. */
+  .design-system > section + .section,
   .design-system > .section + section {
-    margin-block-start: var(--line-half);
+    margin-block-start: var(--line-2);
+  }
+
+  /* A band that opens a part (Color) sits a part break below the text above. */
+  .design-system > section + .section:has(.part) {
+    margin-block-start: calc(5 * var(--line));
   }
 
   .design-system .section__inner {
@@ -495,5 +517,12 @@ Every line box and gap on the page is a whole number of quarter lines, as in pro
   .design-system .icon-specimens svg {
     inline-size: round(nearest, var(--size-step-3), var(--line-quarter));
     block-size: round(nearest, var(--size-step-3), var(--line-quarter));
+  }
+}
+
+/* PICTURES ON THE LATTICE: blocks whose height follows a picture's width round up to a quarter line. ⚠ calc-size() is Chromium-only (2025); elsewhere these four stay a few pixels off. */
+@supports (block-size: calc-size(auto, round(up, size, 1px))) {
+  .design-system :is(.card-samples, .cover-grid-demo, :has(> .pamphlet), :has(> .book)) {
+    block-size: calc-size(auto, round(up, size, var(--line-quarter)));
   }
 }
