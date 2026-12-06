@@ -435,9 +435,15 @@ Every line box and gap on the page is a whole number of quarter lines, as in pro
     padding-block: var(--line-quarter) var(--line-half);
   }
 
-  /* ⚠ The name is set larger than its label; with a line-height of its own it stretches the line by a pixel or two. */
+  /* The name is a line of its own, half a line tall, so the hex sits a quarter line closer under it. */
   .design-system .colors li strong {
-    line-height: 0;
+    display: block;
+    line-height: var(--line-half);
+  }
+
+  /* ⚠ As a block the name already ends its line; the <br> after it would add an empty one. */
+  .design-system .colors li strong + br {
+    display: none;
   }
 
   /* The 48px tap target, rounded up to a whole quarter line. */
