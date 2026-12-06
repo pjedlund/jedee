@@ -86,7 +86,7 @@ colorGroups:
   <section class="fonts | flow region">
     <h3 class="heading-line">Fonts</h3>
 
-    <ul class="fonts flow">
+    <ul class="fonts flow" role="list">
       {%- for font in designTokens.fonts | dtcgItems -%}
         <li class="font" data-font="{{ font.name | slugify }}" style="font-family: var(--font-{{ font.name | slugify }})">
           <h4 style="font-family: var(--font-{{ font.name | slugify }})">{{ font.name }}</h4>
@@ -508,10 +508,7 @@ colorGroups:
             </span>
           </td>
           <td>
-            <div
-              class="space"
-              style="height:var(--space-{{ space.name | slugify }}); width:var(--space-{{ space.name | slugify }});"
-            ></div>
+            <div class="space" style="--space-sample: var(--space-{{ space.name | slugify }})"></div>
           </td>
         </tr>
       {%- endfor -%}

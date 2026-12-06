@@ -75,6 +75,11 @@ Every vertical gap in prose, and every line box that is not body text, is a whol
     margin-block-start: var(--rhythm-gap);
   }
 
+  /* ⚠ The browser's 1em above an ol is 1em of footnote text, off the lattice. */
+  .prose .footnotes-list {
+    margin-block-start: var(--line-half);
+  }
+
   .prose .footnotes-list > li + li {
     margin-block-start: var(--line-quarter);
   }
