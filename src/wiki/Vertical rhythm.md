@@ -1,7 +1,7 @@
 ---
 description: "Spacing a page in fractions of its body text's line-height, how far CSS can hold headings, lists, figures, tables and small text to that beat, its musical side, Ariel Salminen's Scale.css, and a quarter-line system for jedee tried on the style guide."
 date: 2026-09-30
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 **Vertical rhythm** is spacing a page in measured intervals of one unit, the line-height of its body text, so that the text resumes on the same beat after every interruption: a heading, a list, a figure, a table. Bringhurst puts it as a musical analogy: "Space in typography is like time in music. It is infinitely divisible, but a few proportional intervals can be much more useful than a limitless choice of arbitrary quantities." His rule for it is to [add and delete vertical space in measured intervals](http://webtypography.net/2.2.2).
@@ -292,6 +292,8 @@ The heading rules come last in the file. A heading's space above then wins over 
 ### On the design system page
 
 `/design-system/` has a **Vertical rhythm** section, under Typography, with the prose sample (`partials/rhythm-sample.njk`) and a checkbox that lays the lattice over it, across the image and the table too (a checkbox and `:has()`, no script).
+
+The page itself is not prose, and until 2026-12-06 it ran off the lattice: its paragraphs took the plain 1.45 line-height (35px against a 36px line) and its gaps came from the space scale. It now runs on the lattice too, from rules of its own at the end of `src/assets/css/local/design-system.css` rather than the `.prose` class, which would have brought prose's lists, links and headings with it. Body text takes `--line`, small text three quarters of it, and the page's spaces are kept but snapped with `round(nearest, …, var(--line-quarter))`. A few parts needed more than that: the color swatches are four lines tall instead of 4:3, since a size container on the card would have broken the subgrid that keeps the label panels level; each spacing sample square is padded down to the next half line, so the label centered beside it stays on a quarter line; the icon button's 48px tap target is rounded up to 54px. ⚠ The rules exclude every `.prose` block on the page, because the page's stylesheet is unlayered and would otherwise override the prose samples' own rhythm. The live components under Patterns (cards, the cover grid, the map, the book) keep their own sizes, so text after each of them starts a few pixels off the lattice; putting the cards on it would change them on every archive page.
 
 ### On any page
 
