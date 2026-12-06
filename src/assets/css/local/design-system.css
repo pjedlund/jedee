@@ -365,8 +365,10 @@ Every line box and gap on the page is a whole number of quarter lines, as in pro
     line-height: inherit;
   }
 
+  /* More below than above: the small label on top sits lower in its line than body text and inline code do at the bottom. */
   .design-system .type-sample {
     padding: round(nearest, var(--space-s-m), var(--line-quarter));
+    padding-block-end: var(--line-3q);
   }
 
   .design-system :is(.grid, .cluster):not(.prose *) {
