@@ -78,27 +78,27 @@ colorGroups:
       </ul>
     </nav>
   </header>
-  <div class="ds-part | full wrapper flow">
-    <header class="part | flow region">
-      <p class="part-number">01</p>
-      {# ⚠ tabindex="-1" on each section heading lets a jump link focus it: that is what turns on the smooth scroll (html:focus-within in reset.css) and moves keyboard focus to the section. #}
-      <h2 id="typography" tabindex="-1">Typography</h2>
-    </header>
-    <section class="fonts | flow region">
-      <h3 class="heading-line">Fonts</h3>
+  <header class="part | flow region">
+    <p class="part-number">01</p>
+    {# ⚠ tabindex="-1" on each section heading lets a jump link focus it: that is what turns on the smooth scroll (html:focus-within in reset.css) and moves keyboard focus to the section. #}
+    <h2 id="typography" tabindex="-1">Typography</h2>
+  </header>
+  <section class="fonts | flow region">
+    <h3 class="heading-line">Fonts</h3>
 
-      <ul class="fonts flow">
-        {%- for font in designTokens.fonts | dtcgItems -%}
-          <li class="font" data-font="{{ font.name | slugify }}" style="font-family: var(--font-{{ font.name | slugify }})">
-            <h4 style="font-family: var(--font-{{ font.name | slugify }})">{{ font.name }}</h4>
-            <p>{{ font.description }}</p>
-            <p><strong>Font Families</strong>: {{ font.value | join(', ') }}</p>
-            <code>var(--font-{{ font.name | slugify }})</code>
-          </li>
-        {%- endfor -%}
-      </ul>
-    </section>
-    <section class="type-sizes | flow region">
+    <ul class="fonts flow">
+      {%- for font in designTokens.fonts | dtcgItems -%}
+        <li class="font" data-font="{{ font.name | slugify }}" style="font-family: var(--font-{{ font.name | slugify }})">
+          <h4 style="font-family: var(--font-{{ font.name | slugify }})">{{ font.name }}</h4>
+          <p>{{ font.description }}</p>
+          <p><strong>Font Families</strong>: {{ font.value | join(', ') }}</p>
+          <code>var(--font-{{ font.name | slugify }})</code>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </section>
+  <div class="full sizes | section">
+    <section class="section__inner wrapper flow region">
       <h3 class="heading-line">Sizes</h3>
 
       <p>
@@ -133,226 +133,225 @@ colorGroups:
       </table>
       </div>
     </section>
-    <section class="type-features | flow region">
-      <h3 class="heading-line">Type features</h3>
-      <p>Typographic defaults from Bringhurst's <cite>The Elements of Typographic Style</cite> and Butterick's <cite>Practical Typography</cite>. Each pair shows the plain setting, then the site's.</p>
+  </div>
+  <section class="type-features | flow region">
+    <h3 class="heading-line">Type features</h3>
+    <p>Typographic defaults from Bringhurst's <cite>The Elements of Typographic Style</cite> and Butterick's <cite>Practical Typography</cite>. Each pair shows the plain setting, then the site's.</p>
 
-      <div class="flow">
-        <h4>Old-style figures</h4>
-        <p>Running text (<code>.prose</code>) sets old-style, proportional figures, which sit with lowercase letters. Tables, acronyms and code keep lining figures.</p>
-        <div class="grid" data-layout="50-50">
-          <div class="type-sample | flow">
-            <p class="type-sample-label">Plain</p>
-            <p>Founded in 1994, the W3C made CSS 2.1 a recommendation in 2011. Code keeps its own figures: <code>--tracking-wide: 0.16ch</code>.</p>
-          </div>
-          <div class="type-sample prose | flow">
-            <p class="type-sample-label">Site</p>
-            <p>Founded in 1994, the <abbr title="World Wide Web Consortium">W3C</abbr> made CSS 2.1 a Recommendation in 2011. Code keeps its own figures: <code>--tracking-wide: 0.16ch</code>.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="flow">
-        <h4>Small caps</h4>
-        <p>The <code>.small-caps</code> class, by hand, for the opening words of an article or a name. Letterspaced, and never faked in italic, which has no small caps.</p>
-        <div class="grid" data-layout="50-50">
-          <div class="type-sample | flow">
-            <p class="type-sample-label">Plain</p>
-            <p>The opening words of an article, or a name such as Robert Bringhurst.</p>
-          </div>
-          <div class="type-sample | flow">
-            <p class="type-sample-label">Site</p>
-            <p><span class="small-caps">The opening words</span> of an article, or a name such as <span class="small-caps">Robert Bringhurst</span>.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="flow">
-        <h4>Figure classes</h4>
-        <p>Four classes for figures, used by hand. They combine with each other and with the running-text default, so <code>class="lining-nums tabular-nums"</code> keeps both. Samples are set in running text (<code>.prose</code>). Put <code>.fraction</code> on the fraction itself: in Source Sans it changes every digit, full stop, comma and parenthesis it covers. <code>.slashed-zero</code> brings lining figures with it, because the old-style zero has no slashed form.</p>
-        <div class="grid" data-layout="50-50">
-          <div class="type-sample prose | flow">
-            <p class="type-sample-label">Without, then with <code>.fraction</code></p>
-            <p>Add 3/4 cup of water and 1/2 teaspoon of salt.</p>
-            <p>Add <span class="fraction">3/4</span> cup of water and <span class="fraction">1/2</span> teaspoon of salt.</p>
-          </div>
-          <div class="type-sample prose | flow">
-            <p class="type-sample-label">Without, then with <code>.slashed-zero</code></p>
-            <p>Serial number O0O-2020-0O.</p>
-            <p class="slashed-zero">Serial number O0O-2020-0O.</p>
-          </div>
-          <div class="type-sample prose | flow">
-            <p class="type-sample-label">Without, then with <code>.lining-nums</code></p>
-            <p>The 1990s, the 2020s, and 1,380 metres.</p>
-            <p class="lining-nums">The 1990s, the 2020s, and 1,380 metres.</p>
-          </div>
-          <div class="type-sample prose | flow">
-            <p class="type-sample-label">Without, then with <code>.tabular-nums</code></p>
-            <p>1,111.11<br />8,888.88</p>
-            <p class="tabular-nums">1,111.11<br />8,888.88</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="flow">
-        <h4>Captions and quotes</h4>
-        <p>Quotes are balanced, so their lines come out even. Captions are upright and left-aligned, and set <code>pretty</code> so the last line never holds one word alone. The samples are held to a fixed measure so the difference shows at any screen width.</p>
-        <div class="grid" data-layout="50-50">
-          <div class="type-sample | flow">
-            <p class="type-sample-label">Plain</p>
-            <figure><figcaption style="text-wrap: wrap; max-inline-size: 31ch">A caption long enough to run onto a second line under its picture, where the last word used to sit on its own.</figcaption></figure>
-            <blockquote style="text-wrap: wrap; max-inline-size: 22ch">Simple is almost always more effective than complex, and short.</blockquote>
-          </div>
-          <div class="type-sample | flow">
-            <p class="type-sample-label">Site</p>
-            <figure><figcaption style="max-inline-size: 31ch">A caption long enough to run onto a second line under its picture, where the last word used to sit on its own.</figcaption></figure>
-            <blockquote style="max-inline-size: 22ch">Simple is almost always more effective than complex, and short.</blockquote>
-          </div>
-        </div>
-      </div>
-
-      <div class="flow">
-        <h4>Capital labels</h4>
-        <p>Strings of capitals are letterspaced 5–10% of the size: <code>--tracking-wide</code> is 0.16ch, about 8%.</p>
-        <div class="grid" data-layout="50-50">
-          <div class="type-sample | flow">
-            <p class="type-sample-label">Before (0.12ch)</p>
-            <p class="type-caps" style="letter-spacing: 0.12ch">Articles · Notes · Photos</p>
-          </div>
-          <div class="type-sample | flow">
-            <p class="type-sample-label">Site</p>
-            <p class="type-caps">Articles · Notes · Photos</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="flow">
-        <h4>Footnote numbers</h4>
-        <p>The font's own superscript figures, bare, rather than a shrunken, raised number in brackets. They don't push the lines apart.</p>
-        <div class="grid" data-layout="50-50">
-          <div class="type-sample | flow">
-            <p class="type-sample-label">Plain</p>
-            <p>A claim that needs a source.<sup>[1]</sup> The next line keeps its spacing, or doesn't.</p>
-          </div>
-          <div class="type-sample | flow">
-            <p class="type-sample-label">Site</p>
-            <p>A claim that needs a source.<sup class="footnote-ref">1</sup> The next line keeps its spacing, or doesn't.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="flow">
-        <h4>List markers</h4>
-        <p>List numbers take old-style figures, like the text around them; left alone, the browser sets them lining. They are tabular, so 9 and 10 line up. Numbers and hollow bullets share <code>--color-accent-text</code>: <code>accent-600</code> in light mode, so the numbers pass 4.5:1, and <code>accent-400</code> in dark.</p>
-        <div class="grid" data-layout="50-50">
-          <div class="type-sample prose | flow" data-sample="plain">
-            <p class="type-sample-label">Plain</p>
-            <ol start="8">
-              <li>Old-style figures in running text</li>
-              <li>Lining figures with capitals</li>
-              <li>Tabular figures in columns</li>
-            </ol>
-            <ul>
-              <li>A bullet should be noticeable</li>
-              <li>but not big</li>
-            </ul>
-          </div>
-          <div class="type-sample prose | flow">
-            <p class="type-sample-label">Site</p>
-            <ol start="8">
-              <li>Old-style figures in running text</li>
-              <li>Lining figures with capitals</li>
-              <li>Tabular figures in columns</li>
-            </ol>
-            <ul>
-              <li>A bullet should be noticeable</li>
-              <li>but not big</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="blockquotes | flow region">
-      <h3 class="heading-line">Blockquotes</h3>
-      <p>A quotation set off from the text: a rule on the start edge, a larger size, balanced lines, and no quote marks. The source goes inside the quote as its last paragraph, which the site sets two steps smaller.</p>
-
+    <div class="flow">
+      <h4>Old-style figures</h4>
+      <p>Running text (<code>.prose</code>) sets old-style, proportional figures, which sit with lowercase letters. Tables, acronyms and code keep lining figures.</p>
       <div class="grid" data-layout="50-50">
-        <div class="prose | flow">
-          <p class="type-sample-label">With a source</p>
-          <blockquote>
-            <p>Typography exists to honor content.</p>
-            <p>— <span class="small-caps">Robert Bringhurst</span>, <cite>The Elements of Typographic Style</cite></p>
-          </blockquote>
+        <div class="type-sample | flow">
+          <p class="type-sample-label">Plain</p>
+          <p>Founded in 1994, the W3C made CSS 2.1 a recommendation in 2011. Code keeps its own figures: <code>--tracking-wide: 0.16ch</code>.</p>
         </div>
-        <div class="flow">
-          <p class="type-sample-label">Written in markdown</p>
-          <pre><code>&gt; Typography exists to honor content.
-  &gt;
-  &gt; — &lt;span class="small-caps"&gt;Robert Bringhurst&lt;/span&gt;, *The Elements of Typographic Style*</code></pre>
+        <div class="type-sample prose | flow">
+          <p class="type-sample-label">Site</p>
+          <p>Founded in 1994, the <abbr title="World Wide Web Consortium">W3C</abbr> made CSS 2.1 a Recommendation in 2011. Code keeps its own figures: <code>--tracking-wide: 0.16ch</code>.</p>
         </div>
       </div>
-    </section>
-    <section class="rhythm | flow region">
-      <h3 class="heading-line">Vertical rhythm</h3>
-      <p>Prose, where every gap, and every line of text that is not body text, is a whole number of quarter lines of body text (<code>src/assets/css/local/prose-rhythm.css</code>). The wiki page <a href="/wiki/vertical-rhythm/">Vertical rhythm</a> explains and measures it. <kbd><kbd data-pc="Alt">⌥</kbd><kbd>R</kbd></kbd> draws the same lines over any page, counted from the top of the page.</p>
+    </div>
 
-      <div class="rhythm-demo | flow">
-        <label class="rhythm-toggle"><input type="checkbox"> Show the rhythm lines: whole lines strong, quarter lines faint</label>
-        <div class="rhythm-sample | wrapper flow prose">
-          <div class="wrapper-pass | flow">
-            {% include "partials/rhythm-sample.njk" %}
-          </div>
+    <div class="flow">
+      <h4>Small caps</h4>
+      <p>The <code>.small-caps</code> class, by hand, for the opening words of an article or a name. Letterspaced, and never faked in italic, which has no small caps.</p>
+      <div class="grid" data-layout="50-50">
+        <div class="type-sample | flow">
+          <p class="type-sample-label">Plain</p>
+          <p>The opening words of an article, or a name such as Robert Bringhurst.</p>
+        </div>
+        <div class="type-sample | flow">
+          <p class="type-sample-label">Site</p>
+          <p><span class="small-caps">The opening words</span> of an article, or a name such as <span class="small-caps">Robert Bringhurst</span>.</p>
         </div>
       </div>
-    </section>
-  </div>
-  <div class="ds-part | full wrapper flow">
-    <header class="part | flow region">
-      <p class="part-number">02</p>
-      <h2 id="links" tabindex="-1">Links and buttons</h2>
-    </header>
-    <section class="flow region region-space-m">
-      <h3 class="heading-line">Buttons</h3>
-      <ul class="cluster" role="list">
-        <li>
-          <a href="#" class="button">Default button</a>
-        </li>
-        <li>
-          <a href="#" class="button" data-button-variant="primary">primary button</a>
-        </li>
-        <li>
-          <a href="#" class="button" data-button-variant="secondary">secondary button</a>
-        </li>
-        <li>
-          <a href="#" class="button" data-button-variant="tertiary">tertiary button</a>
-        </li>
-        <li>
-          <a href="#" class="button" data-ghost-button>Ghost button</a>
-        </li>
-        <li>
-          <a href="#" class="button" data-button-radius="pill">Pill</a>
-        </li>
-        <li>
-          <a href="#" class="button" data-button-radius="hard">Hard edges</a>
-        </li>
-        <li>
-          <a href="#" class="button"> {% svg "misc/star" %} Button with icon </a>
-        </li>
-        <li>
-          <a href="#" class="button" data-small-button>small button</a>
-        </li>
-        <li>
-          <a href="#" class="button" data-icon><span class="visually-hidden">Icon button</span>{% svg "misc/star" %}</a>
-        </li>
-      </ul>
-    </section>
-  </div>
-  <div class="ds-part | full wrapper flow">
-    <header class="part | flow region">
-      <p class="part-number">03</p>
-      <h2 id="color" tabindex="-1">Color</h2>
-    </header>
-    <section class="colors | flow region">
+    </div>
+
+    <div class="flow">
+      <h4>Figure classes</h4>
+      <p>Four classes for figures, used by hand. They combine with each other and with the running-text default, so <code>class="lining-nums tabular-nums"</code> keeps both. Samples are set in running text (<code>.prose</code>). Put <code>.fraction</code> on the fraction itself: in Source Sans it changes every digit, full stop, comma and parenthesis it covers. <code>.slashed-zero</code> brings lining figures with it, because the old-style zero has no slashed form.</p>
+      <div class="grid" data-layout="50-50">
+        <div class="type-sample prose | flow">
+          <p class="type-sample-label">Without, then with <code>.fraction</code></p>
+          <p>Add 3/4 cup of water and 1/2 teaspoon of salt.</p>
+          <p>Add <span class="fraction">3/4</span> cup of water and <span class="fraction">1/2</span> teaspoon of salt.</p>
+        </div>
+        <div class="type-sample prose | flow">
+          <p class="type-sample-label">Without, then with <code>.slashed-zero</code></p>
+          <p>Serial number O0O-2020-0O.</p>
+          <p class="slashed-zero">Serial number O0O-2020-0O.</p>
+        </div>
+        <div class="type-sample prose | flow">
+          <p class="type-sample-label">Without, then with <code>.lining-nums</code></p>
+          <p>The 1990s, the 2020s, and 1,380 metres.</p>
+          <p class="lining-nums">The 1990s, the 2020s, and 1,380 metres.</p>
+        </div>
+        <div class="type-sample prose | flow">
+          <p class="type-sample-label">Without, then with <code>.tabular-nums</code></p>
+          <p>1,111.11<br />8,888.88</p>
+          <p class="tabular-nums">1,111.11<br />8,888.88</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow">
+      <h4>Captions and quotes</h4>
+      <p>Quotes are balanced, so their lines come out even. Captions are upright and left-aligned, and set <code>pretty</code> so the last line never holds one word alone. The samples are held to a fixed measure so the difference shows at any screen width.</p>
+      <div class="grid" data-layout="50-50">
+        <div class="type-sample | flow">
+          <p class="type-sample-label">Plain</p>
+          <figure><figcaption style="text-wrap: wrap; max-inline-size: 31ch">A caption long enough to run onto a second line under its picture, where the last word used to sit on its own.</figcaption></figure>
+          <blockquote style="text-wrap: wrap; max-inline-size: 22ch">Simple is almost always more effective than complex, and short.</blockquote>
+        </div>
+        <div class="type-sample | flow">
+          <p class="type-sample-label">Site</p>
+          <figure><figcaption style="max-inline-size: 31ch">A caption long enough to run onto a second line under its picture, where the last word used to sit on its own.</figcaption></figure>
+          <blockquote style="max-inline-size: 22ch">Simple is almost always more effective than complex, and short.</blockquote>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow">
+      <h4>Capital labels</h4>
+      <p>Strings of capitals are letterspaced 5–10% of the size: <code>--tracking-wide</code> is 0.16ch, about 8%.</p>
+      <div class="grid" data-layout="50-50">
+        <div class="type-sample | flow">
+          <p class="type-sample-label">Before (0.12ch)</p>
+          <p class="type-caps" style="letter-spacing: 0.12ch">Articles · Notes · Photos</p>
+        </div>
+        <div class="type-sample | flow">
+          <p class="type-sample-label">Site</p>
+          <p class="type-caps">Articles · Notes · Photos</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow">
+      <h4>Footnote numbers</h4>
+      <p>The font's own superscript figures, bare, rather than a shrunken, raised number in brackets. They don't push the lines apart.</p>
+      <div class="grid" data-layout="50-50">
+        <div class="type-sample | flow">
+          <p class="type-sample-label">Plain</p>
+          <p>A claim that needs a source.<sup>[1]</sup> The next line keeps its spacing, or doesn't.</p>
+        </div>
+        <div class="type-sample | flow">
+          <p class="type-sample-label">Site</p>
+          <p>A claim that needs a source.<sup class="footnote-ref">1</sup> The next line keeps its spacing, or doesn't.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow">
+      <h4>List markers</h4>
+      <p>List numbers take old-style figures, like the text around them; left alone, the browser sets them lining. They are tabular, so 9 and 10 line up. Numbers and hollow bullets share <code>--color-accent-text</code>: <code>accent-600</code> in light mode, so the numbers pass 4.5:1, and <code>accent-400</code> in dark.</p>
+      <div class="grid" data-layout="50-50">
+        <div class="type-sample prose | flow" data-sample="plain">
+          <p class="type-sample-label">Plain</p>
+          <ol start="8">
+            <li>Old-style figures in running text</li>
+            <li>Lining figures with capitals</li>
+            <li>Tabular figures in columns</li>
+          </ol>
+          <ul>
+            <li>A bullet should be noticeable</li>
+            <li>but not big</li>
+          </ul>
+        </div>
+        <div class="type-sample prose | flow">
+          <p class="type-sample-label">Site</p>
+          <ol start="8">
+            <li>Old-style figures in running text</li>
+            <li>Lining figures with capitals</li>
+            <li>Tabular figures in columns</li>
+          </ol>
+          <ul>
+            <li>A bullet should be noticeable</li>
+            <li>but not big</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="blockquotes | flow region">
+    <h3 class="heading-line">Blockquotes</h3>
+    <p>A quotation set off from the text: a rule on the start edge, a larger size, balanced lines, and no quote marks. The source goes inside the quote as its last paragraph, which the site sets two steps smaller.</p>
+
+    <div class="grid" data-layout="50-50">
+      <div class="prose | flow">
+        <p class="type-sample-label">With a source</p>
+        <blockquote>
+          <p>Typography exists to honor content.</p>
+          <p>— <span class="small-caps">Robert Bringhurst</span>, <cite>The Elements of Typographic Style</cite></p>
+        </blockquote>
+      </div>
+      <div class="flow">
+        <p class="type-sample-label">Written in markdown</p>
+        <pre><code>&gt; Typography exists to honor content.
+&gt;
+&gt; — &lt;span class="small-caps"&gt;Robert Bringhurst&lt;/span&gt;, *The Elements of Typographic Style*</code></pre>
+      </div>
+    </div>
+  </section>
+  <section class="rhythm | flow region">
+    <h3 class="heading-line">Vertical rhythm</h3>
+    <p>Prose, where every gap, and every line of text that is not body text, is a whole number of quarter lines of body text (<code>src/assets/css/local/prose-rhythm.css</code>). The wiki page <a href="/wiki/vertical-rhythm/">Vertical rhythm</a> explains and measures it. <kbd><kbd data-pc="Alt">⌥</kbd><kbd>R</kbd></kbd> draws the same lines over any page, counted from the top of the page.</p>
+
+    <div class="rhythm-demo | flow">
+      <label class="rhythm-toggle"><input type="checkbox"> Show the rhythm lines: whole lines strong, quarter lines faint</label>
+      <div class="rhythm-sample | wrapper flow prose">
+        <div class="wrapper-pass | flow">
+          {% include "partials/rhythm-sample.njk" %}
+        </div>
+      </div>
+    </div>
+  </section>
+  <header class="part | flow region">
+    <p class="part-number">02</p>
+    <h2 id="links" tabindex="-1">Links and buttons</h2>
+  </header>
+  <section class="flow region region-space-m">
+    <h3 class="heading-line">Buttons</h3>
+    <ul class="cluster" role="list">
+      <li>
+        <a href="#" class="button">Default button</a>
+      </li>
+      <li>
+        <a href="#" class="button" data-button-variant="primary">primary button</a>
+      </li>
+      <li>
+        <a href="#" class="button" data-button-variant="secondary">secondary button</a>
+      </li>
+      <li>
+        <a href="#" class="button" data-button-variant="tertiary">tertiary button</a>
+      </li>
+      <li>
+        <a href="#" class="button" data-ghost-button>Ghost button</a>
+      </li>
+      <li>
+        <a href="#" class="button" data-button-radius="pill">Pill</a>
+      </li>
+      <li>
+        <a href="#" class="button" data-button-radius="hard">Hard edges</a>
+      </li>
+      <li>
+        <a href="#" class="button"> {% svg "misc/star" %} Button with icon </a>
+      </li>
+      <li>
+        <a href="#" class="button" data-small-button>small button</a>
+      </li>
+      <li>
+        <a href="#" class="button" data-icon><span class="visually-hidden">Icon button</span>{% svg "misc/star" %}</a>
+      </li>
+    </ul>
+  </section>
+  <div class="full colors | section">
+    <section class="section__inner wrapper flow region" aria-labelledby="color">
+      {# The part heading sits inside the band, so the band starts above the number. #}
+      <header class="part | flow">
+        <p class="part-number">03</p>
+        <h2 id="color" tabindex="-1">Color</h2>
+      </header>
       {%- set cs = designTokens.colorSystem | colorSystemView %}
       <h3 class="heading-line">One base color</h3>
       <p>Every color below is worked out from one base color, set in <code>colorSystem.json</code>. The base gives only its hue and how colorful it is; each role keeps a fixed lightness, so the contrast holds whatever base is picked. Change the base and the whole site follows, in both themes.</p>
@@ -452,189 +451,181 @@ colorGroups:
       </ul>
     </section>
   </div>
-  <div class="ds-part | full wrapper flow">
-    <header class="part | flow region">
-      <p class="part-number">04</p>
-      <h2 id="grid" tabindex="-1">Grid</h2>
-    </header>
-    <section class="flow region">
-      <h3 class="heading-line">Columns</h3>
-      <p>Twelve columns of 6.25rem with 2rem gutters make the 97rem page; the middle eight make the 64rem column that prose sits in. As the window narrows, the outer columns go first, then the eight scale down with the text. <kbd><kbd data-pc="Alt">⌥</kbd><kbd>G</kbd></kbd> lays the grid over any page.</p>
-      <figure class="grid-figure">
-        <div class="grid-columns" aria-hidden="true">
-          {%- for i in range(12) %}<span{% if i >= 2 and i < 10 %} data-prose{% endif %}></span>{% endfor %}
-        </div>
-        <figcaption>The twelve columns, with the eight of the prose column darker.</figcaption>
-      </figure>
-    </section>
-    <section class="flow region">
-      <h3 class="heading-line">Breakouts</h3>
-      <p>Anything on the page can step out of its column by a fixed amount: <code>.popout</code> by a gutter each side, <code>.feature</code> by a column and a gutter, <code>.full</code> to the window's edges. The bands below are drawn by those classes at their real widths, around the 64rem prose column, as in a post; widen the window to see each step.</p>
-    </section>
-    {# A full-bleed strip is a wrapper of its own here, at the prose column's 64rem, so the bands break out as they do in a post. #}
-    <div class="breakout-demo | full wrapper prose-wrapper flow" aria-hidden="true">
-      <div class="breakout-band">content</div>
-      <div class="breakout-band | popout">.popout</div>
-      <div class="breakout-band | feature">.feature</div>
-      <div class="breakout-band | full">.full</div>
-    </div>
+  <header class="part | flow region">
+    <p class="part-number">04</p>
+    <h2 id="grid" tabindex="-1">Grid</h2>
+  </header>
+  <section class="flow region">
+    <h3 class="heading-line">Columns</h3>
+    <p>Twelve columns of 6.25rem with 2rem gutters make the 97rem page; the middle eight make the 64rem column that prose sits in. As the window narrows, the outer columns go first, then the eight scale down with the text. <kbd><kbd data-pc="Alt">⌥</kbd><kbd>G</kbd></kbd> lays the grid over any page.</p>
+    <figure class="grid-figure">
+      <div class="grid-columns" aria-hidden="true">
+        {%- for i in range(12) %}<span{% if i >= 2 and i < 10 %} data-prose{% endif %}></span>{% endfor %}
+      </div>
+      <figcaption>The twelve columns, with the eight of the prose column darker.</figcaption>
+    </figure>
+  </section>
+  <section class="flow region">
+    <h3 class="heading-line">Breakouts</h3>
+    <p>Anything on the page can step out of its column by a fixed amount: <code>.popout</code> by a gutter each side, <code>.feature</code> by a column and a gutter, <code>.full</code> to the window's edges. The bands below are drawn by those classes at their real widths, around the 64rem prose column, as in a post; widen the window to see each step.</p>
+  </section>
+  {# A full-bleed strip is a wrapper of its own here, at the prose column's 64rem, so the bands break out as they do in a post. #}
+  <div class="breakout-demo | full wrapper prose-wrapper flow" aria-hidden="true">
+    <div class="breakout-band">content</div>
+    <div class="breakout-band | popout">.popout</div>
+    <div class="breakout-band | feature">.feature</div>
+    <div class="breakout-band | full">.full</div>
   </div>
-  <div class="ds-part | full wrapper flow">
-    <header class="part | flow region">
-      <p class="part-number">05</p>
-      <h2 id="spacing" tabindex="-1">Spacing</h2>
-    </header>
-    <section class="spacing | wrapper-pass flow region">
-      <h3 class="heading-line">Scale</h3>
 
-      <p>
-        Fluid type and space scales were
-        <a href="{{ designTokens.spacing.$extensions.scaleGenerator }}" data-external-tuck>generated with Utopia</a>.
-      </p>
+  <header class="part | flow region">
+    <p class="part-number">05</p>
+    <h2 id="spacing" tabindex="-1">Spacing</h2>
+  </header>
+  <section class="spacing | wrapper-pass flow region">
+    <h3 class="heading-line">Scale</h3>
 
-      <div class="table-wrapper" role="region" tabindex="0" aria-labelledby="table-spacing" data-table-layout="fixed">
-      <table class="spacing">
-        <caption id="table-spacing">Space sizes, smallest to largest</caption>
-        <thead>
-          <tr><th scope="col">Token</th><th scope="col">Range</th><th scope="col">Sample</th></tr>
-        </thead>
-        <tbody>
-        {%- for space in designTokens.spacing | dtcgItems -%}
-          <tr>
-            <th scope="row">
-              <h4>{{ space.name }}</h4>
-            </th>
-            <td>
-              <span class="flow">
-                <p>{{ space.min }}px to {{ space.max }}px</p>
-                <code>var(--space-{{ space.name | slugify }})</code>
-              </span>
-            </td>
-            <td>
-              <div
-                class="space"
-                style="height:var(--space-{{ space.name | slugify }}); width:var(--space-{{ space.name | slugify }});"
-              ></div>
-            </td>
-          </tr>
-        {%- endfor -%}
-        </tbody>
-      </table>
-      </div>
-    </section>
-  </div>
-  <div class="ds-part | full wrapper flow">
-    <header class="part | flow region">
-      <p class="part-number">06</p>
-      <h2 id="icons" tabindex="-1">Icons</h2>
-    </header>
-    <section class="flow region">
-      <h3 class="heading-line">Post types</h3>
-      <p>Icons are filled, to match the solid logo mark. They come from <a href="https://phosphoricons.com/">Phosphor's</a> fill weight, drawn on a 256 grid and colored by <code>currentColor</code>, so an icon takes the color of the text beside it. Each file sits in <code>src/assets/svg/</code> under its old name, and <code>{% raw %}{% svg %}{% endraw %}</code> inlines it.</p>
-      <ul class="icon-specimens | grid" role="list">
-        {%- for t in navigation.postTypes %}
-          <li>{% svg 'posts/' + t.icon %}<span>{{ t.text }}</span><code>{{ t.icon }}</code></li>
-        {%- endfor %}
-      </ul>
-    </section>
-    <section class="flow region">
-      <h3 class="heading-line">Interface</h3>
-      <ul class="icon-specimens | grid" role="list">
-        {%- for i in uiIcons %}
-          <li>{% svg 'misc/' + i.file %}<span>{{ i.use }}</span><code>{{ i.file }}</code></li>
-        {%- endfor %}
-      </ul>
-    </section>
-    <section class="flow region">
-      <h3 class="heading-line">Platforms</h3>
-      <p>Platform logos come from <a href="https://simpleicons.org/" data-external-tuck>Simple Icons</a>, each brand's own mark in one color. Phosphor has no mark for several of them, and two sets side by side in the footer would differ in size.</p>
-      <ul class="icon-specimens | grid" role="list">
-        {%- for key, url in personal.platforms %}
-          <li>{% svg 'platform/' + key %}<code>{{ key }}</code></li>
-        {%- endfor %}
-      </ul>
-    </section>
-  </div>
-  <div class="ds-part | full wrapper flow">
-    <header class="part | flow region">
-      <p class="part-number">07</p>
-      <h2 id="patterns" tabindex="-1">Patterns</h2>
-    </header>
-    <section class="flow region">
-      <h3 class="heading-line">Meta line</h3>
-      <p>Under every post title: the date, and once the page has been updated, the update date. Both link to GitHub behind its icon: the date to the page as first written, the update date to every change since. Activities show their type instead, with its icon in the activity color, and the day of the event, not linked.</p>
-      <p class="meta | cluster gutter-s-m">
-        <span class="meta-item">{% svg 'platform/github', '', 'meta-icon' %}<span class="visually-hidden">{{ words.onGitHub }} </span><a href="{{ settings.repos.site }}/commits/main"><time datetime="2026-07-14">14 Jul 2026</time></a>, {{ words.updated }} <a href="{{ settings.repos.site }}/commits/main"><time datetime="2026-08-08">8 Aug 2026</time></a></span>
-      </p>
-      <p class="meta | cluster gutter-s-m">
-        <span class="meta-item" data-activity="orienteering">{% svg 'posts/compass', '', 'meta-icon' %}Orienteering, <time datetime="2025-12-07">{{ '2025-12-07' | formatDate(words.dateEvent) }}</time></span>
-      </p>
-    </section>
-    <section class="flow region">
-      <h3 class="heading-line">Activity colors</h3>
-      <p>Each activity type has one color, used for its map dots, its route lines and its icons. Orienteering changes shade so it is never as light as the hike green: the two are told apart by lightness alone under red–green color blindness. On a map it follows the map under it, so satellite takes the light orange and topographic the dark one.</p>
-      <ul class="activity-swatches | cluster" role="list">
-        {%- for a in ['orienteering', 'run', 'hike', 'weight-training'] %}
-          <li data-activity="{{ a }}">{% svg "activity/" + a, "", "activity-type-icon" %}<span>{{ a | replace('-', ' ') | capitalize }}</span><code>--color-activity-{{ a }}</code></li>
-        {%- endfor %}
-      </ul>
-    </section>
-    <section class="flow region">
-      <h3 class="heading-line">Cards</h3>
-      <p>Archive pages list posts as cards: one card per post type, each filling the same slots (image, date, headline, text, footer). These are the newest jam, book and note.</p>
-    </section>
-    <div class="card-samples | grid" data-layout="thirds">
-      {%- set cardSamples = [
-        {item: collections.jam | first, partial: 'card-jam.njk'},
-        {item: collections.reading | first, partial: 'card-reading.njk'},
-        {item: collections.note | first, partial: 'card-note.njk'}
-      ] %}
-      {%- for sample in cardSamples %}{% if sample.item %}
-        {%- set item = sample.item %}{% set headingLevel = 'h4' %}{% set definedDate = item.date %}
-        {% include "partials/" + sample.partial %}
-      {%- endif %}{% endfor %}
+    <p>
+      Fluid type and space scales were
+      <a href="{{ designTokens.spacing.$extensions.scaleGenerator }}" data-external-tuck>generated with Utopia</a>.
+    </p>
+
+    <div class="table-wrapper" role="region" tabindex="0" aria-labelledby="table-spacing" data-table-layout="fixed">
+    <table class="spacing">
+      <caption id="table-spacing">Space sizes, smallest to largest</caption>
+      <thead>
+        <tr><th scope="col">Token</th><th scope="col">Range</th><th scope="col">Sample</th></tr>
+      </thead>
+      <tbody>
+      {%- for space in designTokens.spacing | dtcgItems -%}
+        <tr>
+          <th scope="row">
+            <h4>{{ space.name }}</h4>
+          </th>
+          <td>
+            <span class="flow">
+              <p>{{ space.min }}px to {{ space.max }}px</p>
+              <code>var(--space-{{ space.name | slugify }})</code>
+            </span>
+          </td>
+          <td>
+            <div
+              class="space"
+              style="height:var(--space-{{ space.name | slugify }}); width:var(--space-{{ space.name | slugify }});"
+            ></div>
+          </td>
+        </tr>
+      {%- endfor -%}
+      </tbody>
+    </table>
     </div>
-    <section class="flow region">
-      <h3 class="heading-line">Cover grid</h3>
-      <p>Jams, the genre pages, Reading and Watching list posts as covers only. Each tile is painted in its cover's color family, and hovering brings in a duotone of that family with the title and artist. These are the newest jam of each family. The wiki page <a href="/wiki/duotone/">Duotone</a> explains how.</p>
-      {% include "partials/cover-grid-demo.njk" %}
-    </section>
-    <section class="flow region">
-      <h3 class="heading-line">Maps</h3>
-      <p>Maps are drawn from the site's own map tiles in its own colors, and load only when scrolled to. A map shows places (the <a href="/activities/">activities</a> overview), a single pin (a photo's location) or a recorded route. The wiki page <a href="/wiki/the-place-map/">The place map</a> covers how.</p>
-      {%- set mapLat = 55.43287 %}{%- set mapLon = 13.93232 %}{%- set mapPlace = "Nybrostrand Beach, Skåne" %}
-      <div style="--place-map-ratio: 2 / 1; --flow-space: var(--space-xl)">
-        <place-map @lat="{{ mapLat }}" @lon="{{ mapLon }}" @zoom="13" @place="{{ mapPlace }}">
-          {% include "partials/place-map.njk" %}
-        </place-map>
-      </div>
-    </section>
-    <section class="flow region">
-      <h3 class="heading-line">Pamphlet</h3>
-      <div>
-        {%- set pamphlet = { svg: "covers/betanken-eder", label: "Cover of Betänken Eder! by Leo Tolstoy, Stockholm 1904" } %}
-        {% include "partials/pamphlet.njk" %}
-        <p>A cover can be shown as the object it belongs to. A stapled pamphlet lies on the table, floated into the text it sits in across two of the prose grid's eight columns; where the text would get too narrow it lies flat above it instead. It is built in CSS 3D around the cover, and settles face-on on hover.</p>
-      </div>
-    </section>
-    <section class="flow region">
-      <h3 class="heading-line">Book</h3>
-      <div>
-        {%- set book = { src: "https://standardebooks.org/ebooks/leo-tolstoy/the-kingdom-of-god-is-within-you/leo-wiener/downloads/cover.jpg", alt: "Cover of The Kingdom of God Is Within You by Leo Tolstoy, translated by Leo Wiener" } %}
-        {% include "partials/book.njk" %}
-        <p>A hardcover stands with its pages showing. Like the pamphlet it is built in CSS 3D around the cover, and settles face-on on hover.</p>
-      </div>
-    </section>
+  </section>
+  <header class="part | flow region">
+    <p class="part-number">06</p>
+    <h2 id="icons" tabindex="-1">Icons</h2>
+  </header>
+  <section class="flow region">
+    <h3 class="heading-line">Post types</h3>
+    <p>Icons are filled, to match the solid logo mark. They come from <a href="https://phosphoricons.com/">Phosphor's</a> fill weight, drawn on a 256 grid and colored by <code>currentColor</code>, so an icon takes the color of the text beside it. Each file sits in <code>src/assets/svg/</code> under its old name, and <code>{% raw %}{% svg %}{% endraw %}</code> inlines it.</p>
+    <ul class="icon-specimens | grid" role="list">
+      {%- for t in navigation.postTypes %}
+        <li>{% svg 'posts/' + t.icon %}<span>{{ t.text }}</span><code>{{ t.icon }}</code></li>
+      {%- endfor %}
+    </ul>
+  </section>
+  <section class="flow region">
+    <h3 class="heading-line">Interface</h3>
+    <ul class="icon-specimens | grid" role="list">
+      {%- for i in uiIcons %}
+        <li>{% svg 'misc/' + i.file %}<span>{{ i.use }}</span><code>{{ i.file }}</code></li>
+      {%- endfor %}
+    </ul>
+  </section>
+  <section class="flow region">
+    <h3 class="heading-line">Platforms</h3>
+    <p>Platform logos come from <a href="https://simpleicons.org/" data-external-tuck>Simple Icons</a>, each brand's own mark in one color. Phosphor has no mark for several of them, and two sets side by side in the footer would differ in size.</p>
+    <ul class="icon-specimens | grid" role="list">
+      {%- for key, url in personal.platforms %}
+        <li>{% svg 'platform/' + key %}<code>{{ key }}</code></li>
+      {%- endfor %}
+    </ul>
+  </section>
+  <header class="part | flow region">
+    <p class="part-number">07</p>
+    <h2 id="patterns" tabindex="-1">Patterns</h2>
+  </header>
+  <section class="flow region">
+    <h3 class="heading-line">Meta line</h3>
+    <p>Under every post title: the date, and once the page has been updated, the update date. Both link to GitHub behind its icon: the date to the page as first written, the update date to every change since. Activities show their type instead, with its icon in the activity color, and the day of the event, not linked.</p>
+    <p class="meta | cluster gutter-s-m">
+      <span class="meta-item">{% svg 'platform/github', '', 'meta-icon' %}<span class="visually-hidden">{{ words.onGitHub }} </span><a href="{{ settings.repos.site }}/commits/main"><time datetime="2026-07-14">14 Jul 2026</time></a>, {{ words.updated }} <a href="{{ settings.repos.site }}/commits/main"><time datetime="2026-08-08">8 Aug 2026</time></a></span>
+    </p>
+    <p class="meta | cluster gutter-s-m">
+      <span class="meta-item" data-activity="orienteering">{% svg 'posts/compass', '', 'meta-icon' %}Orienteering, <time datetime="2025-12-07">{{ '2025-12-07' | formatDate(words.dateEvent) }}</time></span>
+    </p>
+  </section>
+  <section class="flow region">
+    <h3 class="heading-line">Activity colors</h3>
+    <p>Each activity type has one color, used for its map dots, its route lines and its icons. Orienteering changes shade so it is never as light as the hike green: the two are told apart by lightness alone under red–green color blindness. On a map it follows the map under it, so satellite takes the light orange and topographic the dark one.</p>
+    <ul class="activity-swatches | cluster" role="list">
+      {%- for a in ['orienteering', 'run', 'hike', 'weight-training'] %}
+        <li data-activity="{{ a }}">{% svg "activity/" + a, "", "activity-type-icon" %}<span>{{ a | replace('-', ' ') | capitalize }}</span><code>--color-activity-{{ a }}</code></li>
+      {%- endfor %}
+    </ul>
+  </section>
+  <section class="flow region">
+    <h3 class="heading-line">Cards</h3>
+    <p>Archive pages list posts as cards: one card per post type, each filling the same slots (image, date, headline, text, footer). These are the newest jam, book and note.</p>
+  </section>
+  <div class="card-samples | grid" data-layout="thirds">
+    {%- set cardSamples = [
+      {item: collections.jam | first, partial: 'card-jam.njk'},
+      {item: collections.reading | first, partial: 'card-reading.njk'},
+      {item: collections.note | first, partial: 'card-note.njk'}
+    ] %}
+    {%- for sample in cardSamples %}{% if sample.item %}
+      {%- set item = sample.item %}{% set headingLevel = 'h4' %}{% set definedDate = item.date %}
+      {% include "partials/" + sample.partial %}
+    {%- endif %}{% endfor %}
   </div>
-  <div class="ds-part | full wrapper flow">
-    <header class="part | flow region">
-      <p class="part-number">08</p>
-      <h2 id="tokens" tabindex="-1">Tokens</h2>
-    </header>
-    <section class="flow region">
-      <p>Every value on this page starts in a <a href="{{ settings.repos.site }}/tree/main/src/_includes/themes/{{ meta.theme }}/tokens" data-external-tuck>design token file</a>, in the <a href="https://www.designtokens.org/" data-external-tuck>W3C design tokens format</a>. The build turns them into the CSS custom properties the site uses, token files for Penpot and Figma, and <code>DESIGN.md</code>, a written summary for people and tools.</p>
-    </section>
-  </div>
+  <section class="flow region">
+    <h3 class="heading-line">Cover grid</h3>
+    <p>Jams, the genre pages, Reading and Watching list posts as covers only. Each tile is painted in its cover's color family, and hovering brings in a duotone of that family with the title and artist. These are the newest jam of each family. The wiki page <a href="/wiki/duotone/">Duotone</a> explains how.</p>
+    {% include "partials/cover-grid-demo.njk" %}
+  </section>
+  <section class="flow region">
+    <h3 class="heading-line">Maps</h3>
+    <p>Maps are drawn from the site's own map tiles in its own colors, and load only when scrolled to. A map shows places (the <a href="/activities/">activities</a> overview), a single pin (a photo's location) or a recorded route. The wiki page <a href="/wiki/the-place-map/">The place map</a> covers how.</p>
+    {%- set mapLat = 55.43287 %}{%- set mapLon = 13.93232 %}{%- set mapPlace = "Nybrostrand Beach, Skåne" %}
+    <div style="--place-map-ratio: 2 / 1; --flow-space: var(--space-xl)">
+      <place-map @lat="{{ mapLat }}" @lon="{{ mapLon }}" @zoom="13" @place="{{ mapPlace }}">
+        {% include "partials/place-map.njk" %}
+      </place-map>
+    </div>
+  </section>
+  <section class="flow region">
+    <h3 class="heading-line">Pamphlet</h3>
+    <div>
+      {%- set pamphlet = { svg: "covers/betanken-eder", label: "Cover of Betänken Eder! by Leo Tolstoy, Stockholm 1904" } %}
+      {% include "partials/pamphlet.njk" %}
+      <p>A cover can be shown as the object it belongs to. A stapled pamphlet lies on the table, floated into the text it sits in across two of the prose grid's eight columns; where the text would get too narrow it lies flat above it instead. It is built in CSS 3D around the cover, and settles face-on on hover.</p>
+    </div>
+  </section>
+  <section class="flow region">
+    <h3 class="heading-line">Book</h3>
+    <div>
+      {%- set book = { src: "https://standardebooks.org/ebooks/leo-tolstoy/the-kingdom-of-god-is-within-you/leo-wiener/downloads/cover.jpg", alt: "Cover of The Kingdom of God Is Within You by Leo Tolstoy, translated by Leo Wiener" } %}
+      {% include "partials/book.njk" %}
+      <p>A hardcover stands with its pages showing. Like the pamphlet it is built in CSS 3D around the cover, and settles face-on on hover.</p>
+    </div>
+  </section>
+
+  <header class="part | flow region">
+    <p class="part-number">08</p>
+    <h2 id="tokens" tabindex="-1">Tokens</h2>
+  </header>
+  <section class="flow region">
+    <p>Every value on this page starts in a <a href="{{ settings.repos.site }}/tree/main/src/_includes/themes/{{ meta.theme }}/tokens" data-external-tuck>design token file</a>, in the <a href="https://www.designtokens.org/" data-external-tuck>W3C design tokens format</a>. The build turns them into the CSS custom properties the site uses, token files for Penpot and Figma, and <code>DESIGN.md</code>, a written summary for people and tools.</p>
+  </section>
 </article>
 
 {%- css "local" -%}
