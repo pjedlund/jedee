@@ -86,7 +86,7 @@ colorGroups:
   <section class="fonts | flow region">
     <h3 class="heading-line">Fonts</h3>
 
-    <ul class="fonts flow">
+    <ul class="fonts flow" role="list">
       {%- for font in designTokens.fonts | dtcgItems -%}
         <li class="font" data-font="{{ font.name | slugify }}" style="font-family: var(--font-{{ font.name | slugify }})">
           <h4 style="font-family: var(--font-{{ font.name | slugify }})">{{ font.name }}</h4>
@@ -386,7 +386,7 @@ colorGroups:
       </table>
       </div>
 
-      <h3 class="heading-line | mt-l-xl">Roles</h3>
+      <h3 class="heading-line">Roles</h3>
       <p>Every color has a job before it has a value. The page names the job; the theme picks the value. Values come from <code>semanticColors.json</code>.</p>
       <div class="table-wrapper" role="region" tabindex="0" aria-labelledby="table-roles">
       <table class="color-roles">
@@ -409,7 +409,7 @@ colorGroups:
       </table>
       </div>
 
-      <h3 class="heading-line | mt-l-xl">Palette</h3>
+      <h3 class="heading-line">Palette</h3>
 
       {%- for group in colorGroups -%}
         {%- if group.description -%}<p{% if not loop.first %} class="mt-l-xl"{% endif %}>{{ group.description }}</p>{%- endif -%}
@@ -427,7 +427,7 @@ colorGroups:
         </ul>
       {%- endfor -%}
 
-      <h3 class="heading-line | mt-l-xl">Custom colors</h3>
+      <h3 class="heading-line">Custom colors</h3>
       <p>in <code>variables.css</code>. Some only change for dark theme.</p>
 
       <ul role="list">
@@ -439,7 +439,7 @@ colorGroups:
         {%- endfor -%}
       </ul>
 
-      <h3 class="heading-line | mt-l-xl">Gradients</h3>
+      <h3 class="heading-line">Gradients</h3>
 
       <ul role="list">
         {%- for gradient in customGradients -%}
@@ -508,10 +508,7 @@ colorGroups:
             </span>
           </td>
           <td>
-            <div
-              class="space"
-              style="height:var(--space-{{ space.name | slugify }}); width:var(--space-{{ space.name | slugify }});"
-            ></div>
+            <div class="space" style="--space-sample: var(--space-{{ space.name | slugify }})"></div>
           </td>
         </tr>
       {%- endfor -%}
@@ -575,7 +572,6 @@ colorGroups:
   <section class="flow region">
     <h3 class="heading-line">Cards</h3>
     <p>Archive pages list posts as cards: one card per post type, each filling the same slots (image, date, headline, text, footer). These are the newest jam, book and note.</p>
-  </section>
   <div class="card-samples | grid" data-layout="thirds">
     {%- set cardSamples = [
       {item: collections.jam | first, partial: 'card-jam.njk'},
@@ -587,6 +583,7 @@ colorGroups:
       {% include "partials/" + sample.partial %}
     {%- endif %}{% endfor %}
   </div>
+  </section>
   <section class="flow region">
     <h3 class="heading-line">Cover grid</h3>
     <p>Jams, the genre pages, Reading and Watching list posts as covers only. Each tile is painted in its cover's color family, and hovering brings in a duotone of that family with the title and artist. These are the newest jam of each family. The wiki page <a href="/wiki/duotone/">Duotone</a> explains how.</p>
@@ -596,7 +593,7 @@ colorGroups:
     <h3 class="heading-line">Maps</h3>
     <p>Maps are drawn from the site's own map tiles in its own colors, and load only when scrolled to. A map shows places (the <a href="/activities/">activities</a> overview), a single pin (a photo's location) or a recorded route. The wiki page <a href="/wiki/the-place-map/">The place map</a> covers how.</p>
     {%- set mapLat = 55.43287 %}{%- set mapLon = 13.93232 %}{%- set mapPlace = "Nybrostrand Beach, Skåne" %}
-    <div style="--place-map-ratio: 2 / 1; --flow-space: var(--space-xl)">
+    <div style="--place-map-ratio: 2 / 1">
       <place-map @lat="{{ mapLat }}" @lon="{{ mapLon }}" @zoom="13" @place="{{ mapPlace }}">
         {% include "partials/place-map.njk" %}
       </place-map>

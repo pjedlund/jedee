@@ -210,6 +210,8 @@
 .design-system .space {
   background-color: var(--color-text);
   display: block;
+  block-size: var(--space-sample);
+  inline-size: var(--space-sample);
 }
 
 .design-system .tabs {
@@ -291,4 +293,207 @@ Each icon large, with its name and file.
 .design-system .icon-specimens svg {
   inline-size: var(--size-step-3);
   block-size: var(--size-step-3);
+}
+
+/*
+THE PAGE ON THE LATTICE
+Every line box and gap on the page is a whole number of quarter lines, as in prose (prose-rhythm.css); the page's own spaces are kept, snapped to the nearest quarter line. Wiki: Vertical rhythm.
+*/
+/* ⚠ Without round() (Baseline 2024) the registered --line falls to 0px, so older browsers keep the page's plain spacing. */
+@supports (width: round(1px, 1px)) {
+  .design-system {
+    --region-space: round(nearest, var(--space-l-xl), var(--line-quarter));
+    --region-space-top: round(nearest, var(--space-xl-2xl), var(--line-quarter));
+    --flow-space: var(--line-3q);
+
+    line-height: var(--line);
+  }
+
+  .design-system section {
+    --region-space-bottom: var(--line);
+    --region-space-top: var(--line);
+  }
+
+  /* A part starts four lines below the last section: three here, one from the section's padding. */
+  .design-system .part {
+    --region-space-top: calc(3 * var(--line));
+    --region-space-bottom: 0;
+    --flow-space: 0;
+  }
+
+  .design-system .intro {
+    --region-space-bottom: var(--line);
+  }
+
+  /* Color's part heading sits inside its band; its first section starts as far below it as in the other parts. */
+  .design-system section > .part + * {
+    margin-block-start: calc(1.75 * var(--line));
+  }
+
+  /* A second section heading inside one section is spaced like a section break. */
+  .design-system section > :not(header) + h3 {
+    margin-block-start: calc(2.5 * var(--line));
+  }
+
+  /* SECTIONS: a line of padding each side and half a line between, so the gap between sections is two and a half lines. A band gets two lines inside it. */
+  .design-system > section + :is(section, .section),
+  .design-system > .section + section {
+    margin-block-start: var(--line-half);
+  }
+
+  .design-system .section__inner {
+    --region-space-top: var(--line-2);
+    --region-space-bottom: var(--line-2);
+  }
+
+  /* A group under a small heading inside a section stands off its intro by a line and a half. */
+  .design-system section > * + .flow:has(> h4:first-child) {
+    margin-block-start: var(--line-1h);
+  }
+
+  /* ⚠ The type samples set their own size, so a line-height inherited as a length would let them overflow the table; ⚠ under 1.3em the letters themselves overflow it, and it scrolls. Half lines, so a sample centered in its row stays on a quarter line. */
+  .design-system .sizes-example p {
+    line-height: round(up, 1.3em, var(--line-half));
+  }
+
+  /* Lists get the flow gap and none of the browser's 1em under them. */
+  .design-system :is(ul, ol):not(.prose *) {
+    margin-block-end: 0;
+  }
+
+  /* The palette's group labels, spaced like the groups under a small heading. */
+  .design-system .mt-l-xl {
+    margin-block-start: var(--line-1h);
+  }
+
+  .design-system :is(h1, h2, h3, h4):not(.prose *) {
+    line-height: round(nearest, 1.2em, var(--line-quarter));
+  }
+
+  .design-system h1 {
+    line-height: round(nearest, 1.1em, var(--line-quarter));
+  }
+
+  .design-system :is(h2, h3, h4):not(.prose *) + * {
+    --flow-space: var(--line-half);
+  }
+
+  .design-system .table-wrapper:not(.prose *) h4 {
+    line-height: inherit;
+  }
+
+  /* More below than above: the small label on top sits lower in its line than body text and inline code do at the bottom. */
+  .design-system .type-sample {
+    padding: round(nearest, var(--space-s-m), var(--line-quarter));
+    padding-block-end: var(--line-3q);
+  }
+
+  .design-system :is(.grid, .cluster):not(.prose *) {
+    row-gap: round(nearest, var(--gutter, var(--space-s-m)), var(--line-quarter));
+  }
+
+  /* PILLS: buttons snapped to the nearest quarter line, each a flex item so its text line adds nothing under it, as in prose. */
+  .design-system :is(.cluster .button, .button[data-small-button]):not(.prose *) {
+    block-size: round(nearest, calc(2 * var(--space-xs) + 1em + 2 * var(--border-thickness)), var(--line-quarter));
+    padding-block: 0;
+  }
+
+  .design-system .cluster > li {
+    display: flex;
+  }
+
+  /* Code blocks as in prose: no border to add height, half a line more below. */
+  .design-system pre:not(.prose *) {
+    padding-block: var(--line-3q);
+    margin-block-end: 0;
+    border: none;
+    box-shadow: inset 0 0 0 var(--code-border-size) var(--color-line);
+  }
+
+  /* Quotes keep the standard leading, snapped to the nearest quarter line, as in prose. */
+  .design-system blockquote:not(.prose *) {
+    line-height: round(nearest, calc(1em * var(--leading-standard)), var(--line-quarter));
+    padding-block: var(--line-3q);
+  }
+
+  .design-system figcaption:not(.prose *) {
+    margin-block-start: 0;
+    padding-block: var(--line-quarter) 0;
+  }
+
+  /* SWATCHES: the color is four lines tall rather than 4:3. ⚠ A size container on the card would measure its width but cancels its subgrid, so the panels stop lining up. */
+  .design-system .colors ul {
+    row-gap: round(nearest, var(--gap), var(--line-quarter));
+  }
+
+  .design-system .colors li div {
+    aspect-ratio: auto;
+    block-size: calc(4 * var(--line));
+  }
+
+  .design-system .colors li p {
+    padding-block: var(--line-quarter) var(--line-half);
+  }
+
+  /* Every line of a swatch label the same height: its leading rounded up to a quarter line, half a line on a laptop, three quarters on a phone. */
+  .design-system .colors li p {
+    line-height: round(up, 1.25em, var(--line-quarter));
+  }
+
+  /* ⚠ The name is set larger than its label; with a line-height of its own it stretches the line by a pixel or two. */
+  .design-system .colors li strong {
+    line-height: 0;
+  }
+
+  /* The 48px tap target, rounded up to a whole quarter line. */
+  .design-system .button[data-icon] {
+    --button-icon-min-size: round(up, 3rem, var(--line-quarter));
+  }
+
+  .design-system .grid-columns {
+    block-size: round(nearest, var(--space-2xl-3xl), var(--line-quarter));
+  }
+
+  /* A sample square is its true size, padded down to the next half line, so the label centered beside it stays on a quarter line. */
+  .design-system .space {
+    margin-block-end: calc(round(up, var(--space-sample), var(--line-half)) - var(--space-sample));
+  }
+
+  .design-system .breakout-demo {
+    --flow-space: var(--line-quarter);
+  }
+
+  .design-system .breakout-band {
+    padding-block: 0;
+  }
+
+  /* ⚠ The swatch is taller than a small line; negative margins keep it from stretching its table row. */
+  .design-system .role-swatch {
+    margin-block: -0.5em;
+  }
+
+  /* SMALL TEXT: four lines of it take three of body text, as in prose. */
+  .design-system :is(.part-number, pre, figcaption, caption, .font[data-font='mono'], li p:has(code):not(.colors *), .type-sample-label, .type-caps, .breakout-band, .icon-specimens li, .color-lightness-hue):not(.prose *) {
+    line-height: var(--line-3q);
+  }
+
+  /* ⚠ Inline code is another font and size; with a line-height of its own it stretches the line by a fraction of a pixel. */
+  .design-system :is(code, kbd, samp, sup, sub):not(pre *, .prose *) {
+    line-height: 0;
+  }
+
+  /* ⚠ Code that is a flex item is a block, so the 0 above would flatten it. */
+  .design-system :is(.icon-specimens li, .activity-swatches li) > code {
+    padding-block: 0;
+    line-height: inherit;
+  }
+
+  .design-system .icon-specimens li {
+    gap: 0;
+  }
+
+  .design-system .icon-specimens svg {
+    inline-size: round(nearest, var(--size-step-3), var(--line-quarter));
+    block-size: round(nearest, var(--size-step-3), var(--line-quarter));
+  }
 }
