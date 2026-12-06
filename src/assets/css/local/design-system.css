@@ -97,16 +97,38 @@
   color: var(--color-text-muted);
 }
 
+/* A type sample: a raised card, the sample on top and a capital label under it. */
 .design-system .type-sample {
+  --type-sample-grid: color-mix(in oklab, var(--color-text) 16%, transparent);
+  --type-sample-grid-quarter: color-mix(in oklab, var(--color-text) 6%, transparent);
+
   padding: var(--space-s-m);
-  background-color: var(--spot-color);
+  background-color: var(--color-bg-higher);
   border-radius: var(--border-radius-medium);
+  box-shadow: var(--shadow-low);
+}
+
+/* ⚠ A list that opens a sample keeps the browser's 1em above it, off the lattice. */
+.design-system .type-sample > :first-child {
+  margin-block-start: 0;
 }
 
 .design-system .type-sample-label {
   font-size: var(--size-step-min-2);
+  font-weight: var(--font-bold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
   line-height: var(--rhythm-small-leading, normal); /* ⚠ in prose it would inherit the body line as a length */
-  color: var(--color-text-accent);
+  color: var(--color-text-muted);
+}
+
+.design-system .type-sample-label[data-label='site'] {
+  color: var(--color-accent-text);
+}
+
+.design-system .type-sample-label code {
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 /* The Plain list sample is a prose list with the browser's own markers, so only the markers differ from the Site sample beside it. */
@@ -404,10 +426,15 @@ Every line box and gap on the page is a whole number of quarter lines, as in pro
     line-height: inherit;
   }
 
-  /* More below than above: the small label on top sits lower in its line than body text and inline code do at the bottom. */
+  /* A line of padding, and the sample drawn on the line grid, which stops above the label and its gap. */
   .design-system .type-sample {
-    padding: round(nearest, var(--space-s-m), var(--line-quarter));
-    padding-block-end: var(--line-3q);
+    padding: var(--line);
+    background-image:
+      repeating-linear-gradient(to bottom, var(--type-sample-grid) 0 1px, transparent 1px var(--line)),
+      repeating-linear-gradient(to bottom, var(--type-sample-grid-quarter) 0 1px, transparent 1px var(--line-quarter));
+    background-origin: content-box;
+    background-repeat: no-repeat;
+    background-size: 100% calc(100% - 2 * var(--line-3q));
   }
 
   .design-system :is(.grid, .cluster):not(.prose *) {

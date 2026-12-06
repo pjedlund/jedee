@@ -143,12 +143,12 @@ colorGroups:
       <p>Running text (<code>.prose</code>) sets old-style, proportional figures, which sit with lowercase letters. Tables, acronyms and code keep lining figures.</p>
       <div class="grid" data-layout="50-50">
         <div class="type-sample | flow">
-          <p class="type-sample-label">Plain</p>
           <p>Founded in 1994, the W3C made CSS 2.1 a recommendation in 2011. Code keeps its own figures: <code>--tracking-wide: 0.16ch</code>.</p>
+          <p class="type-sample-label">Plain</p>
         </div>
         <div class="type-sample prose | flow">
-          <p class="type-sample-label">Site</p>
           <p>Founded in 1994, the <abbr title="World Wide Web Consortium">W3C</abbr> made CSS 2.1 a Recommendation in 2011. Code keeps its own figures: <code>--tracking-wide: 0.16ch</code>.</p>
+          <p class="type-sample-label" data-label="site">Site</p>
         </div>
       </div>
     </div>
@@ -158,12 +158,12 @@ colorGroups:
       <p>The <code>.small-caps</code> class, by hand, for the opening words of an article or a name. Letterspaced, and never faked in italic, which has no small caps.</p>
       <div class="grid" data-layout="50-50">
         <div class="type-sample | flow">
-          <p class="type-sample-label">Plain</p>
           <p>The opening words of an article, or a name such as Robert Bringhurst.</p>
+          <p class="type-sample-label">Plain</p>
         </div>
         <div class="type-sample | flow">
-          <p class="type-sample-label">Site</p>
           <p><span class="small-caps">The opening words</span> of an article, or a name such as <span class="small-caps">Robert Bringhurst</span>.</p>
+          <p class="type-sample-label" data-label="site">Site</p>
         </div>
       </div>
     </div>
@@ -173,24 +173,24 @@ colorGroups:
       <p>Four classes for figures, used by hand. They combine with each other and with the running-text default, so <code>class="lining-nums tabular-nums"</code> keeps both. Samples are set in running text (<code>.prose</code>). Put <code>.fraction</code> on the fraction itself: in Source Sans it changes every digit, full stop, comma and parenthesis it covers. <code>.slashed-zero</code> brings lining figures with it, because the old-style zero has no slashed form.</p>
       <div class="grid" data-layout="50-50">
         <div class="type-sample prose | flow">
-          <p class="type-sample-label">Without, then with <code>.fraction</code></p>
           <p>Add 3/4 cup of water and 1/2 teaspoon of salt.</p>
           <p>Add <span class="fraction">3/4</span> cup of water and <span class="fraction">1/2</span> teaspoon of salt.</p>
+          <p class="type-sample-label">Without, then with <code>.fraction</code></p>
         </div>
         <div class="type-sample prose | flow">
-          <p class="type-sample-label">Without, then with <code>.slashed-zero</code></p>
           <p>Serial number O0O-2020-0O.</p>
           <p class="slashed-zero">Serial number O0O-2020-0O.</p>
+          <p class="type-sample-label">Without, then with <code>.slashed-zero</code></p>
         </div>
         <div class="type-sample prose | flow">
-          <p class="type-sample-label">Without, then with <code>.lining-nums</code></p>
           <p>The 1990s, the 2020s, and 1,380 metres.</p>
           <p class="lining-nums">The 1990s, the 2020s, and 1,380 metres.</p>
+          <p class="type-sample-label">Without, then with <code>.lining-nums</code></p>
         </div>
         <div class="type-sample prose | flow">
-          <p class="type-sample-label">Without, then with <code>.tabular-nums</code></p>
           <p>1,111.11<br />8,888.88</p>
           <p class="tabular-nums">1,111.11<br />8,888.88</p>
+          <p class="type-sample-label">Without, then with <code>.tabular-nums</code></p>
         </div>
       </div>
     </div>
@@ -200,14 +200,14 @@ colorGroups:
       <p>Quotes are balanced, so their lines come out even. Captions are upright and left-aligned, and set <code>pretty</code> so the last line never holds one word alone. The samples are held to a fixed measure so the difference shows at any screen width.</p>
       <div class="grid" data-layout="50-50">
         <div class="type-sample | flow">
-          <p class="type-sample-label">Plain</p>
           <figure><figcaption style="text-wrap: wrap; max-inline-size: 31ch">A caption long enough to run onto a second line under its picture, where the last word used to sit on its own.</figcaption></figure>
           <blockquote style="text-wrap: wrap; max-inline-size: 22ch">Simple is almost always more effective than complex, and short.</blockquote>
+          <p class="type-sample-label">Plain</p>
         </div>
         <div class="type-sample | flow">
-          <p class="type-sample-label">Site</p>
           <figure><figcaption style="max-inline-size: 31ch">A caption long enough to run onto a second line under its picture, where the last word used to sit on its own.</figcaption></figure>
           <blockquote style="max-inline-size: 22ch">Simple is almost always more effective than complex, and short.</blockquote>
+          <p class="type-sample-label" data-label="site">Site</p>
         </div>
       </div>
     </div>
@@ -217,12 +217,12 @@ colorGroups:
       <p>Strings of capitals are letterspaced 5–10% of the size: <code>--tracking-wide</code> is 0.16ch, about 8%.</p>
       <div class="grid" data-layout="50-50">
         <div class="type-sample | flow">
-          <p class="type-sample-label">Before (0.12ch)</p>
           <p class="type-caps" style="letter-spacing: 0.12ch">Articles · Notes · Photos</p>
+          <p class="type-sample-label">Before (0.12ch)</p>
         </div>
         <div class="type-sample | flow">
-          <p class="type-sample-label">Site</p>
           <p class="type-caps">Articles · Notes · Photos</p>
+          <p class="type-sample-label" data-label="site">Site</p>
         </div>
       </div>
     </div>
@@ -232,12 +232,12 @@ colorGroups:
       <p>The font's own superscript figures, bare, rather than a shrunken, raised number in brackets. They don't push the lines apart.</p>
       <div class="grid" data-layout="50-50">
         <div class="type-sample | flow">
-          <p class="type-sample-label">Plain</p>
           <p>A claim that needs a source.<sup>[1]</sup> The next line keeps its spacing, or doesn't.</p>
+          <p class="type-sample-label">Plain</p>
         </div>
         <div class="type-sample | flow">
-          <p class="type-sample-label">Site</p>
           <p>A claim that needs a source.<sup class="footnote-ref">1</sup> The next line keeps its spacing, or doesn't.</p>
+          <p class="type-sample-label" data-label="site">Site</p>
         </div>
       </div>
     </div>
@@ -247,7 +247,6 @@ colorGroups:
       <p>List numbers take old-style figures, like the text around them; left alone, the browser sets them lining. They are tabular, so 9 and 10 line up. Numbers and hollow bullets share <code>--color-accent-text</code>: <code>accent-600</code> in light mode, so the numbers pass 4.5:1, and <code>accent-400</code> in dark.</p>
       <div class="grid" data-layout="50-50">
         <div class="type-sample prose | flow" data-sample="plain">
-          <p class="type-sample-label">Plain</p>
           <ol start="8">
             <li>Old-style figures in running text</li>
             <li>Lining figures with capitals</li>
@@ -257,9 +256,9 @@ colorGroups:
             <li>A bullet should be noticeable</li>
             <li>but not big</li>
           </ul>
+          <p class="type-sample-label">Plain</p>
         </div>
         <div class="type-sample prose | flow">
-          <p class="type-sample-label">Site</p>
           <ol start="8">
             <li>Old-style figures in running text</li>
             <li>Lining figures with capitals</li>
@@ -269,6 +268,7 @@ colorGroups:
             <li>A bullet should be noticeable</li>
             <li>but not big</li>
           </ul>
+          <p class="type-sample-label" data-label="site">Site</p>
         </div>
       </div>
     </div>
