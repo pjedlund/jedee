@@ -1,6 +1,7 @@
 ---
 title: "The Story of Gösta Berling"
 draft: true
+firstPublished: 1891
 date: "2026-05-25T10:48:01+02:00"
 author:
   - "[[Selma Lagerlöf]]"

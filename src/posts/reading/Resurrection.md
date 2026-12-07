@@ -1,6 +1,7 @@
 ---
 title: "Resurrection"
 draft: true
+firstPublished: 1899
 date: "2026-05-25T13:47:53+02:00"
 author:
   - "[[Leo Tolstoy]]"

@@ -30,6 +30,11 @@
 			"type": "multitext"
 		},
 		{
+			"name": "firstPublished",
+			"value": "",
+			"type": "number"
+		},
+		{
 			"name": "cover",
 			"value": "{{meta:property:og:image}}",
 			"type": "text"

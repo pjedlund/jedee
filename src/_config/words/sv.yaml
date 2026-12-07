@@ -184,6 +184,8 @@ authors: Författare
 translator: Översättare
 translators: Översättare
 published: Utgiven
+firstPublished: Först utgiven
+edition: Utgåva
 pagesCount: '{count} sidor'
 wordsCount: '{count} ord'
 isbn: ISBN
