@@ -125,6 +125,7 @@ max: max
 elevation: Elevation
 energy: Energy
 viewOn: View on
+listenOn: Listen on
 camera: Camera
 format: Format
 exposure: Exposure
