@@ -410,12 +410,15 @@ Every line box and gap on the page is a whole number of quarter lines, as in pro
     margin-block-start: var(--line-1h);
   }
 
+  /* Same quarter-line count as the prose headings in prose-rhythm.css. */
   .design-system :is(h1, h2, h3, h4):not(.prose *) {
-    line-height: round(nearest, 1.2em, var(--line-quarter));
+    --heading-leading: 1.2;
+
+    line-height: calc(var(--line-quarter) * round(nearest, tan(atan2(calc(1em * var(--heading-leading)), calc(var(--line-exact) / 4))), 1));
   }
 
-  .design-system h1 {
-    line-height: round(nearest, 1.1em, var(--line-quarter));
+  .design-system h1:not(.prose *) {
+    --heading-leading: 1.1;
   }
 
   .design-system :is(h2, h3, h4):not(.prose *) + * {
