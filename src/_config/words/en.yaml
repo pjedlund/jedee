@@ -150,7 +150,7 @@ windProtection: Wind protection
 musicCredits: Credits
 composer: Composer
 work: Work
-arrangement: Arrangement
+arrangement: Arranger
 conductor: Conductor
 performer: Performer
 performers: Performers
@@ -168,7 +168,8 @@ published: Published
 pagesCount: '{count} pages'
 wordsCount: '{count} words'
 isbn: ISBN
-outOf: '{score} out of {max}'
+score: Score
+scoreOn: '{score} out of {max} on {site}'
 myReview: My review
 length: Length
 transcript: Transcript

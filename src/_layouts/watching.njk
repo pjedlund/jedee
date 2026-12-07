@@ -30,8 +30,8 @@ schema: BlogPosting
               {{ metaRow(words.cast, cast) }}
               {{ metaRow(words.year, year) }}
               {{ metaRow(words.genreSingle if (genre is string or genre | length == 1) else words.genrePlural, genre) }}
-              {% if scoreImdb %}{{ metaRow("IMDb", words.outOf | replace('{score}', scoreImdb) | replace('{max}', 10)) }}{% endif %}
-              {% if scoreLB %}{{ metaRow("Letterboxd", words.outOf | replace('{score}', scoreLB) | replace('{max}', 5)) }}{% endif %}
+              {% if scoreImdb %}{{ metaRow(words.score, words.scoreOn | replace('{score}', scoreImdb) | replace('{max}', 10) | replace('{site}', 'IMDb')) }}{% endif %}
+              {% if scoreLB %}{{ metaRow(words.score, words.scoreOn | replace('{score}', scoreLB) | replace('{max}', 5) | replace('{site}', 'Letterboxd')) }}{% endif %}
             </dl>
             {% if url or myUrl %}
               <p class="cluster gutter-xs-s">
