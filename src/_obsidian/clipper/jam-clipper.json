@@ -25,6 +25,31 @@
 			"type": "multitext"
 		},
 		{
+			"name": "kind",
+			"value": "",
+			"type": "text"
+		},
+		{
+			"name": "place",
+			"value": "",
+			"type": "text"
+		},
+		{
+			"name": "region",
+			"value": "",
+			"type": "text"
+		},
+		{
+			"name": "eventDate",
+			"value": "",
+			"type": "date"
+		},
+		{
+			"name": "station",
+			"value": "",
+			"type": "text"
+		},
+		{
 			"name": "album",
 			"value": "",
 			"type": "text"
