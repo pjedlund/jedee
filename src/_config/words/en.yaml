@@ -184,6 +184,8 @@ authors: Authors
 translator: Translator
 translators: Translators
 published: Published
+firstPublished: First published
+edition: Edition
 pagesCount: '{count} pages'
 wordsCount: '{count} words'
 isbn: ISBN

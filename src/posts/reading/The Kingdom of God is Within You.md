@@ -3,6 +3,7 @@ title: The Kingdom of God is Within You
 subtitle: Christianity Not as a Mystic Religion but as a New Theory of Life
 scoreMy: 5
 description: The soul-searching book that inspired Gandhi to embrace the concept of passive resistance, Tolstoy's 1894 polemic outlines a radical, well-reasoned revision of traditional Christian thinking. The revered novelist and political thinker denounces violent revolution, calling upon readers to rely upon their inner divinity for the strength to effect social change.
+firstPublished: 1894
 date: 2025-12-10
 cover: https://standardebooks.org/ebooks/leo-tolstoy/the-kingdom-of-god-is-within-you/leo-wiener/downloads/cover.jpg
 coverColor: orange

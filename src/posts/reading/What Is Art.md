@@ -1,6 +1,7 @@
 ---
 title: What Is Art?
 draft: true
+firstPublished: 1897
 date: 2026-05-24T18:56:10+02:00
 author:
   - Leo Tolstoy

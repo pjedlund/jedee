@@ -3,6 +3,7 @@ title: Drottningar i Kungahälla
 subtitle:
 scoreMy: 4
 description: The text is both in Litteraturbanken (https://bdebooks.com/sv/books/drottningar-i-kungahalla-selma-lagerlof/) and in an english translation at Standard Ebooks.
+firstPublished: 1899
 date: 2025-12-01
 cover: /assets/images/drottningar-i-kungahalla-selma-lagerlof.jpg
 coverColor: gray
