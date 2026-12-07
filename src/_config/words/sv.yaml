@@ -147,13 +147,32 @@ recordingDetails: Om inspelningen
 recorder: Inspelare
 microphone: Mikrofon
 windProtection: Vindskydd
-musicCredits: Medverkande
 composer: Tonsättare
 work: Verk
 arrangement: Arrangemang
 conductor: Dirigent
 performer: Musiker
 performers: Musiker
+artist: Artist
+artists: Artister
+album: Album
+released: Utgiven
+favoriteTrack: Favoritlåt
+station: Kanal
+performed: Framförd
+aired: Sänd
+otherServices: Andra tjänster
+albumDetails: Om albumet
+trackDetails: Om låten
+liveDetails: Om framträdandet
+djSetDetails: Om setet
+radioDetails: Om sändningen
+kindLive: Live
+kindDjSet: DJ-set
+kindRadio: Radio
+atEvent: på
+onStation: i
+dateLong: 'D MMMM YYYY'
 filmDetails: Om filmen
 bookDetails: Om boken
 director: Regi

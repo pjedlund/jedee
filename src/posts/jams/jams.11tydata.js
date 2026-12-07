@@ -14,6 +14,8 @@ export default {
     coverSquare: async data => await coverSquare(data.cover),
     ogImage: async data => await ogImage(data.cover),
     ogCard: data => ogCard('jam', data.slug || data.page.fileSlug),
-    autoDescription: data => autoDescription.jam(data)
+    autoDescription: data => autoDescription.jam(data),
+    // `kind` is written by hand only for live, dj-set and radio; everything else is an album when the title is the album's name, otherwise a track.
+    jamKind: data => data.kind || (data.album && data.album === data.title ? 'album' : 'track')
   }
 };

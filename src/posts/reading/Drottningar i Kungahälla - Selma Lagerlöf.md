@@ -1,6 +1,6 @@
 ---
 title: Drottningar i Kungahälla
-subtitle: Part of Standard Ebooks' Short Fiction by Selma Lagerlöf
+subtitle:
 scoreMy: 4
 description: The text is both in Litteraturbanken (https://bdebooks.com/sv/books/drottningar-i-kungahalla-selma-lagerlof/) and in an english translation at Standard Ebooks.
 date: 2025-12-01
