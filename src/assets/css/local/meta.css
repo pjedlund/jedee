@@ -36,8 +36,8 @@ The dim date line under a post or wiki title, its dates linked to GitHub (partia
 }
 
 
-/* Straight under the title: a quarter line, half the usual space after a heading. ⚠ Set on the meta line itself, or prose's "space after a heading" rule wins. */
-.prose h1 + .meta {
+/* Straight under the title, or under the subtitle in its hgroup: a quarter line, half the usual space after a heading. ⚠ Set on the meta line itself, or prose's "space after a heading" rule wins. */
+.prose :is(h1, hgroup) + .meta {
   --flow-space: var(--line-quarter, var(--space-2xs));
 }
 
