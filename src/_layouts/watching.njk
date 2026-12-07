@@ -7,28 +7,42 @@ schema: BlogPosting
   <article class="wrapper flow prose h-entry">
     {% include 'partials/entry-header.njk' %}
 
-    {# Poster is a remote Letterboxd URL — plain <img>, not the local-only {% image %} shortcode. Alt text comes from `coverAlt` when the post writes one. `default` substitutes only on UNDEFINED, so `coverAlt: ""` is honoured as empty — the right answer for a poster that just repeats the title beside it. #}
-    {% if cover %}
-      {# `coverZoom` is computed in watching.11tydata.js and is null when the poster is missing, unreachable, or no bigger than the displayed cover — so a post only gets the lightbox when there is genuinely more to see. The .cover-zoom wrapper caps the component's display:block <a>, which would otherwise make the whole column width clickable. #}
-      {% if coverZoom %}
-        <div class="cover-zoom">
-          <photo-lightbox @href="{{ coverZoom.url }}" @width="{{ coverZoom.width }}" @height="{{ coverZoom.height }}" @avif="{{ coverZoom.avif }}">
-            {# ⚠ The slot="image" must sit on a wrapper, not on the <img> itself: WebC drops a slotted node carrying eleventy:-namespaced attributes, and the cover silently renders as an empty link. #}
-            <div slot="image">
-              <img class="cover" eleventy:optional="placeholder" eleventy:output="/assets/images/covers/" src="{{ cover | safe }}" alt="{{ coverAlt | default(words.posterFor | replace('{title}', title)) }}" loading="lazy" eleventy:widths="160,224,448" sizes="auto">
-            </div>
-          </photo-lightbox>
-        </div>
-      {% else %}
-        <img class="cover" eleventy:optional="placeholder" eleventy:output="/assets/images/covers/" src="{{ cover | safe }}" alt="{{ coverAlt | default(words.posterFor | replace('{title}', title)) }}" loading="lazy" eleventy:widths="160,224,448" sizes="auto">
-      {% endif %}
-    {% endif %}
-
     {% if url %}<data hidden class="u-watch-of" value="{{ url }}"></data>{% endif %}
 
     <div class="e-content | wrapper-pass flow">
       {{ content | safe }}
     </div>
+
+    {# The post ends with the poster beside the film's details: plot, credits, scores and links back to the source. #}
+    {% from 'partials/meta-row.njk' import metaRow, siteName %}
+    {% set hasDetails = plot or director or cast or year or genre or scoreImdb or scoreLB or url or myUrl %}
+    {% if cover or hasDetails %}
+      <div class="cover-meta{% if cover and hasDetails %} | sidebar{% endif %}">
+        {% if cover %}
+          {% set coverAltLabel = words.posterFor %}
+          {% include 'partials/post-cover.njk' %}
+        {% endif %}
+        {% if hasDetails %}
+          <section class="media-meta | flow" aria-label="{{ words.filmDetails }}">
+            {% if plot %}<p>{{ plot }}</p>{% endif %}
+            <dl>
+              {{ metaRow(words.director if (director is string or director | length == 1) else words.directors, director) }}
+              {{ metaRow(words.cast, cast) }}
+              {{ metaRow(words.year, year) }}
+              {{ metaRow(words.genreSingle if (genre is string or genre | length == 1) else words.genrePlural, genre) }}
+              {% if scoreImdb %}{{ metaRow(words.score, words.scoreOn | replace('{score}', scoreImdb) | replace('{max}', 10) | replace('{site}', 'IMDb')) }}{% endif %}
+              {% if scoreLB %}{{ metaRow(words.score, words.scoreOn | replace('{score}', scoreLB) | replace('{max}', 5) | replace('{site}', 'Letterboxd')) }}{% endif %}
+            </dl>
+            {% if url or myUrl %}
+              <p class="cluster gutter-xs-s">
+                {% if url %}<a class="button" data-small-button href="{{ url }}">{{ words.viewOn }} {{ siteName(url) }}</a>{% endif %}
+                {% if myUrl %}<a class="button" data-small-button href="{{ myUrl }}">{{ words.myReview }}</a>{% endif %}
+              </p>
+            {% endif %}
+          </section>
+        {% endif %}
+      </div>
+    {% endif %}
 
     {% include 'partials/backlinks.njk' %}
     {% include 'partials/entry-footer.njk' %}
@@ -39,4 +53,5 @@ schema: BlogPosting
 {%- css "local" -%}
   {%- include 'css/post.css' -%}
   {%- include 'css/cover.css' -%}
+  {%- include 'css/media-meta.css' -%}
 {%- endcss -%}

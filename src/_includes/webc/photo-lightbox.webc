@@ -10,6 +10,8 @@
         :data-pswp-srcset="srcset"
         :data-avif-srcset="avif"
         :data-thumb-cropped="cropped"
+        :data-pswp-cropped="centercrop"
+        :data-placeholder="placeholder"
         target="_blank"
         rel="noopener"
       >

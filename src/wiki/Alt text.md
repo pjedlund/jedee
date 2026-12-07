@@ -57,7 +57,7 @@ Table: What a cover's alt text renders as, by front matter
 | `coverAlt: A worn cloth binding…` | the author's text |
 | `coverAlt: ""` | empty — decorative |
 
-The empty case is the one that motivated the choice. A book cover or film poster sitting directly under the title it depicts is decorative by the definition above, and `alt="Cover for Anna Karenina"` beneath a heading reading *Anna Karenina* announces the title twice.
+The empty case is the one that motivated the choice. A book cover or film poster sitting directly under the title it depicts is decorative by the definition above, and `alt="Cover for Anna Karenina"` beneath a heading reading *Anna Karenina* announces the title twice. Since 2026-12-07 book, film and jam covers close the post instead of sitting under the title, so the default alt fits them better and the empty case is mainly for a cover placed right beside its title.
 
 ### An empty alt looks like a missing one in the built HTML
 

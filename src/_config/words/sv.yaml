@@ -154,6 +154,23 @@ arrangement: Arrangemang
 conductor: Dirigent
 performer: Musiker
 performers: Musiker
+filmDetails: Om filmen
+bookDetails: Om boken
+director: Regi
+directors: Regi
+cast: Rollista
+year: År
+author: Författare
+authors: Författare
+translator: Översättare
+translators: Översättare
+published: Utgiven
+pagesCount: '{count} sidor'
+wordsCount: '{count} ord'
+isbn: ISBN
+score: Betyg
+scoreOn: '{score} av {max} på {site}'
+myReview: Min recension
 length: Längd
 transcript: Utskrift
 downloadTranscript: Ladda ner utskriften (WebVTT)

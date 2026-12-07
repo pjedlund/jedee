@@ -7,23 +7,6 @@ schema: BlogPosting
   <article class="wrapper flow prose h-entry">
     {% include 'partials/entry-header.njk' %}
 
-    {# Cover renders as a plain <img> (the Image transform self-hosts remote URLs and resolves local paths); never the {% image %} shortcode, which is local-only and errors on a remote URL. Alt text comes from `coverAlt` when the post writes one. `default` substitutes only on UNDEFINED, so `coverAlt: ""` is honoured as empty — the right answer for a cover that just repeats the title beside it. #}
-    {% if cover %}
-      {# `coverZoom` is computed in jams.11tydata.js and is null when the artwork is missing, unreachable, or no bigger than the displayed cover — so a jam only gets the lightbox when there is genuinely more to see. The .cover-zoom wrapper caps the component's display:block <a>, which would otherwise make the whole column width clickable. #}
-      {% if coverZoom %}
-        <div class="cover-zoom">
-          <photo-lightbox @href="{{ coverZoom.url }}" @width="{{ coverZoom.width }}" @height="{{ coverZoom.height }}" @avif="{{ coverZoom.avif }}">
-            {# ⚠ The slot="image" must sit on a wrapper, not on the <img> itself: WebC drops a slotted node carrying eleventy:-namespaced attributes, and the cover silently renders as an empty link. #}
-            <div slot="image">
-              <img class="cover" eleventy:optional="placeholder" eleventy:output="/assets/images/covers/" src="{{ cover | safe }}" alt="{{ coverAlt | default(words.coverFor | replace('{title}', title)) }}" loading="lazy" eleventy:widths="160,224,448" sizes="auto">
-            </div>
-          </photo-lightbox>
-        </div>
-      {% else %}
-        <img class="cover" eleventy:optional="placeholder" eleventy:output="/assets/images/covers/" src="{{ cover | safe }}" alt="{{ coverAlt | default(words.coverFor | replace('{title}', title)) }}" loading="lazy" eleventy:widths="160,224,448" sizes="auto">
-      {% endif %}
-    {% endif %}
-
     {# Optional embedded performance (e.g. an archived This Is My Jam YouTube link). Reuses the shipped custom-youtube WebC component, which renders here because the WebC plugin runs with useTransform:true (same pattern as video.njk). #}
     {% if youtubeSlug %}
       {# One slug or a list of them; a bare {% for %} over a string would walk it character by character, same as `genre` below. #}
@@ -39,17 +22,27 @@ schema: BlogPosting
       {{ content | safe }}
     </div>
 
-    {# Classical credits: shown only when a post names a composer, work, arranger or conductor, so an ordinary jam keeps its artist in the breadcrumb alone. Each field is one name or a list. #}
-    {% if composer or conductor or work or arranger %}
-      <section class="media-meta | flow" aria-label="{{ words.musicCredits }}">
-        <dl>
-          {# ⚠ Works go one per line: their names carry commas ("Ayres for the Violin, Book 1"), so a comma-joined list can't be read. #}
-          {% set performerLabel = words.performer if (artist is string or artist | length == 1) else words.performers %}
-          {% for label, value, separator in [[words.composer, composer, ", "], [words.work, work, "<br>"], [words.arrangement, arranger, ", "], [words.conductor, conductor, ", "], [performerLabel, artist, ", "]] %}
-            {% if value %}<dt>{{ label }}</dt><dd>{% for name in ([value] if value is string else value) | unwikilink %}{% if not loop.first %}{{ separator | safe }}{% endif %}{{ name }}{% endfor %}</dd>{% endif %}
-          {% endfor %}
-        </dl>
-      </section>
+    {# The post ends with the cover (always square for a jam) beside the classical credits; the credits show only when a post names a composer, work, arranger or conductor. #}
+    {% set hasCredits = composer or conductor or work or arranger %}
+    {% if cover or hasCredits %}
+      <div class="cover-meta{% if cover and hasCredits %} | sidebar{% endif %}">
+        {% if cover %}
+          {% set coverAltLabel = words.coverFor %}
+          {% set coverShape = "square" %}
+          {% include 'partials/post-cover.njk' %}
+        {% endif %}
+        {% if hasCredits %}
+          <section class="media-meta | flow" aria-label="{{ words.musicCredits }}">
+            <dl>
+              {# ⚠ Works go one per line: their names carry commas ("Ayres for the Violin, Book 1"), so a comma-joined list can't be read. #}
+              {% set performerLabel = words.performer if (artist is string or artist | length == 1) else words.performers %}
+              {% for label, value, separator in [[words.composer, composer, ", "], [words.work, work, "<br>"], [words.arrangement, arranger, ", "], [words.conductor, conductor, ", "], [performerLabel, artist, ", "]] %}
+                {% if value %}<dt>{{ label }}</dt><dd>{% for name in ([value] if value is string else value) | unwikilink %}{% if not loop.first %}{{ separator | safe }}{% endif %}{{ name }}{% endfor %}</dd>{% endif %}
+              {% endfor %}
+            </dl>
+          </section>
+        {% endif %}
+      </div>
     {% endif %}
 
     {# Genre chips link into /jams/genres/, slugged the same way genreList groups them so a chip can't point at a missing page. #}
@@ -78,5 +71,5 @@ schema: BlogPosting
   {%- include 'css/post.css' -%}
   {%- include 'css/cover.css' -%}
   {%- include 'css/webmentions.css' -%}
-  {%- if composer or conductor or work -%}{%- include 'css/media-meta.css' -%}{%- endif -%}
+  {%- if composer or conductor or work or arranger -%}{%- include 'css/media-meta.css' -%}{%- endif -%}
 {%- endcss -%}

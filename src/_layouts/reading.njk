@@ -7,28 +7,54 @@ schema: BlogPosting
   <article class="wrapper flow prose h-entry">
     {% include 'partials/entry-header.njk' %}
 
-    {# Cover renders as a plain <img> (the Image transform self-hosts remote URLs and resolves local paths); never the {% image %} shortcode, which is local-only and errors on a remote URL. Alt text comes from `coverAlt` when the post writes one. `default` substitutes only on UNDEFINED, so `coverAlt: ""` is honoured as empty — the right answer for a cover that just repeats the title beside it. #}
-    {% if cover %}
-      {# `coverZoom` is computed in reading.11tydata.js and is null when the cover is missing, unreachable, or no bigger than the displayed cover — so a post only gets the lightbox when there is genuinely more to see. The .cover-zoom wrapper caps the component's display:block <a>, which would otherwise make the whole column width clickable. #}
-      {% if coverZoom %}
-        <div class="cover-zoom">
-          <photo-lightbox @href="{{ coverZoom.url }}" @width="{{ coverZoom.width }}" @height="{{ coverZoom.height }}" @avif="{{ coverZoom.avif }}">
-            {# ⚠ The slot="image" must sit on a wrapper, not on the <img> itself: WebC drops a slotted node carrying eleventy:-namespaced attributes, and the cover silently renders as an empty link. #}
-            <div slot="image">
-              <img class="cover" eleventy:optional="placeholder" eleventy:output="/assets/images/covers/" src="{{ cover | safe }}" alt="{{ coverAlt | default(words.coverFor | replace('{title}', title)) }}" loading="lazy" eleventy:widths="160,224,448" sizes="auto">
-            </div>
-          </photo-lightbox>
-        </div>
-      {% else %}
-        <img class="cover" eleventy:optional="placeholder" eleventy:output="/assets/images/covers/" src="{{ cover | safe }}" alt="{{ coverAlt | default(words.coverFor | replace('{title}', title)) }}" loading="lazy" eleventy:widths="160,224,448" sizes="auto">
-      {% endif %}
-    {% endif %}
-
     {% if link %}<data hidden class="u-read-of" value="{{ link }}"></data>{% endif %}
 
     <div class="e-content | wrapper-pass flow">
       {{ content | safe }}
     </div>
+
+    {# The post ends with the cover beside the book's details and links back to the source. #}
+    {% from 'partials/meta-row.njk' import metaRow, siteName %}
+    {# ⚠ Some clips put a library catalogue number in isbn13 ("IOWA:3185…"); only a real 13-digit ISBN shows. #}
+    {% set isbn = isbn13 if (isbn13 and r/^\d{13}$/.test(isbn13 | string)) else "" %}
+    {% set numberLocale = "sv" if lang == "sv" else "en" %}
+    {% if totalPage %}
+      {% set bookLength = words.pagesCount | replace('{count}', totalPage) %}
+    {% elif wordCount %}
+      {% set wordTotal = wordCount | int %}
+      {% set bookLength = words.wordsCount | replace('{count}', wordTotal.toLocaleString(numberLocale)) %}
+    {% endif %}
+    {# ⚠ YAML reads a full publishDate (2014-08-28) as a date object; only its year is shown. #}
+    {% set publishedYear = publishDate.getFullYear() if (publishDate and publishDate.getFullYear) else publishDate %}
+    {% set publishedLine = [publisher, publishedYear] | select | join(", ") %}
+    {% set hasDetails = author or translator or publishedLine or bookLength or genre or isbn or link or previewLink %}
+    {% if cover or hasDetails %}
+      <div class="cover-meta{% if cover and hasDetails %} | sidebar{% endif %}">
+        {% if cover %}
+          {% set coverAltLabel = words.coverFor %}
+          {% include 'partials/post-cover.njk' %}
+        {% endif %}
+        {% if hasDetails %}
+          <section class="media-meta | flow" aria-label="{{ words.bookDetails }}">
+            <dl>
+              {{ metaRow(words.author if (author is string or author | length == 1) else words.authors, author) }}
+              {{ metaRow(words.translator if (translator is string or translator | length == 1) else words.translators, translator) }}
+              {{ metaRow(words.published, publishedLine) }}
+              {{ metaRow(words.length, bookLength) }}
+              {{ metaRow(words.genreSingle if (genre is string or genre | length == 1) else words.genrePlural, genre) }}
+              {{ metaRow(words.isbn, isbn) }}
+            </dl>
+            {% if link or previewLink %}
+              <p class="cluster gutter-xs-s">
+                {% if link %}<a class="button" data-small-button href="{{ link }}">{{ words.viewOn }} {{ siteName(link) }}</a>{% endif %}
+                {% set linkSite %}{{ siteName(link) if link }}{% endset %}{% set previewSite %}{{ siteName(previewLink) if previewLink }}{% endset %}
+                {% if previewLink and previewSite != linkSite %}<a class="button" data-small-button href="{{ previewLink }}">{{ words.viewOn }} {{ siteName(previewLink) }}</a>{% endif %}
+              </p>
+            {% endif %}
+          </section>
+        {% endif %}
+      </div>
+    {% endif %}
 
     {% include 'partials/backlinks.njk' %}
     {% include 'partials/entry-footer.njk' %}
@@ -39,4 +65,5 @@ schema: BlogPosting
 {%- css "local" -%}
   {%- include 'css/post.css' -%}
   {%- include 'css/cover.css' -%}
+  {%- include 'css/media-meta.css' -%}
 {%- endcss -%}

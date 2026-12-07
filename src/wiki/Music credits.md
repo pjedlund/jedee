@@ -52,7 +52,7 @@ artist:
 
 **Where the fields show:**
 
-- **The Credits list** on a jam page (Composer, Work, Arrangement, Conductor, Performer) appears only when a post names a composer, work, arranger or conductor, so an ordinary jam is unchanged. It reuses the `media-meta` definition list from the audio and photo pages. Works go one per line, because work names carry commas ("Ayres for the Violin, Book 1") and a comma-joined list of them cannot be read. The last label reads Performer for one name and Performers for several.
+- **The Credits list** on a jam page (Composer, Work, Arranger, Conductor, Performer) appears only when a post names a composer, work, arranger or conductor, so an ordinary jam is unchanged. It reuses the `media-meta` definition list from the audio and photo pages. Works go one per line, because work names carry commas ("Ayres for the Violin, Book 1") and a comma-joined list of them cannot be read. The last label reads Performer for one name and Performers for several. Since 2026-12-07 it sits beside the square cover at the end of the post, its values on the grid's fourth column, which every English label fits inside (Arrangement did not, so it became Arranger).
 - **The breadcrumb** reads "*by*" and the artist; several artists read "A, B *and* C". See [[Breadcrumb]].
 - **The fallback description**, for a jam without a `description:`, leads with the composer: "Anton Bruckner — Tonhalle-Orchester Zürich, Paavo Järvi (2024)". **The social card's** line under the title is composer · conductor. An album with three or more composers leads with the performers instead in both places, since six names will not fit the card's one line. See [[Open Graph images]].
 - **Search** matches all five fields (`search.fields.jam` in `settings.yaml`).

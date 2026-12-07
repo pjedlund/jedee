@@ -1,0 +1,13 @@
+{# One <dt>/<dd> pair for a .media-meta list; nothing when the value is empty. The value may be one name, a number or a list (joined with `separator`), wikilinks allowed. #}
+{% macro metaRow(label, value, separator = ", ") -%}
+  {%- if value or value === 0 -%}
+    <dt>{{ label }}</dt><dd>{% for name in ([value] if (value is string or value is number) else value) | unwikilink %}{% if not loop.first %}{{ separator | safe }}{% endif %}{{ name }}{% endfor %}</dd>
+  {%- endif -%}
+{%- endmacro %}
+
+{# Display name of a source link's site, for "View on …" buttons; an unknown site shows its bare host. #}
+{% macro siteName(url) -%}
+  {%- set host = url | hostname -%}
+  {%- set names = {"imdb.com": "IMDb", "m.imdb.com": "IMDb", "letterboxd.com": "Letterboxd", "openlibrary.org": "Open Library", "standardebooks.org": "Standard Ebooks", "themoviedb.org": "TMDB", "play.google.com": "Google Play", "litteraturbanken.se": "Litteraturbanken"} -%}
+  {{- names[host] or ("Google Books" if host.startsWith("books.google.") else host) -}}
+{%- endmacro %}
