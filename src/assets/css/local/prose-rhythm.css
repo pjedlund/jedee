@@ -154,12 +154,15 @@ Every vertical gap in prose, and every line box that is not body text, is a whol
 
   /* HEADINGS
   Last, so a heading's own space wins over the one set by the element before it, and the space after a heading wins over the next element's own. Line boxes snap to the nearest quarter line. */
+  /* --heading-leading is the target; the line box is the nearest whole number of quarter lines to it. ⚠ The count is taken against --line-exact (tan(atan2()) divides two lengths), not round(…, var(--line-quarter)): against the rounded line the count drops back as the screen widens and the heading jumps while resizing. */
   .prose :is(h1, h2, h3, h4) {
-    line-height: round(nearest, 1.2em, var(--line-quarter));
+    --heading-leading: 1.2;
+
+    line-height: calc(var(--line-quarter) * round(nearest, tan(atan2(calc(1em * var(--heading-leading)), calc(var(--line-exact) / 4))), 1));
   }
 
   .prose h1 {
-    line-height: round(nearest, 1.1em, var(--line-quarter));
+    --heading-leading: 1.1;
   }
 
   .prose h2 {
