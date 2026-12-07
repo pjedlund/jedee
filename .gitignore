@@ -31,7 +31,6 @@ src/_includes/scripts
 src/_obsidian/*
 !src/_obsidian/clipper/
 
-/src/posts/articles/-drafts
 # Raw import source texts, not site content
 /src/_raw/
 
