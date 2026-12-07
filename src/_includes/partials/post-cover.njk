@@ -1,0 +1,16 @@
+{# Expects: cover, coverAlt, coverZoom, title, and `coverAltLabel` (a words.* string with {title}); `coverShape: "square"` crops it square. #}
+{# ⚠ Plain <img>, never {% image %}: covers are often remote URLs and the shortcode is local-only. `default` fills only UNDEFINED, so `coverAlt: ""` stays empty. #}
+{% set coverAltText = coverAlt | default(coverAltLabel | replace('{title}', title)) %}
+{% if coverZoom %}
+  {# .cover-zoom caps the lightbox's display:block <a> so the whole column isn't clickable. #}
+  <div class="cover-zoom">
+    <photo-lightbox @href="{{ coverZoom.url }}" @width="{{ coverZoom.width }}" @height="{{ coverZoom.height }}" @avif="{{ coverZoom.avif }}">
+      {# ⚠ slot="image" must sit on a wrapper: WebC drops a slotted node carrying eleventy: attributes and renders an empty link. #}
+      <div slot="image">
+        <img class="cover" eleventy:optional="placeholder" eleventy:output="/assets/images/covers/" src="{{ cover | safe }}" alt="{{ coverAltText }}" loading="lazy" eleventy:widths="160,224,448" sizes="auto"{% if coverShape %} data-cover-shape="{{ coverShape }}"{% endif %}>
+      </div>
+    </photo-lightbox>
+  </div>
+{% else %}
+  <img class="cover" eleventy:optional="placeholder" eleventy:output="/assets/images/covers/" src="{{ cover | safe }}" alt="{{ coverAltText }}" loading="lazy" eleventy:widths="160,224,448" sizes="auto"{% if coverShape %} data-cover-shape="{{ coverShape }}"{% endif %}>
+{% endif %}
