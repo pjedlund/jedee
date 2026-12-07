@@ -60,8 +60,8 @@ schema: BlogPosting
               {{ metaRow(words.arrangement, arranger) }}
               {{ metaRow(words.conductor, conductor) }}
               {{ metaRow(artistLabel, artist) }}
-              {# A row that only repeats the heading is left out: a Bandcamp album's title IS its album, and a set is titled by its event. #}
-              {{ metaRow(words.album, album if album != title else "") }}
+              {{ metaRow(words.album, album) }}
+              {# A row that only repeats the heading is left out: a set is titled by its venue, a radio jam may be titled by its station. #}
               {{ metaRow(words.place, placeLine) }}
               {{ metaRow(words.station, station if station != title else "") }}
               {# A set, show or broadcast is dated by when it happened (its year if that's all there is); a record by its release year. #}
