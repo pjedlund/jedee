@@ -1,7 +1,7 @@
 ---
 description: "Who a recording is credited to depends on the genre: one artist for most music, composer, work and performers for classical. What schema.org and Apple's two music sites carry, and how jedee's jams store it."
 date: 2026-11-28
-updated: 2026-12-05
+updated: 2026-12-07
 ---
 
 Most recorded music is credited to its **artist**: the person or band who made and performs it. A split release or a collaboration names two or more; a guest is usually written into the track title as "feat.", which is how streaming services print it. Jazz names a leader and leaves the rest of the band to the liner notes. A film score has a composer.
@@ -52,13 +52,28 @@ artist:
 
 **Where the fields show:**
 
-- **The Credits list** on a jam page (Composer, Work, Arranger, Conductor, Performer) appears only when a post names a composer, work, arranger or conductor, so an ordinary jam is unchanged. It reuses the `media-meta` definition list from the audio and photo pages. Works go one per line, because work names carry commas ("Ayres for the Violin, Book 1") and a comma-joined list of them cannot be read. The last label reads Performer for one name and Performers for several. Since 2026-12-07 it sits beside the square cover at the end of the post, its values on the grid's fourth column, which every English label fits inside (Arrangement did not, so it became Arranger).
-- **The breadcrumb** reads "*by*" and the artist; several artists read "A, B *and* C". See [[Breadcrumb]].
+- **The details list** on a jam page shows for every jam since 2026-12-07, beside the square cover at the end of the post, in the order films and books use: who made it (Composer, Work, Arranger, Conductor, then Performer or Artist), the album when it differs from the title, the place and station for a set or broadcast, the date, a favorite track, then a "View on …" button for the source and an "Other services" button for the song.link page. Classical names keep the Performer label; other jams say Artist. Works go one per line, because work names carry commas ("Ayres for the Violin, Book 1") and a comma-joined list of them cannot be read. The values sit on the grid's fourth column, which every English label fits inside (Arrangement did not, so it became Arranger).
+- **The breadcrumb** reads "*by*" and the artist; several artists read "A, B *and* C". A live show or DJ set turns it round, "Four Tet *at* Way Out West"; see [[Breadcrumb]] and the next section.
 - **The fallback description**, for a jam without a `description:`, leads with the composer: "Anton Bruckner — Tonhalle-Orchester Zürich, Paavo Järvi (2024)". **The social card's** line under the title is composer · conductor. An album with three or more composers leads with the performers instead in both places, since six names will not fit the card's one line. See [[Open Graph images]].
 - **Search** matches all five fields (`search.fields.jam` in `settings.yaml`).
 - **The genre script** searches MusicBrainz by the first artist only.
 
 The 120 older jams store `artist` as a plain string. The code reads both forms, so they were left alone.
+
+## Sets, live shows and radio
+
+A DJ set or a concert has no album: what names it is the event. Such a jam sets `kind:` (`live`, `dj-set` or `radio`; every other jam is worked out as an album when its title is its album's name, otherwise a track, as `jamKind` in `jams.11tydata.js`). The title is the event ("Way Out West"), the performer stays in `artist`, and `place`, `region` and `eventDate` say where and when, the same `place` and `region` that field recordings use. A radio jam names its `station`.
+
+```yaml
+title: Way Out West
+kind: dj-set
+artist: "[[Four Tet]]"
+place: Slottsskogen
+region: Gothenburg
+eventDate: 2026-08-14
+```
+
+The page then reads "Four Tet *at* Way Out West" in the breadcrumb, and the heading gets a subtitle, "DJ set · Slottsskogen, Gothenburg · 14 August 2026", which a front-matter `subtitle:` overrides. A set with no `eventDate` is dated by its `year`, labelled Performed rather than Released. Because many sets share an event name, the file name carries the artist and year (`Four Tet at Way Out West 2026.md`, so the address is unique) while the title stays short. ⚠ There is no `event:` field: the event post type already uses `event:` for an object with a start date, so a set names its event in the title.
 
 ### The clipper templates
 
