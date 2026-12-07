@@ -13,6 +13,7 @@ genre:
   - "[[electronica]]"
   - "[[downtempo]]"
   - "[[house]]"
+  - "[[instrumental]]"
 year: 2025
 favoriteTrack:
 favoriteTrackUrl:
