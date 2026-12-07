@@ -6,3 +6,6 @@ src/wiki/_sources/
 
 # Design system sources — previews and guideline docs assembled into _local/claude-design-system/ by build-design-system.js, never pages.
 src/_includes/themes/*/design-system/
+
+# Review rules for /code-review, never pages.
+src/**/REVIEW.md
