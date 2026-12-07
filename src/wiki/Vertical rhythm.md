@@ -89,8 +89,13 @@ Table: What each element takes now and in the quarter-line prototype (375px / 13
 More space above than below, so a heading binds to the text it opens: two lines above an `h2`, one and a half above an `h3`, one above an `h4`, half a line under all of them. A heading's line box is rounded to the nearest quarter line, so a heading of any size and any number of lines keeps the lattice:
 
 ```css
-h2 { line-height: round(nearest, 1.2em, var(--line-quarter)); }
+.prose :is(h1, h2, h3, h4) {
+  --heading-leading: 1.2;
+  line-height: calc(var(--line-quarter) * round(nearest, tan(atan2(calc(1em * var(--heading-leading)), calc(var(--line-exact) / 4))), 1));
+}
 ```
+
+The count of quarter lines is taken against `--line-exact`, the line before its pixel rounding, and `tan(atan2(a, b))` is the CSS way to divide one length by another. The plainer `round(nearest, 1.2em, var(--line-quarter))` does the same sum against the rounded line, and there the count can drop by one each time the line grows a pixel: while the browser is resized, an `h1` of 85.8px went from 90px lines at 1040px wide to 99px at 1050px and back to 92.5px at 1060px. Counted against the exact line, the line box only ever grows with the screen, one quarter line at a time. Those steps are the price of the lattice; a heading whose lines glide smoothly while resizing would need its own box rounded with `calc-size()` (Chromium only), which moves the jump to whatever sits below it, so it was left out on 2026-12-07.
 
 At 375px an `h2` of 41.4px gets 47.25px lines (1.14) and an `h3` of 27.9px gets 33.75px (1.21); at 1360px, 84px (1.24) and 52.5px (1.20). `round()` has been Baseline since 2024.
 
