@@ -32,6 +32,8 @@ class PhotoLightbox extends HTMLElement {
     this.lightbox.addFilter('itemData', itemData => {
       // ⚠ Without this the detail thumbnail is stretched over the whole map as the loading placeholder.
       if (cropped) delete itemData.msrc;
+      // A center-cut thumbnail (square jam covers, data-pswp-cropped) opens through an uncut copy; its own square file would be stretched to the full shape.
+      if (itemData.element?.dataset.placeholder) itemData.msrc = itemData.element.dataset.placeholder;
       const avif = itemData.element?.dataset.avifSrcset;
       if (avifSupported && avif) {
         itemData.srcset = avif;

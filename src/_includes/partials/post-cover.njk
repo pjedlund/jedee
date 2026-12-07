@@ -11,7 +11,9 @@
 {% if coverZoom %}
   {# .cover-zoom caps the lightbox's display:block <a> so the whole column isn't clickable. #}
   <div class="cover-zoom">
-    <photo-lightbox @href="{{ coverZoom.url }}" @width="{{ coverZoom.width }}" @height="{{ coverZoom.height }}" @avif="{{ coverZoom.avif }}">
+    {% set squareCut = coverShape == "square" and coverSquare %}
+    <photo-lightbox @href="{{ coverZoom.url }}" @width="{{ coverZoom.width }}" @height="{{ coverZoom.height }}" @avif="{{ coverZoom.avif }}"{% if squareCut %} @centercrop="true" @placeholder="{{ coverZoom.placeholder }}"{% endif %}>
+      {# The square thumbnail is cut from the center, so PhotoSwipe (data-pswp-cropped) can grow it into the whole frame. #}
       {# ⚠ slot="image" must sit on a wrapper: WebC drops a slotted node carrying eleventy: attributes and renders an empty link. #}
       <div slot="image">{{ coverImg | safe }}</div>
     </photo-lightbox>
