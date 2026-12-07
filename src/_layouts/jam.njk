@@ -76,7 +76,7 @@ schema: BlogPosting
             </dl>
             {% if viewUrl or servicesUrl %}
               <p class="cluster gutter-xs-s">
-                {% if viewUrl %}<a class="button" data-small-button href="{{ viewUrl }}">{{ words.viewOn }} {{ siteName(viewUrl) }}</a>{% endif %}
+                {% if viewUrl %}<a class="button" data-small-button href="{{ viewUrl }}">{{ words.listenOn if jamKind == "radio" else words.viewOn }} {{ siteName(viewUrl) }}</a>{% endif %}
                 {% if servicesUrl %}<a class="button" data-small-button href="{{ servicesUrl }}">{{ words.otherServices }}</a>{% endif %}
               </p>
             {% endif %}
