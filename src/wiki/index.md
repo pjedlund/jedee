@@ -84,7 +84,7 @@ Each entry below says what a page covers and why you would open it. The traps an
 - [[The accessibility test]] — the generated pa11y config and the test-only build, and what a green run does and does not cover.
 - [[Link checking]] — why scanning source for links finds things that were never links, and what an all-false-positive report costs.
 - [[Format on save]] — an editor that runs a formatter on every save, and why a formatter that can't parse a template can leave it empty.
-- [[Watch loops]] — a build that watches a folder it also writes into, and the other ways a rebuild retriggers itself.
+- [[Watch loops]] — a build that watches a folder it also writes into, the other ways a rebuild retriggers itself, and keeping a folder out of git without hiding it from the build.
 - [[The dev server's memory]] — telling a JavaScript heap leak from native memory and from a one-off spike, and what one save costs when the leak is paid per page rendered.
 - [[Syntax highlighting]] — coloring code blocks at build time, the palette behind it, and why inline code is treated differently.
 - [[Favicons]] — the six-file set, and the rule the differences follow from: whether the destination frames the icon for you.

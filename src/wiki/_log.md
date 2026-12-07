@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-07] enrich | Watch loops: out of git, still in the build
+
+[[Watch loops]] gets a last section on keeping a folder out of git while Eleventy still builds it: `.git/info/exclude` and a subfolder `.gitignore` both do it, since Eleventy reads only the root `.gitignore` (four cases tested on 3.1.8). It names the gentler path the private wiki could have taken instead of `setUseGitIgnore(false)`, which started the first loop, and the jedee drafts folder that a root `.gitignore` line hid from the dev server. Links [[Sveltia CMS]] for why the private notes went to a separate vault. Source of record is a new dev note, `src/_raw/dev-notes/How a folder stays out of git but in the build.md`.
+
 ## [2026-12-07] lint | A deleted note in The lang attribute
 
 [[The lang attribute]] used the note `hej-fran-min-telefon` as its example of a front-matter `titleLang: sv`; Johan deleted the note, so the paragraph now describes the field without it and says no post sets it by hand today.

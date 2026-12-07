@@ -1,7 +1,7 @@
 ---
-description: "A build that watches a directory it also writes into will retrigger itself; how .gitignore-as-watch-list hides the problem, and why the fix belongs in a watch-only ignore."
+description: "A build that watches a directory it also writes into will retrigger itself; how .gitignore-as-watch-list hides the problem, why the fix belongs in a watch-only ignore, and how to keep a folder out of git while Eleventy still builds it."
 date: 2026-08-02
-updated: 2026-10-31
+updated: 2026-12-07
 ---
 
 A watch loop is a build that triggers itself. The shape is always the same: a watcher observes a directory tree, the build writes generated output *into* that tree, the watcher sees its build's output change, and starts another build. Each pass is legitimate work as far as the tool is concerned, so nothing errors — it simply never settles, and the process eventually dies of memory exhaustion or pins a core until it's killed.
@@ -16,7 +16,7 @@ It is easy to introduce and hard to see, because most tools ship with a default 
 
 Eleventy honors `.gitignore` by default, and jedee's build writes generated files into its input directory on every pass — 29 on 2026-09-22, 22 compiled stylesheets into `src/_includes/css/` and 7 bundled scripts into `src/_includes/scripts/`, from an `eleventy.before` event. Both directories are gitignored, so for a long time the watcher never saw them.
 
-Making the private wiki browsable locally broke that. `src/wiki/` is gitignored because it holds its inner git repo, so the only way to make Eleventy build it was to stop honoring `.gitignore` entirely:
+Making the private wiki browsable locally broke that. `src/wiki/` is gitignored because it holds its inner git repo, so the way chosen to make Eleventy build it was to stop honoring `.gitignore` entirely (there were gentler ways, see the last section):
 
 ```js
 eleventyConfig.setUseGitIgnore(false);
@@ -80,4 +80,19 @@ Verified silent afterwards for forty seconds idle, for writes to `workspace.json
 
 The loop was not the whole story here — see The dev server's memory for the retention underneath it, which is what turned nine rebuilds into an immediate crash rather than a slow one.
 
-Raw source: `src/_raw/dev-notes/How the dev server was made survivable.md`; second loop: `src/_raw/dev-notes/How the Obsidian watch loop was found.md`
+### Out of git, still in the build
+
+The first loop started from a reasonable wish: a folder that git should never see but the dev server should still build. Turning off `.gitignore` for the whole build was the heavy way to get it. Git has two other places for ignore rules, and Eleventy reads neither of them: `.git/info/exclude`, which has the same syntax as `.gitignore` but lives inside `.git/`, is never committed and exists only in that clone; and a `.gitignore` inside a subfolder, since Eleventy only adds the one at the project root. Tested with Eleventy 3.1.8 on 2026-12-07, one page per folder:
+
+| Hidden by | Git sees it | Eleventy builds it |
+|---|---|---|
+| root `.gitignore`, `/src/ignored/` | no | no |
+| `.git/info/exclude`, `/src/private/` | no | yes |
+| `.git/info/exclude`, `**/_private/` at any depth | no | yes |
+| `src/nested/.gitignore` containing `*` | no | yes |
+
+So a local-only folder needs no change to the build's ignore list, and the watcher keeps everything `.gitignore` was hiding. The reverse case had a live example in jedee: an article drafts folder listed in the root `.gitignore` as `/src/posts/articles/-drafts`, written with its full path so Eleventy anchored it correctly, and the drafts inside never showed on the dev server. Its two drafts were moved out and the line removed.
+
+A file hidden this way is still built by a local `npm run build`; only Netlify is safe, because it clones from GitHub, where the file does not exist. A production guard in `eleventy.config.js`, adding the path to `ignores` when `ELEVENTY_ENV` is `production`, closes that, the way the wiki's visibility dial does. jedee researched this for private notes in the vault and chose a separate private vault instead, because a folder that never reaches GitHub can't be edited through [[Sveltia CMS]].
+
+Raw source: `src/_raw/dev-notes/How the dev server was made survivable.md`; second loop: `src/_raw/dev-notes/How the Obsidian watch loop was found.md`; last section: `src/_raw/dev-notes/How a folder stays out of git but in the build.md`
