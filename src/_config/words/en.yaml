@@ -147,13 +147,32 @@ recordingDetails: Recording details
 recorder: Recorder
 microphone: Microphone
 windProtection: Wind protection
-musicCredits: Credits
 composer: Composer
 work: Work
 arrangement: Arranger
 conductor: Conductor
 performer: Performer
 performers: Performers
+artist: Artist
+artists: Artists
+album: Album
+released: Released
+favoriteTrack: Favorite track
+station: Station
+performed: Performed
+aired: Aired
+otherServices: Other services
+albumDetails: About the album
+trackDetails: About the track
+liveDetails: About the performance
+djSetDetails: About the set
+radioDetails: About the broadcast
+kindLive: Live
+kindDjSet: DJ set
+kindRadio: Radio
+atEvent: at
+onStation: on
+dateLong: 'D MMMM YYYY'
 filmDetails: About the film
 bookDetails: About the book
 director: Director
