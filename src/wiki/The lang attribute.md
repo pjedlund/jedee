@@ -1,7 +1,7 @@
 ---
-description: "Marking content language with lang and BCP 47 — the page default plus per-passage lang for foreign text, and how jedee marks its Swedish greeting, its Swedish notes and pages, language twins, and the mostly-Swedish activities."
+description: "Marking content language with lang and BCP 47 — the page default plus per-passage lang for foreign text, and how jedee marks its Swedish greeting, a Swedish post or title, language twins, and the mostly-Swedish activities."
 date: 2026-08-01
-updated: 2026-10-18
+updated: 2026-12-07
 ---
 
 `lang` declares the human language of content so browsers, screen readers and search engines handle it correctly — hyphenation, quotation marks, and above all pronunciation. Two levels: the whole page carries a `lang` on `<html>` ([WCAG 3.1.1 Language of Page](https://www.w3.org/WAI/WCAG22/Understanding/language-of-page.html)), and any passage in a *different* language gets its `lang` on a wrapping element ([3.1.2 Language of Parts](https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.html), AA). Without the second, a screen reader reads the foreign words with the page's voice — Swedish "hej" mangled by an English synthesiser.
@@ -38,7 +38,7 @@ På sin tid suckade Jesus i förväntan …
 </div>
 ```
 
-**A Swedish title** — `hej-fran-min-telefon` is Swedish in both title and body, written before page-level `lang: sv` existed. The body is wrapped as above; the title sets `titleLang: sv` in front matter, which the entry-header h1 carries. A new post like it would just set `lang: sv`. A front-matter `titleLang` wins over the activity detection below, so any post type can use it.
+**A Swedish title** — a post whose title alone is Swedish sets `titleLang: sv` in front matter, which the entry-header h1 carries; a post that is Swedish throughout sets page-level `lang: sv` instead. A front-matter `titleLang` wins over the activity detection below, so any post type can use it. No post sets it by hand today: the one that did, an early Swedish note, was deleted on 2026-12-07.
 
 **Activity captions** — almost all Swedish, so `activities.json` defaults `captionLang: sv` and `activity.njk` puts it on the `.e-content` wrapper; the one English caption overrides with `captionLang: en` in its front matter (front matter beats directory data).
 

@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-07] lint | A deleted note in The lang attribute
+
+[[The lang attribute]] used the note `hej-fran-min-telefon` as its example of a front-matter `titleLang: sv`; Johan deleted the note, so the paragraph now describes the field without it and says no post sets it by hand today.
+
 ## [2026-12-05] lint | Gray ramp nine steps, accent ramp three
 
 [[Base color system]]: gray-250 left the gray ramp (it was the dark text role filed under gray) and the accent ramp keeps only 400–600, the steps the old-browser fallback uses; no page color changes in current browsers. [[Dark mode]]'s example now shows gray-200 as the fallback's dark text, and [[The theme toggle]]'s orange table notes the removed steps.
