@@ -13,10 +13,46 @@ schema: BlogPosting
       {{ content | safe }}
     </div>
 
-    {% if cover %}
-      <div class="cover-meta">
-        {% set coverAltLabel = words.coverFor %}
-        {% include 'partials/post-cover.njk' %}
+    {# The post ends with the cover beside the book's details and links back to the source. #}
+    {% from 'partials/meta-row.njk' import metaRow, siteName %}
+    {# ⚠ Some clips put a library catalogue number in isbn13 ("IOWA:3185…"); only a real 13-digit ISBN shows. #}
+    {% set isbn = isbn13 if (isbn13 and r/^\d{13}$/.test(isbn13 | string)) else "" %}
+    {% set numberLocale = "sv" if lang == "sv" else "en" %}
+    {% if totalPage %}
+      {% set bookLength = words.pagesCount | replace('{count}', totalPage) %}
+    {% elif wordCount %}
+      {% set wordTotal = wordCount | int %}
+      {% set bookLength = words.wordsCount | replace('{count}', wordTotal.toLocaleString(numberLocale)) %}
+    {% endif %}
+    {# ⚠ YAML reads a full publishDate (2014-08-28) as a date object; only its year is shown. #}
+    {% set publishedYear = publishDate.getFullYear() if (publishDate and publishDate.getFullYear) else publishDate %}
+    {% set publishedLine = [publisher, publishedYear] | select | join(", ") %}
+    {% set hasDetails = author or translator or publishedLine or bookLength or genre or isbn or link or previewLink %}
+    {% if cover or hasDetails %}
+      <div class="cover-meta{% if cover and hasDetails %} | sidebar{% endif %}">
+        {% if cover %}
+          {% set coverAltLabel = words.coverFor %}
+          {% include 'partials/post-cover.njk' %}
+        {% endif %}
+        {% if hasDetails %}
+          <section class="media-meta | flow" aria-label="{{ words.bookDetails }}">
+            <dl>
+              {{ metaRow(words.author if (author is string or author | length == 1) else words.authors, author) }}
+              {{ metaRow(words.translator if (translator is string or translator | length == 1) else words.translators, translator) }}
+              {{ metaRow(words.published, publishedLine) }}
+              {{ metaRow(words.length, bookLength) }}
+              {{ metaRow(words.genreSingle if (genre is string or genre | length == 1) else words.genrePlural, genre) }}
+              {{ metaRow(words.isbn, isbn) }}
+            </dl>
+            {% if link or previewLink %}
+              <p class="cluster gutter-xs-s">
+                {% if link %}<a class="button" data-small-button href="{{ link }}">{{ words.viewOn }} {{ siteName(link) }}</a>{% endif %}
+                {% set linkSite %}{{ siteName(link) if link }}{% endset %}{% set previewSite %}{{ siteName(previewLink) if previewLink }}{% endset %}
+                {% if previewLink and previewSite != linkSite %}<a class="button" data-small-button href="{{ previewLink }}">{{ words.viewOn }} {{ siteName(previewLink) }}</a>{% endif %}
+              </p>
+            {% endif %}
+          </section>
+        {% endif %}
       </div>
     {% endif %}
 
@@ -29,4 +65,5 @@ schema: BlogPosting
 {%- css "local" -%}
   {%- include 'css/post.css' -%}
   {%- include 'css/cover.css' -%}
+  {%- include 'css/media-meta.css' -%}
 {%- endcss -%}

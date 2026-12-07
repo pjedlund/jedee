@@ -154,6 +154,22 @@ arrangement: Arrangement
 conductor: Conductor
 performer: Performer
 performers: Performers
+filmDetails: About the film
+bookDetails: About the book
+director: Director
+directors: Directors
+cast: Cast
+year: Year
+author: Author
+authors: Authors
+translator: Translator
+translators: Translators
+published: Published
+pagesCount: '{count} pages'
+wordsCount: '{count} words'
+isbn: ISBN
+outOf: '{score} out of {max}'
+myReview: My review
 length: Length
 transcript: Transcript
 downloadTranscript: Download transcript (WebVTT)

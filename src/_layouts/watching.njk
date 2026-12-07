@@ -13,10 +13,34 @@ schema: BlogPosting
       {{ content | safe }}
     </div>
 
-    {% if cover %}
-      <div class="cover-meta">
-        {% set coverAltLabel = words.posterFor %}
-        {% include 'partials/post-cover.njk' %}
+    {# The post ends with the poster beside the film's details: plot, credits, scores and links back to the source. #}
+    {% from 'partials/meta-row.njk' import metaRow, siteName %}
+    {% set hasDetails = plot or director or cast or year or genre or scoreImdb or scoreLB or url or myUrl %}
+    {% if cover or hasDetails %}
+      <div class="cover-meta{% if cover and hasDetails %} | sidebar{% endif %}">
+        {% if cover %}
+          {% set coverAltLabel = words.posterFor %}
+          {% include 'partials/post-cover.njk' %}
+        {% endif %}
+        {% if hasDetails %}
+          <section class="media-meta | flow" aria-label="{{ words.filmDetails }}">
+            {% if plot %}<p>{{ plot }}</p>{% endif %}
+            <dl>
+              {{ metaRow(words.director if (director is string or director | length == 1) else words.directors, director) }}
+              {{ metaRow(words.cast, cast) }}
+              {{ metaRow(words.year, year) }}
+              {{ metaRow(words.genreSingle if (genre is string or genre | length == 1) else words.genrePlural, genre) }}
+              {% if scoreImdb %}{{ metaRow("IMDb", words.outOf | replace('{score}', scoreImdb) | replace('{max}', 10)) }}{% endif %}
+              {% if scoreLB %}{{ metaRow("Letterboxd", words.outOf | replace('{score}', scoreLB) | replace('{max}', 5)) }}{% endif %}
+            </dl>
+            {% if url or myUrl %}
+              <p class="cluster gutter-xs-s">
+                {% if url %}<a class="button" data-small-button href="{{ url }}">{{ words.viewOn }} {{ siteName(url) }}</a>{% endif %}
+                {% if myUrl %}<a class="button" data-small-button href="{{ myUrl }}">{{ words.myReview }}</a>{% endif %}
+              </p>
+            {% endif %}
+          </section>
+        {% endif %}
       </div>
     {% endif %}
 
@@ -29,4 +53,5 @@ schema: BlogPosting
 {%- css "local" -%}
   {%- include 'css/post.css' -%}
   {%- include 'css/cover.css' -%}
+  {%- include 'css/media-meta.css' -%}
 {%- endcss -%}

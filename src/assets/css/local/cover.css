@@ -40,3 +40,8 @@ Closes a jam, book or film post: the cover, with the credits list beside it when
   box-shadow: none;
   padding-block-start: 0;
 }
+
+/* ⚠ .media-meta dl resets its margin, which cancels .flow's space after the film's plot. */
+.cover-meta .media-meta > * + dl {
+  margin-block-start: var(--flow-space, 1em);
+}
