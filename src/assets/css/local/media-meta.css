@@ -7,13 +7,13 @@ Type-specific pieces stay with their type: `.photo-tech` below is the photograph
   --media-meta-label-color: var(--color-text-accent);
   --media-meta-column-gap: var(--space-s-m);
   --media-meta-row-gap: var(--line-quarter, var(--space-xs));
-  --media-meta-bg: var(--color-bg-low);
+  --media-meta-bg: var(--color-bg-higher);
   --media-meta-padding-block: var(--line-half, var(--space-s-m));
   --media-meta-padding-inline: var(--space-s-m);
   --media-meta-radius: var(--border-radius-medium);
 
   font-size: var(--size-step-min-1);
-  /* A card in the page's top-border color; set the layout's `popout` class beside it for the wider column. */
+  /* A card in the site's usual card color (custom-card.css); set the layout's `popout` class beside it for the wider column. */
   background: var(--media-meta-bg);
   border-radius: var(--media-meta-radius);
   padding-block: var(--media-meta-padding-block);

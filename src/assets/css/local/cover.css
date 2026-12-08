@@ -34,7 +34,7 @@ On the 8-column prose grid (column 6.25 + gutter 2, of 64, as the pamphlet): the
   container-type: inline-size;
   align-items: start;
   /* The same card as a lone .media-meta (media-meta.css); the layout sets `popout` beside it. */
-  background: var(--media-meta-bg, var(--color-bg-low));
+  background: var(--media-meta-bg, var(--color-bg-higher));
   border-radius: var(--media-meta-radius, var(--border-radius-medium));
   padding-block: var(--media-meta-padding-block, var(--line-half, var(--space-s-m)));
   padding-inline: var(--media-meta-padding-inline, var(--space-s-m));
