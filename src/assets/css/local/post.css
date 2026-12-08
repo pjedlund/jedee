@@ -3,13 +3,12 @@ article h1 {
   font-size: var(--size-step-6);
 }
 
-/* Subtitle under the page title (the <p> in <hgroup>): Source Sans italic, four steps below the h1. ⚠ --flow-space sits on the p itself, or prose's "space after a heading" rule wins. */
+/* Subtitle under the page title (the <p> in <hgroup>): Source Sans light, upright, four steps below the h1. ⚠ --flow-space sits on the p itself, or prose's "space after a heading" rule wins. */
 hgroup > p {
   --flow-space: var(--line-quarter, var(--space-2xs));
 
   font-family: var(--font-base);
-  font-weight: var(--font-regular);
-  font-style: italic;
+  font-weight: var(--font-light);
   font-size: var(--size-step-2);
   line-height: round(nearest, calc(1em * var(--leading-fine)), var(--line-quarter, 1px));
   color: var(--color-text-strong);
