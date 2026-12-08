@@ -39,7 +39,7 @@ schema: BlogPosting
       {% set artistLabel = words.artist if soloArtist else words.artists %}
     {% endif %}
     {% set detailsLabels = {"album": words.albumDetails, "track": words.trackDetails, "live": words.liveDetails, "dj-set": words.djSetDetails, "radio": words.radioDetails} %}
-    {# An album.link / song.link source is the "other services" page itself, so it gets that button instead of "View on"; a YouTube source is already embedded above, so it gets none. #}
+    {# An album.link / song.link source is the "other services" page itself, so it gets that button instead of "Listen on"; a YouTube source is already embedded above, so it gets none. #}
     {% set sourceHost = source | hostname %}
     {% set servicesUrl = source if sourceHost in ["album.link", "song.link"] else odesliUrl %}
     {% set viewUrl = "" if (sourceHost in ["album.link", "song.link"] or (youtubeSlug and sourceHost in ["youtube.com", "m.youtube.com", "youtu.be"])) else source %}
@@ -76,7 +76,7 @@ schema: BlogPosting
             </dl>
             {% if viewUrl or servicesUrl %}
               <p class="cluster gutter-xs-s">
-                {% if viewUrl %}<a class="button" data-small-button href="{{ viewUrl }}">{{ words.listenOn if jamKind == "radio" else words.viewOn }} {{ siteName(viewUrl) }}</a>{% endif %}
+                {% if viewUrl %}<a class="button" data-small-button href="{{ viewUrl }}">{{ words.watchOn if (viewUrl | hostname) in ["youtube.com", "m.youtube.com", "youtu.be"] else words.listenOn }} {{ siteName(viewUrl) }}</a>{% endif %}
                 {% if servicesUrl %}<a class="button" data-small-button href="{{ servicesUrl }}">{{ words.otherServices }}</a>{% endif %}
               </p>
             {% endif %}
