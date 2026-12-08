@@ -29,7 +29,7 @@ schema: BlogPosting
     {% set publishedLine = [publisher, publishedYear] | select | join(", ") %}
     {% set hasDetails = author or translator or firstPublished or publishedLine or bookLength or genre or isbn or link or previewLink %}
     {% if cover or hasDetails %}
-      <div class="cover-meta{% if cover and hasDetails %} | sidebar{% endif %}">
+      <div class="cover-meta | popout{% if cover and hasDetails %} sidebar{% endif %}">
         {% if cover %}
           {% set coverAltLabel = words.coverFor %}
           {% include 'partials/post-cover.njk' %}

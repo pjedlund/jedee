@@ -33,9 +33,11 @@ On the 8-column prose grid (column 6.25 + gutter 2, of 64, as the pamphlet): the
   /* the row is the grid's width, so the list inside can measure columns in cqi */
   container-type: inline-size;
   align-items: start;
-  /* An inset shadow, not a border, so the rule adds no height to the prose rhythm. */
-  box-shadow: inset 0 var(--border-thickness) 0 var(--color-line-strong);
-  padding-block-start: var(--line-half, var(--space-s-m));
+  /* The same card as a lone .media-meta (media-meta.css); the layout sets `popout` beside it. */
+  background: var(--media-meta-bg, var(--color-bg-low));
+  border-radius: var(--media-meta-radius, var(--border-radius-medium));
+  padding-block: var(--media-meta-padding-block, var(--line-half, var(--space-s-m)));
+  padding-inline: var(--media-meta-padding-inline, var(--space-s-m));
 }
 
 /* The cover keeps its 2 columns instead of growing when the details wrap below it. */
@@ -52,10 +54,10 @@ On the 8-column prose grid (column 6.25 + gutter 2, of 64, as the pamphlet): the
   column-gap: calc(100cqi * 2 / 64);
 }
 
-/* The group carries the rule, so the credits drop their own. */
+/* The group is the card, so the credits inside drop their own. */
 .cover-meta .media-meta {
-  box-shadow: none;
-  padding-block-start: 0;
+  background: none;
+  padding: 0;
 }
 
 /* ⚠ .media-meta dl resets its margin, which cancels .flow's space after the film's plot. */

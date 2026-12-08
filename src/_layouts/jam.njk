@@ -45,7 +45,7 @@ schema: BlogPosting
     {% set viewUrl = "" if (sourceHost in ["album.link", "song.link"] or (youtubeSlug and sourceHost in ["youtube.com", "m.youtube.com", "youtu.be"])) else source %}
     {% set hasDetails = artist or isClassical or album or year or placeLine or station or eventDay or favoriteTrack or viewUrl or servicesUrl %}
     {% if cover or hasDetails %}
-      <div class="cover-meta{% if cover and hasDetails %} | sidebar{% endif %}">
+      <div class="cover-meta | popout{% if cover and hasDetails %} sidebar{% endif %}">
         {% if cover %}
           {% set coverAltLabel = words.coverFor %}
           {% set coverShape = "square" %}
