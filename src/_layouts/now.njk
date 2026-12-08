@@ -10,7 +10,7 @@ layout: base
 </div>
 
 {% set nowLists = [
-  { heading: words.nowListening, posts: collections.all | pickPosts("jams", listening), byline: "artist", shape: "" },
+  { heading: words.nowListening, posts: collections.all | pickPosts("jams", listening), byline: "maker", shape: "" },
   { heading: words.nowWatching, posts: collections.all | pickPosts("watching", watching), byline: "director", shape: "portrait" },
   { heading: words.nowReading, posts: collections.all | pickPosts("reading", reading), byline: "author", shape: "portrait" }
 ] %}

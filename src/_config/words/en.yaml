@@ -155,6 +155,7 @@ composer: Composer
 work: Work
 arrangement: Arranger
 conductor: Conductor
+arrangedBy: arranged by
 performer: Performer
 performers: Performers
 artist: Artist
