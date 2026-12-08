@@ -43,9 +43,9 @@ schema: BlogPosting
     {% set sourceHost = source | hostname %}
     {% set servicesUrl = source if sourceHost in ["album.link", "song.link"] else odesliUrl %}
     {% set viewUrl = "" if (sourceHost in ["album.link", "song.link"] or (youtubeSlug and sourceHost in ["youtube.com", "m.youtube.com", "youtu.be"])) else source %}
-    {% set hasDetails = artist or isClassical or album or year or placeLine or station or eventDay or favoriteTrack or viewUrl or servicesUrl %}
+    {% set hasDetails = artist or isClassical or album or year or placeLine or station or eventDay or favoriteTrack or genre or viewUrl or servicesUrl %}
     {% if cover or hasDetails %}
-      <div class="cover-meta{% if cover and hasDetails %} | sidebar{% endif %}">
+      <div class="cover-meta | popout{% if cover and hasDetails %} sidebar{% endif %}">
         {% if cover %}
           {% set coverAltLabel = words.coverFor %}
           {% set coverShape = "square" %}
@@ -74,6 +74,18 @@ schema: BlogPosting
                 <dt>{{ words.favoriteTrack }}</dt><dd>{% if favoriteTrackUrl %}<a href="{{ favoriteTrackUrl }}">{{ favoriteTrack }}</a>{% else %}{{ favoriteTrack }}{% endif %}</dd>
               {% endif %}
             </dl>
+            {# Genre chips link into /jams/genres/, slugged the same way genreList groups them so a chip can't point at a missing page. #}
+            {% if genre %}
+              {# ⚠ A clipper property typed `text` gives one string, which a bare {% for %} walks character by character. #}
+              {% set genres = [genre] if genre is string else genre %}
+              <ul class="cluster gutter-s" role="list">
+                {% for name in genres | unwikilink %}
+                  <li>
+                    <a href="/jams/genres/{{ name | slugify }}/" class="button" data-small-button>{{ name }}</a>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
             {% if viewUrl or servicesUrl %}
               <p class="cluster gutter-xs-s">
                 {% if viewUrl %}<a class="button" data-small-button href="{{ viewUrl }}">{{ words.watchOn if (viewUrl | hostname) in ["youtube.com", "m.youtube.com", "youtu.be"] else words.listenOn }} {{ siteName(viewUrl) }}</a>{% endif %}
@@ -83,19 +95,6 @@ schema: BlogPosting
           </section>
         {% endif %}
       </div>
-    {% endif %}
-
-    {# Genre chips link into /jams/genres/, slugged the same way genreList groups them so a chip can't point at a missing page. #}
-    {% if genre %}
-      {# ⚠ A clipper property typed `text` gives one string, which a bare {% for %} walks character by character. #}
-      {% set genres = [genre] if genre is string else genre %}
-      <ul class="cluster gutter-s" role="list">
-        {% for name in genres | unwikilink %}
-          <li>
-            <a href="/jams/genres/{{ name | slugify }}/" class="button" data-small-button>{{ name }}</a>
-          </li>
-        {% endfor %}
-      </ul>
     {% endif %}
 
     {% include 'partials/backlinks.njk' %}

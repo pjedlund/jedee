@@ -17,7 +17,7 @@ schema: BlogPosting
     {% from 'partials/meta-row.njk' import metaRow, siteName %}
     {% set hasDetails = plot or director or cast or year or genre or scoreImdb or scoreLB or url or myUrl %}
     {% if cover or hasDetails %}
-      <div class="cover-meta{% if cover and hasDetails %} | sidebar{% endif %}">
+      <div class="cover-meta | popout{% if cover and hasDetails %} sidebar{% endif %}">
         {% if cover %}
           {% set coverAltLabel = words.posterFor %}
           {% include 'partials/post-cover.njk' %}

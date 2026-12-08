@@ -44,7 +44,7 @@ schema: BlogPosting
 
     {# Recording metadata + downloads + licence. Inline rather than a partial: it has exactly one caller, and audio.njk already inlines the transcript block the same way. Shares media-meta.css with photo-meta.njk. Microformats: p-location (+ nested h-adr) on the place, h-geo on the coordinates — same markup as the photo type. #}
     {% if recorder or mic or audio.duration or place or audio.downloads %}
-      <section class="media-meta | flow" aria-label="{{ words.recordingDetails }}">
+      <section class="media-meta | flow popout" aria-label="{{ words.recordingDetails }}">
 
         {% if recorder or mic or audio.duration or place %}
         <dl>
