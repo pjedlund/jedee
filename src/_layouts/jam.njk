@@ -12,6 +12,13 @@ schema: BlogPosting
     {% if not subtitle and kindLabels[jamKind] %}
       {% set subtitle = [kindLabels[jamKind], (station if (station and station != title) else ""), placeLine, eventDay] | select | join(" · ") %}
     {% endif %}
+    {# A classical jam is headed by the work and its breadcrumb names the composer, so the subtitle names who plays it: "Tonhalle-Orchester Zürich · Paavo Järvi". #}
+    {% if not subtitle and composer %}
+      {% set performers = ([artist] if artist is string else (artist or [])) | unwikilink | join(", ") %}
+      {% set conductors = ([conductor] if conductor is string else (conductor or [])) | unwikilink | join(", ") %}
+      {% set arrangers = ([arranger] if arranger is string else (arranger or [])) | unwikilink | join(", ") %}
+      {% set subtitle = [performers, conductors, ((words.arrangedBy + " " + arrangers) if arrangers else "")] | select | join(" · ") %}
+    {% endif %}
     {% include 'partials/entry-header.njk' %}
 
     {# Optional embedded performance (e.g. an archived This Is My Jam YouTube link). Reuses the shipped custom-youtube WebC component, which renders here because the WebC plugin runs with useTransform:true (same pattern as video.njk). #}

@@ -1,5 +1,5 @@
 ---
-title: "Bruckner: Symphony No. 9"
+title: "Symphony No. 9"
 draft: false
 date: 2026-05-25T20:53:43+02:00
 composer:

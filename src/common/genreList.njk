@@ -10,7 +10,7 @@ eleventyComputed:
 ---
 
 {# Laid out like /jams/: a cover grid, the h1 hidden, the genre's description as the breadcrumb tagline when settings.genreTaglines is on (breadcrumb-leaf.njk). Slug comes precomputed from the genreList collection, so the grouping key and the URL can't drift apart. #}
-{% set bylineField = "artist" %}
+{% set bylineField = "maker" %}
 {% set coverItems = genre.items %}
 {% set archiveBody %}
   {% include "partials/cover-grid.njk" %}

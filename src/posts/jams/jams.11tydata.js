@@ -16,6 +16,11 @@ export default {
     ogCard: data => ogCard('jam', data.slug || data.page.fileSlug),
     autoDescription: data => autoDescription.jam(data),
     // `kind` is written by hand only for live, dj-set and radio; everything else is an album when the title is the album's name, otherwise a track.
-    jamKind: data => data.kind || (data.album && data.album === data.title ? 'album' : 'track')
+    jamKind: data => data.kind || (data.album && data.album === data.title ? 'album' : 'track'),
+    // Who "by" names: a single composer when there is one, otherwise the artist (a recital of several composers is credited to its performer).
+    maker: data => {
+      const composers = [data.composer].flat().filter(Boolean);
+      return composers.length === 1 ? composers : data.artist;
+    }
   }
 };
