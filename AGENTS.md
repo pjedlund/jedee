@@ -48,7 +48,7 @@ npm run dev:mem            # The dev server with a memory log, for chasing its l
 
 ## Directory Structure
 
-**What's tracked:** `src/`, `admin/`, `netlify/`, `tests/`, `docs/`, the root config files, `readme.md`, `LICENSE`, and this `AGENTS.md`. That's the whole public repo — the site, its tests and the instructions for building it, nothing else. `AGENTS.md` is public, so keep anything personal out of it; that goes in the local `SITE.md`.
+**What's tracked:** `src/`, `admin/`, `netlify/`, `tests/`, `docs/`, the root config files, `readme.md`, `LICENSE`, `LICENSE.cc0.txt`, and this `AGENTS.md`. That's the whole public repo — the site, its tests and the instructions for building it, nothing else. `AGENTS.md` is public, so keep anything personal out of it; that goes in the local `SITE.md`.
 
 **The comparison:** `npm run compare` checks a build in `dist/` against a saved build in `_local/baseline/` (page addresses, markup, feeds and text files; with `-- --shots`, pictures of 20 sample pages too). `tests/compare-allowed.json` lists the differences that are meant, each with a reason; anything else fails. `_local/baseline/` is not in git, so a fresh clone has to build it first. `npm run rebuild` is the build to compare with: it clears `dist/` except the image folders and builds with drafts and hidden things on.
 
