@@ -1,6 +1,6 @@
 /*
 ENTRY META
-The paragraphs at a post's end with its dates, type, tags and ways to reply (partials/entry-meta.njk). Smaller and dimmer than the post, with ordinary underlined prose links.
+The footer at every post's end: tags, syndication and ways to reply (partials/entry-footer.njk). Smaller and dimmer than the post, with ordinary underlined prose links.
 */
 @layer blocks {
   .entry-meta {

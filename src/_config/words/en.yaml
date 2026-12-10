@@ -78,7 +78,6 @@ shortcutCloseGrid: Close the search or this list, or turn off the grid and lines
 shortcutGrid: Show or hide the layout grid
 shortcutRhythm: Show or hide the rhythm lines
 shortcutList: Open this list
-alsoOn: 'Also on:'
 webmentionPrompt: Have you written a response to this on your site?
 webmentionLink: Send the URL.
 metaTagged: Tagged
