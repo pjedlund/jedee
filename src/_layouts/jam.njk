@@ -106,6 +106,10 @@ schema: BlogPosting
 
   {# This Is My Jam likes + comments (recovered from the Internet Archive) — OUTSIDE the h-entry root, like received webmentions, so the h-cite cards don't nest as children of the entry. Bare include, interlinker-safe. Renders nothing when the jam has no recovered social data. #}
   {% include 'partials/jam-social.njk' %}
+
+  {# Received webmentions, outside the h-entry root like post.njk's. #}
+  {% set webmentionUrl = page.url | url | absoluteUrl(meta.url) %}
+  {% include "partials/webmentions.njk" %}
 </div>
 
 {%- css "local" -%}
