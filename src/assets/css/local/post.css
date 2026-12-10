@@ -15,9 +15,9 @@ hgroup > p {
   text-wrap: balance;
 }
 
-/* The mark between a subtitle's parts ("Four Tet | Slottsskogen"): the rule color in light mode, halfway to the breadcrumb chevron's in dark. ⚠ The rule color alone vanishes on the dark background. */
+/* The mark between a subtitle's parts ("Four Tet | Slottsskogen"), the same color as the breadcrumb chevron. */
 .subtitle-separator {
-  color: light-dark(var(--color-line), color-mix(in oklab, var(--color-line), var(--color-line-strong)));
+  color: var(--color-separator);
 }
 
 /* The "and" between names in a subtitle: a quiet italic, like the breadcrumb's connector words. */
