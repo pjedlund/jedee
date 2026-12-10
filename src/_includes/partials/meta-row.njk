@@ -12,9 +12,9 @@
   {{- names[host] or ("Google Books" if host.startsWith("books.google.") else ("Bandcamp" if host.endsWith(".bandcamp.com") else host)) -}}
 {%- endmacro %}
 
-{# Names as prose: "A", "A and B", "A, B and C"; one name or a list, wikilinks allowed. Pass words.and as `andWord`. #}
+{# Names as prose for a subtitle: "A", "A and B", "A, B and C", the "and" in an italic .subtitle-connector; one name or a list, wikilinks allowed. Pass words.and as `andWord`. #}
 {% macro nameList(value, andWord) -%}
   {%- for name in ([value] if value is string else (value or [])) | unwikilink -%}
-    {%- if loop.last and not loop.first %} {{ andWord }} {% elif not loop.first %}, {% endif %}{{ name }}
+    {%- if loop.last and not loop.first %} <span class="subtitle-connector">{{ andWord }}</span> {% elif not loop.first %}, {% endif %}{{ name }}
   {%- endfor -%}
 {%- endmacro %}
