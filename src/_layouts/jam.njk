@@ -13,7 +13,8 @@ schema: BlogPosting
     {% set performers = (nameList(artist, words.and) | trim) if artist else "" %}
     {% if not subtitle %}
       {% set conductors = (nameList(conductor, words.and) | trim) if conductor else "" %}
-      {% set subtitle = [performers, conductors, (station if (station and station != title) else ""), (placeLine if kindLabels[jamKind] else ""), eventDay] | select | join(" · ") %}
+      {% set subtitleParts = [performers, conductors, (station if (station and station != title) else ""), (placeLine if kindLabels[jamKind] else ""), eventDay] | select %}
+      {% set subtitle %}{% for part in subtitleParts %}{% if not loop.first %} <span class="subtitle-separator">·</span> {% endif %}{{ part }}{% endfor %}{% endset %}
     {% endif %}
     {% include 'partials/entry-header.njk' %}
 
