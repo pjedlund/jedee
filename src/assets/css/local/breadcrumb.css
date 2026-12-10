@@ -11,7 +11,8 @@ Top-left wayfinding that replaces the old site logo: the home crumb is the logom
 @layer blocks {
 .breadcrumb {
   --breadcrumb-size: var(--size-step-min-2);
-  --breadcrumb-gap: var(--space-s);
+  /* Halfway between two scale steps: xs looked cramped, s too loose. */
+  --breadcrumb-gap: calc((var(--space-xs) + var(--space-s)) / 2);
   /* The crumb links' box, and so their focus ring: the MENU trigger's block padding around one line. The home crumb uses it on BOTH axes to ring the logomark in a square. */
   --breadcrumb-box: calc(1em + var(--space-xs) * 2 + var(--border-thickness) * 2);
   --breadcrumb-mark-height: var(--site-header-icon-size, 1em);
