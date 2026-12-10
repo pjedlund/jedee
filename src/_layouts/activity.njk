@@ -78,6 +78,10 @@ schema: BlogPosting
     {% include 'partials/entry-footer.njk' %}
     {% include 'partials/hidden-author.njk' %}
   </article>
+
+  {# Received webmentions, outside the h-entry root like post.njk's. #}
+  {% set webmentionUrl = page.url | url | absoluteUrl(meta.url) %}
+  {% include "partials/webmentions.njk" %}
 </div>
 
 {%- css "local" -%}
