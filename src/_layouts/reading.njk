@@ -5,8 +5,9 @@ schema: BlogPosting
 
 <div class="region" style="--region-space-top: var(--space-xl-2xl)">
   <article class="wrapper flow prose h-entry">
-    {# The subtitle names the author; a front-matter subtitle wins. #}
-    {% if not subtitle and author %}{% set subtitle = ([author] if author is string else author) | unwikilink | join(", ") %}{% endif %}
+    {# The subtitle names the author; the book's own subtitle (front matter `subtitle`) then moves to the details. #}
+    {% set bookSubtitle = subtitle if author else "" %}
+    {% if author %}{% set subtitle = ([author] if author is string else author) | unwikilink | join(", ") %}{% endif %}
     {% include 'partials/entry-header.njk' %}
 
     {% if link %}<data hidden class="u-read-of" value="{{ link }}"></data>{% endif %}
@@ -29,7 +30,7 @@ schema: BlogPosting
     {# ⚠ YAML reads a full publishDate (2014-08-28) as a date object; only its year is shown. #}
     {% set publishedYear = publishDate.getFullYear() if (publishDate and publishDate.getFullYear) else publishDate %}
     {% set publishedLine = [publisher, publishedYear] | select | join(", ") %}
-    {% set hasDetails = author or translator or firstPublished or publishedLine or bookLength or genre or isbn or link or previewLink %}
+    {% set hasDetails = bookSubtitle or author or translator or firstPublished or publishedLine or bookLength or genre or isbn or link or previewLink %}
     {% if cover or hasDetails %}
       <div class="cover-meta | popout{% if cover and hasDetails %} sidebar{% endif %}">
         {% if cover %}
@@ -39,6 +40,7 @@ schema: BlogPosting
         {% if hasDetails %}
           <section class="media-meta | flow" aria-label="{{ words.bookDetails }}">
             <dl>
+              {{ metaRow(words.bookSubtitle, bookSubtitle) }}
               {{ metaRow(words.author if (author is string or author | length == 1) else words.authors, author) }}
               {{ metaRow(words.translator if (translator is string or translator | length == 1) else words.translators, translator) }}
               {# When the book was first written comes first; the edition's publisher and year then read as Edition. #}

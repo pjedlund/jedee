@@ -194,6 +194,7 @@ director: Director
 directors: Directors
 cast: Cast
 year: Year
+bookSubtitle: Subtitle
 author: Author
 authors: Authors
 translator: Translator
