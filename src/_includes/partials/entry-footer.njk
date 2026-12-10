@@ -1,40 +1,53 @@
-{# Shared chrome footer for post-type layouts. Renders below the per-type body content. #}
+{# The footer of every post type, after a rule: "Tagged This Is My Jam and live. Also on Mastodon.", then a private email and a GitHub edit link, then a webmention form. Inside the h-entry, so p-category and u-syndication stay entry properties. #}
+{% from 'partials/meta-row.njk' import siteName %}
+{%- set revision = page.inputPath | gitRevision(date) %}
+{%- set showRepo = revision and meta.switches.dateLinks %}
+{%- set visibleTags = (tags or []) | reject('equalto', 'posts') | reject('equalto', category) | list %}
 
-{# Types in entryMeta.atEnd get the whole paragraph instead: dates, type, tags, syndication and replies. #}
-{% if category in entryMeta.atEnd %}
-  {% include 'partials/entry-meta.njk' %}
-{% else %}
+<hr />
+<footer class="entry-meta | flow">
+  {% if visibleTags | length or syndication %}
+    <p>
+      {%- if visibleTags | length -%}
+        {{ words.metaTagged }} {% for tag in visibleTags -%}
+          {%- if loop.last and not loop.first %} {{ words.and }} {% elif not loop.first %}, {% endif -%}
+          <a class="p-category" href="/tags/{{ tag | slugify }}/">{{ tag }}</a>
+        {%- endfor %}.
+      {%- endif %}
+      {% if syndication -%}
+        {{ words.metaAlsoOn }} {% for url in syndication -%}
+          {%- if loop.last and not loop.first %} {{ words.and }} {% elif not loop.first %}, {% endif -%}
+          <a class="u-syndication" rel="syndication" href="{{ url }}">{{ siteName(url) }}</a>
+        {%- endfor %}.
+      {%- endif %}
+    </p>
+  {% endif %}
 
-{% set hasVisibleTags = false %}
-{% if tags %}
-  {% for tag in tags %}{% if tag != "posts" and tag != category %}{% set hasVisibleTags = true %}{% endif %}{% endfor %}
-{% endif %}
-
-{% if hasVisibleTags %}
-  <p class="cluster gutter-xs-s">
-    {% for tag in tags %}{% if tag != "posts" and tag != category %}
-      <a class="button" href="/tags/{{ tag | slugify }}/" data-small-button>{{ tag }}</a>
-    {% endif %}{% endfor %}
+  <p>
+    {{ words.metaPrivate }} <a href="mailto:{{ meta.author.email }}?subject={{ ('Re: ' + title) | urlencode }}">{{ words.metaEmail }}</a>{{ words.metaEmailPrivate }}
+    {%- if showRepo %} {{ words.metaTypo }} <a href="{{ settings.repos.site }}/edit/main/{{ revision.path }}">{{ words.metaSuggestEdit }}</a>.{% endif %}
   </p>
-{% endif %}
 
-{% if syndication %}
-  <p class="text-step-min-1 cluster gutter-xs-s">
-    {{ words.alsoOn }}
-    {% for url in syndication %}
-      <a class="u-syndication" rel="syndication" href="{{ url }}">{{ url }}</a>
-    {% endfor %}
-  </p>
-{% endif %}
+  {% if meta.switches.webmentions %}
+    {# A plain form posting to the webmention endpoint: no script, and webmention.io answers on its page. #}
+    <details>
+      <summary>{{ words.webmentionPrompt }} {{ words.webmentionLink }}</summary>
+      <form class="flow" method="post" action="https://webmention.io/{{ meta.siteDomain }}/webmention">
+        <input type="hidden" name="target" value="{{ page.url | url | absoluteUrl(meta.url) }}" />
+        <label for="webmention-source">{{ words.webmentionSource }}</label>
+        <input id="webmention-source" type="url" name="source" required placeholder="https://" />
+        <p>{{ words.webmentionAbout }} <a href="https://indieweb.org/Webmention">Webmention</a>.</p>
+        <button class="button" data-small-button type="submit">{{ words.webmentionSend }}</button>
+      </form>
+    </details>
+  {% endif %}
+</footer>
 
-{% if meta.switches.webmentions %}
-  <p class="text-step-min-1">
-    {{ words.webmentionPrompt }}
-    <a href="https://indieweb.org/Webmention">{{ words.webmentionLink }}</a>
-  </p>
-{% endif %}
+{% css "local" %}
+  {% include "css/meta.css" %}
+  {% include "css/forms.css" %}
+  {% include "css/entry-meta.css" %}
+{% endcss %}
 
-{% endif %}
-
-{# Received webmentions are rendered PER-LAYOUT (article, note, photo, jam, watching, reading), not here — see partials/webmentions.njk + each layout's bare include. The text CTA above stays on all post types. #}
+{# Received webmentions are listed per layout (article, note, photo, jam, watching, reading), not here: see partials/webmentions.njk and each layout's bare include. #}
 {% include 'partials/edit-on.njk' %}
