@@ -81,16 +81,13 @@ shortcutList: Open this list
 alsoOn: 'Also on:'
 webmentionPrompt: Have you written a response to this on your site?
 webmentionLink: Send the URL.
-metaPosted: 'Posted on the {date}'
-metaChanged: 'and last changed on the {date}'
-metaHistory: history on GitHub
-metaFiledUnder: Filed under
-metaTagged: tagged
+metaTagged: Tagged
 metaAlsoOn: Also on
-metaNote: Spotted a typo or want to send a note?
+metaPrivate: Want to say something in private?
 metaEmail: Send an email
-metaSuggestEdit: suggest an edit on GitHub
-or: or
+metaEmailPrivate: '; it is not published.'
+metaTypo: Spotted a typo?
+metaSuggestEdit: Suggest an edit on GitHub
 webmentionSource: The address of your response
 webmentionSend: Send
 webmentionAbout: 'It is sent as a'

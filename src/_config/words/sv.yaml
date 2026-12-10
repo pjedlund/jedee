@@ -81,16 +81,13 @@ shortcutList: Öppna den här listan
 alsoOn: 'Även på:'
 webmentionPrompt: Har du skrivit ett svar på det här på din webbplats?
 webmentionLink: Skicka adressen.
-metaPosted: 'Publicerad den {date}'
-metaChanged: 'och senast ändrad den {date}'
-metaHistory: historik på GitHub
-metaFiledUnder: Finns under
-metaTagged: taggad
+metaTagged: Taggad
 metaAlsoOn: Även på
-metaNote: Har du hittat ett stavfel eller vill skicka en rad?
+metaPrivate: Vill du säga något privat?
 metaEmail: Skicka ett mejl
-metaSuggestEdit: föreslå en ändring på GitHub
-or: eller
+metaEmailPrivate: '; det publiceras inte.'
+metaTypo: Hittat ett stavfel?
+metaSuggestEdit: Föreslå en ändring på GitHub
 webmentionSource: Adressen till ditt svar
 webmentionSend: Skicka
 webmentionAbout: 'Den skickas som en'

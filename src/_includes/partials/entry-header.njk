@@ -34,9 +34,6 @@
   %}
 {% endif %}
 
-{# Types in entryMeta.atEnd show their dates at the post's end (entry-meta.njk); their line here keeps only a draft badge or a rating. #}
-{%- set datesAtEnd = category in entryMeta.atEnd %}
-{%- if not datesAtEnd or draft or scoreMy %}
 <p class="meta | cluster gutter-s-m">
   {%- if draft -%}
     <span class="button" data-small-button data-button-variant="tertiary">{{ words.draft }}</span>
@@ -55,16 +52,16 @@
     {%- endif %}
   {%- endif %}
   {# The dates linked to GitHub, as one unbreakable item (meta-dates.njk, shared with wiki.njk); types that are logged rather than revised show no update date. #}
-  {%- set hideUpdate = category in entryMeta.logged %}
+  {%- set loggedTypes = ['activity', 'bookmark', 'jam', 'like', 'repost', 'reply', 'rsvp'] %}
+  {%- set hideUpdate = category in loggedTypes %}
   {%- set revision = page.inputPath | gitRevision(date) %}
-  {% if date and not (activityType and at) and not datesAtEnd %}
+  {% if date and not (activityType and at) %}
     {%- set mf2 = true %}{% include "partials/meta-dates.njk" %}
   {% endif %}
   {% if scoreMy %}
     {% set rating = scoreMy %}{% include "partials/rating.njk" %}
   {% endif %}
 </p>
-{%- endif %}
 
 {% css "local" %}
   {% include "css/meta.css" %}

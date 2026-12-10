@@ -11,3 +11,6 @@ feedLikesDescription: 'Things I''ve liked elsewhere on the web.'
 feedVideosDescription: 'Videos I''ve published — self-hosted clips and embeds.'
 mapOfActivities: Map of my activities
 webmentionLink: Let me know the URL.
+metaPrivate: Want to tell me something privately?
+metaEmail: Send me an email
+metaEmailPrivate: '; it stays between us and is never published.'
