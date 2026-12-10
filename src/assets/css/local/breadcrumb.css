@@ -11,7 +11,7 @@ Top-left wayfinding that replaces the old site logo: the home crumb is the logom
 @layer blocks {
 .breadcrumb {
   --breadcrumb-size: var(--size-step-min-2);
-  --breadcrumb-gap: var(--space-xs);
+  --breadcrumb-gap: var(--space-s);
   /* The crumb links' box, and so their focus ring: the MENU trigger's block padding around one line. The home crumb uses it on BOTH axes to ring the logomark in a square. */
   --breadcrumb-box: calc(1em + var(--space-xs) * 2 + var(--border-thickness) * 2);
   --breadcrumb-mark-height: var(--site-header-icon-size, 1em);
@@ -21,7 +21,7 @@ Top-left wayfinding that replaces the old site logo: the home crumb is the logom
   --breadcrumb-color-ancestor: var(--color-text-muted);
   --breadcrumb-color-current: var(--color-text-muted);
   --breadcrumb-color-hover: var(--color-text-strong);
-  --breadcrumb-color-separator: var(--color-separator);
+  --breadcrumb-color-separator: var(--color-line-strong);
   /* The leaf's taller line box is what sets the header row's height, and the home page has no leaf — hence one shared line so the row doesn't jump between home and everywhere else. */
   --breadcrumb-leaf-leading: 1.35;
   --breadcrumb-line: calc(1em * var(--breadcrumb-leaf-leading));

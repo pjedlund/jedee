@@ -101,7 +101,7 @@
   /* Hairline rules, warmer than the gray ramp so they sit on the warm page rather than cut across it. */
   --color-line: light-dark(var(--color-base-rule), var(--color-base-rule-dark));
   --color-line-strong: light-dark(var(--color-gray-300), var(--color-gray-600));
-  /* Small marks between items, the breadcrumb chevron and the subtitle's |: the rule color in light mode, halfway to line-strong in dark. ⚠ The rule color alone vanishes on the dark background. */
+  /* Small marks between items, such as the subtitle's |: the rule color in light mode, halfway to line-strong in dark. ⚠ The rule color alone vanishes on the dark background. */
   --color-separator: light-dark(var(--color-line), color-mix(in oklab, var(--color-line), var(--color-line-strong)));
   --color-secondary: var(--color-accent-blue);
 }
