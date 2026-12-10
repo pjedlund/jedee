@@ -20,6 +20,12 @@ hgroup > p {
   color: color-mix(in oklab, var(--color-line), var(--color-line-strong));
 }
 
+/* The "and" between names in a subtitle: a quiet italic, like the breadcrumb's connector words. */
+.subtitle-connector {
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
 /* Lede / intro — a slightly larger, gently de-emphasised summary under the title. */
 .intro {
   color: var(--color-text-accent);
