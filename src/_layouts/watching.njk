@@ -6,7 +6,7 @@ schema: BlogPosting
 <div class="region" style="--region-space-top: var(--space-xl-2xl)">
   <article class="wrapper flow prose h-entry">
     {# The subtitle names the director; a front-matter subtitle wins. #}
-    {% if not subtitle and director %}{% set subtitle = ([director] if director is string else director) | unwikilink | join(", ") %}{% endif %}
+    {% if not subtitle and director %}{% from 'partials/meta-row.njk' import nameList %}{% set subtitle = nameList(director, words.and) | trim %}{% endif %}
     {% include 'partials/entry-header.njk' %}
 
     {% if url %}<data hidden class="u-watch-of" value="{{ url }}"></data>{% endif %}
