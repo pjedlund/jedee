@@ -1,7 +1,7 @@
 ---
 description: "Who a recording is credited to depends on the genre: one artist for most music, composer, work and performers for classical. What schema.org and Apple's two music sites carry, and how jedee's jams store it."
 date: 2026-11-28
-updated: 2026-12-07
+updated: 2026-12-10
 ---
 
 Most recorded music is credited to its **artist**: the person or band who made and performs it. A split release or a collaboration names two or more; a guest is usually written into the track title as "feat.", which is how streaming services print it. Jazz names a leader and leaves the rest of the band to the liner notes. A film score has a composer.
@@ -54,7 +54,7 @@ artist:
 
 - **The details list** on a jam page shows for every jam since 2026-12-07, beside the square cover at the end of the post, in the order films and books use: who made it (Composer, Work, Arranger, Conductor, then Performer or Artist), the album, the place and station for a set or broadcast, the date, a favorite track, then a "View on …" button for the source (none when the source is the YouTube video already embedded in the post; "Listen on …" for a radio jam) and an "Other services" button for the song.link page. Classical names keep the Performer label; other jams say Artist. Works go one per line, because work names carry commas ("Ayres for the Violin, Book 1") and a comma-joined list of them cannot be read. The values sit on the grid's fourth column, which every English label fits inside (Arrangement did not, so it became Arranger).
 - **The breadcrumb** reads "*by*" and the artist; several artists read "A, B *and* C". A live show or DJ set turns it round, "Four Tet *at* Way Out West"; see [[Breadcrumb]] and the next section.
-- **A classical jam** since 2026-12-08: "*by*" names whoever wrote the music. With one composer the title is the work ("Symphony No. 9"), the breadcrumb and archive tile read "Symphony No. 9 *by* Anton Bruckner", and the subtitle names the players: "Tonhalle-Orchester Zürich · Paavo Järvi", with "arranged by" for an arranger. A recital of several composers is credited to its performer, "Solo *by* Isabelle Faust". The rule is the computed `maker` in `jams.11tydata.js`, which the cover grids read as their by line.
+- **A classical jam** since 2026-12-08: "*by*" names whoever wrote the music. With one composer the title is the work ("Symphony No. 9"), the breadcrumb and archive tile read "Symphony No. 9 *by* Anton Bruckner", and the subtitle names the players: "Tonhalle-Orchester Zürich | Paavo Järvi" (the arranger was dropped from it on 2026-12-10; the details still list one). A recital of several composers is credited to its performer, "Solo *by* Isabelle Faust". The rule is the computed `maker` in `jams.11tydata.js`, which the cover grids read as their by line.
 - **The fallback description**, for a jam without a `description:`, leads with the composer: "Anton Bruckner — Tonhalle-Orchester Zürich, Paavo Järvi (2024)". **The social card's** line under the title is composer · conductor. An album with three or more composers leads with the performers instead in both places, since six names will not fit the card's one line. See [[Open Graph images]].
 - **Search** matches all five fields (`search.fields.jam` in `settings.yaml`).
 - **The genre script** searches MusicBrainz by the first artist only.
@@ -74,7 +74,7 @@ region: Gothenburg
 eventDate: 2026-08-14
 ```
 
-The page then reads "Four Tet *at* Way Out West" in the breadcrumb, and the heading gets a subtitle, "DJ set · Slottsskogen, Gothenburg · 14 August 2026", which a front-matter `subtitle:` overrides. A set with no `eventDate` is dated by its `year`, labelled Performed rather than Released. Because many sets share an event name, the file name carries the artist and year (`Four Tet at Way Out West 2026.md`, so the address is unique) while the title stays short. ⚠ There is no `event:` field: the event post type already uses `event:` for an object with a start date, so a set names its event in the title.
+The page then reads "Four Tet *at* Way Out West" in the breadcrumb, and the heading gets a subtitle, "Four Tet | Slottsskogen, Gothenburg | 14 August 2026", which a front-matter `subtitle:` overrides. Every jam's subtitle starts with the artist, names joined "A, B and C"; until 2026-12-10 a set's started with "DJ set" or "Live" instead. The separator is a vertical line in its own span, `.subtitle-separator` in `post.css`, colored like the breadcrumb's chevron. A set with no `eventDate` is dated by its `year`, labelled Performed rather than Released. Because many sets share an event name, the file name carries the artist and year (`Four Tet at Way Out West 2026.md`, so the address is unique) while the title stays short. ⚠ There is no `event:` field: the event post type already uses `event:` for an object with a start date, so a set names its event in the title.
 
 ### The clipper templates
 

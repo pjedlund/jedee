@@ -15,6 +15,11 @@ hgroup > p {
   text-wrap: balance;
 }
 
+/* The mark between a subtitle's parts ("Four Tet | Slottsskogen"), dimmed like the breadcrumb's chevron. */
+.subtitle-separator {
+  color: var(--color-line-strong);
+}
+
 /* Lede / intro — a slightly larger, gently de-emphasised summary under the title. */
 .intro {
   color: var(--color-text-accent);
