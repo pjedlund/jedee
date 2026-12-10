@@ -7,7 +7,7 @@ schema: BlogPosting
   <article class="wrapper flow prose h-entry">
     {# The subtitle names the author; the book's own subtitle (front matter `subtitle`) then moves to the details. #}
     {% set bookSubtitle = subtitle if author else "" %}
-    {% if author %}{% set subtitle = ([author] if author is string else author) | unwikilink | join(", ") %}{% endif %}
+    {% if author %}{% from 'partials/meta-row.njk' import nameList %}{% set subtitle = nameList(author, words.and) | trim %}{% endif %}
     {% include 'partials/entry-header.njk' %}
 
     {% if link %}<data hidden class="u-read-of" value="{{ link }}"></data>{% endif %}

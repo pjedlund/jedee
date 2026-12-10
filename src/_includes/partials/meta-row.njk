@@ -11,3 +11,10 @@
   {%- set names = {"imdb.com": "IMDb", "m.imdb.com": "IMDb", "letterboxd.com": "Letterboxd", "openlibrary.org": "Open Library", "standardebooks.org": "Standard Ebooks", "themoviedb.org": "TMDB", "play.google.com": "Google Play", "litteraturbanken.se": "Litteraturbanken", "music.apple.com": "Apple Music", "youtube.com": "YouTube", "m.youtube.com": "YouTube", "music.youtube.com": "YouTube Music", "youtu.be": "YouTube", "open.spotify.com": "Spotify", "soundcloud.com": "SoundCloud", "discogs.com": "Discogs", "sverigesradio.se": "Sveriges Radio", "mastodon.social": "Mastodon", "bsky.app": "Bluesky"} -%}
   {{- names[host] or ("Google Books" if host.startsWith("books.google.") else ("Bandcamp" if host.endsWith(".bandcamp.com") else host)) -}}
 {%- endmacro %}
+
+{# Names as prose: "A", "A and B", "A, B and C"; one name or a list, wikilinks allowed. Pass words.and as `andWord`. #}
+{% macro nameList(value, andWord) -%}
+  {%- for name in ([value] if value is string else (value or [])) | unwikilink -%}
+    {%- if loop.last and not loop.first %} {{ andWord }} {% elif not loop.first %}, {% endif %}{{ name }}
+  {%- endfor -%}
+{%- endmacro %}

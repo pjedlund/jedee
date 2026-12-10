@@ -9,9 +9,10 @@ schema: BlogPosting
     {% set kindLabels = {"live": words.kindLive, "dj-set": words.kindDjSet, "radio": words.kindRadio} %}
     {% set placeLine = [(place if place != title else ""), region] | select | join(", ") %}
     {% set eventDay = (eventDate | formatDate(words.dateLong)) if eventDate else "" %}
-    {% set performers = ([artist] if artist is string else (artist or [])) | unwikilink | join(", ") %}
+    {% from 'partials/meta-row.njk' import nameList %}
+    {% set performers = (nameList(artist, words.and) | trim) if artist else "" %}
     {% if not subtitle %}
-      {% set conductors = ([conductor] if conductor is string else (conductor or [])) | unwikilink | join(", ") %}
+      {% set conductors = (nameList(conductor, words.and) | trim) if conductor else "" %}
       {% set subtitle = [performers, conductors, (station if (station and station != title) else ""), (placeLine if kindLabels[jamKind] else ""), eventDay] | select | join(" · ") %}
     {% endif %}
     {% include 'partials/entry-header.njk' %}
