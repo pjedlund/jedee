@@ -75,6 +75,10 @@ schema: BlogPosting
               {% if favoriteTrack and favoriteTrack != title %}
                 <dt>{{ words.favoriteTrack }}</dt><dd>{% if favoriteTrackUrl %}<a href="{{ favoriteTrackUrl }}">{{ favoriteTrack }}</a>{% else %}{{ favoriteTrack }}{% endif %}</dd>
               {% endif %}
+              {# Where to hear it, as plain links: "Listen on Bandcamp, other services". #}
+              {% if viewUrl or servicesUrl %}
+                <dt>{{ words.listenOn }}</dt><dd>{% if viewUrl %}<a href="{{ viewUrl }}">{{ siteName(viewUrl) }}</a>{% endif %}{% if viewUrl and servicesUrl %}, {% endif %}{% if servicesUrl %}<a href="{{ servicesUrl }}">{{ words.otherServices | lower if viewUrl else words.otherServices }}</a>{% endif %}</dd>
+              {% endif %}
             </dl>
             {# Genre chips link into /jams/genres/, slugged the same way genreList groups them so a chip can't point at a missing page. #}
             {% if genre %}
@@ -87,12 +91,6 @@ schema: BlogPosting
                   </li>
                 {% endfor %}
               </ul>
-            {% endif %}
-            {% if viewUrl or servicesUrl %}
-              <p class="cluster gutter-xs-s">
-                {% if viewUrl %}<a class="button" data-small-button href="{{ viewUrl }}">{{ words.watchOn if (viewUrl | hostname) in ["youtube.com", "m.youtube.com", "youtu.be"] else words.listenOn }} {{ siteName(viewUrl) }}</a>{% endif %}
-                {% if servicesUrl %}<a class="button" data-small-button href="{{ servicesUrl }}">{{ words.otherServices }}</a>{% endif %}
-              </p>
             {% endif %}
           </section>
         {% endif %}
