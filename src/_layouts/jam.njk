@@ -5,7 +5,7 @@ schema: BlogPosting
 
 <div class="region" style="--region-space-top: var(--space-xl-2xl)">
   <article class="wrapper flow prose h-entry">
-    {# The subtitle names who plays, artist first: "Andrew Lardner"; a live show or DJ set adds where and when ("Four Tet · Slottsskogen, Gothenburg · 14 August 2026"), a broadcast its station; a classical jam adds the conductor. A front-matter subtitle wins. #}
+    {# The subtitle names who plays, artist first: "Andrew Lardner"; a live show or DJ set adds where and when ("Four Tet | Slottsskogen, Gothenburg | 14 August 2026"), a broadcast its station; a classical jam adds the conductor. A front-matter subtitle wins. #}
     {% set kindLabels = {"live": words.kindLive, "dj-set": words.kindDjSet, "radio": words.kindRadio} %}
     {% set placeLine = [(place if place != title else ""), region] | select | join(", ") %}
     {% set eventDay = (eventDate | formatDate(words.dateLong)) if eventDate else "" %}
@@ -14,7 +14,7 @@ schema: BlogPosting
     {% if not subtitle %}
       {% set conductors = (nameList(conductor, words.and) | trim) if conductor else "" %}
       {% set subtitleParts = [performers, conductors, (station if (station and station != title) else ""), (placeLine if kindLabels[jamKind] else ""), eventDay] | select %}
-      {% set subtitle %}{% for part in subtitleParts %}{% if not loop.first %} <span class="subtitle-separator">·</span> {% endif %}{{ part }}{% endfor %}{% endset %}
+      {% set subtitle %}{% for part in subtitleParts %}{% if not loop.first %} <span class="subtitle-separator">|</span> {% endif %}{{ part }}{% endfor %}{% endset %}
     {% endif %}
     {% include 'partials/entry-header.njk' %}
 

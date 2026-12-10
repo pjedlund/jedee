@@ -15,7 +15,7 @@ hgroup > p {
   text-wrap: balance;
 }
 
-/* The mark between a subtitle's parts ("Four Tet · Slottsskogen"), dimmed like the breadcrumb's chevron. */
+/* The mark between a subtitle's parts ("Four Tet | Slottsskogen"), dimmed like the breadcrumb's chevron. */
 .subtitle-separator {
   color: var(--color-line-strong);
 }
