@@ -25,4 +25,19 @@ The footer at every post's end: tags, syndication and ways to reply (partials/en
     max-inline-size: 40ch;
     margin-block-start: var(--space-s);
   }
+
+  /* The form's own field styles. ⚠ Not forms.css: that one styles every label and fieldset on the page, and broke the footer's accent picker. */
+  .entry-meta label {
+    display: block;
+    font-weight: var(--font-bold);
+  }
+
+  .entry-meta input[type='url'] {
+    inline-size: 100%;
+    padding: 0.5em 0.8em;
+    border: var(--stroke);
+    border-radius: var(--border-radius-small);
+    background: var(--color-bg-higher);
+    color: var(--color-text);
+  }
 }
