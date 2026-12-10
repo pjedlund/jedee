@@ -8,6 +8,9 @@ coverColor: blue
 draft: true
 url: https://themoviedb.org/movie/687163
 year: 2026
+director:
+  - '[[Phil Lord]]'
+  - '[[Christopher Miller]]'
 ---
 
 Pretty nice but I have a hard time not to think about how this world works instead of following along in the movie.
