@@ -1,6 +1,6 @@
 {# The visible label of the final crumb; default = the page title. `breadcrumbs[].label` (aria, JSON-LD) stays the raw title. Per type:
    - jam                → "Song by Artist", artist un-wikilinked; a list of artists reads "A, B and C", the "and" italic like "by"; a live show or DJ set (`kind`) reads "Artist at Event", a radio jam "Program on Station"; a classical jam with one composer reads "Work by Composer" (`maker`, jams.11tydata.js)
-   - watching / reading → "Title by Director/Author" (a name or a list)
+   - watching / reading → "Title by Director/Author", a list reading "A, B and C" like jams
    - activity           → "Orienteering: Title"
    - genre archive      → the bare genre name, its description as the tagline
    - like / bookmark / reply / repost → "Title on host", or the bare host when untitled; always the host, never sourceName; RSVP is left out because its title already names the target
@@ -21,7 +21,7 @@
   {{ title }} <span class="breadcrumb-connector">{{ words.by }}</span> {{ makerNames | safe }}
 {%- elif (category == "watching" and director) or (category == "reading" and author) -%}
   {%- set byline = director if category == "watching" else author -%}
-  {{ title }} <span class="breadcrumb-connector">{{ words.by }}</span> {% if byline is string %}{{ byline | unwikilink }}{% else %}{{ byline | unwikilink | join(", ") }}{% endif %}
+  {{ title }} <span class="breadcrumb-connector">{{ words.by }}</span> {% if byline is string %}{{ byline | unwikilink }}{% else %}{% for name in byline | unwikilink %}{% if loop.last and not loop.first %} <span class="breadcrumb-connector">{{ words.and }}</span> {% elif not loop.first %}, {% endif %}{{ name }}{% endfor %}{% endif %}
 {%- elif category == "activity" and activityType -%}
   {# activityType is an English controlled term ("orienteering") — only the title may be Swedish, so lang="sv" (set by titleLang, see eleventyComputed.js) wraps the title alone. #}
   {{ activityType | capitalize }}: {% if titleLang %}<span lang="{{ titleLang }}">{{ title }}</span>{% else %}{{ title }}{% endif %}
