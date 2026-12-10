@@ -49,14 +49,13 @@ schema: BlogPosting
               {{ metaRow(words.length, bookLength) }}
               {{ metaRow(words.genreSingle if (genre is string or genre | length == 1) else words.genrePlural, genre) }}
               {{ metaRow(words.isbn, isbn) }}
+              {# Where to read it, as plain links: "Read on Standard Ebooks, Google Books". #}
+              {% set linkSite %}{{ siteName(link) if link }}{% endset %}{% set previewSite %}{{ siteName(previewLink) if previewLink }}{% endset %}
+              {% set showPreview = previewLink and previewSite != linkSite %}
+              {% if link or showPreview %}
+                <dt>{{ words.readOn }}</dt><dd>{% if link %}<a href="{{ link }}">{{ linkSite }}</a>{% endif %}{% if link and showPreview %}, {% endif %}{% if showPreview %}<a href="{{ previewLink }}">{{ previewSite }}</a>{% endif %}</dd>
+              {% endif %}
             </dl>
-            {% if link or previewLink %}
-              <p class="cluster gutter-xs-s">
-                {% if link %}<a class="button" data-small-button href="{{ link }}">{{ words.readOn if (link | hostname) == "standardebooks.org" else words.viewOn }} {{ siteName(link) }}</a>{% endif %}
-                {% set linkSite %}{{ siteName(link) if link }}{% endset %}{% set previewSite %}{{ siteName(previewLink) if previewLink }}{% endset %}
-                {% if previewLink and previewSite != linkSite %}<a class="button" data-small-button href="{{ previewLink }}">{{ words.previewOn }} {{ siteName(previewLink) }}</a>{% endif %}
-              </p>
-            {% endif %}
           </section>
         {% endif %}
       </div>
