@@ -5,19 +5,14 @@ schema: BlogPosting
 
 <div class="region" style="--region-space-top: var(--space-xl-2xl)">
   <article class="wrapper flow prose h-entry">
-    {# A live show, DJ set or broadcast gets a subtitle saying what it is, where and when ("DJ set · Slottsskogen, Gothenburg · 14 August 2026"); a front-matter subtitle wins. #}
+    {# The subtitle names who plays, artist first: "Andrew Lardner"; a live show or DJ set adds where and when ("Four Tet · Slottsskogen, Gothenburg · 14 August 2026"), a broadcast its station; a classical jam adds the conductor. A front-matter subtitle wins. #}
     {% set kindLabels = {"live": words.kindLive, "dj-set": words.kindDjSet, "radio": words.kindRadio} %}
     {% set placeLine = [(place if place != title else ""), region] | select | join(", ") %}
     {% set eventDay = (eventDate | formatDate(words.dateLong)) if eventDate else "" %}
-    {% if not subtitle and kindLabels[jamKind] %}
-      {% set subtitle = [kindLabels[jamKind], (station if (station and station != title) else ""), placeLine, eventDay] | select | join(" · ") %}
-    {% endif %}
-    {# A classical jam is headed by the work and its breadcrumb names the composer, so the subtitle names who plays it: "Tonhalle-Orchester Zürich · Paavo Järvi". #}
-    {% if not subtitle and composer %}
-      {% set performers = ([artist] if artist is string else (artist or [])) | unwikilink | join(", ") %}
+    {% set performers = ([artist] if artist is string else (artist or [])) | unwikilink | join(", ") %}
+    {% if not subtitle %}
       {% set conductors = ([conductor] if conductor is string else (conductor or [])) | unwikilink | join(", ") %}
-      {% set arrangers = ([arranger] if arranger is string else (arranger or [])) | unwikilink | join(", ") %}
-      {% set subtitle = [performers, conductors, ((words.arrangedBy + " " + arrangers) if arrangers else "")] | select | join(" · ") %}
+      {% set subtitle = [performers, conductors, (station if (station and station != title) else ""), (placeLine if kindLabels[jamKind] else ""), eventDay] | select | join(" · ") %}
     {% endif %}
     {% include 'partials/entry-header.njk' %}
 
@@ -111,6 +106,10 @@ schema: BlogPosting
 
   {# This Is My Jam likes + comments (recovered from the Internet Archive) — OUTSIDE the h-entry root, like received webmentions, so the h-cite cards don't nest as children of the entry. Bare include, interlinker-safe. Renders nothing when the jam has no recovered social data. #}
   {% include 'partials/jam-social.njk' %}
+
+  {# Received webmentions, outside the h-entry root like post.njk's. #}
+  {% set webmentionUrl = page.url | url | absoluteUrl(meta.url) %}
+  {% include "partials/webmentions.njk" %}
 </div>
 
 {%- css "local" -%}

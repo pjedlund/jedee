@@ -79,8 +79,18 @@ shortcutGrid: Show or hide the layout grid
 shortcutRhythm: Show or hide the rhythm lines
 shortcutList: Open this list
 alsoOn: 'Also on:'
-webmentionPrompt: Have you written a response to this on your own site?
+webmentionPrompt: Have you written a response to this on your site?
 webmentionLink: Send the URL.
+metaTagged: Tagged
+metaAlsoOn: Also on
+metaPrivate: Want to say something in private?
+metaEmail: Send an email
+metaEmailPrivate: '; it is not published.'
+metaTypo: Spotted a typo?
+metaSuggestEdit: Suggest an edit on GitHub
+webmentionSource: The address of your response
+webmentionSend: Send
+webmentionAbout: 'It is sent as a'
 draft: draft
 readInSwedish: Läs på svenska
 readInEnglish: Read in English
