@@ -8,6 +8,6 @@
 {# Display name of a source link's site, for "View on …" buttons; an unknown site shows its bare host. #}
 {% macro siteName(url) -%}
   {%- set host = url | hostname -%}
-  {%- set names = {"imdb.com": "IMDb", "m.imdb.com": "IMDb", "letterboxd.com": "Letterboxd", "openlibrary.org": "Open Library", "standardebooks.org": "Standard Ebooks", "themoviedb.org": "TMDB", "play.google.com": "Google Play", "litteraturbanken.se": "Litteraturbanken", "music.apple.com": "Apple Music", "youtube.com": "YouTube", "m.youtube.com": "YouTube", "music.youtube.com": "YouTube Music", "youtu.be": "YouTube", "open.spotify.com": "Spotify", "soundcloud.com": "SoundCloud", "discogs.com": "Discogs", "sverigesradio.se": "Sveriges Radio"} -%}
+  {%- set names = {"imdb.com": "IMDb", "m.imdb.com": "IMDb", "letterboxd.com": "Letterboxd", "openlibrary.org": "Open Library", "standardebooks.org": "Standard Ebooks", "themoviedb.org": "TMDB", "play.google.com": "Google Play", "litteraturbanken.se": "Litteraturbanken", "music.apple.com": "Apple Music", "youtube.com": "YouTube", "m.youtube.com": "YouTube", "music.youtube.com": "YouTube Music", "youtu.be": "YouTube", "open.spotify.com": "Spotify", "soundcloud.com": "SoundCloud", "discogs.com": "Discogs", "sverigesradio.se": "Sveriges Radio", "mastodon.social": "Mastodon", "bsky.app": "Bluesky"} -%}
   {{- names[host] or ("Google Books" if host.startsWith("books.google.") else ("Bandcamp" if host.endsWith(".bandcamp.com") else host)) -}}
 {%- endmacro %}

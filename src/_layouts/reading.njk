@@ -5,6 +5,8 @@ schema: BlogPosting
 
 <div class="region" style="--region-space-top: var(--space-xl-2xl)">
   <article class="wrapper flow prose h-entry">
+    {# The subtitle names the author; a front-matter subtitle wins. #}
+    {% if not subtitle and author %}{% set subtitle = ([author] if author is string else author) | unwikilink | join(", ") %}{% endif %}
     {% include 'partials/entry-header.njk' %}
 
     {% if link %}<data hidden class="u-read-of" value="{{ link }}"></data>{% endif %}

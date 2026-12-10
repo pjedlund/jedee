@@ -79,8 +79,21 @@ shortcutGrid: Visa eller dölj layoutrutnätet
 shortcutRhythm: Visa eller dölj rytmlinjerna
 shortcutList: Öppna den här listan
 alsoOn: 'Även på:'
-webmentionPrompt: Har du skrivit ett svar på det här på din egen webbplats?
+webmentionPrompt: Har du skrivit ett svar på det här på din webbplats?
 webmentionLink: Skicka adressen.
+metaPosted: 'Publicerad den {date}'
+metaChanged: 'och senast ändrad den {date}'
+metaHistory: historik på GitHub
+metaFiledUnder: Finns under
+metaTagged: taggad
+metaAlsoOn: Även på
+metaNote: Har du hittat ett stavfel eller vill skicka en rad?
+metaEmail: Skicka ett mejl
+metaSuggestEdit: föreslå en ändring på GitHub
+or: eller
+webmentionSource: Adressen till ditt svar
+webmentionSend: Skicka
+webmentionAbout: 'Den skickas som en'
 draft: utkast
 readInSwedish: Läs på svenska
 readInEnglish: Read in English

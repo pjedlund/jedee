@@ -1,0 +1,28 @@
+/*
+ENTRY META
+The paragraphs at a post's end with its dates, type, tags and ways to reply (partials/entry-meta.njk). Smaller and dimmer than the post, with ordinary underlined prose links.
+*/
+@layer blocks {
+  .entry-meta {
+    --entry-meta-color: var(--color-text-muted);
+    --flow-space: var(--space-s);
+
+    font-size: var(--size-step-min-1);
+    color: var(--entry-meta-color);
+  }
+
+  .entry-meta .meta-icon {
+    margin-inline-start: 0.1em;
+  }
+
+  .entry-meta summary {
+    cursor: pointer;
+  }
+
+  .entry-meta form {
+    --flow-space: var(--space-xs);
+
+    max-inline-size: 40ch;
+    margin-block-start: var(--space-s);
+  }
+}
