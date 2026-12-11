@@ -1,7 +1,7 @@
 ---
 description: "A small arrow after a link that leaves the site: when it needs announcing, where it earns its place, how to draw it so it can change color, how to space it so the text after it flows, how to animate it without letting it wrap alone, and the specificity trap in its selector."
 date: 2026-10-29
-updated: 2026-12-05
+updated: 2026-12-11
 ---
 
 An external-link icon is a small mark, usually ↗, after a link that leads to another site. It tells a reader before they click that they are about to leave. It is decoration when the link opens in the same tab. When a link opens a new tab or window, that has to be said in text, because the change of context is something a screen-reader user cannot see.
@@ -72,6 +72,20 @@ a[href^='http']:has(> code:last-child)::after {
 ```
 
 `:last-child` ignores text nodes, so a link with words after its chip would match too.
+
+The word joiner does not hold the arrow to a chip. A chip inside a link is an `inline-block` (so the link's underline skips it), and the line can still break after an inline-block even when a word joiner follows. Which breaks are allowed between two pieces of a line is set by the `white-space` of the element that holds both, here the link, so `nowrap` on the link removes that break and its children go back to wrapping as usual:
+
+```css
+a[href^='http']:has(> code:last-child) {
+  white-space: nowrap;
+}
+
+a[href^='http']:has(> code:last-child) > * {
+  white-space: normal;
+}
+```
+
+Words before the chip inside the same link (`MDN on corner-shape`) then stay on one line with it, which is fine for a few words. When the chip alone fills the line, the arrow sticks out past the text edge by up to 8px instead of starting a line of its own.
 
 ## Safari and masks on inline boxes
 
