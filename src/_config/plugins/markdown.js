@@ -19,7 +19,7 @@ export const markdownLib = markdownIt({
   // ⚠ Bare words only autolink on these endings; the default list of every two-letter country code turned AGENTS.md into a link to a website.
   // ⚠ linkify-it 6 (markdown-it 15) turned bare-word links off by default; fuzzyLink brings them back.
   .use(md => md.linkify.set({fuzzyLink: true}).tlds(['com', 'net', 'org', 'io', 'cc', 'se', 'dev', 'app']))
-  // A bare address links only if nothing earlier on the page links there; hand-written links are never removed.
+  // A bare address links only if nothing earlier on the page links there, and never to the reserved example domains; hand-written links are never removed.
   .use(md => {
     md.core.ruler.push('linkify_first_only', state => {
       const seen = new Set();
@@ -30,7 +30,7 @@ export const markdownLib = markdownIt({
         for (const t of block.children) {
           if (t.type === 'link_open') {
             const href = (t.attrGet('href') || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
-            if (t.markup === 'linkify' && seen.has(href)) { dropClose = true; continue; }
+            if (t.markup === 'linkify' && (seen.has(href) || /^(www\.)?example\.(com|net|org)(\/|$)/i.test(href))) { dropClose = true; continue; }
             seen.add(href);
           } else if (t.type === 'link_close' && dropClose) { dropClose = false; continue; }
           kept.push(t);
