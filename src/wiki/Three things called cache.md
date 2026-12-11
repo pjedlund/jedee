@@ -85,7 +85,7 @@ There are only two correct shapes, and the bug was mixing them:
 
 The component scripts took the second shape (`netlify.toml`, with a comment). They load lazily on idle, so the conditional request isn't on the critical path, and an unchanged file still costs only a 304. **If they ever get content-hashed filenames, the 1-year immutable cache can come back.**
 
-Note that for a visitor with the service worker active, these headers never come into play on repeat views: the worker holds the component scripts cache-first and answers before the network is consulted (see The service worker's three strategies), so the corrected header only serves the no-worker audience — first visits, private windows, cleared storage.
+Note that for a visitor with the service worker active, these headers never come into play on repeat views: the worker holds the component scripts cache-first and answers before the network is consulted (see [[The service worker's three strategies]]), so the corrected header only serves the no-worker audience — first visits, private windows, cleared storage.
 
 ### What each path actually costs
 

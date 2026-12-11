@@ -70,6 +70,6 @@ Table: Build time and peak memory with the interlinker off and on
 
 **jedee keeps the plugin.** A few hundred pages is exactly where it's comfortable, and the sync-`{% svg %}` fix removed the fragility. But anything at thousands of pages should not resolve wikilinks in the render pipeline at all: pre-compute the link and backlink graph in a step *before* Eleventy and hand it to templates as plain data. That's single-pass over the content and never touches async rendering — roughly the "off" column above.
 
-See also Wikilinks — the same plugin's intended behavior.
+See also [[Wikilinks]] — the same plugin's intended behavior.
 
 Raw source: `src/_raw/dev-notes/Why the navigation disappeared.md`

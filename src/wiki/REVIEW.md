@@ -8,7 +8,7 @@ Extra checks for changes under `src/wiki/`, on top of the root `REVIEW.md`. The 
 - A code snippet that no longer matches the file it quotes, or names a file, function, class or setting that no longer exists. Quoted code is a copy with nothing linking it back.
 - More than one `⚠` on a page (two only on a long page covering two separate systems), a `⚠` on something that fails loudly or is only a caveat, or any `⚠` in `index.md`.
 - Front matter without `description` (one plain sentence) or `date` (ISO), an `updated` date on a page that hasn't been revised since its `date`, or an in-content `# Title` line.
-- A term linked more than once on a page. Only the first mention is a link.
+- A term linked more than once on a page. Only the first mention is a link, except a "see X" pointing to another wiki page, which is always a link.
 - A wikilink to something outside the vault, or a plain markdown link to a wiki page.
 - A page about a person. People are cited with external links on the page that cites them.
 - A page covering something inherited from Eleventy Excellent that doesn't say which part is EE stock behavior and which part is jedee's change.

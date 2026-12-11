@@ -78,7 +78,7 @@ eleventyConfig.watchIgnores.add('src/.obsidian/**');
 
 Verified silent afterwards for forty seconds idle, for writes to `workspace.json` and `app.json`, and for the same 61 image requests, with the process flat at 1.65 GB. The general rule that falls out: **a `.gitignore` line without a leading slash hides nothing inside the input directory from Eleventy's watcher.** Any program that writes inside `src/` — an editor's state folder, a sync client, a plugin cache — needs its `watchIgnores` entry with the full path, and the way to find out which one is to read the `File changed:` lines before theorising about what else was happening at the time.
 
-The loop was not the whole story here — see The dev server's memory for the retention underneath it, which is what turned nine rebuilds into an immediate crash rather than a slow one.
+The loop was not the whole story here — see [[The dev server's memory]] for the retention underneath it, which is what turned nine rebuilds into an immediate crash rather than a slow one.
 
 ### Out of git, still in the build
 
