@@ -7,7 +7,7 @@ Append-only. One entry per ingest / query-filed / lint, newest first. Entry form
 
 ## [2026-12-11] enrich | The IndieWeb: the AI on-ramp, argued
 
-[[The IndieWeb]]'s closing answer to Böck now makes the case instead of hedging it: the site's author is a web designer, the IndieWeb wiring was written by an AI assistant, and that moves the barrier from "can you write the wiring" to "can you keep a repo and a build". The birdwatcher question stays open, with the reasons it does.
+[[The IndieWeb]]'s closing answer to Böck now makes the case instead of hedging it: the site's author is a web designer (front-end, not server code), the IndieWeb wiring was written by an AI assistant, and that moves the barrier from "can you write the wiring" to setup an assistant can walk someone through. Adds the View Source tradition — the wiki as borrowed best practice, the logomark breadcrumb as the one idea not seen elsewhere, an assistant as the same borrowing at scale — and pushes the closing paragraph toward people who are not developers at all.
 
 ## [2026-12-07] enrich | Jam details for every jam, and sets that read "at"
 
