@@ -25,7 +25,7 @@
 
   <p>
     {{ words.metaPrivate }} <a href="mailto:{{ meta.author.email }}?subject={{ ('Re: ' + title) | urlencode }}">{{ words.metaEmail }}</a>{{ words.metaEmailPrivate }}
-    {%- if showRepo %} {{ words.metaTypo }} <a href="{{ settings.repos.site }}/edit/main/{{ revision.path }}">{{ words.metaSuggestEdit }}</a>.{% endif %}
+    {%- if showRepo %} {{ words.metaTypo }} <a href="{{ settings.repos.site }}/edit/main/{{ revision.path }}">{{ words.metaSuggestEdit }}</a> {{ words.metaGithubAccount }}, {{ words.or }} <a href="mailto:{{ meta.author.email }}?subject={{ (words.metaTypoSubject + ': ' + title) | urlencode }}">{{ words.metaTypoEmail }}</a>.{% endif %}
   </p>
 
   {% if meta.switches.webmentions %}
