@@ -2,7 +2,7 @@
 description: "The community and building blocks behind independent publishing — microformats, Webmention, Micropub, IndieAuth, POSSE — and the on-ramp problem that keeps the movement made of developers."
 searchTerms: "indieweb"
 date: 2026-09-06
-updated: 2026-12-05
+updated: 2026-12-11
 ---
 
 The IndieWeb is a community and a set of building blocks, not an organization or a single protocol. It started with [IndieWebCamp](https://indieweb.org/IndieWebCamp) in Portland in 2011 — Tantek Çelik, Aaron Parecki, Amber Case and Crystal Beasley — around the position that your content, your identity and your metadata should live at a domain you control. [[Personal websites]] covers that argument on its terms; this page is about the machinery built to act on it, and about who can actually use it.
@@ -46,7 +46,7 @@ Taken together the criticism is not that the blocks are badly designed. It is th
 
 ## In jedee
 
-Every block above is wired here. That bears the criticism out rather than answering it: what it took is spelled out after the list.
+Every block above is wired here, and the site's author is a web designer, not a programmer. That bears the criticism out in one way and answers it in another, both spelled out after the list.
 
 - **microformats2** on all sixteen post-type layouts, including the response types that carry `u-like-of` and `in-reply-to`.
 - **Webmentions received** through a hosted endpoint and fetched at build time, with Bridgy backfeed — see Webmentions.
@@ -61,6 +61,10 @@ Two things worth recording against the sources.
 
 **Mara's observation is why the wiki is unfeatured.** Her "I was struck by how many of them were *about* computers" describes a real genre — the personal site whose main subject is how the personal site was built. This wiki is precisely that material, and it is deliberately kept off the front of the site: public and linkable since 2026-09-05, but with no feed, no navigation entry, and reachable only by following a link. The site's dev-note genre was retired on 2026-07-31 for the same reason, with the factual writing moved here.
 
-**Böck's chart has no position for the on-ramp that actually worked here.** His barrier axis in 2022 ran from hosted platforms at the low end to self-rolled IndieWeb at the high end, with nothing in between except more code. The thing that got these blocks wired on this site was an AI assistant doing the work he describes as hard "even for professional devs" — which is not a simpler tool in Blot's sense, since it still requires the git repo and the Node build underneath, but it does move where the barrier sits. Whether it lowers the on-ramp for the birdwatchers Mara wants back is a different question, and this site is not evidence either way.
+**Böck's chart has no position for the on-ramp that actually worked here.** His barrier axis in 2022 ran from hosted platforms at the low end to self-rolled IndieWeb at the high end, with nothing in between except more code. This site sits at the high end of that axis, and its author works in HTML, CSS and templates, not in serverless functions, OAuth flows or build pipelines. The Micropub endpoint, the webmention fetching, the IndieAuth discovery, the per-type feeds and the microformats on sixteen layouts were written by an AI assistant (Claude, in Claude Code) working in the repo, with the author deciding what to build and checking the result. That is the work Böck calls hard "even for professional devs", done for someone who is not one.
+
+It is not a simpler tool in Blot's sense: the git repo, the Node build and the Netlify account are all still there. What changes is who has to understand them. The protocols were never the whole barrier — each is a short spec. The barrier was that every block had to be wired to every other by someone who could write the wiring, and debug it when a feed or a webmention silently stopped arriving. An assistant that writes that code, explains it and fixes it takes the requirement off the person keeping the site. Until recently a site like this one meant being a developer or paying one; here it took neither, and the IndieWeb's full set of blocks became something one non-developer could assemble.
+
+Whether it reaches the birdwatchers Mara wants back is the open question. A web designer is closer to them than a developer is, but still works with the web for a living, and the setup still assumes a terminal and accounts at GitHub and Netlify. The direction is the one the criticism asked for, though: if the hard part of the IndieWeb is the wiring, the wiring is now the part an assistant can do.
 
 Raw sources: `src/_raw/The IndieWeb for Everyone.md` (Max Böck, 2022-11-12) · `src/_raw/Technoelitism and the IndieWeb movement.md` (Lily Mara, 2024-07-20) · `src/_raw/Why are static site generators so complicated to use – The Jolly Teapot.md` (2024-10-15)
