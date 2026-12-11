@@ -31,6 +31,15 @@ Running text only: links in lists, tables, captions and footnotes get no arrow, 
   margin-inline-start: calc(var(--space-xs) * -1);
 }
 
+/* ⚠ The chip in a link is an inline-block, and the line can break after an inline-block even before a word joiner; nowrap on the link removes that break, and its children wrap as usual. */
+:is(.prose, .design-system) a[href^='http']:has(> code:last-child) {
+  white-space: nowrap;
+}
+
+:is(.prose, .design-system) a[href^='http']:has(> code:last-child) > * {
+  white-space: normal;
+}
+
 /* A comma or period right after the link tucks in under the arrow's tail; the Markdown build marks those links (markdown.js), HTML pages mark them by hand. */
 :is(.prose, .design-system) a[href^='http'][data-external-tuck]::after {
   --external-advance: 0.16em;

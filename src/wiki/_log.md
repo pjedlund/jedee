@@ -5,6 +5,14 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-11] enrich | External-link icons
+
+A link whose text is a code chip let its arrow fall to the next line on its own: the chip is an inline-block inside the link, and the line can break after it even before the word joiner. *Next to a code chip* now covers the fix, `white-space: nowrap` on the link with its children back to `normal`, and the 8px the arrow can stick out when the chip fills a whole line. Measured in Chromium from 300px to 900px; Safari showed the bug and is not rechecked.
+
+## [2026-12-11] lint | "See X" pointers linked
+
+Nine pages had a plain-text "see X" pointing to another wiki page, left unlinked because that page was linked earlier on. On The IndieWeb the links moved down to the pointers; on eight more the pointers were linked as well, and the first-mention rule (AGENTS.md, REVIEW.md) now makes a "see X" to another wiki page an exception. Tables kept its plain one, with the link a few words before it.
+
 ## [2026-12-11] enrich | The IndieWeb: the AI on-ramp, argued
 
 [[The IndieWeb]]'s closing answer to Böck now makes the case instead of hedging it: the site's author is a web designer (front-end, not server code), the IndieWeb wiring was written by an AI assistant, and that moves the barrier from "can you write the wiring" to setup an assistant can walk someone through. Adds the View Source tradition — the wiki as borrowed best practice, the logomark breadcrumb as the one idea not seen elsewhere, an assistant as the same borrowing at scale — and pushes the closing paragraph toward people who are not developers at all.
