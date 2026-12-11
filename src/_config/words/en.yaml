@@ -87,6 +87,9 @@ metaEmail: Send an email
 metaEmailPrivate: '; it is not published.'
 metaTypo: Spotted a typo?
 metaSuggestEdit: Suggest an edit on GitHub
+metaGithubAccount: (needs a GitHub account)
+metaTypoEmail: email it
+metaTypoSubject: Typo
 webmentionSource: The address of your response
 webmentionSend: Send
 webmentionAbout: 'It is sent as a'
@@ -102,6 +105,7 @@ activityGym: Gym
 activityRun: Run
 activityHike: Hike
 and: and
+or: or
 by: by
 on: on
 at: at

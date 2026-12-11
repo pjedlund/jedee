@@ -87,6 +87,9 @@ metaEmail: Skicka ett mejl
 metaEmailPrivate: '; det publiceras inte.'
 metaTypo: Hittat ett stavfel?
 metaSuggestEdit: Föreslå en ändring på GitHub
+metaGithubAccount: (kräver ett GitHub-konto)
+metaTypoEmail: mejla det
+metaTypoSubject: Stavfel
 webmentionSource: Adressen till ditt svar
 webmentionSend: Skicka
 webmentionAbout: 'Den skickas som en'
@@ -102,6 +105,7 @@ activityGym: Gym
 activityRun: Löpning
 activityHike: Vandring
 and: och
+or: eller
 by: av
 on: den
 at: kl.
