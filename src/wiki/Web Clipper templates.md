@@ -1,7 +1,7 @@
 ---
 description: "Where a browser clipper gets its data and why the tool constrains the front matter, plus jedee's one-JSON-template-per-source setup."
 date: 2026-07-31
-updated: 2026-12-05
+updated: 2026-12-11
 ---
 
 A large share of the posts on a personal site are about *someone else's* thing: an album, a film, a book, a page worth keeping. Typing that metadata by hand is usually the reason those posts never get written, so the practical question is how to turn a source page into a post in the site's format with as few steps as possible.
@@ -19,7 +19,7 @@ The constraint worth absorbing before designing any of this: **what the clipper 
 
 Right-click a source page and the clipper writes a frontmatter-complete markdown file into the right `src/posts/<type>/` folder. The unit of configuration is one JSON template per source, git-tracked at `src/_obsidian/clipper/*.json`.
 
-> The exhaustive per-type ledger is `_local/project_docs/web-clipper-pattern.html`, and the portable authoring guidance is the `web-clipper` skill. **Read those before editing a template** — this page is the orientation, not the reference.
+This page explains how the templates are built. Two sources that aren't published go further: the full list of fields for every post type, in the project document `_local/project_docs/web-clipper-pattern.html`, and the rules for writing a template, in the `web-clipper` skill that Claude Code uses. Read both before changing a template.
 
 ### The shape
 
