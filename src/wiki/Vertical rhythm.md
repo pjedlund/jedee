@@ -147,7 +147,7 @@ A body row is one line and two quarter-line paddings, one and a half lines. That
 
 ### Meta lines, disclosures and footnotes
 
-- **Meta line.** The date and revision line under a title is small text on a three-quarter line, a quarter line under the title (half a line until 2026-11-22; the line belongs to the title, so it sits closer than a paragraph would), with a quarter line between rows if it wraps. Under a subtitle it is three-eighths of a line since 2026-12-11, the one gap on the page that is not a whole quarter line (see Optical gaps below).
+- **Meta line.** The date and revision line is small text on a three-quarter line, with a quarter line between rows if it wraps. On a post it is an eyebrow above the title since 2026-12-12, a quarter line above it (the line belongs to the title, so it sits closer than a paragraph would); on a wiki page it stays a quarter line under the title (half a line until 2026-11-22).
 - **Media metadata.** The capture details under a photograph (`local/media-meta.css`) keep their rule, painted, a half line of padding under it, and a quarter line between rows.
 - **Disclosure.** A `<details>` puts half a line between its summary and what it opens.
 - **Footnotes.** Small text again, a quarter line apart.
@@ -178,15 +178,15 @@ const capHeight = (el) => {
 
 #### In the post header
 
-The post header is an `<hgroup>`, a title and on jams, films and books a subtitle, then the date line. All three gaps were a quarter line (9px at a 36px line), and the block ended on the lattice. Measured on a jam at a 1024px window, the 85px serif title's "y" reached 14.6px from the subtitle's capitals, while the date line's capitals sat 20.3px under the subtitle's baseline. Six variants were compared side by side with the site's real CSS: subtitle line heights, the quarter line moved above or below the subtitle, and three-eighths or half a line above the date. The one chosen by eye puts the date line three-eighths of a line under a subtitle (24.8px from the subtitle's baseline to the date's capitals); under a bare title it stays a quarter line:
+The post header is the date line, then an `<hgroup>`: a title and, on jams, films and books, a subtitle. The date line sits a quarter line above the title, and the title and subtitle a quarter line apart, so the block keeps to the lattice:
 
 ```css
-.prose hgroup + .meta {
-  --flow-space: calc(var(--line-quarter, var(--space-2xs)) * 1.5);
+.prose .meta + :is(h1, hgroup) {
+  --flow-space: var(--line-quarter, var(--space-2xs));
 }
 ```
 
-The rule sits after the quarter-line rule for `:is(h1, hgroup) + .meta` in `local/meta.css` and wins by order, at the same specificity. The header block now ends an eighth of a line below the lattice, and the picture after it shifts by the same. A subtitle that wraps onto two lines already ended the block off the lattice, by a quarter line, before this change. The subtitle and date weights (Light 300 and Semibold 600) were compared at 200–500 and 400–700 and kept.
+Until 2026-12-12 the date line came under the heading. Measured on a jam at a 1024px window, a quarter line under a subtitle left the date's capitals 20.3px under the subtitle's baseline, which looked tighter than the 14.6px from the serif title's "y" to the subtitle above it. Of six variants compared side by side, three-eighths of a line under a subtitle was chosen by eye, the one gap on the page that was not a whole quarter line. Moving the date above the title removed that gap: the header now ends on the subtitle, and the text after it takes the ordinary prose gap. The subtitle and date weights (Light 300 and Semibold 600) were compared at 200–500 and 400–700 and kept.
 
 ## Pitch and time
 

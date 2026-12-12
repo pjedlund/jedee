@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-12] fix | The date line is an eyebrow
+
+On posts the date line now sits a quarter line above the title, and the three-eighths gap it had under a subtitle is gone. [[Vertical rhythm]] updated: the meta line entry and the post header part of Optical gaps.
+
 ## [2026-12-12] fix | The YouTube player is popout width
 
 The player now takes the popout width by default, matching the PeerTube player and the jam, book and film cover card; `@width="feature"` widens one video and `@width="prose"` still narrows one. [[The YouTube embed]] updated.
