@@ -2,7 +2,7 @@
 description: "What a rule engine can and cannot check, why coverage matters more than the tool, and how jedee runs pa11y-ci against a locally served build."
 searchTerms: "a11y pa11y WCAG"
 date: 2026-07-31
-updated: 2026-12-05
+updated: 2026-12-12
 ---
 
 Automated accessibility testing runs a rule engine over rendered pages and reports violations of machine-checkable [WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/) criteria: missing alt text, insufficient contrast, unlabeled form controls, a missing `lang` on the `<html>` element ([[The lang attribute]]), broken heading order. Two engines do most of the work in practice — [axe-core](https://github.com/dequelabs/axe-core) and HTML CodeSniffer. [pa11y](https://pa11y.org/) is a command-line wrapper that drives a headless browser and runs one of them; `pa11y-ci` is the batch version, taking a list of URLs and exiting non-zero when any of them fails.
@@ -24,7 +24,7 @@ npm run test:a11y
 
 ### The config is generated, not written
 
-`src/common/pa11y.njk` is a template whose output is `dist/pa11y.json` — the pa11y-ci config file. It reads `meta.tests.pa11y` and emits:
+`src/common/pa11y.njk` is a template whose output is the pa11y-ci config, twice: `dist/pa11y-light.json` and `dist/pa11y-dark.json`, one per color scheme (it paginates over `["light", "dark"]`). It reads `meta.tests.pa11y` and emits:
 
 ```json
 {
@@ -32,13 +32,13 @@ npm run test:a11y
     "standard": "WCAG2AA",
     "timeout": 10000,
     "ignore": [],
-    "chromeLaunchConfig": {"args": ["--no-sandbox", "--disable-setuid-sandbox"]}
+    "chromeLaunchConfig": {"args": ["--no-sandbox", "--disable-setuid-sandbox", "--blink-settings=preferredColorScheme=1"]}
   },
   "urls": [ … ]
 }
 ```
 
-Never hand-edit `dist/pa11y.json`: `npm run clean` deletes it and the next test build regenerates it. Change the template or `meta.js` instead.
+The dark file differs only in `preferredColorScheme=0`. Never hand-edit these files: `npm run clean` deletes it and the next test build regenerates it. Change the template or `meta.js` instead.
 
 **The test build is heavier than production, not lighter.** `eleventy.config.js` ignores the template outside the test environment:
 
@@ -116,9 +116,11 @@ chromePath: process.env.PA11Y_CHROME || '/Applications/Google Chrome.app/Content
 
 Worth distinguishing from the failure above: this one is loud — a non-zero exit and no results table. The dead-path failure is the quiet one.
 
-### It only ever sees light mode
+### Both themes, forced
 
-`chromeLaunchConfig` passes nothing but the sandbox flags, so Chrome runs at its default color scheme and pa11y measures **light-mode contrast only**. Every dark-mode color pairing in the site is unverified by this test. Checking dark mode means driving a headless browser with `prefers-color-scheme: dark` forced — a separate run, not a setting in this config (the script in the next section does both themes). See [[The theme toggle]] for how the two themes are switched.
+Each config starts Chrome with `--blink-settings=preferredColorScheme=` set to `1` (light) or `0` (dark), and `pa11y:test` runs the light file, then the dark one, failing if either has errors. The page takes the theme the way a first visit does: no stored choice, so [[The theme toggle]] follows `prefers-color-scheme`.
+
+⚠ Without the flag, headless Chrome follows the Mac's own appearance (seen 2026-12-12, Chrome 148): the suite tests whichever theme the Mac is in and says nothing about the other. Until that day the config passed only the sandbox flags, and the run was described as light-only; on a Mac set to dark it had in fact been testing dark. First two-theme run, 2026-12-12: 10/10 in light and 10/10 in dark.
 
 ### It cannot see the no-JS rendering at all — and pa11y is the wrong tool for it
 

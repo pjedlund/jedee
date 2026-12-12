@@ -1,7 +1,7 @@
 ---
 description: "How a site offers a dark theme: the system setting, a toggle that overrides it, what color-scheme hands to the browser, light-dark(), and how jedee wires all of it."
 date: 2026-11-17
-updated: 2026-12-05
+updated: 2026-12-12
 ---
 
 A dark theme can reach a page by two routes. The visitor's operating system reports its setting through the [`prefers-color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme) media query, which needs no interface at all and covers most visitors. A toggle on the site lets someone override that for one site: dark on a light system, or the other way round. Most of what is hard about dark mode comes from keeping these two routes in step.
@@ -47,7 +47,7 @@ jedee's additions, all from 2026-11-17:
 - **A choice that matches the system is cleared.** `setPreference()` in `theme-toggle.js` removes the saved value instead of storing it, and both `theme-color` tags follow the toggle, so the browser bar changes with the page.
 - **The audio player stays dark in both themes.** `audio { color-scheme: dark }`. Chrome's light player is `#F1F3F4`, all but invisible on the light page's `#F4F4F2`. It only came to light once `color-scheme` followed the toggle: on a dark system with the site set to light, the player had been dark by accident. [[Design token sync]] carries the same dark pair for both themes.
 
-Everything else that changes between themes has a separate page: the tinted shadows in [[Shadows]], code colors in [[Syntax highlighting]], the map's color properties in [[The place map]], the tooltip's shadow in [[Tooltips]], and icons drawn in `currentColor` in [[Icons]]. [[Figures]] covers the one thing a toggle cannot reach: a `<picture>` that switches screenshots with a media query follows the system setting only. [[The accessibility test]] explains why pa11y checks light mode only and how dark mode is checked separately.
+Everything else that changes between themes has a separate page: the tinted shadows in [[Shadows]], code colors in [[Syntax highlighting]], the map's color properties in [[The place map]], the tooltip's shadow in [[Tooltips]], and icons drawn in `currentColor` in [[Icons]]. [[Figures]] covers the one thing a toggle cannot reach: a `<picture>` that switches screenshots with a media query follows the system setting only. [[The accessibility test]] explains how pa11y checks each page in both themes.
 
 ### The light-dark() rework
 
