@@ -24,13 +24,13 @@ Book / film / album / recipe cover image on the reading, watching, jam and recip
 /*
 COVER-META
 Closes a jam, book or film post: the cover (on a photo or audio post, the location map), with the details beside it when there are any (a .sidebar that stacks on narrow screens).
-On the 8-column prose grid (column 6.25 + gutter 2, of 64, as the pamphlet): the cover spans 3 columns, the details start one gutter later on column 4, and the list's values on column 5 wherever its labels fit in a column. The card's side padding is about the popout margin, so the columns land near the page grid's; the sidebar stays fluid rather than exact.
+On the 8-column prose grid (column 6.25 + gutter 2, of 64, as the pamphlet): the cover spans 3 columns and the details start a fluid gap later, about half a column into column 4 at full width. The card's side padding is about the popout margin, so the columns land near the page grid's; the sidebar stays fluid rather than exact.
 */
 .cover-meta {
   --cover-span: max(calc(100% * 22.75 / 64), 10rem);
   --sidebar-target-width: var(--cover-span);
-  --sidebar-content-min-width: 60%;
-  --gutter: calc(100% * 2 / 64);
+  --sidebar-content-min-width: 50%;
+  --gutter: var(--space-xl-2xl);
   --cover-meta-c-light: 0.0025;
   --cover-meta-c-dark: 0.0125;
   --cover-meta-bg: var(--color-bg-high);
