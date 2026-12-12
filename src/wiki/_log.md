@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-12] lint | Sub-headings on the six longest stretches
+
+Sub-headings added, no prose rewritten, on the six pages that ran over 1,200 words without one. Open Graph images: *What to watch in the composited cards*, *A description for every card*, *Loose ends in the article cards*. Tables: *What the stylesheet chose* split into four groups (rules and colors, padding at the edges, smaller defaults, what a table can change). Design token sync, under *In Penpot*: *Tokens that lived only in Penpot*, *Units*, *Shadow tokens*, *Working in the file*. Base color system: *From one settings file to CSS*, *Fixed colors, copies and a new base*, *The visitor's accent*. The dev server's memory: *The cold-build spike*, *The per-page leak*, *Living with the leak*, *Why a CSS save cost the most*. Undefined custom properties: *The button borders*, *Two related cases*, *Why it kept coming back*, *Finding them*. Next by length: Font subsetting, Tailwind, The IndieWeb, What jedee kept from Eleventy Excellent, Breadcrumb.
+
 ## [2026-12-12] enrich | External-link icons (list items)
 
 *Where it earns its place* now separates the two kinds of list: a list of links, and a list of points that is running text in pieces. Only a list item that is nothing but its link goes without the arrow, marked `data-link-only` at build time by a Markdown rule, since CSS cannot see whether an item has words besides its link. *In jedee* records the change from leaving every `li` out (2026-11-21) and the links that opt out with `no-indicator`, now including jam-comment authors and download buttons.

@@ -28,6 +28,8 @@ Read together, they classify the problem quickly. `heapUsed` climbing on a strai
 
 The site has hit two out-of-memory crashes with the same message and entirely different causes. Telling them apart by *when* they fire is the fastest triage.
 
+### The cold-build spike
+
 **The cold-build spike** happens during an initial build, and is the image pipeline: eleventy-img and sharp processing ~370 images, worst on a cold cache when about 100 remote covers download at once. Measured, a cold build peaks around 2.1 GB RSS while the V8 heap stays under 900 MB — it builds fine even when the heap is capped at 900 MB, which is the proof that the memory is native rather than JS. The lever is concurrency, set once at module scope:
 
 ```js
@@ -36,6 +38,8 @@ Image.concurrency = 4;   // default is CPU count
 ```
 
 It is a module global, so the single line covers every eleventy-img path: the transform plugin, the `{% image %}` and `{% lightbox %}` shortcodes, OG-image generation and YouTube posters.
+
+### The per-page leak
 
 **The per-page leak** happens in `eleventy --serve`, on an edit, with the server already idle and warm — and it is Eleventy's. It is paid per page *rendered*, not per rebuild, which is what decides how long a session lasts. With GC forced twice before each reading, one content edit — 159 of 681 pages rebuilt — gives a dead-straight line:
 
@@ -63,6 +67,8 @@ Table: What one save costs, on a 681-page site
 
 The bisect exonerated everything jedee controls. Measured before `--incremental` was in the dev script, when every rebuild was the whole site, the slope stayed within ±10 MB of ~368 MB with the CSS/JS `eleventy.before` hook off, the image transform plugin off, the interlinker off, the wiki dial at `private`, and with `--incremental`. `html-minifier-terser` only runs under `ELEVENTY_ENV=production`, and `svgToJpeg` is a no-op once the OG images exist. What remains is Eleventy holding the previous build's render graph. 3.1.7 still does it: re-measured on 2026-10-28 with `npm run dev:mem`, eight saves of one note, each rebuilding 197 of 704 pages, kept +159 MB apiece (1317 → 2589 MB), the same ~0.8 MB per page rendered.
 
+### Living with the leak
+
 **Saves cannot be batched while `--incremental` is on.** ⚠ `setWatchThrottleWaitTime(ms)` looks like the lever and is accepted without complaint, but it cannot make one rebuild cover several saves: it is a debounce on when the first build *starts*, and under `--incremental` Eleventy then drains its watch queue one file per build. Five files saved inside a 500 ms window still produced five rebuilds. Eleventy says so in a comment at the top of `EleventyWatch.js` — "Incremental builds don't batch changes, they queue. Nonincremental builds batch." — and `getActiveQueue()` returns `[this.activeQueue[0]]` when incremental. The countdown in "You saved while Eleventy was running, let's run again. (4 changes)" is that queue draining, not Eleventy absorbing a burst. Dropping `--incremental` does batch, at the price of every rebuild being all 681 pages.
 
 **Why one content save rebuilds 159 pages.** 134 of them are the paginated tag and genre indexes. Both collections are built with `collection.getAll()`, so any template changing anywhere dirties them, and every page they paginate into is rebuilt. Narrowing the source looks like the fix and is not: `tagList` pointed at `getFilteredByGlob('./src/posts/**/*.md')` and `genreList` at the jams folder — both correct on their terms, since tags and genres only ever come from posts — and a content edit still wrote exactly 159 files. Eleventy does not track which templates a custom collection actually read, so a custom collection is dirty whenever anything is. Reverted.
@@ -76,6 +82,8 @@ The ceiling is raised in `package.json`, and `npm start` now relaunches the serv
 ```
 
 `dev:mem` prints retained heap after each build, so the slope above can be re-measured without building the instrumentation again.
+
+### Why a CSS save cost the most
 
 **Why a CSS edit is the expensive one, and two wrong answers.** It is *not* that the CSS is inlined into every page — `src/_includes/head/css-inline.njk` branches on `eleventy.env.runMode` and serves external stylesheets in development on purpose, inlining only in production (see [[Three things called cache]], where that inlining is the cache-busting strategy). It is also not the content-hashed bundle URL: hardcoded stable URLs plus `--incremental` still wrote all 538 files. The real reason is that `addWatchTarget('./src/assets/**/*.{css,js,svg,png,jpeg}')` performs no dependency analysis, so any matching file rebuilds every page.
 

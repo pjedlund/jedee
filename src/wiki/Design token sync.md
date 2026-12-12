@@ -135,11 +135,15 @@ jedee website
 
 Until 2026-11-17 the design file was in Penpot, fed by `npm run penpot:tokens` → `src/_config/setup/build-penpot-tokens.js` → `_local/penpot/penpot-tokens.dtcg.json` → a manual import in Penpot's Tokens panel. The last step was a click because the plugin API cannot be trusted to write every token type (below). Seven sets are emitted: `core/colors`, `core/typography`, `core/spacing`, `core/layout`, `core/button`, `theme/light`, `theme/dark`. The script still runs, but nothing imports its output any more.
 
+### Tokens that lived only in Penpot
+
 **The near-miss.** Twelve button colors — `button.tertiary.bg` plus five `button.*.bg-hover`, in each theme — existed only inside Penpot, inside `theme/light` and `theme/dark`, both of which the build regenerates. The generated sets held 9 tokens against Penpot's 15. Importing would have replaced 15 with 9 and deleted the other six, twice; ten Button variants bind their fill to them, so the component would have broken with no error anywhere. `src/_includes/themes/jedee/tokens/buttonColors.json` now holds them and the build emits them, so the import replaces 15 with an identical 15.
 
 Two details in that fix are load-bearing. The names are emitted **verbatim**, without the `color.*` prefix the `semanticColors` entries get, because the existing Penpot bindings reference `button.tertiary.bg` — a prefix would read as a delete plus an unused new token. And the values are flattened `color-mix()` results: the CSS recomputes `color-mix(in oklab, var(--button-bg) 90%, var(--button-hover-mix))` on every theme change, and since 2026-12-04 `npm run colors` rewrites the JSON copies from `colorSystem.json` (above), so they no longer drift by themselves; only a changed percentage still has to change in both places. `tests/penpot-button-tokens.test.js` guards the first.
 
 `core/button` was the accidental case for a while — ten Penpot-only tokens that survived every import because the build emitted no set by that name. It is now emitted too, from the same `buttonColors.json`, declared through a `$penpotCoreSet` field so the emit loop stays generic. Safe by accident became safe by construction.
+
+### Units
 
 **The three unit problems, all present here:**
 
@@ -147,6 +151,8 @@ Two details in that fix are load-bearing. The names are emitted **verbatim**, wi
 - **Letter-spacing is `ch` and cannot be exported.** Headings use `--tracking: -0.04ch`, font-relative so it scales with each heading. The Penpot value was matched by eye instead: `-5` on `type.heading.1`. Measured on the same string at 107px/700, that renders 864.66px against 870.91px for the CSS `-0.04ch` — 0.7% apart — while a literal `-5px` in CSS gives 820.18px, 5% tighter. So the mismatched number is the correct one. Part of the gap is the typeface (Penpot uses Google's `Source Serif 4`, the site a static subset, about 2% apart in width at that size) and part is unexplained: a literal `-5px` on `Source Serif 4` gives 838.59px, not Penpot's 864.66px. `heading.2` (`-3.2`) and `heading.3` (`-2.1`) are `heading.1` scaled by font size, which reproduces what `ch` does; they have not been checked against a rendering because no h2 or h3 exists in the file.
 - **Capital labels are `--tracking-wide`, 0.16ch, at three sizes.** Measured as px with 1ch = 0.497em in Source Sans 3, that is 0.16 × 0.497 × size: `font.letterSpacing.label` 1.27 for 16px labels (breadcrumb, Menu, footer, tags, small buttons), `.table` 1.75 for 22px table heads, `.wide` 2.23 for 28px text such as the event card's month. They feed `type.label` (16px, bold, uppercase) and `type.table.header` (22px, regular, as `table.css` sets it). Until 2026-10-28 the library held a hand-made `wide` of 1.2 and a `widest` of 1.67, which matched no size the site uses and would have gone on the next import; `typography.json` now holds all three.
 - **Fluid Utopia values collapse to their maximum.** `{min: 10, max: 14}` exports as `"14px"`, for spacing and font sizes alike.
+
+### Shadow tokens
 
 **Penpot's plugin API cannot create a shadow token.** `set.addToken({type: 'shadow', ...})` rejects every shape, including the one Penpot itself stores:
 
@@ -165,6 +171,8 @@ Reading a hand-made one back gave the shape:
 The docs list an `inset` key that is not there (the importer adds `inset: false` afterwards), omit the derived `colorResult`, and do not say that the color carries its alpha as **8-digit hex**.
 
 **That alpha is the one unit that survives the trip.** `hsl(0 0% 0% / 0.06)` is `#0000000F`, CSS reads `#RRGGBBAA` natively, and Penpot stores exactly that — so the direction inverts for this one token type. `src/_includes/themes/jedee/tokens/shadows.json` holds *Penpot's* layer shape as the source of truth and `dtcgShadowToTailwind()` composes the CSS `box-shadow` string from it, rather than the usual arrangement of storing the CSS and generating a number for the tool. Hex quantizes alpha to 1/255, so Penpot shows `0.0588` where the CSS said `0.06`; invisible here, and a property of the format rather than of either side.
+
+### Working in the file
 
 **An import also rewrites which sets are active.** The import that delivered the shadows left `theme/light` and all five core sets active and switched `theme/dark` off, flipping the canvas from dark to light; before it, `theme/dark` was the active theme and `core/button` was not active at all. The active-set selection is something an import *writes*, not state it preserves — worth checking after every one, because an inactive set means its tokens resolve nowhere.
 

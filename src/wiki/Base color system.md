@@ -36,6 +36,8 @@ Some colors should not turn at all. A legend means a color stands for something 
 
 Built 2026-12-04 in five steps (plan: `_local/generated/Plan - Base color system.md`); Eleventy Excellent has nothing like it, so all of this belongs to jedee. Its color script and `colorsBase.json` were the starting point: the stock script already makes 100–900 ramps in OKLCH, from one color each.
 
+### From one settings file to CSS
+
 **The settings file.** `src/_includes/themes/jedee/tokens/colorSystem.json` holds every number: the base (`#495464`, the slate), `tint` and `chromaCap` (0.06), `paperHue` (−151°), the accent (+149.4°, lightness 0.621, colorfulness 0.158) and its text twin, red (+126°), green (−146°) and blue (−15°) with their subdued and vivid shades, the gray and accent ramp steps, the three slate greys, and `roles`: each lean role's lightness, share of colorfulness and hue (ink or paper) in light and dark. The Design System page (`/design-system/`) draws this file as a table of hues and lightness.
 
 **Into CSS.** The Tailwind plugin writes every setting as a custom property (`--color-base`, `--tint`, `--chroma-cap`, `--hue-paper`, `--l-text-muted-light`, `--k-text-muted-light` …; see [[Tailwind]]). `variables.css` builds the colors from them inside one `@supports` block:
@@ -57,13 +59,17 @@ The ten lean roles, the accent and its text color, the family colors, the gray a
 
 **The fallback.** Outside the `@supports` block the same names keep plain hex values, worked out at build time from the same file by `npm run colors` (`create-colors.js` → `colors.json`). A browser without relative colors gets today's colors, not the browser defaults. With the slate base the formulas give back the old hand-picked colors within one step of 255 per channel, which is how steps 1 to 3 were checked: a snapshot of every element's colors and shadows on five pages in both themes, before and after.
 
+### Fixed colors, copies and a new base
+
 **What stays fixed,** decided by eye with three other bases (plum, pine, clay): the activity colors with the map's route line and start dot, which are a legend ([[The place map]]), and the cover-tile families, which name each cover's hue ([[Duotone]]). They read `--color-fixed-*`, listed under `fixed` in the settings file. The syntax colors stay hand-set ([[Syntax highlighting]]), and `--color-text-accent` stays outside the system for now. The favicon and app icons are image files and change only when `npm run favicons` runs again.
 
 **The copies.** The design file can't run CSS formulas, so `src/_config/utils/color-tokens.js` works the colors out with colorjs: `npm run colors`, `penpot:tokens`, `figcraft:tokens` and `design:md` all call it, so the design file and `DESIGN.md` match the site ([[Design token sync]]). A unit test fails when the token files on disk no longer match `colorSystem.json`. `npm run design:system` reads the compiled CSS instead, and the four roles whose old-browser value is a `color-mix()` (`bg-low`, `bg-high`, `text-muted`, `text-faint`) would drop out of the design system's color list, since its format can't read a mix; since 2026-12-04 it takes those four from `colorSystem.json` through `roleColor()`. After an edit to `colorSystem.json`, `npm run colors` has to run before the build: the fallback hexes come from `colors.json`, and a stale file still builds without a word, leaving older browsers on the old colors.
 
 **Changing the base.** Try it first in the tuner on `:8090` (the Base color section), which starts from `colorSystem.json`, overrides only the settings variables so the site's formulas do the work, stops a move that would push a text pair under 4.5:1, and saves a round as new values for the file. Then set them in `colorSystem.json`, run `npm run colors`, and restart the dev server (it keeps the old settings in memory). Check the contrast scan in both themes: at a teal accent the primary button's light text falls to 2.83:1.
 
-**The visitor's accent.** A row of dots in the footer, after Juxtopposed's VLC redesign, lets a visitor turn the accent to another hue; the greys and the family colors stay with the base. The picker sets `--accent-pick`, an absolute hue on `<html>` (plus `--accent-pick-l` for a hue with a separate lightness), and `variables.css` reads it in one place:
+### The visitor's accent
+
+A row of dots in the footer, after Juxtopposed's VLC redesign, lets a visitor turn the accent to another hue; the greys and the family colors stay with the base. The picker sets `--accent-pick`, an absolute hue on `<html>` (plus `--accent-pick-l` for a hue with a separate lightness), and `variables.css` reads it in one place:
 
 ```css
 --accent-h: var(--accent-pick, calc(h + var(--hue-accent)));

@@ -118,6 +118,8 @@ Eleventy Excellent removed the Twitter-specific tags in v2, and mostly that is r
 
 **Both variables are printed with `| safe`.** A block `{% set %}` captures its body already escaped, so printing the variable escapes it a second time: an `&` in a description reached the tag as `&amp;amp;`, and a link preview showed a literal "&amp;". Seven jam pages carried it until 2026-11-28. The `| safe` is correct here only because the block itself escaped the value; a one-line comment at the top of `meta-info.njk` says so.
 
+### What to watch in the composited cards
+
 **An Apple Music cover URL ending `1200x630bb` is not a 1200×630 image.** That segment is a bounding box, and the art is square, so what comes back is 630×630 — which is exactly the case the hardcoded dimensions were lying about. Read the file, don't read the URL.
 
 **The composited cards are generated but `clean:og` does not regenerate them.** `npm run clean:og` rimrafs all of `src/assets/og-images/`, which now includes `jam/`, `watching/` and `reading/` — and the `npm start` that follows only rebuilds the *article* SVG cards. After a `clean:og`, run `npm run og:cards` too or all 138 silently drop back to their bare cover.
@@ -132,6 +134,8 @@ Eleventy Excellent removed the Twitter-specific tags in v2, and mostly that is r
 
 **eleventy-img's reported height floors where sharp rounds**, so a source with a non-integer ratio declares one pixel short of the file it serves — the panorama reports 1200×428 for a 1200×429 JPEG. Harmless on a preview card, but the same numbers would be wrong for layout, and the metadata is the only thing available at computed-data time because a deferred image is not on disk yet to measure.
 
+### A description for every card
+
 **`og:description` was the other half of the fix.** It fell through to the site-wide "Personal site of Johan Edlund" — true, and useless beside a picture of a record. `autoDescription` (in `src/_config/utils/og-card.js`) composes the line the card itself cannot show, per type, from fields the posts already carry, and sits *below* an authored `description:` in the head's chain so it never overrides one:
 
 - **jam** — artist, year, genres. `Solace` becomes "Jakob (2006) · rock, post-rock, instrumental". Fires often: only 6 of 120 carry a description. The album is dropped when it merely repeats the title, which is the usual case.
@@ -141,6 +145,8 @@ Eleventy Excellent removed the Twitter-specific tags in v2, and mostly that is r
 Worth knowing before adding a fourth: the fallback fires rarely outside jams. 7 of 8 reading posts and 8 of 10 watching posts already carry an authored description. Any type can opt in by computing an `autoDescription`.
 
 **Coverage after this**: 120 jams, 10 films, 8 books and 2 photos carry their card, `/jams/genres/` correctly still takes the default, and nothing falls through — every post of all four types has a cover. Notes followed on 2026-10-11 (see above), and so did video and recipe, on their artwork through the same `ogImage` helper: a recipe's dish photo, a self-hosted video's poster, and a YouTube video's thumbnail. The YouTube poster the player shows is `hqdefault`, which is 4:3 with black bars above and below a 16:9 video, so the share card tries `maxresdefault` first and falls back to `hqdefault` when a video has none. A PeerTube video has no poster to use and keeps the default card. The alt text for a video still reads "Still from" and the title, through an `ogAlt` key in its data file. Activities (180) and the five response types (60) are deliberately left on the default — nobody shares an activity, and for a response the platform's preview of the *target* page is the more useful card.
+
+### Loose ends in the article cards
 
 **Nothing ever deletes an image.** The `existsSync` guard only ever adds, so a retitled or deleted article leaves its JPEG behind — committed, shipped in the build, referenced by nothing. When this page was written the folder held 17 JPEGs against 13 article files, seven of them belonging to Eleventy Excellent demo articles long since deleted. A second `clean:og` on 2026-09-09, forced by the template change below, took it to **2 JPEGs against a 2-post `collections.article`** — no orphans at all, the four that went being two Eleventy Excellent demo articles, `a-draft`, and the `what-is-web-accessibility` orphan this page had been carrying. The mechanism is unchanged; only the backlog was cleared, and it will accumulate again.
 
