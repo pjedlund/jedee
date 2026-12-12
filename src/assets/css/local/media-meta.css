@@ -72,7 +72,7 @@ Type-specific pieces stay with their type: `.photo-tech` below is the photograph
   margin-block-start: var(--space-xs);
 }
 
-/* The location map is a popout <place-map> in the layout; its styles live in css/place-map.css. */
+/* On photo and audio posts with a location the map sits beside this box in a .cover-meta card (cover.css); its own styles are in css/place-map.css. */
 
 /* download actions wrap as a button cluster; keep list semantics without bullets */
 .media-downloads {

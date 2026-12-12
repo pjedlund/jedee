@@ -7,7 +7,7 @@ Append-only. One entry per ingest / query-filed / lint, newest first. Entry form
 
 ## [2026-12-12] enrich | The place map
 
-The photo page's map moved into the details card, in a square where a jam's cover sits, as a preview: no zoom buttons or style switch until maximized, and MapLibre's folding credit. Cover columns grew from 2 to 3 prose grid columns. Layout breakouts notes that only audio keeps the feature-width wrapper.
+The photo page's map moved into the details card, in a square where a jam's cover sits, as a preview: no zoom buttons or style switch until maximized, and MapLibre's folding credit. Cover columns grew from 2 to 3 prose grid columns. The audio page's map followed the same day, so Layout breakouts now describes the feature-width wrapper as past.
 
 ## [2026-12-12] fix | The accessibility test checks both themes
 
