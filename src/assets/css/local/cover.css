@@ -33,6 +33,8 @@ On the 8-column prose grid (column 6.25 + gutter 2, of 64, as the pamphlet): the
   /* the row is the grid's width, so the list inside can measure columns in cqi */
   container-type: inline-size;
   align-items: start;
+  /* ⚠ The % gutter can't be the row gap: the card's height is counted without it, so stacked details spill into the bottom padding. */
+  row-gap: var(--media-meta-padding-block, var(--line-half, var(--space-s-m)));
   /* The same card as a lone .media-meta (media-meta.css); the layout sets `popout` beside it. */
   background: var(--media-meta-bg, var(--color-bg-higher));
   border-radius: var(--media-meta-radius, var(--border-radius-medium));
