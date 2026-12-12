@@ -31,19 +31,31 @@ On the 8-column prose grid (column 6.25 + gutter 2, of 64, as the pamphlet): the
   --sidebar-target-width: var(--cover-span);
   --sidebar-content-min-width: 60%;
   --gutter: calc(100% * 2 / 64);
-  --cover-meta-tint: 10%;
-  --cover-meta-bg: color-mix(in oklab, var(--color-bg-high), var(--cover-tone, var(--color-bg-high)) var(--cover-meta-tint));
+  --cover-meta-l-light: 0.99;
+  --cover-meta-c-light: 0.02;
+  --cover-meta-l-dark: 0.29;
+  --cover-meta-c-dark: 0.035;
+  --cover-meta-bg: var(--color-bg-high);
 
   /* the row is the grid's width, so the list inside can measure columns in cqi */
   container-type: inline-size;
   align-items: start;
   /* ⚠ The % gutter can't be the row gap: the card's height is counted without it, so stacked details spill into the bottom padding. */
   row-gap: var(--media-meta-padding-block, var(--line-half, var(--space-s-m)));
-  /* bg-high, with a little of the cover's color family (cover-colors.css) when the layout sets `data-cover-color`. */
   background: var(--cover-meta-bg);
   border-radius: var(--media-meta-radius, var(--border-radius-medium));
   padding-block: var(--media-meta-padding-block, var(--line-half, var(--space-s-m)));
   padding-inline: var(--media-meta-padding-inline, var(--space-s-m));
+}
+
+/* With a cover, the card takes only the hue of its color family (cover-colors.css): lightness is set here, so it stays lighter than the page in both themes. */
+@supports (color: oklch(from red l c h)) {
+  .cover-meta[data-cover-color] {
+    --cover-meta-bg: light-dark(
+      oklch(from var(--cover-vivid) var(--cover-meta-l-light) min(c, var(--cover-meta-c-light)) h),
+      oklch(from var(--cover-vivid) var(--cover-meta-l-dark) min(c, var(--cover-meta-c-dark)) h)
+    );
+  }
 }
 
 /* The cover keeps its 2 columns instead of growing when the details wrap below it. */
