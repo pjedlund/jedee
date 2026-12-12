@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-12] enrich | The place map
+
+The photo page's map moved into the details card, in a square where a jam's cover sits, as a preview: no zoom buttons or style switch until maximized, and MapLibre's folding credit. Cover columns grew from 2 to 3 prose grid columns. Layout breakouts notes that only audio keeps the feature-width wrapper.
+
 ## [2026-12-12] fix | The accessibility test checks both themes
 
 `pa11y.njk` now writes a light and a dark config, each forcing its color scheme with a Chrome flag, and `pa11y:test` runs both. The old "light mode only" section was wrong by then: headless Chrome had started following the Mac's appearance. [[The accessibility test]] updated, and the light-only lines on [[Accessibility]] and [[Dark mode]].
