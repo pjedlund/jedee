@@ -200,8 +200,13 @@ function makeMap(el, { center, zoom, bounds, place, base = 'Map', fitPadding = 2
 
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-left');
   // Attribution first, switch second: in a bottom corner the last-added control sits nearest the top.
-  // A preview gets MapLibre's own small-map credit: shown at first, folded into an (i) once the map is moved, written out again when maximized.
+  // A preview gets MapLibre's small-map credit, kept folded into its (i) button (a click opens it); it is written out again when maximized.
   map.addControl(new maplibregl.AttributionControl(preview ? {} : { compact: false }), 'bottom-right');
+  if (preview) {
+    const fold = () => { if ('placeMapPreview' in el.dataset) el.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'); };
+    map.on('styledata', fold); // ⚠ after the control's own handlers, which unfold it the first time and on return from the overlay
+    map.on('resize', fold);
+  }
   map.addControl(tileSwitch(base, (next) => { state.base = next; render(); }), 'bottom-right');
 
   // Ctrl/⌘ + wheel (and trackpad pinch, which arrives as ctrl-wheel) zooms inline; a plain wheel keeps scrolling the page.
