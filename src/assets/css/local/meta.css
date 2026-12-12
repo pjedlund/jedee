@@ -41,7 +41,7 @@ The dim date line under a post or wiki title, its dates linked to GitHub (partia
   --flow-space: var(--line-quarter, var(--space-2xs));
 }
 
-/* Under a subtitle, ⅜ line: a quarter looked tighter than the gap above the subtitle, where the title's descenders reach into it. */
+/* Under a subtitle, ⅜ line, picked by eye from a side-by-side; the measurements are in the wiki's Vertical rhythm, Optical gaps. */
 .prose hgroup + .meta {
   --flow-space: calc(var(--line-quarter, var(--space-2xs)) * 1.5);
 }
