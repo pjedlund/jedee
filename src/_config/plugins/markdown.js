@@ -87,6 +87,18 @@ export const markdownLib = markdownIt({
       }
     });
   })
+  // A list item that is nothing but one outbound link (a tracklist line) gets data-link-only on the link, so external-link.css leaves its arrow off.
+  .use(md => {
+    md.core.ruler.push('link_only_item', state => {
+      state.tokens.forEach((t, i, all) => {
+        if (t.type !== 'inline' || all[i - 1]?.type !== 'paragraph_open' || all[i - 2]?.type !== 'list_item_open') return;
+        const kids = t.children.filter(c => !(c.type === 'text' && !c.content.trim()) && c.type !== 'softbreak');
+        const open = kids[0];
+        if (open?.type !== 'link_open' || kids.at(-1)?.type !== 'link_close' || kids.filter(c => c.type === 'link_open').length !== 1) return;
+        if (/^https?:\/\//.test(open.attrGet('href') || '')) open.attrSet('data-link-only', '');
+      });
+    });
+  })
   .use(markdownItEmoji)
   .use(markdownItFootnote)
   .use(markdownitMark)

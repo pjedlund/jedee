@@ -72,7 +72,7 @@ schema: BlogPosting
         <ul class="media-downloads | cluster" role="list">
           {% for dl in audio.downloads %}
           <li>
-            <a class="button" href="{{ dl.url }}" rel="enclosure" download>
+            <a class="button no-indicator" href="{{ dl.url }}" rel="enclosure" download>
               {{ dl.label }}
             </a>
           </li>
