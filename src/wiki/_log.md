@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-12] fix | The accessibility test checks both themes
+
+`pa11y.njk` now writes a light and a dark config, each forcing its color scheme with a Chrome flag, and `pa11y:test` runs both. The old "light mode only" section was wrong by then: headless Chrome had started following the Mac's appearance. [[The accessibility test]] updated, and the light-only lines on [[Accessibility]] and [[Dark mode]].
+
 ## [2026-12-12] fix | The date line is an eyebrow
 
 On posts the date line now sits a quarter line above the title, and the three-eighths gap it had under a subtitle is gone. [[Vertical rhythm]] updated: the meta line entry and the post header part of Optical gaps.
