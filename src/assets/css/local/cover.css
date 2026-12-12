@@ -33,7 +33,7 @@ On the 8-column prose grid (column 6.25 + gutter 2, of 64, as the pamphlet): the
   --gutter: calc(100% * 2 / 64);
   --cover-meta-l-light: 0.99;
   --cover-meta-c-light: 0.02;
-  --cover-meta-l-dark: 0.29;
+  --cover-meta-l-dark: 0.17;
   --cover-meta-c-dark: 0.035;
   --cover-meta-bg: var(--color-bg-high);
 
@@ -48,7 +48,7 @@ On the 8-column prose grid (column 6.25 + gutter 2, of 64, as the pamphlet): the
   padding-inline: var(--media-meta-padding-inline, var(--space-s-m));
 }
 
-/* With a cover, the card takes only the hue of its color family (cover-colors.css): lightness is set here, so it stays lighter than the page in both themes. */
+/* With a cover, the card takes only the hue of its color family (cover-colors.css): lightness is set here, lighter than the page in light mode, a little darker in dark mode. */
 @supports (color: oklch(from red l c h)) {
   .cover-meta[data-cover-color] {
     --cover-meta-bg: light-dark(
