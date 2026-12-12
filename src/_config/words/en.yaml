@@ -210,6 +210,7 @@ score: Score
 scoreOn: '{score} out of {max} on {site}'
 myReview: My review
 myRating: My rating
+plot: Plot
 length: Length
 transcript: Transcript
 downloadTranscript: Download transcript (WebVTT)

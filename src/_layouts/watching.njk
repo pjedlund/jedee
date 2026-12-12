@@ -26,8 +26,8 @@ schema: BlogPosting
         {% endif %}
         {% if hasDetails %}
           <section class="media-meta | flow" aria-label="{{ words.filmDetails }}">
-            {% if plot %}<p>{{ plot }}</p>{% endif %}
             <dl>
+              {{ metaRow(words.plot, plot) }}
               {{ metaRow(words.director if (director is string or director | length == 1) else words.directors, director) }}
               {{ metaRow(words.cast, cast) }}
               {{ metaRow(words.year, year) }}
