@@ -24,7 +24,7 @@ Book / film / album / recipe cover image on the reading, watching, jam and recip
 /*
 COVER-META
 Closes a jam, book or film post: the cover (on a photo or audio post, the location map), with the details beside it when there are any (a .sidebar that stacks on narrow screens).
-On the 8-column prose grid (column 6.25 + gutter 2, of 64, as the pamphlet): the cover spans 3 columns and the details start a fluid gap later, about half a column into column 4 at full width. The card's side padding is about the popout margin, so the columns land near the page grid's; the sidebar stays fluid rather than exact.
+On the 8-column prose grid (column 6.25 + gutter 2, of 64, as the pamphlet): the cover spans 3 columns, the values the last 3 when there is room, and the labels sit centered between. The card's side padding is about the popout margin, so the columns land near the page grid's; the sidebar stays fluid rather than exact.
 */
 .cover-meta {
   --cover-span: max(calc(100% * 22.75 / 64), 10rem);
@@ -77,6 +77,33 @@ On the 8-column prose grid (column 6.25 + gutter 2, of 64, as the pamphlet): the
 .cover-meta.sidebar .media-meta dl {
   grid-template-columns: minmax(max-content, calc(100cqi * 6.25 / 64)) 1fr;
   column-gap: calc(100cqi * 2 / 64);
+}
+
+/* Side by side, the details balance the cover: values 3 columns wide on the card's right edge, labels centered between (the sidebar gap on the left, the same gap and an equal share on the right), and the rest starting with the labels. From 44rem, where the values still get about 3 columns; narrower cards keep the plain list below. */
+@container (min-width: 44rem) {
+  .cover-meta.sidebar > .media-meta {
+    --cover-meta-values: calc(100cqi * 22.75 / 64);
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) [details-start] max-content var(--gutter) minmax(0, 1fr) minmax(min-content, var(--cover-meta-values)) [details-end];
+  }
+
+  .cover-meta.sidebar > .media-meta > * {
+    grid-column: details;
+  }
+
+  .cover-meta.sidebar > .media-meta > dl {
+    grid-template-columns: subgrid;
+    column-gap: 0;
+  }
+
+  .cover-meta.sidebar > .media-meta > dl > dt {
+    grid-column: 1;
+  }
+
+  .cover-meta.sidebar > .media-meta > dl > dd {
+    grid-column: 4;
+  }
 }
 
 /* The group is the card, so the credits inside drop their own. */
