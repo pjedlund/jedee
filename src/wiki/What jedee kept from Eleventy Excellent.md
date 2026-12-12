@@ -90,6 +90,8 @@ It is a few kilobytes of source that compiles but ships to no page — the JS eq
 
 jedee takes an EE release as a git merge of upstream's `main` into a branch, following Lene's procedure. [[Themes and starters]] makes the case for this over a theme system: a merge conflict names the file and shows both versions, where a stale override says nothing. The 4.8.0 merge on 2026-09-15 showed where that stops being true.
 
+### What a merge brings in
+
 **Files upstream adds merge in without a conflict.** A file that is new upstream and absent from the fork is simply added; git has nothing to compare it with. 4.8.0 added six. One of them, `src/common/llms.11tydata.js`, is a directory data file that sets the permalink of `src/common/llms.njk` through `eleventyComputed`:
 
 ```js
@@ -108,13 +110,19 @@ jedee already had its `llms.njk`, sectioned by post type and fed from `settings.
 
 **Orphans keep taking upstream's changes.** The details partial and script (the disclosure UI for EE's `/get-started/` docs) were both rewritten by the 4.8.0 merge with nothing on the site to show for it, which is why they were deleted on 2026-09-28 along with `local/details.css` and `meta.details`. Expect the next upstream merge to offer them back; decline.
 
+### Point releases and hidden dependencies
+
 **Check for a newer point release before resolving anything.** The 4.9.0 merge on 2026-10-18 stopped at 26 conflicts, most from 4.9.0 splitting `scripts/bundle/` into `inline/` and `defer/`. 4.9.1, released two days later, put the scripts back in `bundle/` and kept only the part that mattered (is-land as a separate module file), so merging 4.9.1 instead left 12 conflicts and no folder moves. `git fetch upstream --tags` and a look at the newest tag cost nothing.
 
 **A file that merges cleanly can still depend on something you didn't take.** 4.9.1 rewrote `custom-svg.webc` from `require()` to `import`, and it merged in silently. That syntax only works with the WebC 0.12 beta, which jedee left at 0.11.2, so the file went back to jedee's version, along with the YouTube and PeerTube components, whose `export` in `webc:setup` has the same need. When a dependency stays behind, search the merged files for whatever new syntax that dependency introduced.
 
+### Dependency updates
+
 **A dependency update can change the output without an error.** EE 4.10 moved to markdown-it 15, which brings linkify-it 6, and linkify-it 6 switched `fuzzyLink` off by default. Bare addresses such as `schema.org` or `Klimat.app` in running text stopped becoming links. The build passed, no warning appeared, and every page looked normal. What caught it was building main first, building the merge, and comparing every HTML page after removing the differences already expected (the new CSS rule, the Eleventy version in the generator tag). One line in `src/_config/plugins/markdown.js`, `md.linkify.set({fuzzyLink: true})`, brought the links back. The same comparison then showed the remaining 20 differing pages were only image attributes in a new order.
 
 **A dependency update can change what reaches a third party.** lite-youtube-embed 0.4 loads the YouTube iframe on iPhone and iPad Safari as soon as the embed is set up, before the reader taps play, so the page talks to YouTube unasked. That goes against how [[The YouTube embed]] is meant to work, so jedee holds the package at 0.3.x while EE moves on. Nothing in the version number says this; reading the diff of the package's script in `dist/assets/components/` did.
+
+### When upstream rewrites its history
 
 The ordinary merge also depends on the fork still sharing history with upstream. Between 4.6.0 and 4.7.0 upstream rewrote its history (same file trees, new commits), so 4.7.0 was applied as a diff by hand and recorded with `git merge -s ours`, which gave 4.8.0 a normal merge base again.
 

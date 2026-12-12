@@ -24,15 +24,21 @@ Search engines read a breadcrumb from structured data rather than from the visib
 
 The breadcrumb is jedee's; Eleventy Excellent has none. It replaced the logo in the top-left of the header, with the logomark as the home crumb, and the classic logo comes back when `switches.breadcrumb` is set to `false` in `settings.yaml`.
 
+### The trail
+
 **One list, two outputs.** `breadcrumbs` in `src/_data/eleventyComputed.js` derives the trail from the page URL: home first, one crumb per path segment, and the page's `title` as the last label. Pagination segments (`page-2`) are dropped. Every post URL is a single segment under a section that has an archive, so the trail never invents a crumb that would be a dead link. `partials/breadcrumb.njk` renders the visible trail from it, and `schemas/BreadcrumbList.njk` renders the JSON-LD from the same entries, skipping the home page, whose trail is only the home crumb. Labels go through `dump` so a title with quotes cannot break the JSON. See [[One JSON-LD envelope for sixteen types]] for the other structured data.
 
 **The leaf is enriched, the data is not.** `partials/breadcrumb-leaf.njk` decorates only the visible last crumb, by post type: a jam reads "Nine *by* Russian Circles" and a DJ set "Four Tet *at* Way Out West", a like or bookmark reads "Title *on* example.com", an activity is prefixed with its type. The connector words are set in the body face's regular italic against the uppercase trail. Several artists read "A, B *and* C", the *and* set like *by* and taken from the word lists (Swedish *och*); an italic ampersand was tried first, but Source Sans's italic & is barely distinguishable from its upright one at breadcrumb size. [[Music credits]] has the rest of the jam credits. The label in the structured data stays the plain title. An activity's Swedish title gets `lang="sv"` on a separate span; see [[The lang attribute]].
+
+### Layout, separators and focus
 
 **One line, always.** The trail shares the header row with the menu and theme toggle, and the row never wraps: the ancestors keep their size and only the current-page crumb shrinks, ending in an ellipsis. That clamp uses `-webkit-line-clamp: 1` rather than `white-space: nowrap`, because the global `text-wrap: pretty` reset turns wrapping back on even against an explicit `nowrap`; [[Text wrapping]] has the details. How the row divides its width between the trail and the menu is in [[Configuring a layout composition]] and [[The main menu]].
 
 **Separators and focus.** The chevrons are rotated open borders on `li + li::before`, because the `›` glyph is not in the font subset ([[Font subsetting]]). Each link's box carries the same padding as the header buttons and hands it back with a negative margin, so every crumb shows the same focus ring as the controls beside it without making the row taller. Hover changes contrast only, with no underline: every item in a breadcrumb is a link, so position already says what is clickable.
 
 ⚠ The `{%-` whitespace trims around each `<li>` in `breadcrumb.njk` look cosmetic but are not. Without them the whitespace text nodes either side of a crumb paint as a stray highlighted block past the link when the trail is drag-selected.
+
+### The home crumb
 
 **The logomark.** The home crumb is not an inline SVG but a `<span>` cut to the logo's shape with a CSS mask, painted with the same fill as the map preloader in [[The place map]]: a conic gradient that sweeps clockwise from 30°, with the stem wiped in as the last step. One registered custom property, `--breadcrumb-fill`, runs that fill from 0 to 100. Registering it with `@property` as a `<number>` is what makes it animatable; an unregistered custom property can't be interpolated, so it would jump straight to the end value.
 

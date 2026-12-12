@@ -79,6 +79,8 @@ A gap found this way is filled the subsetting way: cut the missing face from the
 
 Eleventy Excellent ships **static, pre-subset `woff2` files** and has no subsetting step in the build. Its `@font-face` blocks have no `unicode-range`, so adding a character to a file is the whole fix: no CSS change. The full source fonts are bundled beside the subsets. The one exception is Cyrillic (below), which is a separate file behind a `unicode-range`. jedee's copies sit in its theme's `fonts/` folder (`src/_includes/themes/jedee/fonts/`), and only each family's top-level `.woff2` files are published at `/assets/fonts/`: the `_source/` originals stay in the repo for re-subsetting but never reach the site. A theme with no fonts has no such folder.
 
+### The shipped files
+
 Table: The shipped font files, their character counts and their sources
 | file | kind | characters | source in the repo |
 | --- | --- | --- | --- |
@@ -92,9 +94,13 @@ Table: The shipped font files, their character counts and their sources
 
 The fallback faces behind each are the metric-matched Georgia, Arial and Courier New described on [[Layout shift]], so a fallen-back character is at least the right size.
 
+### Cyrillic
+
 **Cyrillic** (2026-09-14) came from one Russian word on the *A Confession* reading page, drawn letter by letter in Arial. Rather than grow the files every page loads, the two Cyrillic faces cover U+0400–045F (Russian, Ukrainian, Serbian and the rest of modern Cyrillic) plus the pre-1918 letters ѣ, ѳ and ѵ. Since 2026-11-19 they are a separate family, `Source Sans Cyrillic`, with a `unicode-range`, and only text marked `lang="ru"` reaches it: a `:lang(ru)` rule in `fonts.css` sets `'Source Sans', 'Source Sans Cyrillic', 'Source Sans Fallback', sans-serif`. Only a page with marked Russian downloads the files: 22 KB upright, 16 KB italic. Cyrillic that is not marked falls back to Arial, and the checker below greys it out. Source Serif has no Cyrillic, so a Russian word in a heading still falls back.
 
 **Why not in every font list.** Until 2026-11-19 the Cyrillic faces sat under the main family name, and before that change was undone they were tried as a separate family in the main list. Both cost Safari its link underline gaps on every page without Cyrillic: Safari stops skipping descenders when any web font in an element's font list has not downloaded, and a `unicode-range` face a page never needs never downloads. Chrome and Firefox skip descenders regardless. See [[Typographic conventions]] for the underline.
+
+### Finding characters that fall back
 
 **Checking while you work.** On the dev server only (`eleventy.env.runMode === "serve"` in `base.njk`), `src/assets/scripts/bundle/font-check.js` runs the blank-font test above on every page, against every web-font family the element lists (not the `… Fallback` faces, which are local system fonts and would pass everything), so a marked Russian word is checked against `Source Sans Cyrillic` too. It grays out and dot-underlines each character drawn by a fallback, outlines any element set in a style its family has no file for, gives both a hover title, and logs a count to the console. Emoji and pictographs such as `⚠` are skipped on purpose. On this page it flags nine characters, all in code where Source Code Pro lacks them (the symbols listed below, plus `Δ`), and the code keywords' missing italic.
 
@@ -108,6 +114,8 @@ Left falling back on purpose:
 - **Code-block symbols** (`→ ← │ ⌄ ⚠`). The code font is a trimmed variable subset with no full variable source bundled; fixing it means downloading Source Code Pro's variable release first.
 
 Source Serif was deliberately kept small: the Latin-1 block was added and taken back out the same day. Add accented letters to it one at a time, when a heading actually needs one. Add each one to the Bold Italic too: the two files share one character list, and a character in only one of them falls back in the other.
+
+### Styles the fonts don't have
 
 **Styles.** `body` set `font-synthesis: none` for one day, 2026-09-13 to 09-14. It came out again once the dev-server checker could *show* fakes instead. Refusing a fake turns a missing italic upright, so the emphasis is lost, and the Georgia and Arial fallbacks, loaded as Regular only, lost their bold while the web fonts loaded. `.small-caps` still refuses fake small caps by itself. Checking the shipped files against the CSS turned up two faux italics and no faux bold:
 

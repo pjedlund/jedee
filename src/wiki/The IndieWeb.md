@@ -55,17 +55,25 @@ Every block above is wired here, by a web designer in the old sense of the word 
 - **`rel="me"`** on six of the seven platform links in the footer: each profile in `settings.yaml` says whether it gets one (`relMe: true`), and X does not; the whole set follows the `switches.relMe` switch.
 - **Feeds** per post type — see [[Per-type feeds]]. **POSSE** exists as the `syndication:` field and is used by one post.
 
+### What it took
+
 Getting there took a forked starter ([[Themes and starters]]), a Node build, a git workflow, a Netlify account and nine wiring points per post type ([[Anatomy of a post type]]). That is a description, not a defence: it is exactly the stack Böck says should not be the price of keeping your content under your domain.
 
-Two things worth recording against the sources.
+### A web about computers
 
 **Mara's observation is why the wiki is unfeatured.** Her "I was struck by how many of them were *about* computers" describes a real genre — the personal site whose main subject is how the personal site was built. This wiki is precisely that material, and it is deliberately kept off the front of the site: public and linkable since 2026-09-05, but with no feed, no navigation entry, and reachable only by following a link. The site's dev-note genre was retired on 2026-07-31 for the same reason, with the factual writing moved here.
 
+### The barrier axis
+
 **Böck's chart has no position for the on-ramp that actually worked here.** His barrier axis in 2022 ran from hosted platforms at the low end to self-rolled IndieWeb at the high end, with nothing in between except more code. This site sits at the high end of that axis. Its author is a web designer who has worked as a front-end developer: HTML, CSS, templates and design, not serverless functions, OAuth flows and build plumbing, which is a different trade. The Micropub endpoint, the webmention fetching, the IndieAuth discovery, the per-type feeds and the microformats on sixteen layouts were written by an AI assistant (Claude, in Claude Code) working in the repo, with the author deciding what to build and checking the result. That is the work Böck calls hard "even for professional devs", done without anyone on the project having to learn that trade first.
+
+### View Source
 
 **The method is older than the tool.** Web design has always been learned by right-clicking and choosing View Source: finding how the best designers and developers solved a problem and reusing it, with the borrowing going both ways. This wiki is that practice written down — a collection of best practice from other sites, specs and articles, cited as it goes. Almost nothing in it is invented here; the one idea the author has not seen elsewhere is the breadcrumb that turns the logomark into its home crumb ([[Breadcrumb]]). An AI assistant works the same way at a much larger scale. It does not invent the IndieWeb wiring; it reuses the shared, tried and tested code the web already holds, and fits it to one site. That is why it suits someone who has always built by borrowing: it extends View Source from the parts of a site anyone can see to the server side no one can.
 
 It is not a simpler tool in Blot's sense: the git repo, the Node build and the Netlify account are all still there. What changes is who has to understand them. The protocols were never the whole barrier — each is a short spec. The barrier was that every block had to be wired to every other by someone who could write the wiring, and debug it when a feed or a webmention silently stopped arriving. An assistant that writes that code, explains it and fixes it takes the requirement off the person keeping the site. Until recently a site like this one meant being a backend developer or paying one; here it took neither.
+
+### Setup, not skill
 
 **The same move works further down the axis.** What is left of the barrier is setup, not skill: installing Node, opening a terminal, creating the GitHub and Netlify accounts, reading an error message. Those are exactly the steps an assistant is good at walking someone through, one at a time, in plain words — and the result is a site the person controls, not an account on someone else's platform. This site does not prove that the birdwatchers Mara wants back will make that trip, and a web designer still starts much closer to it than they do. But it changes the shape of the problem. The Jolly Teapot asked why the powerful generators never produced simple tools in their image; the simple tool may turn out to be a conversation rather than a product, and it works on the full IndieWeb stack instead of a hosted subset of it. If the hard part of the IndieWeb was always the wiring, the IndieWeb is no longer reserved for the people who can write it.
 
