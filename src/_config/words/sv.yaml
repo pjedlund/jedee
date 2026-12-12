@@ -209,6 +209,7 @@ isbn: ISBN
 score: Betyg
 scoreOn: '{score} av {max} på {site}'
 myReview: Min recension
+myRating: Mitt betyg
 length: Längd
 transcript: Utskrift
 downloadTranscript: Ladda ner utskriften (WebVTT)

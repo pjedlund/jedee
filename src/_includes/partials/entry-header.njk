@@ -1,5 +1,32 @@
 {# Shared chrome header for post-type layouts (post, note, reading, jam, watching, ...). The per-type layout wraps this inside <div class="region"><div class="wrapper flow prose">, so this partial only renders the title/image/meta block. Tags moved to entry-footer.njk. #}
 
+{# The date line sits above the title as an eyebrow; my star rating is a row in the details card instead (watching, reading). #}
+<p class="meta | cluster gutter-s-m">
+  {%- if draft -%}
+    <span class="button" data-small-button data-button-variant="tertiary">{{ words.draft }}</span>
+  {%- endif %}
+  {# Activity pages only: the activity type with its own glyph, then the day of the event itself, unlinked (no GitHub dates). activityType is set only on activity posts, so this block never renders on other types. Small local icon+label map — the site's four types ("Gym" is the weight-training label). #}
+  {%- if activityType %}
+    {%- set activityMeta = {
+      "orienteering": {"icon": "compass", "label": words.activityOrienteering},
+      "weight training": {"icon": "dumbbell", "label": words.activityGym},
+      "run": {"icon": "footprints", "label": words.activityRun},
+      "hike": {"icon": "mountain", "label": words.activityHike}
+    } -%}
+    {%- set at = activityMeta[activityType] -%}
+    {%- if at %}
+      <span class="meta-item" data-activity="{{ activityType | slugify }}">{% svg 'posts/' + at.icon, '', 'meta-icon' %}{{ at.label }}{% if date %}, <time class="dt-published" datetime="{{ date | toIsoString }}">{{ date | formatDate(words.dateEvent) }}</time>{% endif %}</span>
+    {%- endif %}
+  {%- endif %}
+  {# The dates linked to GitHub, as one unbreakable item (meta-dates.njk, shared with wiki.njk); types that are logged rather than revised show no update date. #}
+  {%- set loggedTypes = ['activity', 'bookmark', 'jam', 'like', 'repost', 'reply', 'rsvp'] %}
+  {%- set hideUpdate = category in loggedTypes %}
+  {%- set revision = page.inputPath | gitRevision(date) %}
+  {% if date and not (activityType and at) %}
+    {%- set mf2 = true %}{% include "partials/meta-dates.njk" %}
+  {% endif %}
+</p>
+
 {# The page heading is always shown: it's the document outline / SEO / microformats `p-name`. With the breadcrumb on it sits just below the trail (the standard breadcrumb + heading pattern); with the breadcrumb off it's the page's only title. #}
 {# titleLang comes from front matter, or is detected for Swedish activity titles — see eleventyComputed.js. Otherwise it is undefined, so the h1 stays at the page's language. #}
 {# A subtitle rides in <hgroup> as a <p>, the WHATWG pattern; it isn't part of p-name. #}
@@ -34,34 +61,6 @@
   %}
 {% endif %}
 
-<p class="meta | cluster gutter-s-m">
-  {%- if draft -%}
-    <span class="button" data-small-button data-button-variant="tertiary">{{ words.draft }}</span>
-  {%- endif %}
-  {# Activity pages only: the activity type with its own glyph, then the day of the event itself, unlinked (no GitHub dates). activityType is set only on activity posts, so this block never renders on other types. Small local icon+label map — the site's four types ("Gym" is the weight-training label). #}
-  {%- if activityType %}
-    {%- set activityMeta = {
-      "orienteering": {"icon": "compass", "label": words.activityOrienteering},
-      "weight training": {"icon": "dumbbell", "label": words.activityGym},
-      "run": {"icon": "footprints", "label": words.activityRun},
-      "hike": {"icon": "mountain", "label": words.activityHike}
-    } -%}
-    {%- set at = activityMeta[activityType] -%}
-    {%- if at %}
-      <span class="meta-item" data-activity="{{ activityType | slugify }}">{% svg 'posts/' + at.icon, '', 'meta-icon' %}{{ at.label }}{% if date %}, <time class="dt-published" datetime="{{ date | toIsoString }}">{{ date | formatDate(words.dateEvent) }}</time>{% endif %}</span>
-    {%- endif %}
-  {%- endif %}
-  {# The dates linked to GitHub, as one unbreakable item (meta-dates.njk, shared with wiki.njk); types that are logged rather than revised show no update date. #}
-  {%- set loggedTypes = ['activity', 'bookmark', 'jam', 'like', 'repost', 'reply', 'rsvp'] %}
-  {%- set hideUpdate = category in loggedTypes %}
-  {%- set revision = page.inputPath | gitRevision(date) %}
-  {% if date and not (activityType and at) %}
-    {%- set mf2 = true %}{% include "partials/meta-dates.njk" %}
-  {% endif %}
-  {% if scoreMy %}
-    {% set rating = scoreMy %}{% include "partials/rating.njk" %}
-  {% endif %}
-</p>
 
 {% css "local" %}
   {% include "css/meta.css" %}
