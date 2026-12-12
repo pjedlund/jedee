@@ -20,7 +20,7 @@ hgroup > p {
   color: var(--color-separator);
 }
 
-/* The "by" and "and" around names in a subtitle: a quiet italic, like the breadcrumb's connector words. */
+/* The "and" between names in a subtitle: a quiet italic, like the breadcrumb's connector words. */
 .subtitle-connector {
   font-style: italic;
   color: var(--color-text-muted);
