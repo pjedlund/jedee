@@ -228,7 +228,21 @@ place-map > .place-map-live + :not(script, link) {
 [data-place-map-canvas].maplibregl-map .maplibregl-ctrl-attrib a {
   color: var(--color-text);
 }
-/* A preview map in a details card shows only the map, its credit and the maximize button; the rest comes with the maximized view. */
+/* In the maximized map the credit is as faint as it may be: a thin backing and muted text, faded until about 4.6:1 on the Map style's land, parks and water in each theme (AA is 4.5; satellite and topographic not measured). */
+.place-map-overlay [data-place-map-canvas].maplibregl-map .maplibregl-ctrl-attrib {
+  --place-map-credit-bg-light: 50%;
+  --place-map-credit-bg-dark: 20%;
+  --place-map-credit-fade-dark: 15%;
+  --place-map-credit-bg: light-dark(color-mix(in srgb, var(--color-bg-higher) var(--place-map-credit-bg-light), transparent), color-mix(in srgb, var(--color-bg-higher) var(--place-map-credit-bg-dark), transparent));
+  --place-map-credit-color: light-dark(var(--color-text-muted), color-mix(in oklab, var(--color-text-muted), var(--color-bg) var(--place-map-credit-fade-dark)));
+
+  background: var(--place-map-credit-bg);
+  color: var(--place-map-credit-color);
+}
+.place-map-overlay [data-place-map-canvas].maplibregl-map .maplibregl-ctrl-attrib a {
+  color: inherit;
+}
+/* A preview map in a details card shows only the map, its credit folded into an (i) and the maximize button; the rest comes with the maximized view. */
 [data-place-map-preview].maplibregl-map :is(.maplibregl-ctrl-group, .place-map-tiles) {
   display: none;
 }
