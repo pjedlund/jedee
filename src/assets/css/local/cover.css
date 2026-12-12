@@ -81,13 +81,14 @@ On the 8-column prose grid (column 6.25 + gutter 2, of 64, as the pamphlet): the
   column-gap: calc(100cqi * 2 / 64);
 }
 
-/* Side by side, the details balance the cover: values 3 columns wide on the card's right edge, labels centered between (the sidebar gap on the left, the same gap and an equal share on the right), and the rest starting with the labels. From 44rem, where the values still get about 3 columns; narrower cards keep the plain list below. */
+/* Side by side, the details balance the cover: values 3 columns wide on the card's right edge, labels starting twice the card's side padding after the cover (the margin trims the sidebar gap to that), the dots filling what is left, and the rest starting with the labels. From 44rem, where the values still get about 3 columns; narrower cards keep the plain list below. */
 @container (min-width: 44rem) {
   .cover-meta.sidebar > .media-meta {
     --cover-meta-values: calc(100cqi * 22.75 / 64);
 
+    margin-inline-start: calc(2 * var(--cover-meta-padding-inline) - var(--gutter));
     display: grid;
-    grid-template-columns: minmax(0, 1fr) [details-start] max-content var(--gutter) minmax(0, 1fr) minmax(min-content, var(--cover-meta-values)) [details-end];
+    grid-template-columns: [details-start] max-content var(--gutter) minmax(0, 1fr) minmax(min-content, var(--cover-meta-values)) [details-end];
   }
 
   .cover-meta.sidebar > .media-meta > * {
