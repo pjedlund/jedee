@@ -31,10 +31,10 @@ On the 8-column prose grid (column 6.25 + gutter 2, of 64, as the pamphlet): the
   --sidebar-target-width: var(--cover-span);
   --sidebar-content-min-width: 60%;
   --gutter: calc(100% * 2 / 64);
-  --cover-meta-l-light: 0.94;
-  --cover-meta-c-light: 0.02;
-  --cover-meta-l-dark: 0.15;
-  --cover-meta-c-dark: 0.025;
+  --cover-meta-l-light: 0.935;
+  --cover-meta-c-light: 0.0025;
+  --cover-meta-l-dark: 0.135;
+  --cover-meta-c-dark: 0.0125;
   --cover-meta-bg: var(--color-bg-high);
 
   /* the row is the grid's width, so the list inside can measure columns in cqi */
