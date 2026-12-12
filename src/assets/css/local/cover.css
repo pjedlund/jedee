@@ -37,6 +37,7 @@ On the 8-column prose grid (column 6.25 + gutter 2, of 64, as the pamphlet): the
   --cover-meta-padding-block: var(--line-3q, var(--space-s-m));
   --cover-meta-space-above: var(--line-1h, var(--space-l));
   --cover-meta-padding-inline: var(--space-m-l);
+  --cover-meta-leader-gap: 0.5em;
 
   /* Set here, not as --flow-space, which the .flow list inside would inherit. */
   margin-block-start: var(--cover-meta-space-above);
@@ -103,6 +104,36 @@ On the 8-column prose grid (column 6.25 + gutter 2, of 64, as the pamphlet): the
 
   .cover-meta.sidebar > .media-meta > dl > dd {
     grid-column: 4;
+  }
+
+  /* Leader dots from each label to its value, as in the mega menu: a line of periods ending just before the value, sitting on its first line's baseline, hidden behind the label's own background. ⚠ The clip-path cuts the line at the list's left edge only. */
+  .cover-meta.sidebar > .media-meta > dl {
+    clip-path: inset(-100vh -100vw -100vh 0);
+  }
+
+  .cover-meta.sidebar > .media-meta > dl > dt {
+    justify-self: start;
+    position: relative;
+    z-index: 1;
+    padding-inline-end: var(--cover-meta-leader-gap);
+    background: var(--cover-meta-bg);
+  }
+
+  .cover-meta.sidebar > .media-meta > dl > dd {
+    position: relative;
+  }
+
+  .cover-meta.sidebar > .media-meta > dl > dd::before {
+    content: '. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .' / '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: calc(100% + var(--cover-meta-leader-gap));
+    inline-size: 100cqi;
+    overflow: hidden;
+    white-space: nowrap;
+    text-align: end;
+    color: var(--color-text-faint);
+    pointer-events: none;
   }
 }
 
