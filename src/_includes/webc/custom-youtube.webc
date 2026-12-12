@@ -70,7 +70,7 @@
     --video-block-size: calc(100% * 9 / 16);
     margin-block-end: calc(round(up, var(--video-block-size), var(--line-quarter, 1px)) - var(--video-block-size));
   }
-  /* In the page grid the player takes the feature width (data-width="popout" or "prose" narrows it) and the caption link stays in the text column. A markdown body wraps the embed in a <div>, which passes the columns through too. */
+  /* In the page grid the player takes the popout width (data-width="feature" widens it, "prose" narrows it) and the caption link stays in the text column. A markdown body wraps the embed in a <div>, which passes the columns through too. */
   @supports (grid-template-columns: subgrid) {
     :is(.wrapper, .wrapper-pass) > div:has(> custom-youtube),
     custom-youtube:is(:is(.wrapper, .wrapper-pass) > *, :is(.wrapper, .wrapper-pass) > div > *) {
@@ -79,10 +79,10 @@
       grid-template-columns: subgrid;
     }
     custom-youtube:is(:is(.wrapper, .wrapper-pass) > *, :is(.wrapper, .wrapper-pass) > div > *) > is-land {
-      grid-column: feature;
-    }
-    custom-youtube[data-width='popout']:is(:is(.wrapper, .wrapper-pass) > *, :is(.wrapper, .wrapper-pass) > div > *) > is-land {
       grid-column: popout;
+    }
+    custom-youtube[data-width='feature']:is(:is(.wrapper, .wrapper-pass) > *, :is(.wrapper, .wrapper-pass) > div > *) > is-land {
+      grid-column: feature;
     }
     custom-youtube[data-width='prose']:is(:is(.wrapper, .wrapper-pass) > *, :is(.wrapper, .wrapper-pass) > div > *) > is-land {
       grid-column: content;

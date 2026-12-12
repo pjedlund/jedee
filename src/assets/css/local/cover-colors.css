@@ -1,0 +1,29 @@
+/*
+COVER COLORS
+The color families a post's `coverColor` names (npm run covers:colors), set on any `[data-cover-color]`: `--cover-tone` (muted, light and dark) and `--cover-vivid`. Imported by cover-grid.css (the tiles) and cover.css (the details card on a jam, book or film).
+*/
+/* ⚠ Fixed colors on purpose (colorSystem.json `fixed`): a family names the cover's own hue, so it doesn't turn with the base. Keep the names in step with cover-colors.js. */
+[data-cover-color] {
+  --cover-tone: light-dark(var(--color-fixed-gray-300), var(--color-fixed-gray-600));
+  --cover-vivid: var(--color-fixed-gray-250);
+}
+
+[data-cover-color='red'] {
+  --cover-tone: light-dark(var(--color-fixed-red), var(--color-fixed-red-subdued));
+  --cover-vivid: var(--color-fixed-red-vivid);
+}
+
+[data-cover-color='orange'] {
+  --cover-tone: light-dark(var(--color-fixed-orange-600), var(--color-fixed-orange-700));
+  --cover-vivid: var(--color-fixed-orange-400);
+}
+
+[data-cover-color='green'] {
+  --cover-tone: light-dark(var(--color-fixed-green), var(--color-fixed-green-subdued));
+  --cover-vivid: var(--color-fixed-green-vivid);
+}
+
+[data-cover-color='blue'] {
+  --cover-tone: light-dark(var(--color-fixed-blue), var(--color-fixed-blue-subdued));
+  --cover-vivid: var(--color-fixed-blue-vivid);
+}

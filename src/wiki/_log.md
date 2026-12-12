@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-12] fix | The YouTube player is popout width
+
+The player now takes the popout width by default, matching the PeerTube player and the jam, book and film cover card; `@width="feature"` widens one video and `@width="prose"` still narrows one. [[The YouTube embed]] updated.
+
 ## [2026-12-12] lint | Sub-headings on the next five pages
 
 Sub-headings only, as in the entry below. Font subsetting: *The shipped files*, *Cyrillic*, *Finding characters that fall back*, *Styles the fonts don't have*. Tailwind: *A layer named utilities*, *Responsive variants*. The IndieWeb: *What it took*, *A web about computers*, *The barrier axis*, *View Source*, *Setup, not skill*; the connecting line "Two things worth recording against the sources" went, since the headings now do its job. What jedee kept from Eleventy Excellent: *What a merge brings in*, *Point releases and hidden dependencies*, *Dependency updates*, *When upstream rewrites its history*. Breadcrumb: *The trail*, *Layout, separators and focus*, *The home crumb*.
