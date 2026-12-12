@@ -3,21 +3,34 @@ MEDIA-META
 Capture metadata, download actions and the public-domain line for the media post types. Shared by partials/photo-meta.njk (photographs) and the metadata block in audio.njk (recordings); video.njk is the next likely caller. Loaded per-page via {% css "local" %}, so it ships only where a media post is rendered.
 Type-specific pieces stay with their type: `.photo-tech` below is the photograph's scan/technical disclosure and has no audio equivalent.
 */
+/* The card's lightness in each theme, shared with the jam, book and film card (cover.css), which loads with this file. */
+:root {
+  --card-l-light: 0.935;
+  --card-l-dark: 0.135;
+}
+
 .media-meta {
   --media-meta-label-color: var(--color-text-accent);
   --media-meta-column-gap: var(--space-s-m);
   --media-meta-row-gap: var(--line-quarter, var(--space-xs));
-  --media-meta-bg: var(--color-bg-higher);
+  --media-meta-bg: var(--color-bg-high);
   --media-meta-padding-block: var(--line-half, var(--space-s-m));
   --media-meta-padding-inline: var(--space-s-m);
   --media-meta-radius: var(--border-radius-medium);
 
   font-size: var(--size-step-min-1);
-  /* A card in the site's usual card color (custom-card.css); set the layout's `popout` class beside it for the wider column. */
+  /* A card at the cover card's lightness, untinted; set the layout's `popout` class beside it for the wider column. */
   background: var(--media-meta-bg);
   border-radius: var(--media-meta-radius);
   padding-block: var(--media-meta-padding-block);
   padding-inline: var(--media-meta-padding-inline);
+}
+
+/* The page's own color at the card lightness, so it sits as far from the page as the cover card does, without a color family. */
+@supports (color: oklch(from red l c h)) {
+  .media-meta {
+    --media-meta-bg: light-dark(oklch(from var(--color-bg) var(--card-l-light) c h), oklch(from var(--color-bg) var(--card-l-dark) c h));
+  }
 }
 
 /* label | value grid — dt/dd flow straight into the two columns (no wrappers) */

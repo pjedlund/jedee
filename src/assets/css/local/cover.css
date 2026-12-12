@@ -31,9 +31,7 @@ On the 8-column prose grid (column 6.25 + gutter 2, of 64, as the pamphlet): the
   --sidebar-target-width: var(--cover-span);
   --sidebar-content-min-width: 60%;
   --gutter: calc(100% * 2 / 64);
-  --cover-meta-l-light: 0.935;
   --cover-meta-c-light: 0.0025;
-  --cover-meta-l-dark: 0.135;
   --cover-meta-c-dark: 0.0125;
   --cover-meta-bg: var(--color-bg-high);
   --cover-meta-padding-block: var(--line-3q, var(--space-s-m));
@@ -52,12 +50,16 @@ On the 8-column prose grid (column 6.25 + gutter 2, of 64, as the pamphlet): the
   padding-inline: var(--media-meta-padding-inline, var(--space-s-m));
 }
 
-/* With a cover, the card takes only the hue of its color family (cover-colors.css): lightness is set here, a little darker than the page in both themes. */
+/* Untinted, the card is the page's color at the card lightness, like a lone .media-meta; with a cover it takes only the hue of its color family (cover-colors.css): lightness comes from media-meta.css (--card-l-*), a little darker than the page in both themes. */
 @supports (color: oklch(from red l c h)) {
+  .cover-meta {
+    --cover-meta-bg: light-dark(oklch(from var(--color-bg) var(--card-l-light) c h), oklch(from var(--color-bg) var(--card-l-dark) c h));
+  }
+
   .cover-meta[data-cover-color] {
     --cover-meta-bg: light-dark(
-      oklch(from var(--cover-vivid) var(--cover-meta-l-light) min(c, var(--cover-meta-c-light)) h),
-      oklch(from var(--cover-vivid) var(--cover-meta-l-dark) min(c, var(--cover-meta-c-dark)) h)
+      oklch(from var(--cover-vivid) var(--card-l-light) min(c, var(--cover-meta-c-light)) h),
+      oklch(from var(--cover-vivid) var(--card-l-dark) min(c, var(--cover-meta-c-dark)) h)
     );
   }
 }
