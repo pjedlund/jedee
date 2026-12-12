@@ -228,6 +228,10 @@ place-map > .place-map-live + :not(script, link) {
 [data-place-map-canvas].maplibregl-map .maplibregl-ctrl-attrib a {
   color: var(--color-text);
 }
+/* A preview map in a details card shows only the map, its credit and the maximize button; the rest comes with the maximized view. */
+[data-place-map-preview].maplibregl-map :is(.maplibregl-ctrl-group, .place-map-tiles) {
+  display: none;
+}
 [data-place-map-canvas].maplibregl-map .maplibregl-ctrl-group {
   background: var(--place-map-chrome);
   border: 1px solid var(--place-map-chrome-border);

@@ -1,7 +1,7 @@
 ---
 description: "A named-column grid that lets an element step wider than the text column it sits in, and the direct-child constraint that makes it awkward in practice."
 date: 2026-08-23
-updated: 2026-12-05
+updated: 2026-12-12
 ---
 
 A reading page wants one narrow column for prose and the occasional element wider than it — a diagram, a code block, a full-bleed image. The old way was negative margins, which fight the page's padding and break at small widths.
@@ -109,7 +109,7 @@ Used as `<div class="e-content | wrapper-pass flow">` in every post-type layout 
 
 The other three cases are wrappers jedee doesn't control the shape of:
 
-- **A separate markup wrapper** — `audio.njk` and `photo.njk` put the location map in a plain `<div class="feature">` (`.popout` until 2026-10-26), the direct child, and let the component sit inside it.
+- **A separate markup wrapper** — `audio.njk` puts the location map in a plain `<div class="feature">` (`.popout` until 2026-10-26), the direct child, and lets the component sit inside it. `photo.njk` did the same until 2026-12-12, when its map moved into the details card.
 - **A shortcode's generated markup** — the image/lightbox shortcode takes a `containerClass` parameter that lands on the outer `<div>` it emits rather than on the inner `<picture>`, for exactly this reason. The `<div>` is load-bearing anyway: markdown-it rejects a bare `<photo-lightbox @…>` line because the `@`-prefixed WebC props aren't valid HTML attributes.
 - **A WebC component root** — `<place-map>` puts `webc:root` on the inner element, so a `class="popout"` on the invocation merges onto *that*, a grid grandchild under the component's `<is-land>`. The component takes a `@breakout` prop instead and applies the class to the `<is-land>` root, which is the real grid child. See [[The place map]].
 
