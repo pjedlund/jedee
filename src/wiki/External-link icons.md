@@ -1,7 +1,7 @@
 ---
 description: "A small arrow after a link that leaves the site: when it needs announcing, where it earns its place, how to draw it so it can change color, how to space it so the text after it flows, how to animate it without letting it wrap alone, and the specificity trap in its selector."
 date: 2026-10-29
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 An external-link icon is a small mark, usually ↗, after a link that leads to another site. It tells a reader before they click that they are about to leave. It is decoration when the link opens in the same tab. When a link opens a new tab or window, that has to be said in text, because the change of context is something a screen-reader user cannot see.
@@ -13,10 +13,16 @@ The usual way to add the icon is a `::after` on links whose `href` starts with `
 The arrow tells a reader that one link in a sentence leads elsewhere, while they are reading it. In a list of sources, a table of references or a block of footnotes, nearly every link is outbound, so an arrow on each line repeats itself and says nothing. Leaving those contexts out keeps the arrow meaningful where it remains. The exclusion can go in the same `:where()` as the others, so it adds no specificity:
 
 ```css
-a[href^='http']:where(:not([href*='example.com'], :is(li, td, th, figcaption, .footnotes) a))::after { … }
+a[href^='http']:where(:not([href*='example.com'], [data-link-only], :is(td, th, figcaption, .footnotes) a))::after { … }
 ```
 
-The cost is the odd list item that is a whole sentence with a link in it: it loses the arrow too.
+A list is the hard case, because it can be either. A tracklist is a list of links; a list of points is running text broken into items, and a link in one of those reads like a link in a paragraph. Leaving out every `li` loses the arrow on the second kind, and then a link to another site looks the same as a link to a page on this one. CSS cannot tell the two apart, since it cannot see whether an item holds words besides its link. The Markdown renderer can, so it marks the link when it is the whole item:
+
+```js
+md.core.ruler.push('link_only_item', state => {
+  // inline token right after a list item's paragraph_open: if its only content is one outbound link, set data-link-only on it
+});
+```
 
 ## Drawing it so it can change color
 
@@ -127,8 +133,8 @@ The rule is `src/assets/css/local/external-link.css`, scoped to `:is(.prose, .de
 
 The arrow is drawn at `--external-size` (0.44em since 2026-12-05, was 0.5em); `--external-inset` keeps a smaller arrow centered where the 0.5em one sat, so the spacing around it grows instead of the arrow sliding toward the top right, and the hover position adds the same inset. Below about 0.4em the stroke thins enough that the arrow fades. The spacing comes from two properties on the `::after`: `--external-lead` (0.48em, the room between the link's last letter and the arrow) and `--external-advance` (0.32em, where the text after the link starts). Since 2026-12-05 the `external_tuck` rule in `src/_config/plugins/markdown.js` marks Markdown links followed by `,`, `.` or `…` with `data-external-tuck`, which sets the advance to 0.16em; links written as HTML in templates and posts carry the attribute by hand. Tested in `tests/external-tuck.test.js`.
 
-Since 2026-11-21 the arrow is for running text only: links inside `li`, `td`, `th`, `figcaption` and `.footnotes` go without it. A link that ends in an inline code chip (`code.css`) pulls the arrow back by the chip's `--space-xs` end padding, onto its corner.
+The arrow is for running text only: links inside `td`, `th`, `figcaption` and `.footnotes` go without it, and so does a list item that is nothing but its link, marked `data-link-only` by the `link_only_item` rule in `src/_config/plugins/markdown.js` (tested in `tests/link-only-item.test.js`). From 2026-11-21 every link in a list went without it; since 2026-12-12 a list item with words besides its link gets the arrow, because almost all the wiki's list links sat in sentence-length items, where a link to another site could not be told from a wiki link. The link-only lists are the jam tracklists. A link that ends in an inline code chip (`code.css`) pulls the arrow back by the chip's `--space-xs` end padding, onto its corner.
 
-Outbound links still without an arrow, on purpose: the footer's SDG and JEDEE links (site chrome, not reading text) and the headline links on bookmark, like, RSVP and repost cards, which opt out with `no-indicator`.
+Outbound links still without an arrow, on purpose: the footer's SDG and JEDEE links (site chrome, not reading text), and, opting out with `no-indicator`, the headline links on bookmark, like, RSVP and repost cards, the author links on webmentions and imported jam comments, and the download buttons on photo and audio posts.
 
 Raw source: `src/_raw/dev-notes/How the external-link arrow works.md`, `src/_raw/dev-notes/How the Safari arrow and pamphlet fixes were found.md`
