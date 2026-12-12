@@ -2,6 +2,7 @@
   - `photoExif`        build-time, render-safe (src/_config/utils/exif.js)
   - `photo.format` / `photo.exposure` / `photo.film` / `photo.development`   authored capture facts
   - `photo.downloads`  the FIRST entry is the full-size raster, and drives the lightbox and the Resolution row
+  - `metaInCard`       set when the layout puts it in a .cover-meta card beside the map (drops its own popout)
 #}
 {% set ex = photoExif %}
 
@@ -11,7 +12,7 @@
 
 {# The Place row links to OpenStreetMap whenever there's GPS. #}
 {% if ex or photo.downloads %}
-<section class="media-meta | flow popout" aria-label="{{ words.photographDetails }}">
+<section class="media-meta | flow{% if not metaInCard %} popout{% endif %}" aria-label="{{ words.photographDetails }}">
 
   {% if ex %}
   <dl>

@@ -29,22 +29,25 @@ schema: BlogPosting
       {{ content | safe }}
     </div>
 
-    {# Capture/scan metadata + download original + public-domain line. Bare include (no async shortcodes inside) — see the interlinker trap note. #}
-    {% include 'partials/photo-meta.njk' %}
-
-    {# Location map — a feature-width element in the 6x12 panoramic frame (2:1), as on audio pages (replaces the old sidebar thumbnail). <place-map> fills the slotted empty box with a live, maximizable map once it scrolls into view. photoExif carries the GPS. #}
+    {# Capture/scan metadata + download original + public-domain line, with the location map beside it in a square, as a jam's cover. Bare include (no async shortcodes inside) — see the interlinker trap note. <place-map> fills the slotted empty box with a live, maximizable map once it scrolls into view; photoExif carries the GPS. #}
     {% set ex = photoExif %}
     {% if ex and ex.gps and not photo.hideMap %}
-      {# place-map.njk reads these caller-set variables rather than photoExif, so audio (and later video) can slot the same box in from plain front matter. #}
+      {# place-map.njk reads these caller-set variables rather than photoExif, so audio can slot the same box in from plain front matter. #}
       {% set mapPlace = ex.place.city if (ex.place and ex.place.city) else "" %}
       {% set mapLat = ex.gps.lat %}
       {% set mapLon = ex.gps.lon %}
       {% set mapZoom = photo.mapZoom or 13 %}
-      <div class="feature" style="--place-map-ratio: 2 / 1">
-        <place-map @lat="{{ mapLat }}" @lon="{{ mapLon }}" @zoom="{{ mapZoom }}" @place="{{ mapPlace }}">
-          {% include "partials/place-map.njk" %}
-        </place-map>
+      <div class="cover-meta | popout sidebar">
+        <div class="cover-meta-map" style="--place-map-ratio: 1">
+          <place-map @lat="{{ mapLat }}" @lon="{{ mapLon }}" @zoom="{{ mapZoom }}" @place="{{ mapPlace }}">
+            {% include "partials/place-map.njk" %}
+          </place-map>
+        </div>
+        {% set metaInCard = true %}
+        {% include 'partials/photo-meta.njk' %}
       </div>
+    {% else %}
+      {% include 'partials/photo-meta.njk' %}
     {% endif %}
 
     {% include 'partials/backlinks.njk' %}
@@ -59,5 +62,5 @@ schema: BlogPosting
 
 {%- css "local" -%}
   {%- include 'css/post.css' -%}
-  {%- if photoExif and photoExif.gps and not photo.hideMap -%}{%- include 'css/place-map.css' -%}{%- include 'css/place-map-overlay.css' -%}{%- include 'css/place-map-places.css' -%}{%- endif -%}
+  {%- if photoExif and photoExif.gps and not photo.hideMap -%}{%- include 'css/cover.css' -%}{%- include 'css/place-map.css' -%}{%- include 'css/place-map-overlay.css' -%}{%- include 'css/place-map-places.css' -%}{%- endif -%}
 {%- endcss -%}

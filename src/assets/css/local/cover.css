@@ -23,11 +23,11 @@ Book / film / album / recipe cover image on the reading, watching, jam and recip
 
 /*
 COVER-META
-Closes a jam, book or film post: the cover, with the details beside it when there are any (a .sidebar that stacks on narrow screens).
-On the 8-column prose grid (column 6.25 + gutter 2, of 64, as the pamphlet): the cover spans 2 columns, the details start one gutter later on column 3, and the list's values on column 4 wherever its labels fit in a column.
+Closes a jam, book or film post: the cover (on a photo post, the location map), with the details beside it when there are any (a .sidebar that stacks on narrow screens).
+On the 8-column prose grid (column 6.25 + gutter 2, of 64, as the pamphlet): the cover spans 3 columns, the details start one gutter later on column 4, and the list's values on column 5 wherever its labels fit in a column. The card's side padding is about the popout margin, so the columns land near the page grid's; the sidebar stays fluid rather than exact.
 */
 .cover-meta {
-  --cover-span: max(calc(100% * 14.5 / 64), 10rem);
+  --cover-span: max(calc(100% * 22.75 / 64), 10rem);
   --sidebar-target-width: var(--cover-span);
   --sidebar-content-min-width: 60%;
   --gutter: calc(100% * 2 / 64);
@@ -36,6 +36,7 @@ On the 8-column prose grid (column 6.25 + gutter 2, of 64, as the pamphlet): the
   --cover-meta-bg: var(--color-bg-high);
   --cover-meta-padding-block: var(--line-3q, var(--space-s-m));
   --cover-meta-space-above: var(--line-1h, var(--space-l));
+  --cover-meta-padding-inline: var(--space-m-l);
 
   /* Set here, not as --flow-space, which the .flow list inside would inherit. */
   margin-block-start: var(--cover-meta-space-above);
@@ -47,7 +48,7 @@ On the 8-column prose grid (column 6.25 + gutter 2, of 64, as the pamphlet): the
   background: var(--cover-meta-bg);
   border-radius: var(--media-meta-radius, var(--border-radius-medium));
   padding-block: var(--cover-meta-padding-block);
-  padding-inline: var(--media-meta-padding-inline, var(--space-s-m));
+  padding-inline: var(--cover-meta-padding-inline);
 }
 
 /* Untinted, the card is the page's color at the card lightness, like a lone .media-meta; with a cover it takes only the hue of its color family (cover-colors.css): lightness comes from media-meta.css (--card-l-*), a little darker than the page in both themes. */
@@ -64,8 +65,8 @@ On the 8-column prose grid (column 6.25 + gutter 2, of 64, as the pamphlet): the
   }
 }
 
-/* The cover keeps its 2 columns instead of growing when the details wrap below it. */
-.cover-meta > :is(.cover, .cover-zoom) {
+/* The cover keeps its 3 columns instead of growing when the details wrap below it. */
+.cover-meta > :is(.cover, .cover-zoom, .cover-meta-map) {
   --cover-max-inline-size: 100%;
 
   flex-grow: 0;
@@ -82,4 +83,10 @@ On the 8-column prose grid (column 6.25 + gutter 2, of 64, as the pamphlet): the
 .cover-meta .media-meta {
   background: none;
   padding: 0;
+}
+
+/* A photo's map in the cover's place: the cover's corners, and no padding down to the next line inside the card. */
+.cover-meta-map .place-map-live {
+  border-radius: var(--cover-radius, var(--border-radius-medium));
+  margin-block-end: 0;
 }

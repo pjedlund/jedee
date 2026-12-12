@@ -153,8 +153,9 @@ function tileSwitch(initial, onChange) {
 }
 
 // Build one live map. `overlays()` returns the extra { sources, layers } drawn above the base; `render()` re-applies the whole style (theme flip, base switch, animation state).
-function makeMap(el, { center, zoom, bounds, place, base = 'Map', fitPadding = 28, overlays = () => ({ sources: {}, layers: [] }) }) {
+function makeMap(el, { center, zoom, bounds, place, base = 'Map', fitPadding = 28, preview = false, overlays = () => ({ sources: {}, layers: [] }) }) {
   el.dataset.placeMapCanvas = '';
+  if (preview) el.dataset.placeMapPreview = ''; // a small map in a details card: zoom and the style switch wait for the maximized view (place-map.css)
   el.dataset.mapLoading = ''; // hides the canvas behind the preloader until the first tiles are drawn
   const map = new maplibregl.Map({
     container: el,
@@ -199,7 +200,8 @@ function makeMap(el, { center, zoom, bounds, place, base = 'Map', fitPadding = 2
 
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-left');
   // Attribution first, switch second: in a bottom corner the last-added control sits nearest the top.
-  map.addControl(new maplibregl.AttributionControl({ compact: false }), 'bottom-right');
+  // A preview gets MapLibre's own small-map credit: shown at first, folded into an (i) once the map is moved, written out again when maximized.
+  map.addControl(new maplibregl.AttributionControl(preview ? {} : { compact: false }), 'bottom-right');
   map.addControl(tileSwitch(base, (next) => { state.base = next; render(); }), 'bottom-right');
 
   // Ctrl/⌘ + wheel (and trackpad pinch, which arrives as ctrl-wheel) zooms inline; a plain wheel keeps scrolling the page.
@@ -349,6 +351,7 @@ class PlaceMap extends HTMLElement {
       zoom: Number(this.dataset.zoom) || 13,
       place: this.place,
       base: outsideCoverage([lon, lat, lon, lat]) ? 'Topographic' : 'Map',
+      preview: Boolean(this.closest('.cover-meta-map')),
       overlays: () => dotLayers(this.mapObj, [point(lon, lat)]),
     });
     this.mapObj.render();
@@ -523,6 +526,8 @@ class PlaceMap extends HTMLElement {
     if (!overlay) buildOverlay();
     active = this;
     overlayFrame.append(this.canvas); // move the SAME map into the overlay
+    this.preview = 'placeMapPreview' in this.canvas.dataset;
+    delete this.canvas.dataset.placeMapPreview;
     overlay.setAttribute('data-open', '');
     overlay.setAttribute('aria-label', this.place ? `Map showing ${this.place}` : 'Interactive map');
     this.mapObj.map.getCanvas().setAttribute('aria-label', this.place ? `Interactive map of ${this.place}` : 'Interactive map of this location');
@@ -540,6 +545,7 @@ class PlaceMap extends HTMLElement {
     overlay.removeAttribute('data-open');
     document.body.style.overflow = '';
     this.box.prepend(this.canvas); // move the map back inline
+    if (this.preview) this.canvas.dataset.placeMapPreview = '';
     this.mapObj.map.getCanvas().setAttribute('aria-label', this.place ? `Map of ${this.place}` : 'Map of this location');
     requestAnimationFrame(() => this.mapObj.map.resize());
     active = null;
