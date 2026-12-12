@@ -3,10 +3,10 @@ EXTERNAL LINK
 A small ↗ after outbound text links in prose and on the design-system page; it is the accent at 80% at rest in light and 60% in dark, like the underline beneath it, and takes off up and to the right in the full accent on hover. Internal links are relative (/about/), so they never match href^='http'. Decorative — links open in the same tab, so no extra announcement.
 `__SITE_DOMAIN__` is swapped for the host name of settings.identity.website when the CSS is built.
 `.no-indicator` opts a link out — use it for any link whose content isn't words (an image-only link would draw a stray arrow under the picture).
-Running text only: links in lists, tables, captions and footnotes get no arrow, since there they are mostly all outbound and the arrow repeats without telling anything.
+Running text only: links in tables, captions and footnotes get no arrow, nor a list item that is nothing but its link (data-link-only, set in markdown.js), since there they are mostly all outbound and the arrow repeats without telling anything.
 */
 @layer blocks {
-:is(.prose, .design-system) a[href^='http']:where(:not([href*='__SITE_DOMAIN__'], [href*='localhost'], .no-indicator, :is(li, td, th, figcaption, .footnotes) a))::after { /* ⚠ :where() keeps the exclusions out of specificity, or this rule beats the hover and motion rules below */
+:is(.prose, .design-system) a[href^='http']:where(:not([href*='__SITE_DOMAIN__'], [href*='localhost'], .no-indicator, [data-link-only], :is(td, th, figcaption, .footnotes) a))::after { /* ⚠ :where() keeps the exclusions out of specificity, or this rule beats the hover and motion rules below */
   --external-lift: 0.1em; /* how far the arrow takes off on hover */
   --external-top: 0.22em;
   --external-size: 0.44em; /* the arrow's drawing; it stays centered where a 0.5em arrow sat, so a smaller one leaves more space around it */
