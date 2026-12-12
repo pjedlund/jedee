@@ -31,8 +31,8 @@ On the 8-column prose grid (column 6.25 + gutter 2, of 64, as the pamphlet): the
   --sidebar-target-width: var(--cover-span);
   --sidebar-content-min-width: 60%;
   --gutter: calc(100% * 2 / 64);
-  --cover-meta-l-light: 0.99;
-  --cover-meta-c-light: 0.02;
+  --cover-meta-l-light: 0.94;
+  --cover-meta-c-light: 0.03;
   --cover-meta-l-dark: 0.17;
   --cover-meta-c-dark: 0.035;
   --cover-meta-bg: var(--color-bg-high);
@@ -48,7 +48,7 @@ On the 8-column prose grid (column 6.25 + gutter 2, of 64, as the pamphlet): the
   padding-inline: var(--media-meta-padding-inline, var(--space-s-m));
 }
 
-/* With a cover, the card takes only the hue of its color family (cover-colors.css): lightness is set here, lighter than the page in light mode, a little darker in dark mode. */
+/* With a cover, the card takes only the hue of its color family (cover-colors.css): lightness is set here, a little darker than the page in both themes. */
 @supports (color: oklch(from red l c h)) {
   .cover-meta[data-cover-color] {
     --cover-meta-bg: light-dark(
