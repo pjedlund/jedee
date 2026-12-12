@@ -6,9 +6,9 @@ updated: 2026-12-05
 
 A static site has no server to ask, so search has to happen somewhere else. Three places are available, and the choice is mostly about how many entries there are.
 
-**A hosted service** (Algolia, Pagefind's cloud tier, a site-search widget) crawls the site and answers queries over the network. It scales to any size and costs a dependency on someone else's uptime, plus a privacy question — every query a visitor types leaves the page.
+**A hosted service** (Algolia, [Pagefind's](https://pagefind.app/) cloud tier, a site-search widget) crawls the site and answers queries over the network. It scales to any size and costs a dependency on someone else's uptime, plus a privacy question — every query a visitor types leaves the page.
 
-**A search library over a prebuilt index** ([lunr](https://lunrjs.com/), [Fuse.js](https://fusejs.io/), [Pagefind](https://pagefind.app/)) puts stemming, fuzzy matching and ranking in the browser. Pagefind additionally shards its index so a large site only downloads the fragments a query touches — the right answer somewhere in the thousands of pages.
+**A search library over a prebuilt index** ([lunr](https://lunrjs.com/), [Fuse.js](https://fusejs.io/), Pagefind) puts stemming, fuzzy matching and ranking in the browser. Pagefind additionally shards its index so a large site only downloads the fragments a query touches — the right answer somewhere in the thousands of pages.
 
 **A plain JSON file and `Array.filter`** is the third, and for a few hundred entries it is not a compromise. A substring scan over a few hundred strings completes in well under a millisecond; the library would cost more bytes than the index it searches. The work is entirely in deciding what goes into the index.
 
@@ -149,6 +149,6 @@ Measure these with an oklab→sRGB conversion, not a regex over `getComputedStyl
 
 pa11y only ever sees the panel closed, since it does not click ([[The accessibility test]]). The combobox, the listbox and the options exist only in the open state and have to be checked by hand.
 
-Related: The main menu — the other header disclosure, whose surface, shadow, drop distance and reduced-motion gate this one reuses. [[The activities archive]] — the type the `only` map exists for, and where the 113 orienteering entries come from.
+Related: [[The main menu]] — the other header disclosure, whose surface, shadow, drop distance and reduced-motion gate this one reuses. [[The activities archive]] — the type the `only` map exists for, and where the 113 orienteering entries come from.
 
 Raw sources: `src/_raw/Building Search Index with Eleventy.md`, `src/_raw/dev-notes/How the search panel opens and clears.md`

@@ -22,9 +22,9 @@ The related trap is the *destination* format. `2026-07-20T08:59:56+02:00` and `2
 
 ## In jedee
 
-The activities archive is imported from Strava's bulk export, whose `activities.csv` has an `Aktivitetsdatum` column in the naive form above — no offset, no `Z`, and (on a Swedish account) Swedish month names.
+[[The activities archive]] is imported from Strava's bulk export, whose `activities.csv` has an `Aktivitetsdatum` column in the naive form above — no offset, no `Z`, and (on a Swedish account) Swedish month names.
 
-The 2021 one-time backfill that created most of [[The activities archive]] assumed local time. Its script opens by pinning the process zone and says so in a comment:
+The 2021 one-time backfill that created most of the activities archive assumed local time. Its script opens by pinning the process zone and says so in a comment:
 
 ```js
 process.env.TZ = 'Europe/Stockholm'; // CSV dates are local Swedish wall-clock time

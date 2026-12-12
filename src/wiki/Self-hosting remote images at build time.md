@@ -111,6 +111,6 @@ export const youtubePoster = async slug => {
 
 `netlify-plugin-cache` keeps eleventy-fetch's `.cache` warm between deploys. Removing it makes every deploy re-fetch every remote image.
 
-See also [[The YouTube embed]] and Hosting large originals off-repo — the opposite case, where a file deliberately stays *out* of the build.
+See also [[The YouTube embed]] and [[Hosting large originals off-repo]] — the opposite case, where a file deliberately stays *out* of the build.
 
 Raw sources: `src/_raw/dev-notes/How the YouTube embed loads.md`, `src/_raw/dev-notes/How the photo originals are hosted.md`

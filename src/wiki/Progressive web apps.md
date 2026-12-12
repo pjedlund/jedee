@@ -7,7 +7,7 @@ updated: 2026-12-05
 
 A **progressive web app** is an ordinary website that a browser will offer to install: it gets an icon on the home screen or in the launcher, opens without browser chrome, and — if it has cached anything — works with the network gone. There is no separate artifact, no store, no second codebase. The same URLs serve the same HTML to a browser tab and to the installed app.
 
-The name is the least useful part of it. "Application" implies a thing with state and interaction, and the term has been [argued over](https://adactio.com/journal/12461) for exactly that reason; a blog, a shop or a page of cat pictures qualifies on the same terms as a mail client. Nor does it require a JavaScript framework — a folder of static HTML is a perfectly valid PWA. Both misreadings are addressed head-on in [Max Böck's "How to turn your website into a PWA"](https://mxb.dev/blog/how-to-turn-your-website-into-a-pwa/), which is where this site's service worker came from.
+The name is the least useful part of it. "Application" implies a thing with state and interaction, and the term has been [argued over](https://adactio.com/journal/12461) for exactly that reason; a blog, a shop or a page of cat pictures qualifies on the same terms as a mail client. Nor does it require a JavaScript framework — a folder of static HTML is a perfectly valid PWA. Both misreadings are addressed head-on in [Max Böck's "How to turn your website into a PWA"](https://mxb.dev/blog/how-to-turn-your-website-into-a-pwa/), which is where this site's [service worker](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API) came from.
 
 The "progressive" half is the honest half: every piece of it is an enhancement layered on a site that already works. A browser that supports none of it renders the site.
 
@@ -23,7 +23,7 @@ The "progressive" half is the honest half: every piece of it is an enhancement l
 
 It carries the name shown under the icon, the icons themselves at the sizes each platform wants, a `start_url`, a `theme_color` and `background_color`, and a `display` mode. `display: standalone` is the one that makes an installed site open without browser chrome; `browser` opts out of that and `fullscreen` and `minimal-ui` sit either side of it.
 
-**A [service worker](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API)**, registered from the page:
+**A service worker**, registered from the page:
 
 ```js
 if ('serviceWorker' in navigator) {
@@ -77,6 +77,6 @@ jedee's only manifest divergence is `name`. EE writes `"{{ meta.siteName }} - {{
 
 **What is deliberately absent:** no install-prompt UI — `beforeinstallprompt` is not intercepted anywhere, so the browser's prompt is the only affordance. Push notifications are off unless a site sets `pwa.push` to a file that the worker includes; no background sync, no share target, no `shortcuts`, and no `screenshots` array, which is what a richer install dialog would draw on. For a personal site that people mostly read in a tab, the installable path is a bonus rather than the intended one.
 
-Related: The service worker's three strategies — what the worker does with the requests it intercepts. Favicons — the icon set the manifest points at, and where each size is actually used. [[Three things called cache]] — the service-worker cache is only one of three.
+Related: [[The service worker's three strategies]] — what the worker does with the requests it intercepts. [[Favicons]] — the icon set the manifest points at, and where each size is actually used. [[Three things called cache]] — the service-worker cache is only one of three.
 
 Raw source: `src/_raw/dev-notes/How the site is a PWA.md`, and the clip `src/_raw/How to turn your website into a PWA.md` (Max Böck, 2017-07-07).

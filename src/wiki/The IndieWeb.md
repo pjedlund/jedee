@@ -24,7 +24,7 @@ The second and third principles explain a lot of the movement's character, inclu
 
 Most of these went through the W3C, which is why they interoperate across independent implementations.
 
-- **[microformats2](https://microformats.org/wiki/microformats2)** — the class vocabulary that makes an ordinary HTML page machine-readable, so no separate data format is needed. The parsing layer everything else sits on. See [[Microformats]].
+- **[microformats2](https://microformats.org/wiki/microformats2)** — the class vocabulary that makes an ordinary HTML page machine-readable, so no separate data format is needed.The parsing layer everything else sits on.
 - **[Webmention](https://www.w3.org/TR/webmention/)** (W3C Recommendation, 2017) — a cross-site notification: this page over here links to that page over there. The open-web replacement for comments and likes living on someone else's server.
 - **[Micropub](https://www.w3.org/TR/micropub/)** (W3C Recommendation, 2017) — a publishing API, so any client can post to any site that implements it. This is what decouples the writing app from the site.
 - **[IndieAuth](https://indieauth.spec.indieweb.org/)** (W3C Note, 2022) — signing in with your domain instead of an account, built on OAuth 2.
@@ -48,7 +48,7 @@ Taken together the criticism is not that the blocks are badly designed. It is th
 
 Every block above is wired here, by a web designer in the old sense of the word rather than by someone who writes server code. That bears the criticism out in one way and answers it in another, both spelled out after the list.
 
-- **microformats2** on all sixteen post-type layouts, including the response types that carry `u-like-of` and `in-reply-to`.
+- **microformats2** on all sixteen post-type layouts, including the response types that carry `u-like-of` and `in-reply-to` — see [[Microformats]].
 - **Webmentions received** through a hosted endpoint and fetched at build time, with Bridgy backfeed — see [[Webmentions]].
 - **Micropub live** at `/api/micropub`, a Netlify Function that turns an incoming `h-entry` into a shape-correct markdown file committed to the repo — see [[Micropub]]. Posting from a phone with the laptop off, which is the one thing a static site otherwise cannot do.
 - **IndieAuth** via a hosted provider, with `authorization_endpoint` and `token_endpoint` discovery links in the head next to `rel="micropub"`.

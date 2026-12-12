@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-12] lint | Which mention carries the link
+
+A lint of the wiki's links. The IndieWeb: the Microformats pointer moves from the building-blocks list to the In jedee line, as Webmention and Micropub did on 2026-12-11. Six "Related:" and "See also" lines now link every page they name, under the "see X" exception (Progressive web apps, Self-hosting remote images at build time, Site search, Syntax highlighting, The service worker's three strategies, Tooltips). Links moved up to the first mention on Design token sync (Penpot), Timestamps without a time zone (the activities archive), The main menu (breadcrumb), Site search (Pagefind), Progressive web apps (service worker) and Vertical rhythm (the flow utility, Utopia). Left for later: arrows on list links, sub-headings and paragraph length.
+
 ## [2026-12-12] enrich | Vertical rhythm
 
 New subsection *Optical gaps*: equal gaps in CSS run box to box, while the eye judges baseline to capitals, so they can look unequal; `text-box` trims a line box to its letters at the cost of the lattice. A measuring snippet (a zero-size inline-block for the baseline, canvas `measureText` for the cap height), and the post header case from 2026-12-11: the date line now three-eighths of a line under a subtitle, chosen by eye from six variants, with the block an eighth of a line off the lattice. The *Meta line* bullet says so too. Raw source: the session note `How the post header spacing works`.
