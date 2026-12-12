@@ -29,6 +29,22 @@ The maximize button and the modal overlay it opens; part of place-map.css, inclu
   border-color: var(--color-text-faint);
 }
 
+/* On a card map the button waits for the pointer over the map or keyboard focus; a touch screen, which has no hover, always shows it. */
+@media (hover: hover) {
+  .cover-meta-map .place-map-maximize {
+    opacity: 0;
+  }
+  .cover-meta-map .place-map-live:hover .place-map-maximize,
+  .cover-meta-map .place-map-maximize:focus-visible {
+    opacity: 1;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cover-meta-map .place-map-maximize {
+    transition: opacity var(--transition-duration) var(--ease-out-quad);
+  }
+}
+
 /* --- maximize overlay: dark scrim, themed map (like the photo lightbox) --- */
 .place-map-overlay {
   --place-map-overlay-inset: var(--space-m-l);
