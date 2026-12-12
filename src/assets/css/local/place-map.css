@@ -242,8 +242,8 @@ place-map > .place-map-live + :not(script, link) {
 .place-map-overlay [data-place-map-canvas].maplibregl-map .maplibregl-ctrl-attrib a {
   color: inherit;
 }
-/* A preview map in a details card shows only the map, its credit folded into an (i) and the maximize button; the rest comes with the maximized view. */
-[data-place-map-preview].maplibregl-map :is(.maplibregl-ctrl-group, .place-map-tiles) {
+/* A preview map in a details card shows only the map and the maximize button; the controls and the credit come with the maximized view. */
+[data-place-map-preview].maplibregl-map :is(.maplibregl-ctrl-group, .place-map-tiles, .maplibregl-ctrl-attrib) {
   display: none;
 }
 [data-place-map-canvas].maplibregl-map .maplibregl-ctrl-group {
