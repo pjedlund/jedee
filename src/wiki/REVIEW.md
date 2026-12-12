@@ -16,6 +16,7 @@ Extra checks for changes under `src/wiki/`, on top of the root `REVIEW.md`. The 
 - A `_log.md` entry added anywhere but at the top under the intro, or not shaped `## [YYYY-MM-DD] <kind> | Title` with kind one of `ingest`, `enrich`, `query-filed`, `lint`, `fix`, `structure`.
 - A figure caption over two sentences or about 200 characters, or a figure with words drawn into the picture.
 - Marketing prose or first-person flourishes. Pages use a factual reporting voice.
+- More than about 400 words without a heading, a paragraph over about 120 words, or a heading that repeats the bold opening of the paragraph under it.
 - A post in `src/posts/` gaining a link into the wiki. Posts link into the wiki rarely, by choice.
 
 ## Never flag
