@@ -32,7 +32,7 @@ On the 8-column prose grid (column 6.25 + gutter 2, of 64, as the pamphlet): the
   --sidebar-content-min-width: 60%;
   --gutter: calc(100% * 2 / 64);
   --cover-meta-l-light: 0.94;
-  --cover-meta-c-light: 0.03;
+  --cover-meta-c-light: 0.02;
   --cover-meta-l-dark: 0.17;
   --cover-meta-c-dark: 0.035;
   --cover-meta-bg: var(--color-bg-high);
