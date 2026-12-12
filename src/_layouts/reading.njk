@@ -30,7 +30,7 @@ schema: BlogPosting
     {# ⚠ YAML reads a full publishDate (2014-08-28) as a date object; only its year is shown. #}
     {% set publishedYear = publishDate.getFullYear() if (publishDate and publishDate.getFullYear) else publishDate %}
     {% set publishedLine = [publisher, publishedYear] | select | join(", ") %}
-    {% set hasDetails = bookSubtitle or author or translator or firstPublished or publishedLine or bookLength or genre or isbn or link or previewLink %}
+    {% set hasDetails = scoreMy or bookSubtitle or author or translator or firstPublished or publishedLine or bookLength or genre or isbn or link or previewLink %}
     {% if cover or hasDetails %}
       <div class="cover-meta | popout{% if cover and hasDetails %} sidebar{% endif %}"{% if cover %} data-cover-color="{{ coverColor or 'gray' }}"{% endif %}>
         {% if cover %}
@@ -49,6 +49,7 @@ schema: BlogPosting
               {{ metaRow(words.length, bookLength) }}
               {{ metaRow(words.genreSingle if (genre is string or genre | length == 1) else words.genrePlural, genre) }}
               {{ metaRow(words.isbn, isbn) }}
+              {% if scoreMy %}<dt>{{ words.myRating }}</dt><dd>{% set rating = scoreMy %}{% include "partials/rating.njk" %}</dd>{% endif %}
               {# Where to read it, as plain links: "Read on Standard Ebooks, Google Books". #}
               {% set linkSite %}{{ siteName(link) if link }}{% endset %}{% set previewSite %}{{ siteName(previewLink) if previewLink }}{% endset %}
               {% set showPreview = previewLink and previewSite != linkSite %}

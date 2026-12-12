@@ -18,6 +18,12 @@ schema: BlogPosting
     {% endif %}
     {% include 'partials/entry-header.njk' %}
 
+    {% if source %}<data hidden class="u-listen-of" value="{{ source }}"></data>{% endif %}
+
+    <div class="e-content | wrapper-pass flow">
+      {{ content | safe }}
+    </div>
+
     {# Optional embedded performance (e.g. an archived This Is My Jam YouTube link). Reuses the shipped custom-youtube WebC component, which renders here because the WebC plugin runs with useTransform:true (same pattern as video.njk). #}
     {% if youtubeSlug %}
       {# One slug or a list of them; a bare {% for %} over a string would walk it character by character, same as `genre` below. #}
@@ -26,12 +32,6 @@ schema: BlogPosting
         <custom-youtube @slug="{{ slug }}" @poster="{{ slug | youtubePoster }}" @label="{{ slug | youtubeTitle(title) }}"></custom-youtube>
       {% endfor %}
     {% endif %}
-
-    {% if source %}<data hidden class="u-listen-of" value="{{ source }}"></data>{% endif %}
-
-    <div class="e-content | wrapper-pass flow">
-      {{ content | safe }}
-    </div>
 
     {# The post ends with the cover (always square for a jam) beside the music's details, in the order films and books use: who, what it belongs to, when, then links back to the source. #}
     {% from 'partials/meta-row.njk' import metaRow, siteName %}

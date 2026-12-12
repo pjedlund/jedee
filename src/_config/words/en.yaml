@@ -209,6 +209,7 @@ isbn: ISBN
 score: Score
 scoreOn: '{score} out of {max} on {site}'
 myReview: My review
+myRating: My rating
 length: Length
 transcript: Transcript
 downloadTranscript: Download transcript (WebVTT)

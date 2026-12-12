@@ -17,7 +17,7 @@ schema: BlogPosting
 
     {# The post ends with the poster beside the film's details: plot, credits, scores and links back to the source. #}
     {% from 'partials/meta-row.njk' import metaRow, siteName %}
-    {% set hasDetails = plot or director or cast or year or genre or scoreImdb or scoreLB or url or myUrl %}
+    {% set hasDetails = scoreMy or plot or director or cast or year or genre or scoreImdb or scoreLB or url or myUrl %}
     {% if cover or hasDetails %}
       <div class="cover-meta | popout{% if cover and hasDetails %} sidebar{% endif %}"{% if cover %} data-cover-color="{{ coverColor or 'gray' }}"{% endif %}>
         {% if cover %}
@@ -34,6 +34,7 @@ schema: BlogPosting
               {{ metaRow(words.genreSingle if (genre is string or genre | length == 1) else words.genrePlural, genre) }}
               {% if scoreImdb %}{{ metaRow(words.score, words.scoreOn | replace('{score}', scoreImdb) | replace('{max}', 10) | replace('{site}', 'IMDb')) }}{% endif %}
               {% if scoreLB %}{{ metaRow(words.score, words.scoreOn | replace('{score}', scoreLB) | replace('{max}', 5) | replace('{site}', 'Letterboxd')) }}{% endif %}
+              {% if scoreMy %}<dt>{{ words.myRating }}</dt><dd>{% set rating = scoreMy %}{% include "partials/rating.njk" %}</dd>{% endif %}
               {# Where to see it and the review elsewhere, as plain links. #}
               {% if url %}<dt>{{ words.viewOn }}</dt><dd><a href="{{ url }}">{{ siteName(url) }}</a></dd>{% endif %}
               {% if myUrl %}<dt>{{ words.myReview }}</dt><dd><a href="{{ myUrl }}">{{ siteName(myUrl) }}</a></dd>{% endif %}
