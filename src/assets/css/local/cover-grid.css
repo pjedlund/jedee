@@ -2,6 +2,8 @@
 COVER GRID
 An archive as covers only (Jams, genres, Reading, Watching): partials/cover-grid.njk. Each tile is painted in its post's color family; the cover shows on it as it loads. Hover shows a duotone of that family and the caption.
 */
+@import './cover-colors.css' layer(blocks);
+
 @layer blocks {
 .cover-grid {
   --grid-min-item-size: clamp(8rem, 30vw, 13rem);
@@ -13,32 +15,10 @@ An archive as covers only (Jams, genres, Reading, Watching): partials/cover-grid
   --cover-grid-speed: 300ms;
 }
 
-/* The color families. ⚠ Fixed colors on purpose (colorSystem.json `fixed`): a tile names its cover's own hue, so it doesn't turn with the base. Keep the names in step with cover-colors.js. */
+/* The duotone, from the post's color family (cover-colors.css). */
 .cover-grid li {
-  --cover-tone: light-dark(var(--color-fixed-gray-300), var(--color-fixed-gray-600));
-  --cover-vivid: var(--color-fixed-gray-250);
   --cover-duo-dark: color-mix(in oklab, var(--cover-vivid) 18%, var(--color-base-black));
   --cover-duo-light: var(--cover-vivid);
-}
-
-.cover-grid [data-cover-color='red'] {
-  --cover-tone: light-dark(var(--color-fixed-red), var(--color-fixed-red-subdued));
-  --cover-vivid: var(--color-fixed-red-vivid);
-}
-
-.cover-grid [data-cover-color='orange'] {
-  --cover-tone: light-dark(var(--color-fixed-orange-600), var(--color-fixed-orange-700));
-  --cover-vivid: var(--color-fixed-orange-400);
-}
-
-.cover-grid [data-cover-color='green'] {
-  --cover-tone: light-dark(var(--color-fixed-green), var(--color-fixed-green-subdued));
-  --cover-vivid: var(--color-fixed-green-vivid);
-}
-
-.cover-grid [data-cover-color='blue'] {
-  --cover-tone: light-dark(var(--color-fixed-blue), var(--color-fixed-blue-subdued));
-  --cover-vivid: var(--color-fixed-blue-vivid);
 }
 
 .cover-grid a {
