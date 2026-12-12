@@ -7,7 +7,7 @@ Append-only. One entry per ingest / query-filed / lint, newest first. Entry form
 
 ## [2026-12-12] enrich | The place map
 
-The preview map's credit stays folded into its (i); the overlay credit is as faint as AA allows. Noted that the dev server's live reload drops MapLibre's stylesheet.
+The preview map shows no credit (first folded into its (i), then removed the same day); the overlay credit is as faint as AA allows. Noted that the dev server's live reload drops MapLibre's stylesheet.
 
 ## [2026-12-12] enrich | The place map
 
