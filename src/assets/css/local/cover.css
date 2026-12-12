@@ -37,7 +37,10 @@ On the 8-column prose grid (column 6.25 + gutter 2, of 64, as the pamphlet): the
   --cover-meta-c-dark: 0.0125;
   --cover-meta-bg: var(--color-bg-high);
   --cover-meta-padding-block: var(--line-3q, var(--space-s-m));
+  --cover-meta-space-above: var(--line-1h, var(--space-l));
 
+  /* Set here, not as --flow-space, which the .flow list inside would inherit. */
+  margin-block-start: var(--cover-meta-space-above);
   /* the row is the grid's width, so the list inside can measure columns in cqi */
   container-type: inline-size;
   align-items: start;
