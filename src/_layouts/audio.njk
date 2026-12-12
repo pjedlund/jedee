@@ -43,8 +43,22 @@ schema: BlogPosting
     {% endif %}
 
     {# Recording metadata + downloads + licence. Inline rather than a partial: it has exactly one caller, and audio.njk already inlines the transcript block the same way. Shares media-meta.css with photo-meta.njk. Microformats: p-location (+ nested h-adr) on the place, h-geo on the coordinates — same markup as the photo type. #}
-    {% if recorder or mic or audio.duration or place or audio.downloads %}
-      <section class="media-meta | flow popout" aria-label="{{ words.recordingDetails }}">
+    {# With a location the map sits beside the details in a square, as a jam's cover does (a preview: see place-map.js); coordinates come from front matter, audio has no EXIF to read. #}
+    {% set hasMeta = recorder or mic or audio.duration or place or audio.downloads %}
+    {% set hasMap = lat and lon and not hideMap %}
+    {% if hasMap %}
+      {% set mapLat = lat %}
+      {% set mapLon = lon %}
+      {% set mapPlace = place or "" %}
+      <div class="cover-meta | popout{% if hasMeta %} sidebar{% endif %}">
+        <div class="cover-meta-map" style="--place-map-ratio: 1">
+          <place-map @lat="{{ mapLat }}" @lon="{{ mapLon }}" @zoom="{{ mapZoom or 13 }}" @place="{{ mapPlace }}">
+            {% include "partials/place-map.njk" %}
+          </place-map>
+        </div>
+    {% endif %}
+    {% if hasMeta %}
+      <section class="media-meta | flow{% if not hasMap %} popout{% endif %}" aria-label="{{ words.recordingDetails }}">
 
         {% if recorder or mic or audio.duration or place %}
         <dl>
@@ -89,16 +103,7 @@ schema: BlogPosting
 
       </section>
     {% endif %}
-
-    {# Location map — a feature-width <place-map> in the 6x12 panoramic frame (2:1) of the poster. <place-map> fills the slotted empty box with a live, maximizable map once it scrolls into view. Coordinates come from front matter here (audio has no EXIF to read). #}
-    {% if lat and lon and not hideMap %}
-      {% set mapLat = lat %}
-      {% set mapLon = lon %}
-      {% set mapPlace = place or "" %}
-      <div class="feature" style="--place-map-ratio: 2 / 1">
-        <place-map @lat="{{ mapLat }}" @lon="{{ mapLon }}" @zoom="{{ mapZoom or 13 }}" @place="{{ mapPlace }}">
-          {% include "partials/place-map.njk" %}
-        </place-map>
+    {% if hasMap %}
       </div>
     {% endif %}
 
@@ -115,5 +120,5 @@ schema: BlogPosting
 {%- css "local" -%}
   {%- include 'css/post.css' -%}
   {%- if recorder or mic or audio.duration or place or audio.downloads -%}{%- include 'css/media-meta.css' -%}{%- endif -%}
-  {%- if lat and lon and not hideMap -%}{%- include 'css/place-map.css' -%}{%- include 'css/place-map-overlay.css' -%}{%- include 'css/place-map-places.css' -%}{%- endif -%}
+  {%- if lat and lon and not hideMap -%}{%- include 'css/cover.css' -%}{%- include 'css/place-map.css' -%}{%- include 'css/place-map-overlay.css' -%}{%- include 'css/place-map-places.css' -%}{%- endif -%}
 {%- endcss -%}
