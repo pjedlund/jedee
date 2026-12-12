@@ -1,7 +1,7 @@
 ---
 description: "Spacing a page in fractions of its body text's line-height, how far CSS can hold headings, lists, figures, tables and small text to that beat, its musical side, Ariel Salminen's Scale.css, and a quarter-line system for jedee tried on the style guide."
 date: 2026-09-30
-updated: 2026-12-06
+updated: 2026-12-12
 ---
 
 **Vertical rhythm** is spacing a page in measured intervals of one unit, the line-height of its body text, so that the text resumes on the same beat after every interruption: a heading, a list, a figure, a table. Bringhurst puts it as a musical analogy: "Space in typography is like time in music. It is infinitely divisible, but a few proportional intervals can be much more useful than a limitless choice of arbitrary quantities." His rule for it is to [add and delete vertical space in measured intervals](http://webtypography.net/2.2.2).
@@ -147,10 +147,46 @@ A body row is one line and two quarter-line paddings, one and a half lines. That
 
 ### Meta lines, disclosures and footnotes
 
-- **Meta line.** The date and revision line under a title is small text on a three-quarter line, a quarter line under the title (half a line until 2026-11-22; the line belongs to the title, so it sits closer than a paragraph would), with a quarter line between rows if it wraps.
+- **Meta line.** The date and revision line under a title is small text on a three-quarter line, a quarter line under the title (half a line until 2026-11-22; the line belongs to the title, so it sits closer than a paragraph would), with a quarter line between rows if it wraps. Under a subtitle it is three-eighths of a line since 2026-12-11, the one gap on the page that is not a whole quarter line (see Optical gaps below).
 - **Media metadata.** The capture details under a photograph (`local/media-meta.css`) keep their rule, painted, a half line of padding under it, and a quarter line between rows.
 - **Disclosure.** A `<details>` puts half a line between its summary and what it opens.
 - **Footnotes.** Small text again, a quarter line apart.
+
+### Optical gaps
+
+Two gaps that are equal in CSS can look unequal. A gap set with margins runs from the bottom of one line box to the top of the next, but the eye judges the space between letters: from the baseline (or the descenders) of one line to the x-height or capitals of the next. What a line box adds around its letters depends on its font's metrics, its size and its line-height, so equal box gaps between differently sized type leave unequal ink gaps. CSS has a property for making the box hug the letters, [`text-box`](https://developer.mozilla.org/en-US/docs/Web/CSS/text-box) (`text-box: trim-both cap alphabetic` trims a line box to the capitals and the baseline), but a trimmed box is no longer a whole number of quarter lines, so it trades the lattice for the ink.
+
+To measure the ink, take the baseline from a zero-size inline-block put at the start of the element, and the cap height from a canvas measurement in the element's font:
+
+```js
+const baseline = (el) => {
+  const probe = Object.assign(document.createElement('span'), { style: 'display:inline-block;width:0;height:0;vertical-align:baseline' });
+  el.prepend(probe);
+  const y = probe.getBoundingClientRect().top;
+  probe.remove();
+  return y;
+};
+const ctx = document.createElement('canvas').getContext('2d');
+const capHeight = (el) => {
+  const cs = getComputedStyle(el);
+  ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+  return ctx.measureText('H').actualBoundingBoxAscent;
+};
+// Ink gap from a's baseline to the top of b's capitals:
+// baseline(b) - capHeight(b) - baseline(a)
+```
+
+#### In the post header
+
+The post header is an `<hgroup>`, a title and on jams, films and books a subtitle, then the date line. All three gaps were a quarter line (9px at a 36px line), and the block ended on the lattice. Measured on a jam at a 1024px window, the 85px serif title's "y" reached 14.6px from the subtitle's capitals, while the date line's capitals sat 20.3px under the subtitle's baseline. Six variants were compared side by side with the site's real CSS: subtitle line heights, the quarter line moved above or below the subtitle, and three-eighths or half a line above the date. The one chosen by eye puts the date line three-eighths of a line under a subtitle (24.8px from the subtitle's baseline to the date's capitals); under a bare title it stays a quarter line:
+
+```css
+.prose hgroup + .meta {
+  --flow-space: calc(var(--line-quarter, var(--space-2xs)) * 1.5);
+}
+```
+
+The rule sits after the quarter-line rule for `:is(h1, hgroup) + .meta` in `local/meta.css` and wins by order, at the same specificity. The header block now ends an eighth of a line below the lattice, and the picture after it shifts by the same. A subtitle that wraps onto two lines already ended the block off the lattice, by a quarter line, before this change. The subtitle and date weights (Light 300 and Semibold 600) were compared at 200–500 and 400–700 and kept.
 
 ## Pitch and time
 
@@ -332,4 +368,4 @@ Since 2026-10-12 the top of the page is counted in lines too. The color bar at t
 
 Source: research session 2026-09-30. jedee's CSS was audited in the repository, and Eleventy Excellent's read from [its repository](https://github.com/madrilene/eleventy-excellent). Bernat's article and Roberts' post were read from their sources on GitHub, and the browser support dates are from the web-features data. The Every Layout and Piccalilli pages could not be fetched from the session; they are paraphrased, not quoted.
 
-Raw source: `src/_raw/On Typography.md` (Ariel Salminen, 2012, clipped 2026-09-30).
+Raw source: `src/_raw/On Typography.md` (Ariel Salminen, 2012, clipped 2026-09-30); `src/_raw/dev-notes/How the post header spacing works.md` (session 2026-12-11).

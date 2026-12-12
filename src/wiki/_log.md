@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-12] enrich | Vertical rhythm
+
+New subsection *Optical gaps*: equal gaps in CSS run box to box, while the eye judges baseline to capitals, so they can look unequal; `text-box` trims a line box to its letters at the cost of the lattice. A measuring snippet (a zero-size inline-block for the baseline, canvas `measureText` for the cap height), and the post header case from 2026-12-11: the date line now three-eighths of a line under a subtitle, chosen by eye from six variants, with the block an eighth of a line off the lattice. The *Meta line* bullet says so too. Raw source: the session note `How the post header spacing works`.
+
 ## [2026-12-11] enrich | External-link icons
 
 A link whose text is a code chip let its arrow fall to the next line on its own: the chip is an inline-block inside the link, and the line can break after it even before the word joiner. *Next to a code chip* now covers the fix, `white-space: nowrap` on the link with its children back to `normal`, and the 8px the arrow can stick out when the chip fills a whole line. Measured in Chromium from 300px to 900px; Safari showed the bug and is not rechecked.
