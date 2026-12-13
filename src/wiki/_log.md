@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-13] enrich | Vertical rhythm: cluster spacing
+
+Section and heading gaps now come from one master token, `--cluster-space`, with the section gap at 1.5 times it and the gap under a heading at half. [[Vertical rhythm]] has a new "Cluster spacing" section and its prose snippet follows the new CSS.
+
 ## [2026-12-13] enrich | Vertical rhythm: the quarter-line system retired
 
 The quarter-line rhythm was behind most of the site's pixel-exact CSS, as the day's lint found, and was retired for the flow composition and the space tokens. [[Vertical rhythm]]'s "In jedee" now describes the spacing as it is and keeps the rhythm as history, with its pictures; its mockup went with it. [[Tables]], [[Typographic conventions]], [[The place map]], [[Syntax highlighting]], [[Keyboard shortcuts]], [[Configuring a layout composition]] and [[Microformats]] lost their quarter-line wording.
