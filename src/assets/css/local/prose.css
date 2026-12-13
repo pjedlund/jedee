@@ -30,7 +30,7 @@
   font-variant-numeric: normal;
 }
 
-/* SPACING: one flow gap between blocks, more above a heading than below it, more around figures. */
+/* SPACING: one flow gap between blocks, the cluster gap above a heading and half of it below, more around figures. */
 .prose {
   --flow-space: var(--space-l);
 }
@@ -40,16 +40,12 @@
   --flow-space: var(--space-xl);
 }
 
-.prose h2 {
-  --flow-space: var(--space-2xl);
-}
-
-.prose :is(h3, h4) {
-  --flow-space: var(--space-xl);
+.prose :is(h2, h3, h4) {
+  --flow-space: var(--cluster-space);
 }
 
 .prose :is(h1, h2, h3, h4) + * {
-  --flow-space: var(--space-m);
+  --flow-space: var(--heading-space);
 }
 
 /* Items close together; plain lists and code blocks get a little more room below than above. */
@@ -83,9 +79,9 @@
   margin-block-start: var(--space-m);
 }
 
-/* A full-width rule with the figure gap on both sides. */
+/* A full-width rule, a break between clusters, with the cluster gap on both sides. */
 .prose hr {
-  --flow-space: var(--space-xl);
+  --flow-space: var(--cluster-space);
 
   inline-size: 100%;
 }
