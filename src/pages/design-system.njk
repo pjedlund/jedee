@@ -115,14 +115,12 @@ colorGroups:
         <tbody>
         {%- for size in designTokens.textSizes | dtcgItems -%}
           <tr>
-            <th scope="row">
-              <h4>{{ size.name }}</h4>
-            </th>
+            <th scope="row">{{ size.name }}</th>
             <td>
-              <span class="flow">
+              <div class="flow">
                 <p>{{ size.min }}px to {{ size.max }}px</p>
                 <code>var(--size-{{ size.name | slugify }})</code>
-              </span>
+              </div>
             </td>
             <td class="sizes-example">
               <p style="font-size:var(--size-{{ size.name | slugify }})">{{ size.name }}</p>
@@ -498,14 +496,12 @@ colorGroups:
       <tbody>
       {%- for space in designTokens.spacing | dtcgItems -%}
         <tr>
-          <th scope="row">
-            <h4>{{ space.name }}</h4>
-          </th>
+          <th scope="row">{{ space.name }}</th>
           <td>
-            <span class="flow">
+            <div class="flow">
               <p>{{ space.min }}px to {{ space.max }}px</p>
               <code>var(--space-{{ space.name | slugify }})</code>
-            </span>
+            </div>
           </td>
           <td>
             <div class="space" style="--space-sample: var(--space-{{ space.name | slugify }})"></div>

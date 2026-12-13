@@ -151,8 +151,9 @@
   --table-cell-align: middle;
 }
 
-.design-system .table-wrapper h4 {
-  font-size: inherit;
+/* The token names in the size and space tables, set in capitals like the page's small headings. */
+.design-system :is(.sizes, .spacing) th[scope='row'] {
+  text-transform: uppercase;
 }
 
 .design-system .role-swatch {
@@ -414,10 +415,6 @@
 
   .design-system :is(h2, h3, h4):not(.prose *) + * {
     --flow-space: var(--line-half);
-  }
-
-  .design-system .table-wrapper:not(.prose *) h4 {
-    line-height: inherit;
   }
 
   /* A line of padding, and the sample drawn on the line grid, which stops above the label and its gap. */
