@@ -19,7 +19,7 @@ similar:
 odesliUrl:
 youtubeSlug: uixEOC5ieC8
 ---
-I keep coming back to this album again and again. Jakob is instrumental post/math-rock of the finest variant.
+I keep coming back to this album again and again. Jakob is instrumental post-rock at its finest.
 
 ## Tracklist
 
