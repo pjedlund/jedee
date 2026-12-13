@@ -1,8 +1,8 @@
 {# The activity index: every activity as a table row, newest first, and above it a map that reads its dots from those rows; without JS the table is the complete index. See the wiki "The place map". #}
-{# ⚠ Keep the activity link the first link in each row: the map names and links each dot from it. #}
+{# Keep the activity link the first link in each row: the map names and links each dot from it. #}
 {# ⚠ Iterate collections.activity directly, not through | located: both reverse, and together they list oldest-first. #}
-{# ⚠ The empty .place-map-live box is rendered here so its aspect-ratio holds the space from first paint; the JS adopts it. #}
-{# ⚠ A type with no icon in src/assets/svg/activity/ fails the build by name: add the SVG, not a fallback. #}
+{# The empty .place-map-live box holds the map's space from first paint; the JS adopts it. #}
+{# A type with no icon in src/assets/svg/activity/ fails the build by name: add the SVG, not a fallback. #}
 <place-map @place="my activities">
   {%- if collections.activity | located | length %}
     <div class="place-map-live" data-place-map-box>
@@ -11,7 +11,7 @@
     </div>
   {%- endif %}
   <sortable-table>
-    {#- ⚠ No tabindex on this wrapper: the head buttons and row links already let a keyboard scroll it, and Safari moves focus to the nearest focusable ancestor on a click, scrolling the page and losing the click. #}
+    {#- No tabindex on this wrapper: Safari moves focus to it on a click, scrolling the page and losing the click; the buttons and links already let a keyboard scroll it. #}
     <div class="table-wrapper" role="region" aria-labelledby="activities-caption" data-table-rows="link">
       <table data-place-list>
         <caption id="activities-caption" class="visually-hidden">{{ words.allActivities }}</caption>
@@ -33,7 +33,7 @@
             {%- set p = d.activityType | pace(d.distanceKm, d.duration) %}
             {#- data-date is the marker popup's first line: type, then the visible date. -#}
             <tr data-activity="{{ d.activityType | slugify }}"{% if d.lat and d.lon %} data-lat="{{ d.lat }}" data-lon="{{ d.lon }}" data-date="{{ d.activityType | capitalize }}, {{ day }}"{% endif %}>
-              {#- ⚠ No link in here: place-map reads the row's FIRST <a> as the activity. -#}
+              {#- No link in here: place-map reads the row's first <a> as the activity. -#}
               <td class="activity-type" data-icon data-sort="{{ d.activityType }}">{% svg "activity/" + (d.activityType | slugify), "", "activity-type-icon" %}<span class="visually-hidden">{{ d.activityType | capitalize }}</span></td>
               <td data-sort="{{ post.date.getTime() }}"><time datetime="{{ post.date | toIsoString }}">{{ day }}</time></td>
               <th scope="row"><a href="{{ post.url }}"{% if d.titleLang %} lang="{{ d.titleLang }}"{% endif %}>{{ d.title }}</a></th>

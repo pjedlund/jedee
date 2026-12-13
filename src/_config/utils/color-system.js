@@ -1,7 +1,7 @@
 // Works out colors from the theme's colorSystem.json (one base color drives the rest). Plan: _local/generated/Plan - Base color system.md.
 import Color from 'colorjs.io';
 
-// ⚠ Out-of-gamut colors are clipped per channel, not gamut-mapped: colors.json has always been made this way.
+// Out-of-gamut colors are clipped per channel, not gamut-mapped, as colors.json has always been made.
 export const oklchHex = (l, c, h) => {
   const color = new Color('oklch', [l, c, h]).to('srgb');
   return '#' + color.coords.map(value => Math.round(Math.min(Math.max(value * 255, 0), 255)).toString(16).padStart(2, '0')).join('');

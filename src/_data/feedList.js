@@ -1,4 +1,4 @@
-// The per-type feeds for the /feeds/ page, read from the file names in src/feeds/, in the main menu's order. ⚠ Default export only — Eleventy 3 ignores a default export sitting beside named ones.
+// The per-type feeds for /feeds/, from the file names in src/feeds/, in the main menu's order. ⚠ Default export only: Eleventy 3 ignores a default export beside named ones.
 import { readdirSync } from 'node:fs';
 import navigation from './navigation.js';
 

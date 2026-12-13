@@ -14,6 +14,6 @@ const dataUri = font => {
 
 export const cardFontFaces = embedded.map(font => `@font-face { font-family: '${font.family}'; font-weight: ${font.weight}; src: url('${dataUri(font)}') format('woff2'); }`).join('\n');
 
-// Run in the page: the embedded families that never loaded. ⚠ A card silently set in a system fallback is a valid JPEG that is simply wrong.
+// Run in the page: the embedded families that never loaded, since a card in a fallback font is still a valid JPEG.
 export const missingCardFonts = page =>
   page.evaluate(families => families.filter(family => ![...document.fonts].some(face => face.family.replace(/["']/g, '') === family && face.status === 'loaded')), embedded.map(font => font.family));

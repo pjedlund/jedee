@@ -1,7 +1,6 @@
 import Image from '@11ty/eleventy-img';
 
-// A jam cover cut square from its center and self-hosted at build: {src, srcset, width, height}, or null when the cover can't be fetched (the layout then falls back to the plain cover, cropped by CSS).
-// Computed data, like coverZoom, because Nunjucks can't await an async filter inside {% set %} or {% if %}.
+// A jam cover cut square from its center and self-hosted at build: {src, srcset, width, height}, or null so the layout falls back to the plain cover. Computed data, like coverZoom.
 
 export const coverSquare = async cover => {
   if (!cover) return null;
@@ -19,7 +18,7 @@ export const coverSquare = async cover => {
       }
     });
     const largest = metadata.jpeg.at(-1);
-    // ⚠ eleventy-img keeps the source's height in its metadata when the transform leaves the width unchanged, so the square's height is its width.
+    // eleventy-img reports the source's height when the width is unchanged, so the square's height is its width.
     return {src: largest.url, srcset: metadata.webp.map(entry => entry.srcset).join(', '), width: largest.width, height: largest.width};
   } catch {
     return null;

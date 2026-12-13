@@ -23,7 +23,7 @@ export const drafts = eleventyConfig => {
         return true;
       }
 
-      // Unlisted: permanently out of every collection (archives, feeds, firehose) while its permalink still resolves — a real property, not build-gated.
+      // Unlisted: out of every collection (archives, feeds, firehose) in every build, while its permalink still works.
       if (isUnlisted(data)) {
         return true;
       }
@@ -32,7 +32,7 @@ export const drafts = eleventyConfig => {
     };
   });
 
-  // Unlisted posts also drop from the sitemap. Redundant once they're excluded from collections (sitemap.njk loops collections.showInSitemap, which already honors the exclusion), but explicit and harmless; passes through any value set elsewhere (the feed/sitemap templates set it true on themselves).
+  // Unlisted posts also leave the sitemap (already true through the collections, but explicit); a value set elsewhere passes through.
   eleventyConfig.addGlobalData('eleventyComputed.excludeFromSitemap', function () {
     return data => {
       if (isUnlisted(data)) {
@@ -42,7 +42,7 @@ export const drafts = eleventyConfig => {
     };
   });
 
-  // Per-post noindex hook, read by head/meta-info.njk alongside meta.noindexSite. Unlisted posts stay noindexed even after the site-wide soft-launch flag flips at 1.0.0. Passes through any explicit per-post `noindex`.
+  // Per-post noindex, read by head/meta-info.njk beside meta.noindexSite; unlisted posts keep it after the soft launch ends, and an explicit `noindex` passes through.
   eleventyConfig.addGlobalData('eleventyComputed.noindex', function () {
     return data => {
       if (isUnlisted(data)) {

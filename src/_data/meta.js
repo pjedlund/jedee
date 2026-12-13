@@ -1,4 +1,4 @@
-import 'dotenv/config'; // ⚠ config-time importers (the webmentions filter) load this before eleventy.config.js reads .env
+import 'dotenv/config'; // files loaded before eleventy.config.js reads .env (the webmentions filter) need it here
 import fs from 'node:fs';
 import {load as yamlLoad} from 'js-yaml';
 import {loadLogo, loadThemeConfig, logoOutline, themeDir, themeName} from '../_config/utils/theme.js';
@@ -6,12 +6,12 @@ import {loadWords, siteSettings} from '../_config/utils/site.js';
 import {resolvePwa} from '../_config/utils/pwa.js';
 import {resolveSwitches} from '../_config/utils/switches.js';
 
-// The values live in settings.yaml; this file gives them Lene's names so her templates still fit. ⚠ Named exports only — a default export here is silently ignored.
-// ⚠ settings.yaml has no comments on purpose: Sveltia (/admin/ → Site settings) drops them on save. Its notes are the hints in admin/config.yml.
+// The values live in settings.yaml; this file gives them Lene's names so her templates still fit. ⚠ Named exports only: a default export here is silently ignored.
+// Keep settings.yaml free of comments: Sveltia drops them on save, so its notes are the hints in admin/config.yml.
 export const settings = yamlLoad(fs.readFileSync(new URL('./settings.yaml', import.meta.url), 'utf8'));
 const {identity, profiles} = settings;
 const flags = settings.switches ?? {};
-// The parts of the site that are on unless settings say false (utils/switches.js); `flags` holds the rest of settings.switches under their own names below.
+// The parts of the site that are on unless settings say false (utils/switches.js); `flags` holds the rest of settings.switches under their names below.
 export const switches = resolveSwitches(settings);
 // The service worker's address, protected caches, extra files to save at install and push code (utils/pwa.js).
 export const pwa = resolvePwa(settings);
@@ -37,7 +37,7 @@ export const author = {
   avatar: identity.avatar, // path to the author's avatar.
   email: identity.email, // email of the author
   website: identity.website, // the personal site of the author (apex is canonical)
-  me: relMe, // rel=me identities — the forward half of the bidirectional rel=me that powers IndieAuth
+  me: relMe, // rel=me identities, which IndieAuth relies on
   fediverse: profiles.mastodon?.handle // used for highlighting journalism on the fediverse. Can be Mastodon, Flipboard, Threads, WordPress (with the ActivityPub plugin installed), PeerTube, Pixelfed, etc. https://blog.joinmastodon.org/2024/07/highlighting-journalism-on-mastodon/
 };
 // for the site developer, used for footer credits and humans.txt info
@@ -100,22 +100,22 @@ export const dialog = {
   next: words.next,
   previous: words.previous
 };
-// ⚠ SHOW_HIDDEN=1 turns hideNav and hideFeatured off so a test build can see the menu and Featured; leave it unset in production.
+// SHOW_HIDDEN=1 turns hideNav and hideFeatured off for a test build; leave it unset in production.
 const showHidden = Boolean(process.env.SHOW_HIDDEN);
 export const navigation = {
   navLabel: words.menu,
   ariaTop: words.navMain,
   ariaBottom: words.navComplementary,
   ariaPlatforms: words.navPlatforms,
-  // Header chrome — three independent switches (header.njk), set in settings.yaml.
+  // Header parts, each a separate switch in settings.yaml (header.njk).
   breadcrumb: switches.breadcrumb,
   nameReveal: flags.nameReveal,
   hideNav: flags.hideNav && !showHidden
 };
 export const hideFeatured = flags.hideFeatured && !showHidden;
-// Static ACCESSIBLE NAME for the header light/dark toggle; aria-pressed carries the state. ⚠ Don't make this change with the theme — a toggle button's name must stay put, or screen readers announce the state twice and disagree with themselves.
+// The theme toggle's accessible name; aria-pressed carries the state, so never make this change with the theme.
 export const themeToggleLabel = words.themeToggle;
-// Visible tooltip only, so it may say what a click WILL do. Swapped by theme-toggle.js on every theme change.
+// Visible tooltip only, so it may say what a click will do; theme-toggle.js swaps it.
 export const themeToggleTooltip = {
   toDark: words.showDark,
   toLight: words.showLight
@@ -130,13 +130,13 @@ export const search = {
   more: words.searchMore,
   empty: words.searchEmpty
 };
-// IndieWeb endpoints, discovered via <link rel> in the <head>. Auth is delegated to hosted IndieAuth — this site runs no auth server, it only verifies the bearer token.
+// IndieWeb endpoints for the <link rel>s in the <head>; sign-in is hosted IndieAuth, so this site only checks the bearer token.
 export const indieweb = {
   micropub: `${url}/api/micropub`,
   authorizationEndpoint: 'https://indieauth.com/auth',
   tokenEndpoint: 'https://tokens.indieauth.com/token'
 };
-// Received webmentions, fetched build-time by _data/webmentions.js. Set WEBMENTION_IO_TOKEN (.env-sample) to activate; until then the section renders empty.
+// Received webmentions (_data/webmentions.js); the section stays empty until WEBMENTION_IO_TOKEN is set.
 export const webmentions = {
   fallbackAvatar: '/assets/images/template/webmention-avatar.svg'
 };
@@ -153,16 +153,15 @@ export const greenweb = {
 };
 export const tests = {
   pa11y: {
-    // Empty = test all pages. Four layout shapes are covered: chrome-and-prose (the first four), a media post (/audio/), a very long index inside a custom element (/activities/), and a post whose image opens in the lightbox (/jams/).
-    // ⚠ Keep this list in step by hand when a post is renamed or deleted — a path that no longer exists scores zero errors and passes silently.
+    // Empty = test all pages; otherwise one page per layout shape. ⚠ Update it by hand when a post is renamed or deleted: a missing path scores zero errors and passes.
     customPaths: ['/', '/accessibility/', '/articles/', '/design-system/', '/audio/nybrostrand-beach/', '/activities/', '/jams/50ft-queenie/', '/reading/a-confession/', '/watching/the-killing/', '/now/'],
     globalIgnore: [],
-    // Point pa11y at an already-installed Chrome. Do not empty this: puppeteer then hunts for its own pinned build and fails with "Could not find Chrome (ver. …)" — see the wiki, "The accessibility test". Override with PA11Y_CHROME= where Chrome lives elsewhere.
+    // An installed Chrome for pa11y: don't empty it (see the wiki "The accessibility test"); override with PA11Y_CHROME=.
     chromePath: process.env.PA11Y_CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
   }
 };
 export const viewRepo = {
-  // The "view on GitHub" line under a post; the dates' GitHub links have their own switch, dateLinks.
+  // The "view on GitHub" line under a post; the dates' GitHub links have a separate switch, dateLinks.
   allow: flags.viewRepo,
   infoText: words.viewOnGithub,
   issuesPage: words.reportAccessibility

@@ -1,7 +1,4 @@
-/** Recipe duration helpers (spec §9). Accept an integer of minutes OR an ISO-8601 "PT…" string, and produce two outputs:
- *   - toISODuration → normalized PT…M for dt-duration (µf2) + schema prep/cook/totalTime.
- *   - formatDuration → a human-readable string for the page and card.
- * Parse scope is hours + minutes (recipes don't need days/seconds). */
+/** Recipe durations: whole minutes or an ISO "PT…" string in, hours and minutes only. */
 
 /** Parse an integer-minutes number OR a "PT#H#M" string into total minutes. */
 const toMinutes = input => {
@@ -12,8 +9,7 @@ const toMinutes = input => {
   return Number(match[1] || 0) * 60 + Number(match[2] || 0);
 };
 
-/** Normalized ISO-8601 → dt-duration (µf2) + schema prep/cook/totalTime.
- * Integer minutes become PT<n>M; an already-valid PT… string passes through. */
+/** PT…M for dt-duration and the schema times: whole minutes become PT<n>M, a PT… string passes through. */
 export const toISODuration = input => {
   if (typeof input === 'number') return `PT${input}M`;
   return input;
@@ -27,7 +23,7 @@ export const formatDuration = input => {
   return [h && `${h} hr`, m && `${m} min`].filter(Boolean).join(' ');
 };
 
-/** Audio/Video itunes:duration formatter (spec §8/§9). A clock shape (unlike formatDuration): parses "PT#H#M#S" or an integer of seconds. Emits MM:SS, or H:MM:SS with hours; "" on empty/invalid. */
+/** itunes:duration as a clock: "PT#H#M#S" or whole seconds in, MM:SS or H:MM:SS out, "" when empty or invalid. */
 export const itunesDuration = input => {
   let totalSeconds = 0;
   if (typeof input === 'number') {

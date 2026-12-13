@@ -1,8 +1,4 @@
-/*
-BOOK
-A hardcover standing on the page, built in 3D after Sebastien Castiel's CSS book (https://dev.to/scastiel/create-an-animated-3d-book-in-css-step-by-step-26ic), with the pamphlet's light and shadows; turned to show its pages, it faces the reader on hover. Floated right into the text it sits in, like the pamphlet.
-Markup: partials/book.njk, placed first inside the block of text it floats in â€” .book > div is the object; inside it, i is the back board, b the page block and div the front cover.
-*/
+/* BOOK: a 3D hardcover floated into its text block, after Sebastien Castiel's CSS book (https://dev.to/scastiel/create-an-animated-3d-book-in-css-step-by-step-26ic). Markup: partials/book.njk; .book > div is the object, i the back board, b the page block, div the front cover. */
 
 /* the text block it sits in measures the room, and holds the float in */
 :has(> .book) {
@@ -20,7 +16,7 @@ Markup: partials/book.njk, placed first inside the block of text it floats in â€
   --book-shadow: var(--shadow);
   --book-shadow-back: var(--shadow-high);
   --book-turn: 0deg;
-  /* The pamphlet's cast shadow (shadows.json thumb-cast), as drop-shadows so it follows the turned book's outline; âš  a filter on .book > div would flatten the 3D. */
+  /* The pamphlet's cast shadow as drop-shadows, so it follows the turned outline; a filter on .book > div would flatten the 3D. */
   --book-cast: drop-shadow(1px 2px 2px #41495838) drop-shadow(4px 8px 8px #41495838) drop-shadow(8px 16px 16px #41495838);
 
   inline-size: var(--book-width);
@@ -30,7 +26,7 @@ Markup: partials/book.njk, placed first inside the block of text it floats in â€
   filter: var(--book-cast);
 }
 
-/* the pamphlet's measures: 2 of the prose grid's 8 columns, one gutter from the text, and only while the text keeps 28rem; below that it stands above the text */
+/* the pamphlet's measures: 2 of the 8 prose columns, one gutter from the text, while the text keeps 28rem; below that it stands above the text */
 @container book-flow (inline-size >= 42.32rem) {
   .book {
     --book-width: max(calc(100% * 14.5 / 64), 13rem);
@@ -57,7 +53,7 @@ Markup: partials/book.njk, placed first inside the block of text it floats in â€
     --book-turn: -32deg;
   }
 
-  /* âš  the turn brings the near edge forward, 6% of the width past the box at top and bottom */
+  /* the turn brings the near edge forward, 6% of the width past the box at top and bottom */
   .book > div {
     margin-block: calc(var(--book-size) * 0.06);
   }

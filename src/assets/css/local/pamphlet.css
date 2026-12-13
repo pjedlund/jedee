@@ -1,8 +1,4 @@
-/*
-PAMPHLET
-A cover lying on a table, built in 3D as a stack of thin sheets under the cover, floated right into the text it sits in; seen from above, and on hover it settles flat.
-Markup: partials/pamphlet.njk, placed first inside the block of text it floats in — .pamphlet > div is the object; inside it, i are the sheets and div the cover.
-*/
+/* PAMPHLET: a 3D cover lying on a table, floated into its text block; on hover it settles flat. Markup: partials/pamphlet.njk; .pamphlet > div is the object, i the sheets, div the cover. */
 
 /* the text block it sits in measures the room, and holds the float in */
 :has(> .pamphlet) {
@@ -11,12 +7,12 @@ Markup: partials/pamphlet.njk, placed first inside the block of text it floats i
 }
 
 .pamphlet {
-  /* the object's own colors: an aged cream a step darker than the 1904 scan, the same in light and dark themes */
+  /* the object's colors: an aged cream, the same in light and dark themes */
   --pamphlet-paper: #e0d0b0;
   --pamphlet-page: color-mix(in oklab, var(--pamphlet-paper) 91%, #3a2a10);
   --pamphlet-page-alt: color-mix(in oklab, var(--pamphlet-paper) 82%, #3a2a10);
   --pamphlet-shadow: var(--box-shadow-thumb-cast);
-  /* painted light, as alphas: top-left highlight, darkening toward the bottom right, shade along the spine; tuned in _local/generated/demos/Reference - Shadow lab/pamphlet.html */
+  /* painted light, as alphas: highlight top left, darkening toward the bottom right, shade along the spine */
   --pamphlet-highlight: 0.22;
   --pamphlet-falloff: 0.1;
   --pamphlet-spine: 0.15;
@@ -134,7 +130,7 @@ Markup: partials/pamphlet.njk, placed first inside the block of text it floats i
   --pamphlet-spine: 0.2;
 }
 
-/* ⚠ The theme reveal (theme-toggle.css) paints the page as a still picture, and Safari draws the 3D stack differently there, so the pamphlet jumps; its own live layer keeps it as it is. */
+/* The theme reveal paints the page as a still picture, and Safari draws the 3D stack differently there; a live layer keeps the pamphlet from jumping. */
 @media (prefers-reduced-motion: no-preference) {
   [data-theme-reveal] .pamphlet {
     view-transition-name: pamphlet;

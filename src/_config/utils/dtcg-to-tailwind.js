@@ -1,8 +1,7 @@
 import {clampValue} from './clamp-generator.js';
 
 /**
- * Recursively traverse a DTCG token object, joining nested key paths with hyphens to produce the same flat {key: value} map that tokensToTailwind() previously produced via slugify.
- *
+ * Flattens a DTCG token group to {key: value}, joining nested keys with hyphens.
  * @param {object} dtcgObject - DTCG-formatted token group
  * @param {string} prefix - accumulated key path (used in recursion)
  * @returns {object} flat map of {tokenKey: value}
@@ -20,7 +19,7 @@ export const dtcgToTailwind = (dtcgObject, prefix = '') => {
     if (node.$value !== undefined) {
       result[path] = node.$value;
     }
-    // A node can be both a leaf ($value) and a group — e.g. "red" with a "subdued" child. Recurse either way; non-object/non-$ children are skipped by the guard above.
+    // A node can be both a leaf ($value) and a group, e.g. "red" with a "subdued" child, so recurse either way.
     Object.assign(result, dtcgToTailwind(node, path));
   }
 
@@ -28,8 +27,7 @@ export const dtcgToTailwind = (dtcgObject, prefix = '') => {
 };
 
 /**
- * Like dtcgToTailwind but converts fluid {min, max} $values to CSS clamp() strings. Use this for spacing and font-size tokens.
- *
+ * Like dtcgToTailwind, but turns fluid {min, max} values into clamp(); for spacing and font sizes.
  * @param {object} dtcgObject - DTCG-formatted token group with fluid {min, max} values
  * @returns {object} flat map of {tokenKey: clampString}
  */
@@ -46,8 +44,7 @@ export const dtcgFluidToTailwind = dtcgObject => {
 };
 
 /**
- * Like dtcgToTailwind, but composes Penpot-shaped shadow layers into a CSS box-shadow string. The tokens are stored as layers because that is Penpot's own shape; CSS is the derived form.
- *
+ * Like dtcgToTailwind, but turns Penpot-shaped shadow layers into a box-shadow string.
  * @param {object} dtcgObject - DTCG token group whose $values are layer arrays
  * @returns {object} flat map of {tokenKey: boxShadowString}
  */

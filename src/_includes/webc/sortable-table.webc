@@ -1,4 +1,4 @@
-<!-- Adds a sort button to each column head of the slotted table on idle; without JS the table stays as the server wrote it. Built like place-map.webc: is-land is the SOLE root. CSS: css/sortable-table.css · JS: sortable-table.js -->
+<!-- Adds a sort button to each column head of the slotted table on idle; without JS the table stays as written. is-land is the only root, as in place-map.webc. CSS: css/sortable-table.css · JS: sortable-table.js -->
 <is-land on:idle>
   <sortable-table webc:root webc:keep>
     <slot></slot>

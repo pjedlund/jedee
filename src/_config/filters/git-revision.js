@@ -2,7 +2,7 @@ import {execFileSync} from 'node:child_process';
 
 const DAY = 86400000;
 
-// One `git log` over the whole repo, read once per process: path → its commits, newest first. ⚠ `core.quotePath=false` keeps names with å/ä/ö readable, or they never match. ⚠ A dev server keeps this until restart, so a new commit doesn't show until then.
+// One `git log` over the whole repo, read once per process (a dev server shows a new commit only after a restart). ⚠ `core.quotePath=false` keeps names with å/ä/ö readable, or they never match.
 let history = null;
 
 const readHistory = () => {
@@ -24,7 +24,7 @@ const readHistory = () => {
   return map;
 };
 
-/** A source file's last commit {hash, date, path, first}, or null without git history (⚠ a shallow clone on the build host hides it). `first` is the first commit on or after `published` — the page as first written — or null when that came more than a week later (an imported or backdated post). `path` is URL-encoded for GitHub links. */
+/** A source file's last commit {hash, date, path, first}, or null without git history (a shallow clone hides it). `first` is the first commit on or after `published`, or null when that came over a week later (an imported or backdated post). */
 export const gitRevision = (inputPath, published) => {
   history ??= readHistory();
   const repoPath = inputPath.replace(/^\.\//, '');

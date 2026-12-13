@@ -7,7 +7,7 @@ const PAGE = 'privacy/index.html'
 const NOTE = '---\ntitle: A small note\ndate: 2026-01-01\n---\n\nHello.\n'
 const STANDALONE = body => `---\ntitle: A plain page\nlayout: page\npermalink: /plain/\n---\n\n${body}\n`
 
-// ⚠ .mainnav alone proves nothing: nav-menu-cls.css supplies it too, so .megamenu-label stands for main-nav.css.
+// .mainnav alone proves nothing: nav-menu-cls.css supplies it too, so .megamenu-label stands for main-nav.css.
 const CHROME = ['.site-header', '.skip-link', '.mainnav', '.megamenu-label', '.breadcrumb', '.theme-toggle', '.site-footer', '[data-tooltip']
 const SMALL_PIECES = { kbd: 'kbd:not(:has(kbd))', section: '.section__inner', textgradient: '.gradient-text' }
 
@@ -22,7 +22,7 @@ test('header off, no header CSS', async t => {
   for (const [name, selector] of Object.entries(SMALL_PIECES)) assert.ok(!style.includes(selector), `${name}: ${selector} is in the CSS of a page that doesn't use it`)
 })
 
-// ⚠ The menu only prints with a post to list and hideNav off.
+// The menu only prints with a post to list and hideNav off.
 test('header on, CSS present', async t => {
   const site = await makeTempSite({ settings: { switches: { hideNav: false } }, files: { 'src/posts/notes/a-small-note.md': NOTE } })
   t.after(() => site.cleanup())
@@ -73,10 +73,10 @@ test('the header and footer without breadcrumb, menu or shortcuts carry none of 
   for (const piece of ['.site-header .breadcrumb', '.site-header .menu-toggle', '.footer-shortcuts']) assert.ok(!style.includes(piece), `${piece} is in the page's CSS`)
 })
 
-// ⚠ A default page has a footer and a dialog that both bring buttons, so a bare page turns off everything around the content.
+// A default page has a footer and a dialog that both bring buttons, so a bare page turns off everything around the content.
 const BARE = { header: false, footer: false, shortcuts: false, tooltips: false, easteregg: false, themeToggle: false }
 const BARE_PAGE = '---\ntitle: Bare\nlayout: base\npermalink: /bare/\n---\n\n<p>Just words.</p>\n'
-// ⚠ As a class, not as the start of .prose-wrapper, which is a composition and stays.
+// As a class, not as the start of .prose-wrapper, which is a composition and stays.
 const PROSE = /\.prose(?![\w-])/
 const copies = (text, piece) => text.split(piece).length - 1
 

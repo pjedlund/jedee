@@ -41,7 +41,7 @@ export const themeFromTokens = () => {
 };
 
 export default {
-  // ⚠ Tailwind makes a class for any word in these files that looks like one, so only the active theme's templates count, and no DESIGN.md.
+  // Tailwind makes a class for any word here that looks like one, so only the active theme's templates count, and no DESIGN.md.
   content: ['./src/**/*.{html,js,md,njk,liquid,webc}', `!./src/_includes/themes/!(${themeName()})/**`, '!./src/_includes/themes/*/*.md'],
   presets: [],
   theme: themeFromTokens(),
@@ -70,7 +70,7 @@ export default {
     textOpacity: false,
     backgroundOpacity: false,
     borderOpacity: false,
-    // ⚠ Its classes share names with utilities/numerals.css and, layered later, would override them.
+    // Off: its classes share names with utilities/numerals.css and, layered later, would override them.
     fontVariantNumeric: false
   },
 

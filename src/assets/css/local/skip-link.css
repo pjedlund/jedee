@@ -16,7 +16,7 @@
   block-size: auto;
   overflow: visible;
   inline-size: auto;
-  --focus-color: var(--color-text); /* ⚠ the ring defaults to currentColor, the light text here, which vanished against the page */
+  --focus-color: var(--color-text); /* not currentColor: that is the light text here, which vanishes against the page */
 
   background-color: var(--color-text);
   color: var(--color-bg);

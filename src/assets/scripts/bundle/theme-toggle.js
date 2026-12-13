@@ -26,7 +26,7 @@ window.addEventListener('load', () => {
   reflectToggleState(toggle);
 
   toggle.addEventListener('click', () => {
-    // Dismiss the tooltip once the button has been used — CSS alone can only hide it for the length of the press. Cleared below.
+    // Dismiss the tooltip once the button has been used (CSS alone only hides it during the press); cleared below.
     toggle.dataset.tooltipDismissed = '';
     revealTheme(toggle, () => {
       theme.value = theme.value === 'dark' ? 'light' : 'dark';
@@ -37,7 +37,7 @@ window.addEventListener('load', () => {
 
   ['pointerleave', 'blur'].forEach((event) =>
     toggle.addEventListener(event, () => {
-      // ⚠ The reveal's page picture covers the button and fires a pointerleave the pointer never made.
+      // The reveal's page picture covers the button and fires a pointerleave the pointer never made.
       if ('themeReveal' in document.documentElement.dataset) return;
       delete toggle.dataset.tooltipDismissed;
     })
@@ -83,7 +83,7 @@ function revealTheme(toggle, update) {
   root.style.setProperty('--theme-reveal-x', `${x}px`);
   root.style.setProperty('--theme-reveal-y', `${y}px`);
   root.style.setProperty('--theme-reveal-r', `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`);
-  // ⚠ The attribute keeps these rules off the page-navigation crossfade, which uses the same pseudo-elements.
+  // The attribute keeps these rules off the page-navigation crossfade, which uses the same pseudo-elements.
   root.dataset.themeReveal = '';
   const transition = document.startViewTransition(update);
   currentReveal = transition;
@@ -114,7 +114,7 @@ function getColorPreference() {
 }
 
 function setPreference() {
-  // ⚠ Picking the system's own scheme clears the choice rather than saving it, or the site stops following the system for good.
+  // Picking the system's scheme clears the choice instead of saving it, so the site keeps following the system.
   const system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   try {
     if (theme.value === system) localStorage.removeItem(storageKey);

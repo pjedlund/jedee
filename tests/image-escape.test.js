@@ -1,12 +1,4 @@
-// Regression test for the {% image %} / {% imageKeys %} shortcode's HTML
-// escaping (src/_config/shortcodes/image.js). The shortcode builds its
-// <picture>/<img>/<figure> markup by hand and returns it raw, bypassing
-// Nunjucks' auto-escaping — so a straight double-quote in a frontmatter `alt`
-// used to close the attribute and make the html-minify transform throw a Parse
-// Error, failing the production build (invisible until a post with such an alt
-// was published, since drafts are excluded). `escapeHtml` is the fix.
-//
-// Run: npm run test:unit   (or: node --test tests/image-escape.test.js)
+// Guards the image shortcodes' HTML escaping (src/_config/shortcodes/image.js): they return raw markup, so a `"` in an alt would close the attribute and fail the production build. Run: node --test tests/image-escape.test.js
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -14,7 +6,7 @@ import assert from 'node:assert/strict'
 import { escapeHtml } from '../src/_config/shortcodes/image.js'
 
 test('escapeHtml: straight double-quotes become &quot; (the build-breaking case)', () => {
-  // The exact shape that broke the "Pier 4, Ribersborg" build.
+  // An alt with straight double quotes, as in a real post.
   const alt = 'The black film rebate with "Kodak Ektar 100" edge markings'
   const escaped = escapeHtml(alt)
 
@@ -39,8 +31,7 @@ test('escapeHtml: escapes all five HTML-significant characters', () => {
 })
 
 test('escapeHtml: single pass, ampersand escaped first (no &amp; mangling)', () => {
-  // `&` is rewritten to `&amp;` exactly once; the inserted "amp;" is not
-  // re-scanned, so AT&T → AT&amp;T, not AT&amp;amp;T.
+  // `&` becomes `&amp;` once and is not scanned again, so AT&T → AT&amp;T, not AT&amp;amp;T.
   assert.equal(escapeHtml('AT&T'), 'AT&amp;T')
   assert.equal(escapeHtml('Tom & Jerry "best" <friends>'),
     'Tom &amp; Jerry &quot;best&quot; &lt;friends&gt;')

@@ -1,5 +1,5 @@
 {# Expects: cover, coverAlt, coverZoom, title, and `coverAltLabel` (a words.* string with {title}); `coverShape: "square"` uses the build-time square crop (`coverSquare`, jams only) and crops by CSS when that is missing. #}
-{# ⚠ Plain <img>, never {% image %}: covers are often remote URLs and the shortcode is local-only. `default` fills only UNDEFINED, so `coverAlt: ""` stays empty. #}
+{# Plain <img>, never {% image %}: covers are often remote URLs and the shortcode is local-only. `default` fills only an undefined value, so `coverAlt: ""` stays empty. #}
 {% set coverAltText = coverAlt | default(coverAltLabel | replace('{title}', title)) %}
 {% set coverImg %}
   {% if coverShape == "square" and coverSquare %}

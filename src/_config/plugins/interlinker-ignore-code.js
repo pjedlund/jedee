@@ -1,16 +1,14 @@
-// Hides code from the interlinker's dead-link DETECTION, so a `[[example]]` written inside a fence stops being reported as a dead link. Rendering already behaved — markdown-it resolves backticks first, so those examples come out literal.
-//
-// ⚠ Monkey-patch of plugin internals, not a supported hook, and the parser class is loaded by FILE PATH because the package exports only `index.js`. Re-check on any interlinker upgrade — the guard below fails loudly if the shape changed. See the wiki, "Link checking".
+// Hides code from the interlinker's dead-link check, so a `[[example]]` in a fence isn't reported. It patches plugin internals loaded by file path: re-check on any interlinker upgrade (the guard below fails loudly). See the wiki "Link checking".
 
 import {createRequire} from 'node:module';
 import {pathToFileURL} from 'node:url';
 import path from 'node:path';
 
-// Fences first, so the inline pass can't chew into one. Inline spans are bounded to a single line, so an unpaired backtick can swallow at most that line. Replacements are whitespace, not nothing, so neighbouring text can't be glued into a match nobody wrote.
+// Fences first, so the inline pass can't chew into one; an inline span stops at the line end, and replacements are spaces so neighboring text can't glue into a match.
 export const stripCode = markdown =>
   markdown.replace(/(`{3,}|~{3,})[\s\S]*?\1/g, '\n').replace(/(`+)[^`\n]*?\1/g, ' ');
 
-// The parsers run on RAW template source, so a templated href (`href="/tags/{{ tag | slugify }}/"`) is matched literally and reported dead. It can never be a real backlink, so neutralize it — leaving the rest of the tag intact.
+// The parsers read raw template source, so a templated href (`href="/tags/{{ tag | slugify }}/"`) would be reported dead; blank it and leave the rest of the tag.
 export const stripTemplatedHrefs = markdown =>
   markdown.replace(/href="\/[^"]*\{[{%][^"]*"/g, 'href="#"');
 
@@ -18,7 +16,7 @@ const prepare = markdown => stripTemplatedHrefs(stripCode(markdown));
 
 let patched = false;
 
-// Both parsers scan the same raw markdown and are blind the same way: WikilinkParser matches [[…]], HTMLLinkParser matches href="/…". A fenced HTML or Nunjucks example trips the second one exactly as a fenced TOML table tripped the first.
+// Both parsers scan the same raw markdown: WikilinkParser matches [[…]] and HTMLLinkParser href="/…", so a fenced HTML or Nunjucks example trips the second.
 const PARSERS = ['wikilink-parser.js', 'html-link-parser.js'];
 
 export default async function ignoreWikilinksInCode() {

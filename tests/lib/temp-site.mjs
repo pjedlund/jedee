@@ -45,7 +45,7 @@ export async function makeTempSite({ settings = {}, files = {} } = {}) {
   const settingsFile = 'src/_data/settings.yaml';
   put(settingsFile, dump(deepMerge(load(readFileSync(path.join(root, settingsFile), 'utf8')), settings), { lineWidth: -1 }));
 
-  // The picks name posts that no longer exist, so both lists start empty. ⚠ The /now/ body is dropped too: its YouTube poster is fetched over the network.
+  // The picks name posts that no longer exist, so both lists start empty; the /now/ body goes too, as its YouTube poster is fetched over the network.
   const featuredFile = 'src/_data/featured.yaml';
   put(featuredFile, dump({ ...load(readFileSync(path.join(root, featuredFile), 'utf8')), posts: [] }, { lineWidth: -1 }));
   const nowFile = 'src/pages/now.md';

@@ -11,7 +11,7 @@ schema: BlogPosting
       {{ content | safe }}
     </div>
 
-    {# One type, three rendering paths, selected by video.provider (spec §6). The two embed paths reuse the SHIPPED custom-youtube / custom-peertube WebC components — they render here because the WebC plugin runs with useTransform:true (so custom elements process in .njk, not only .webc). Self-hosted video carries u-video; embeds carry no file URL, so no u-video (documented µf2 limitation, spec §5). #}
+    {# Three paths by video.provider: the custom-youtube or custom-peertube WebC component (working in .njk through useTransform:true), or a self-hosted file, which alone carries u-video. #}
     {% if video.provider == "file" and video.src %}
       <video class="u-video | popout" controls preload="metadata"{% if video.poster %} poster="{{ video.poster | replace('./src', '') }}"{% endif %} src="{{ video.src | replace('./src', '') }}"></video>
 

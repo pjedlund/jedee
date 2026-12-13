@@ -16,8 +16,7 @@ export const markdownLib = markdownIt({
   typographer: true
 })
   .disable('code')
-  // ⚠ Bare words only autolink on these endings; the default list of every two-letter country code turned AGENTS.md into a link to a website.
-  // ⚠ linkify-it 6 (markdown-it 15) turned bare-word links off by default; fuzzyLink brings them back.
+  // Bare words autolink only on these endings (the default list made AGENTS.md a link). ⚠ linkify-it 6 turned bare-word links off by default; fuzzyLink brings them back.
   .use(md => md.linkify.set({fuzzyLink: true}).tlds(['com', 'net', 'org', 'io', 'cc', 'se', 'dev', 'app']))
   // A bare address links only if nothing earlier on the page links there, and never to the reserved example domains; hand-written links are never removed.
   .use(md => {
@@ -40,7 +39,7 @@ export const markdownLib = markdownIt({
     });
   })
   .use(markdownItAttrs)
-  // Prism has no Nunjucks grammar, so ````njk` fences are rendered as jinja2 — close enough, and it highlights the surrounding HTML too. The syntaxhighlight plugin reads the fence name at render time, after this rule.
+  // Prism has no Nunjucks grammar, so `njk` fences are highlighted as jinja2, which also covers the HTML around the tags.
   .use(md => {
     md.core.ruler.push('njk_as_jinja2', state => {
       for (const token of state.tokens) {
@@ -166,7 +165,7 @@ export const markdownLib = markdownIt({
       }
     });
 
-    // ⚠ The wrapper is the popout grid item and the keyboard-scrollable region; it needs tabindex, role and a name together.
+    // The wrapper is the popout grid item and the keyboard-scrollable region, so it needs tabindex, role and a name together.
     md.renderer.rules.table_open = (tokens, idx) => {
       const {captionId, label} = tokens[idx].meta;
       const name = captionId ? `aria-labelledby="${captionId}"` : `aria-label="${md.utils.escapeHtml(label)}"`;

@@ -1,10 +1,10 @@
-// Fills in the `genre:` front matter of jam posts from MusicBrainz. Two phases, on purpose: `fetch` is slow (MusicBrainz allows 1 request/second) and `apply` is the part you re-run while deciding what the vocabulary should look like, so the lookups are cached to disk and never repeated. See the wiki page "Genre enrichment from MusicBrainz".
+// Fills in jam posts' `genre:` from MusicBrainz in two steps: `fetch` caches the slow lookups (1 request a second), `apply` is the part you re-run.
 //
 //   node ./src/_config/setup/enrich-genres.js fetch           — populate the cache (safe to re-run; only misses cost a request)
 //   node ./src/_config/setup/enrich-genres.js apply           — show what would change, write nothing
 //   node ./src/_config/setup/enrich-genres.js apply --write   — write it into the .md files
 //
-// ⚠ Only MusicBrainz `genres` are read, never `tags`. Genres are a curated vocabulary (lowercase, deduplicated upstream); the raw tag list is where "seen live" and "favourites" live.
+// Only MusicBrainz `genres` are read, never its `tags`, which hold things like "seen live".
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -27,7 +27,7 @@ const slug = value => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^
 
 /* ---------- the two pieces worth testing ---------- */
 
-/** Merge existing + MusicBrainz genres into the final list for one post. Existing values always survive — this enriches, it never overrules what a clip or the site owner put there. Release-group genres outrank artist genres at equal vote count, because "the genre of this record" beats "the genre of everything this act ever did". */
+/** Merges existing and MusicBrainz genres for one post: existing values always stay, and release-group genres beat artist genres on equal votes. */
 export function pickGenres(existing, entry, max = MAX_GENRES) {
   const kept = existing.map(unwikilink).filter(Boolean);
   const seen = new Map(kept.map(name => [slug(name), name]));
@@ -40,7 +40,7 @@ export function pickGenres(existing, entry, max = MAX_GENRES) {
   const added = [];
   for (const candidate of candidates) {
     if (kept.length + added.length >= max) break;
-    // Grouping in collections.js is by slug, so "hip hop" and "hip-hop" are already one page. Matching on slug here keeps the *files* from carrying both spellings anyway.
+    // Matching on slug, as collections.js groups, keeps the files from carrying both "hip hop" and "hip-hop".
     if (seen.has(slug(candidate.name))) continue;
     seen.set(slug(candidate.name), candidate.name);
     added.push(candidate.name);
@@ -49,7 +49,7 @@ export function pickGenres(existing, entry, max = MAX_GENRES) {
   return {genres: [...kept, ...added], added};
 }
 
-/** Replace (or insert) the `genre:` block in a post's raw text, touching nothing else. Deliberately a text edit rather than a gray-matter round-trip: re-serializing the front matter would requote every string and turn the dates into timestamps, burying the one line that changed. */
+/** Replaces or inserts the `genre:` block as a text edit: a gray-matter round trip would requote every string and turn dates into timestamps. */
 export function setGenres(text, genres) {
   const block = `genre:\n${genres.map(name => `  - "[[${name}]]"`).join('\n')}\n`;
   const bounds = text.match(/^---\n([\s\S]*?\n)---\n/);
@@ -74,7 +74,7 @@ const readCache = () => (fs.existsSync(CACHE) ? JSON.parse(fs.readFileSync(CACHE
 const genresOf = doc =>
   (doc.genres || []).map(g => ({name: g.name, count: g.count})).sort((a, b) => b.count - a.count);
 
-// ⚠ A 503 here means throttling, not a broken request — MusicBrainz returns it whenever the 1 req/s budget is exceeded, including when something *else* on this machine is querying it at the same time. Without the backoff a busy minute silently skips dozens of posts; they stay uncached, so the damage is only a re-run, but you have to notice first.
+// ⚠ A 503 means MusicBrainz is throttling, not that the request is bad: back off, or a busy minute silently skips posts.
 async function mb(endpoint, params, attempt = 1) {
   const url = new URL(`https://musicbrainz.org/ws/2/${endpoint}`);
   Object.entries({fmt: 'json', ...params}).forEach(([k, v]) => url.searchParams.set(k, v));
@@ -85,7 +85,7 @@ async function mb(endpoint, params, attempt = 1) {
   return response.json();
 }
 
-// ⚠ Searching an artist by bare name is the weak join in this script: MusicBrainz `score` is string similarity, so a *different* act with the same name scores 100. Jakob's "Solace" is post-rock, but a classical "Jakob" won the name search and put `classical` on the post. Only used when there is no release to credit the artist for us.
+// The weak link: a bare-name search scores a different act with the same name 100, so it is used only when no release credits the artist.
 async function findArtistId(name, byName) {
   if (name in byName) return byName[name];
   const found = await mb('artist', {query: `artist:"${name}"`, limit: 1});
@@ -126,7 +126,7 @@ async function runFetch(posts) {
   for (const post of posts) {
     if (cache[post.file]) continue;
     try {
-      // 20 posts (live sessions, one-off videos) have no album — the artist's own genres are all MusicBrainz can offer them, and a name search is then the only way in.
+      // Posts with no album (live sessions, one-off videos) can only get the artist's genres, found by name.
       const release = post.album
         ? await lookupRelease(post.artist, post.album)
         : {id: null, artistMbid: null, genres: []};

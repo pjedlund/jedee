@@ -1,13 +1,4 @@
-// Unit tests for the genre grouping used by the /jams/genres/ index
-// (src/_config/collections.js → genreList). Pure function over a fake
-// collection: no Eleventy, no IO.
-//
-// Run: npm run test:unit   (or: node --test tests/genre-list.test.js)
-//
-// The two behaviours worth pinning: `genre` is stored as Obsidian [[wikilinks]]
-// so the brackets must never reach a URL or a label, and the vocabulary has
-// case drift ("Soundtrack" vs "soundtrack") that slugging is expected to
-// collapse onto ONE page rather than split into two near-empty ones.
+// Unit tests for the /jams/genres/ grouping (genreList in src/_config/collections.js): [[wikilink]] brackets must never reach a URL or label, and case variants ("Soundtrack", "soundtrack") must land on one page. Run: node --test tests/genre-list.test.js
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'

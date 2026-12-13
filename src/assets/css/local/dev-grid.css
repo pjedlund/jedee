@@ -1,7 +1,4 @@
-/*
-DEV GRID
-⌥G (dev-grid.js) toggles the column grid, ⌥R the prose rhythm lattice. The overlay is a .wrapper copying the page's --wrapper-width, so its dashed (feature) and dotted (popout) lines are the real breakout edges, shown on prose pages only (data-wide hides them); inside the content track, design-file columns of 6.25rem with 2rem gutters (12 in 97rem, 8 in 64rem) scale with the track and turn faint once it is narrower than full width.
-*/
+/* DEV GRID: ⌥G (dev-grid.js) toggles the column grid, ⌥R the prose rhythm lattice. The dashed and dotted lines are the real breakout edges, shown on prose pages only. */
 .dev-grid {
   /* ⚠ copies of the .wrapper --feature (6.25rem) and --popout (2rem) maxima in wrapper.css */
   --dev-grid-col: 6.25;
@@ -54,7 +51,7 @@ DEV GRID
   display: none;
 }
 
-/* Drawn over the page from its top edge, so it's the same lattice on every page; darken (light) and lighten (dark) blending keeps text above the lines and card backgrounds below them. */
+/* Drawn from the page's top edge, so it's the same lattice on every page; the blending keeps text above the lines and card backgrounds below. */
 .dev-rhythm {
   position: absolute;
   inset-block-start: 0;

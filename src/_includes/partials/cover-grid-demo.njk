@@ -1,4 +1,4 @@
-{# The cover grid as a live demo: the newest jam of each color family, with switches that hide the covers and hold the duotone on. Used by the Design System and, through the wiki layout's `demo:` key, the wiki page Duotone. The including page also includes css/cover-grid.css and css/cover-grid-demo.css. ⚠ The switches work through :has() alone, no script. #}
+{# The cover grid as a live demo, for the Design System and the wiki page Duotone (through `demo:`); its switches work through :has() alone. The including page also includes css/cover-grid.css and css/cover-grid-demo.css. #}
 {%- set coverItems = [] %}
 {%- for family in ['red', 'orange', 'green', 'blue', 'gray'] %}
   {%- set hit = [] %}

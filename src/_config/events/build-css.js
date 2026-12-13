@@ -25,12 +25,12 @@ const buildCss = async (inputPath, outputPaths) => {
           .map(file => path.join(basedir, file));
       }
     }),
-    // ⚠ Given the config as a file, Tailwind only rereads it when something it imports changes, and tokens are read, not imported: an edited token would need a dev server restart.
+    // Given the config as a file, Tailwind rereads it only when something it imports changes, and tokens are read, not imported: an edited token would need a dev server restart.
     tailwindcss({...tailwindConfig, theme: themeFromTokens()}),
     autoprefixer,
     cssnano
   ]).process(inputContent, {from: inputPath});
-  // ⚠ cssnano drops the quotes round the placeholder, and a dotted host is only valid inside quotes: the browser would throw the whole rule away. The site's own links get no ↗.
+  // ⚠ cssnano drops the quotes round the placeholder, and a dotted host is only valid inside quotes: the browser would throw the whole rule away. This site's links get no ↗.
   const css = result.css.replace(/\[href\*=["']?__SITE_DOMAIN__["']?\]/g, `[href*="${siteDomain}"]`).replaceAll('__SITE_DOMAIN__', siteDomain);
 
   for (const outputPath of outputPaths) {
@@ -41,7 +41,7 @@ const buildCss = async (inputPath, outputPaths) => {
   return css;
 };
 
-// Serving ALSO writes the global CSS as a plain file, so a CSS save costs no Eleventy rebuild. ⚠ Condition must stay in step with the runMode branch in head/css-inline.njk, which is what links this file.
+// Serving also writes the global CSS as a plain file, so a CSS save costs no Eleventy rebuild; keep the condition in step with the runMode branch in head/css-inline.njk.
 const GLOBAL_SRC = 'src/assets/css/global/global.css';
 const globalOutputs = () =>
   process.env.ELEVENTY_RUN_MODE === 'serve'
@@ -63,7 +63,7 @@ export const watchGlobalCss = () => {
       50
     );
   };
-  // ⚠ unref() is what lets Ctrl+C stop the dev server: Eleventy's SIGINT handler only closes its own watchers, and an open fs.watch keeps Node alive.
+  // unref() lets Ctrl+C stop the dev server: Eleventy's SIGINT handler only closes its watchers, and an open fs.watch keeps Node alive.
   return ['src/assets/css/global', themeDir()].map(folder => watch(folder, {recursive: true}, rebuild).unref());
 };
 

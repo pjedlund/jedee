@@ -1,4 +1,4 @@
-{# Archive card for the Photo type: photo.src is a local asset, so {% imageKeys %} with keepMetadata, and the licence travels in the file. data-photo keeps the natural aspect ratio for the masonry; u-photo stays on the post page (spec §6). #}
+{# Photo card: {% imageKeys %} with keepMetadata, so the licence travels in the file; data-photo keeps the natural aspect ratio. u-photo belongs on the post page only. #}
 
 {% set headingLevel = headingLevel | default("h2") %}
 {% set definedDate = definedDate | default(item.date) %}

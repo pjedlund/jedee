@@ -1,4 +1,4 @@
-/* One color per activity type: map dots, the table's icons and the page's meta icon. In the variables layer, where it was in the shared CSS, so a theme can still override it. ⚠ Orienteering changes shade per theme so it never matches the green's lightness — the two are only told apart by lightness under red–green color blindness. ⚠ Fixed colors (colorSystem.json `fixed`): a legend doesn't turn with the base. */
+/* One color per activity type (map dots, table icons, meta icon), fixed whatever the base, in the variables layer so a theme can override it. Orienteering shifts shade per theme so it never matches the green's lightness. */
 @layer variables {
 :root {
   --color-activity-orienteering-on-light: var(--color-fixed-orange-600);

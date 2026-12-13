@@ -1,7 +1,4 @@
-/*
-KBD
-A key cap for a key the reader presses, in prose and the shortcuts dialog. A combination nests one <kbd> per key inside an outer <kbd>, which stays plain (HTML spec).
-*/
+/* KBD: a key cap in prose and the shortcuts dialog. A combination nests one <kbd> per key inside an outer <kbd>, which stays plain (HTML spec). */
 @layer blocks {
 kbd:not(:has(kbd)) {
   --kbd-bg: var(--color-bg-higher);

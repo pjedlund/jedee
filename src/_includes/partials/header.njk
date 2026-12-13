@@ -15,7 +15,7 @@
       {% css "local" %}{% include "css/site-logo.css" %}{% endcss %}
     {% endif %}
     <div class="cluster">
-      {# Soft-launch: nav hidden in production (meta.navigation.hideNav) but always revealed in local dev (`eleventy --serve`) so it stays testable. Parenthesised because Nunjucks parses `not A or B` as `not (A or B)`. #}
+      {# Soft-launch: nav hidden in production (meta.navigation.hideNav), always shown under `eleventy --serve`. Parenthesised because Nunjucks reads `not A or B` as `not (A or B)`. #}
       {# No post type has posts → no nav, so MENU never opens an empty panel. #}
       {% set navPostCount = 0 %}
       {% for item in navigation.postTypes %}{% set navPostCount = navPostCount + collections[item.collection].length %}{% endfor %}

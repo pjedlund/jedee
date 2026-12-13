@@ -1,7 +1,4 @@
-/*
-COVER GRID
-An archive as covers only (Jams, genres, Reading, Watching): partials/cover-grid.njk. Each tile is painted in its post's color family; the cover shows on it as it loads. Hover shows a duotone of that family and the caption.
-*/
+/* COVER GRID: an archive as covers only (partials/cover-grid.njk). Hover shows a duotone of the post's color family and the caption. */
 @import './cover-colors.css' layer(blocks);
 
 @layer blocks {
@@ -33,7 +30,7 @@ An archive as covers only (Jams, genres, Reading, Watching): partials/cover-grid
   transition: box-shadow var(--cover-grid-speed) var(--ease-out-quad), transform var(--cover-grid-speed) var(--ease-out-quad);
 }
 
-/* ⚠ The image transform wraps each cover in a <picture>; without a height on it, a wide cover keeps its shape and leaves the tile's color below. */
+/* The image transform wraps each cover in a <picture>; without a height on it, a wide cover leaves the tile's color showing below. */
 .cover-grid picture {
   display: block;
   block-size: 100%;
@@ -46,7 +43,7 @@ An archive as covers only (Jams, genres, Reading, Watching): partials/cover-grid
   transition: filter var(--cover-grid-speed) var(--ease-out-quad);
 }
 
-/* The duotone: a grey cover, whites multiplied to the light end, blacks lifted to the dark end. ⚠ The z-index matters: a filtered img paints above an unindexed ::before. */
+/* The duotone. Keep the z-index: a filtered img paints above an unindexed ::before. */
 .cover-grid a::before,
 .cover-grid a::after {
   content: '';

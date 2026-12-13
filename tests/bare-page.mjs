@@ -9,7 +9,7 @@ import { makeTempSite } from './lib/temp-site.mjs';
 const root = path.resolve(import.meta.dirname, '..');
 const kb = bytes => `${(bytes / 1024).toFixed(1)} KB`;
 const BARE_PAGE = '---\ntitle: Bare\nlayout: base\npermalink: /bare/\n---\n\n<p>Just words.</p>\n';
-// ⚠ These are the numbers on the old, full-featured page, measured before the trimming started. A bare page is meant to land far under them.
+// The old, full-featured page's numbers, measured before the trimming; a bare page should land far under them.
 const BEFORE = { total: 88, gzip: 21, sharedCss: 54, pageCss: 8, html: 23 };
 
 const switches = Object.fromEntries([...SWITCHES, 'nameReveal', 'viewRepo'].map(name => [name, false]));

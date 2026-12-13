@@ -1,12 +1,9 @@
-/*
-SORTABLE TABLE
-The column-head buttons that sortable-table.js adds (webc/sortable-table.webc). A button reads as the head's own text; a chevron marks the sorted column and shows faintly on the others under the pointer or keyboard focus.
-*/
+/* SORTABLE TABLE: the column-head buttons that sortable-table.js adds (webc/sortable-table.webc). */
 sortable-table {
   --sort-arrow-size: 0.32em;
   --sort-arrow-gap: var(--space-3xs);
   --sort-arrow-hint: 0.4;
-  --sort-arrow-middle: 0.8em; /* the x-height's middle below the head's first line top, measured for Source Sans at the table's leading; the cap middle (0.71em) reads high beside a word with descenders */
+  --sort-arrow-middle: 0.8em; /* the x-height's middle, measured for Source Sans at the table's leading; re-measure if the font changes */
 
   display: block;
 }
@@ -30,7 +27,7 @@ sortable-table thead button {
   cursor: pointer;
 }
 
-/* CSS-drawn chevron, as in the breadcrumb (no arrow glyphs in the font subset); absolutely placed after the text so nothing moves when it appears. The drawn V sits 0.354 of the box's side off its centre, so the offsets below put the V itself on the small caps' middle. */
+/* CSS-drawn chevron (no arrow glyphs in the font subset), placed after the text so nothing moves when it appears; the offsets put the drawn V on the small caps' middle. */
 sortable-table thead button::after {
   content: '';
   position: absolute;

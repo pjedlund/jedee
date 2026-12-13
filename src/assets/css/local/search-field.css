@@ -1,9 +1,6 @@
-/*
-SEARCH FIELD
-The input row inside the search panel; included by search.njk beside search.css.
-*/
+/* SEARCH FIELD: the input row in the search panel; included by search.njk beside search.css. */
 
-/* Laid out like a result row (search-results.css): same inline padding, icon box and gap, so the magnifier centres over the type icons and the typed text starts at the titles. */
+/* Laid out like a result row (search-results.css), so the magnifier centres over the type icons and the typed text starts at the titles. */
 .search-field {
   --gutter: var(--space-xs);
   --cluster-wrap: nowrap;
@@ -37,12 +34,12 @@ The input row inside the search panel; included by search.njk beside search.css.
   outline: none;
 }
 
-/* WebKit's own cancel button is drawn at a fixed pixel size, so it stops matching the row the moment the page is zoomed — .search-clear is the one that scales. */
+/* WebKit's cancel button is a fixed pixel size and stops matching the row when the page is zoomed; .search-clear is the one that scales. */
 .search-input::-webkit-search-cancel-button {
   display: none;
 }
 
-/* The UA default measured 4.37:1 in light and 3.42:1 in dark; placeholder text is text, so it takes the muted tone. */
+/* Placeholder text is text, so it takes the muted tone; the browser default falls below 4.5:1. */
 .search-input::placeholder {
   color: var(--color-text-muted);
   opacity: 1;
@@ -56,7 +53,7 @@ The input row inside the search panel; included by search.njk beside search.css.
   background: transparent;
   border: none;
   border-radius: var(--border-radius-medium);
-  color: var(--color-text-muted); /* ⚠ not text-faint: a working icon needs 3:1, and faint is 2.76:1 on the panel */
+  color: var(--color-text-muted); /* not text-faint: a working icon needs 3:1, and faint is 2.76:1 on the panel */
   cursor: pointer;
 }
 

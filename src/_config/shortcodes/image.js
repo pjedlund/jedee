@@ -2,7 +2,7 @@ import Image from '@11ty/eleventy-img';
 import sharp from 'sharp';
 import path from 'node:path';
 
-// HTML-escape a value for safe interpolation into the markup we build by hand. This shortcode returns raw HTML, so it bypasses Nunjucks' auto-escaping: a straight `"` in a frontmatter `alt`/`caption` would otherwise close the attribute and make the html-minify transform throw a Parse Error, failing the production build. The set covers both attribute and text-node contexts.
+// Escapes a value for the hand-built markup: this shortcode's raw HTML skips Nunjucks' escaping, and a straight `"` in alt or caption breaks the production build.
 const HTML_ESCAPES = {
   '&': '&amp;',
   '<': '&lt;',
@@ -30,7 +30,7 @@ export const cleanXmp = xmp =>
     .replace(/<(exif:GPS\w+|Iptc4xmpCore:CreatorContactInfo)\b[^>]*>[\s\S]*?<\/\1>/g, '')
     .replace(/\s(exif:GPS\w+|Iptc4xmpCore:Ci\w+)="[^"]*"/g, '');
 
-// Originals keep the color profile and their XMP (licence, title, caption); never EXIF, so camera GPS and the embedded preview stay out. ⚠ Only for files that are yours to publish: activity map scans carry GPS.
+// Originals keep the color profile and their XMP (licence, title, caption) but never EXIF, so camera GPS stays out. Only for files that are yours to publish: activity map scans carry GPS.
 export const keepOriginalMetadata = async sharp => {
   sharp.keepIccProfile();
   const {xmp} = await sharp.metadata();
@@ -46,7 +46,7 @@ const detailCrop = async (src, {focus = '50% 50%', scale = 0.5, aspect = 3 / 4, 
   const clamp = (v, max) => Math.min(Math.max(v, 0), max);
   const left = clamp(Math.round(fx * width - w / 2), width - w);
   const top = clamp(Math.round(fy * height - h / 2), height - h);
-  // ⚠ The explicit resize is what makes eleventy-img read the cropped size for width/height and the srcset.
+  // The explicit resize makes eleventy-img read the cropped size for width/height and the srcset.
   return function cropToDetail(image, {width: target}) {
     image.extract({left, top, width: w, height: h}).resize(target, Math.round((target * h) / w));
   };
@@ -73,7 +73,7 @@ const processImage = async options => {
     crop
   } = options;
 
-  // Positional callers pass null to skip an argument ("add null to skip"), which bypasses the destructuring default — normalize it here.
+  // Positional callers pass null to skip an argument, which skips the destructuring default, so it is set here.
   loading = loading ?? 'lazy';
 
   // Set sizes based on loading (if not provided)
@@ -108,7 +108,7 @@ const processImage = async options => {
     ...(keepMetadata && {transform: keepOriginalMetadata})
   });
 
-  // With `crop` the page shows a detail and only the lightbox gets the whole image. ⚠ The output folder is cached between builds and a same-named file is never redone, so the name carries the spot ("-detail-35-65"); change the name too if you change detailCrop's scale or aspect.
+  // With `crop` the page shows a detail and the lightbox the whole image. ⚠ A same-named output file is never redone, so the name carries the spot ("-detail-35-65"): change it too if you change detailCrop's scale or aspect.
   const cropWidths = crop?.widths ?? [224, 448];
   const cropSpot = crop && crop.focus && crop.focus !== '50% 50%' ? `-${String(crop.focus).replace(/%/g, '').trim().split(/\s+/).join('-')}` : '';
   const pictureMetadata = crop
@@ -119,7 +119,7 @@ const processImage = async options => {
       })
     : metadata;
 
-  // Prefer JPEG for the <img> fallback src (and the lightbox zoom target); when jpeg isn't among the requested formats (e.g. formats: ["webp"]), use the last format listed instead of crashing on metadata.jpeg.
+  // JPEG for the fallback src and the lightbox target; without jpeg in the formats, the last format listed.
   const fallbackFormat = metadata.jpeg ?? Object.values(metadata).at(-1);
   const lowsrc = fallbackFormat[fallbackFormat.length - 1];
   const pictureFallback = pictureMetadata.jpeg ?? Object.values(pictureMetadata).at(-1);
@@ -140,7 +140,7 @@ const processImage = async options => {
     alt,
     loading,
     'decoding': loading === 'eager' ? 'sync' : 'async',
-    // Eager = above-the-fold hero = the likely LCP element. fetchpriority is the modern replacement for image preload when the img is in the initial HTML (web.dev/articles/fetch-priority; cross-browser since Firefox 132).
+    // An eager image is above the fold and likely the LCP element, so it is fetched first.
     ...(loading === 'eager' && {'fetchpriority': 'high'}),
     ...(imageClass && { class: imageClass }),
     'eleventy:ignore': ''
@@ -148,7 +148,7 @@ const processImage = async options => {
 
   const pictureElement = `<picture> ${imageSources}<img ${imageAttributes}></picture>`;
 
-  // Lightbox mode: wrap the picture in the <photo-lightbox> WebC component. The largest JPEG is the pre-JS link target and sets the slide dimensions; the full srcset goes to data-pswp-srcset so PhotoSwipe picks the right size, plus the AVIF srcset for browsers that can show it. The component renders the <figcaption> OUTSIDE the link.
+  // Lightbox mode: <photo-lightbox> gets the largest JPEG as the no-JS link and slide size, and the srcsets for PhotoSwipe; it puts the <figcaption> outside the link.
   if (lightbox) {
     const lightboxAttributes = stringifyAttributes({
       '@href': lowsrc.url,
@@ -159,7 +159,7 @@ const processImage = async options => {
       ...(crop && {'@cropped': 'true'}),
       ...(caption && {'@caption': caption})
     });
-    // The <div> wrapper is load-bearing in markdown: markdown-it rejects the @-prefixed WebC props as invalid HTML attributes, so a bare <photo-lightbox @…> line gets escaped + smart-quoted as text. A chunk that STARTS with a known block tag is taken as one raw html_block. containerClass goes on this outer div, not the inner picture: wrapper breakout classes (.feature etc.) only work on a direct child of .wrapper.
+    // The <div> keeps markdown-it from escaping the @-props of <photo-lightbox>. containerClass goes on it, since breakout classes only work on direct children of .wrapper.
     return `<div${containerClass ? ` class="${escapeHtml(containerClass)}"` : ''}><photo-lightbox ${lightboxAttributes}><picture slot="image"> ${imageSources}<img ${imageAttributes}></picture></photo-lightbox></div>`;
   }
 
@@ -204,7 +204,7 @@ export const imageKeysShortcode = async (options = {}) => {
   return processImage(options);
 };
 
-// Responsive image that opens in the PhotoSwipe lightbox. Usable in any template or markdown post: {% lightbox "/assets/images/foo.jpg", "alt", "caption" %} Positional order is identical to {% image %}; pass null to skip. e.g. a feature-width lightbox: {% lightbox "…", "alt", null, null, "feature" %} (named parameters: {% imageKeys %} with "lightbox": true).
+// An image that opens in the lightbox, in the same order as {% image %} (null to skip): {% lightbox "/assets/images/foo.jpg", "alt", "caption" %}. Named parameters: {% imageKeys %} with "lightbox": true.
 export const lightboxShortcode = async (
   src,
   alt,

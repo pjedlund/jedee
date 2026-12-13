@@ -1,9 +1,4 @@
-// Unit tests for the five webmention filters (src/_config/filters/webmentions.js).
-// These are the pure slicing helpers the render partial composes; the data file
-// (network/cache) is deliberately not exercised here. Asserted against a small
-// JF2-shaped fixture mirroring webmention.io's `mentions.jf2` `children` array.
-//
-// Run: npm run test:unit   (or: node --test tests/webmentions.test.js)
+// Unit tests for the webmention filters (src/_config/filters/webmentions.js) against a small JF2 fixture; the data file is not tested here. Run: node --test tests/webmentions.test.js
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -18,7 +13,7 @@ import { author } from '../src/_data/meta.js'
 const A = 'https://site.example/notes/a/'
 const B = 'https://site.example/notes/b/'
 
-// Minimal JF2 feed: two mentions on A (a like + a reply) and one own like on B.
+// Minimal JF2 feed: two mentions on A (a like + a reply) and the site's like on B.
 const feed = {
   lastFetched: '2026-06-01T00:00:00.000Z',
   children: [
@@ -70,7 +65,7 @@ test('webmentionGetForUrl: a list of targets merges twins, one source reacting t
 })
 
 test('webmentionisOwn: true only for the site owner\'s identities', () => {
-  // own apex URL
+  // the site's apex URL
   assert.equal(webmentionisOwn({ author: { url: author.website } }), true)
   // every rel=me profile in settings
   assert.ok(author.me.length > 0, 'settings has no rel=me profiles to test')
@@ -83,9 +78,7 @@ test('webmentionisOwn: true only for the site owner\'s identities', () => {
 })
 
 test('webmentionisOwn: true for the silo-post self-echo (brid.gy /post/ source)', () => {
-  // Bridgy backfeeds a Flickr photo's own description as a mention-of with a
-  // /post/ source — drop it, even though its author is a silo profile (Flickr),
-  // not one of the site owner's own identity URLs.
+  // Bridgy sends a Flickr photo's description back as a mention-of with a /post/ source: drop it, though its author is a silo profile.
   assert.equal(
     webmentionisOwn({
       'wm-source': 'https://brid.gy/post/flickr/36098627@N00/53236844443',
@@ -94,7 +87,7 @@ test('webmentionisOwn: true for the silo-post self-echo (brid.gy /post/ source)'
     }),
     true
   )
-  // …but his own genuine comment (a /comment/ source) still renders.
+  // …but a real comment (a /comment/ source) still renders.
   assert.equal(
     webmentionisOwn({
       'wm-source': 'https://brid.gy/comment/flickr/36098627@N00/53236844443/123',

@@ -1,5 +1,5 @@
 // jedee's Micropub server: turns an incoming h-entry into a .md in src/posts/<type>/, committed through the GitHub API. How and why: the wiki page "Micropub" and the `micropub` skill.
-// ⚠ Steer the engine (@benjifs/micropub 2.0.1) only through its constructor options, never by editing its source. The three patch points:
+// Steer the engine (@benjifs/micropub 2.0.1) only through its constructor options, never by editing its source:
 //   • formatSlug -> this site's folder, minus the engine's unix-timestamp prefix (patch points 1+2)
 //   • store      -> rewrites the front matter to this site's shape before the commit (patch point 3)
 // v1 is create-only, text post types.
@@ -51,7 +51,7 @@ export const MEDIA_KEY = {
   'listen-of': 'source'
 }
 
-// A workout arrives as a plain h-entry the engine routes as a note; the store reroutes it to activities/. ⚠ Store only recorded numbers: pace/speed is derived at render.
+// A workout arrives as a plain h-entry the engine routes as a note; the store moves it to activities/. Store only recorded numbers: pace and speed are worked out at render.
 export const WORKOUT_KEY = {
   activity: 'activityType',
   distance: 'distanceKm',
@@ -106,7 +106,7 @@ export const targetSlug = (data = {}) => {
   }
 }
 
-// Flatten a jf2 value that may arrive as an array or a nested h-cite object down to the plain string the layouts expect (e.g. href="{{ likeOf }}").
+// Flatten a jf2 value (an array or a nested h-cite) to the plain string the layouts expect.
 export const flatten = (v) => {
   if (Array.isArray(v)) v = v[0]
   if (v && typeof v === 'object') return v.url || v.value || v.name || ''
@@ -158,7 +158,7 @@ export const rewriteFrontmatter = (data = {}) => {
       else if (value === 'private') out.draft = true
       continue
     }
-    // A workout's flat property -> the training post's frontmatter key. Numeric props (distance/duration/hr/energy) are coerced; empty/non-numeric ones are skipped so they never write a null or NaN line.
+    // A workout's flat property -> the activity's front-matter key; numbers that are empty or not numbers are skipped, never written as null or NaN.
     if (key in WORKOUT_KEY) {
       const target = WORKOUT_KEY[key]
       const v = flatten(value)
@@ -171,7 +171,7 @@ export const rewriteFrontmatter = (data = {}) => {
       }
       continue
     }
-    // A watch/read/listen h-cite: take its url as the identity key, then recover the title/cover/year/(artist|author)/plot the layouts (and Obsidian filenames) need. A jam diverges from film/book in two cite fields (see below), so the listen case is split out.
+    // A watch/read/listen h-cite: its url is the identity key, the rest fills title, cover, year, artist or author and plot; a jam differs in two fields (below).
     if (MEDIA_KEY[key]) {
       mediaSeen = true
       const isListen = key === 'listen-of'
@@ -185,7 +185,7 @@ export const rewriteFrontmatter = (data = {}) => {
             : null
       if (cite) {
         if (cite.name && !out.title) out.title = flatten(cite.name)
-        // A jam's cite name is also its release: the Listen editor only knows the album, so mirror it into `album` (film/book have no album concept).
+        // A jam's cite name is also its album: the Listen editor only knows the album, so copy it into `album`.
         if (isListen && cite.name && !('album' in out)) out.album = flatten(cite.name)
         if (cite.photo && !out.cover) out.cover = flatten(cite.photo)
         if (cite.published && !('year' in out)) out.year = flatten(cite.published)
@@ -203,16 +203,16 @@ export const rewriteFrontmatter = (data = {}) => {
     out[key] = value
   }
 
-  // The media editors also send the poster top-level as `featured`; use it as a `cover` fallback only inside a media post (never let it pollute other types).
+  // The media editors also send the poster as `featured`; use it as a `cover` fallback in a media post only.
   if (mediaSeen && data.featured && !out.cover) out.cover = flatten(data.featured)
 
-  // Upgrade a thumbnail cover URL (Apple Music / OpenLibrary) to full-res so the build self-hosts a sharp image rather than a tiny upscale.
+  // Ask for the full-size cover (Apple Music, OpenLibrary), since the build never upscales.
   if (out.cover) out.cover = upgradeCoverUrl(out.cover)
 
   // A titled post's `mp-slug` becomes a `slug` URL field, so the file keeps its Title-Case name. A title-less post already used it as the filename.
   if (out.title && data['mp-slug']) out.slug = flatten(data['mp-slug'])
 
-  // ⚠ Front matter carries only the user's tags: the folder's `posts` tag is added by the data cascade, so re-adding it would double it.
+  // Front matter carries only the user's tags: the folder's data file adds `posts`.
   if ('tags' in out) {
     const user = (Array.isArray(out.tags) ? out.tags : [out.tags]).filter(Boolean)
     const userTags = [...new Set(user)].filter((tag) => tag !== FIREHOSE_TAG)
@@ -264,7 +264,7 @@ export const ymd = (d) => {
   return Number.isNaN(dt.getTime()) ? '' : dt.toISOString().slice(0, 10)
 }
 
-// A workout's committed filename + public URL. The engine has no `workout` type and routed it to notes/ — force `activities` instead, with a dated kebab slug (`2026-06-29-run-5-2-km`) so same-day repeats don't collide. Pure.
+// A workout's filename and URL: activities/ instead of notes/, with a dated slug (`2026-06-29-run-5-2-km`) so same-day repeats don't collide.
 export const workoutFile = (filename, data = {}) => {
   const unchanged = { finalName: filename, location: null }
   const m = filename.match(/^(.*)\/([^/]+)\/([^/]+)\.md$/)
@@ -339,7 +339,7 @@ export const titleFromTarget = (data = {}) => {
   return ''
 }
 
-// Guarantee a title: keep an existing one (media/article/client `name`), else derive content-first, else from the response target. Returns the data with `title` first; leaves a truly empty post (no content, no target) title-less.
+// Keep an existing title, else take one from the body, else from the response target; a post with neither stays title-less.
 export const ensureTitle = (data = {}, content = '') => {
   if (data.title) return data
   const derived = titleFromContent(content) || titleFromTarget(data)
@@ -364,17 +364,17 @@ class JedeeStore {
     const parsed = matter(content)
     const data = rewriteFrontmatter(parsed.data)
 
-    // A workout routes to src/posts/activities/ with a dated filename and its own title, so it skips the generic title/slug path.
+    // A workout goes to src/posts/activities/ with a dated filename, so it skips the usual title and slug steps.
     if ('activityType' in data) {
       const { finalName, location } = workoutFile(filename, data)
       if (location && this.onLocation) this.onLocation(location)
       return this.inner.createFile(finalName, matter.stringify(parsed.content, data))
     }
 
-    // Guarantee a `title` so the post isn't blank in <title>/OG/feeds/cards/p-name. The SAME title drives the slug for a title-less post, so filename, URL and <h1> all match; a titled post keeps its Obsidian filename instead.
+    // Every post gets a `title`; for a title-less post the same title drives the slug, so filename, URL and <h1> match.
     const titled = ensureTitle(data, parsed.content)
 
-    // resolveFilename gives a titled post an Obsidian Title-Case filename and upgrades a title-less post's bare-timestamp slug, reporting the public URL so the Location header stays in sync.
+    // A Title-Case filename for a titled post, a real slug for a bare timestamp; the URL comes back for the Location header.
     const { finalName, location } = resolveFilename(filename, data, parsed.content, titled.title)
     if (location && this.onLocation) this.onLocation(location)
 

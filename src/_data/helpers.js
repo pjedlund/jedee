@@ -11,7 +11,7 @@ export function getLinkActiveState(itemUrl, pageUrl) {
 
   // Ensure pageUrl is a string before proceeding
   if (typeof pageUrl === 'string') {
-    // ⚠ aria-current="page" only on the exact page; a section ancestor gets data-state alone (nav-accessible: one current page).
+    // aria-current="page" only on the exact page; a section ancestor gets data-state alone.
     if (itemUrl === pageUrl) {
       response = ' aria-current="page"';
     } else if (itemUrl.length > 1 && pageUrl.startsWith(itemUrl.replace('/page-0/', ''))) {

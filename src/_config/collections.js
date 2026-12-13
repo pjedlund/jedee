@@ -8,7 +8,7 @@ export const resolvePicks = (items, picks = []) => {
   const byPath = new Map(items.map(item => [item.inputPath, item]));
   return (picks ?? []).flatMap(({ type, post }) => {
     const inputPath = `./src/posts/${type}/${post}.md`;
-    // ⚠ A pick that doesn't exist stops the build, so a renamed post can't drop off a page silently.
+    // A pick that doesn't exist stops the build, so a renamed post can't drop off a page unnoticed.
     if (!fs.existsSync(inputPath)) throw new Error(`Picked post not found: ${inputPath} (featured.yaml or now.md)`);
     return byPath.get(inputPath) ?? []; // a draft is left out of production builds, like everywhere else
   });
@@ -23,20 +23,20 @@ export const showInSitemap = collection => {
   return collection.getFilteredByGlob('./src/**/*.{md,njk}');
 };
 
-/** Per-type collections — filter posts by the `category` field (set in each src/posts/<type>/<type>.json). Kept out of `tags` so it never pollutes the /tags/ index. */
+/** Per-type collections, filtered on `category` (set in each type's folder data file) and kept out of `tags` so the /tags/ index stays clean. */
 export const byCategory = cat => collection =>
   collection
     .getFilteredByGlob('./src/posts/**/*.md')
     .filter(item => item.data.category === cat)
     .reverse();
 
-/** Every per-type collection name; add a type here to register its collection. Layout aliases stay explicit in eleventy.config.js — `article` uses layout: post (no article.njk), so an alias loop would break. */
+/** Every per-type collection name; add a type here to register its collection. Layout aliases stay listed by hand in eleventy.config.js, since `article` uses layout: post. */
 export const POST_TYPES = ['article', 'note', 'reading', 'jam', 'watching', 'bookmark', 'reply', 'rsvp', 'like', 'repost', 'photo', 'recipe', 'event', 'audio', 'video', 'activity'];
 
-/** Each category's folder in src/posts, which is also its archive page and feed name (src/pages/<folder>.njk, src/feeds/<folder>*). Used to ignore a switched-off type. */
+/** Each category's folder in src/posts, also the name of its archive page and feeds; used to ignore a switched-off type. */
 export const POST_TYPE_DIRS = {article: 'articles', note: 'notes', reading: 'reading', jam: 'jams', watching: 'watching', bookmark: 'bookmarks', reply: 'replies', rsvp: 'rsvps', like: 'likes', repost: 'reposts', photo: 'photos', recipe: 'recipes', event: 'events', audio: 'audio', video: 'videos', activity: 'activities'};
 
-/** The post types a site builds: settings.postTypes, or all of them when the key is missing. ⚠ [] means none, and a name that isn't a post type stops the build so a typo can't hide a type. */
+/** The post types a site builds: settings.postTypes, or all of them when the key is missing; [] means none, and a name that isn't a post type stops the build. */
 export const enabledPostTypes = settings => {
   const given = settings?.postTypes;
   if (given === undefined || given === null) return POST_TYPES;
@@ -46,7 +46,7 @@ export const enabledPostTypes = settings => {
   return POST_TYPES.filter(type => given.includes(type));
 };
 
-/** All user-facing tags, excluding system tags. Per-type category names live in `category`, never in `tags`. Keep SYSTEM_TAGS minimal — firehose + EE built-ins only. */
+/** All tags shown to readers, without the system tags; keep SYSTEM_TAGS to the firehose and EE's built-ins. */
 const SYSTEM_TAGS = ['posts', 'docs', 'all', 'searchable'];
 
 export const tagList = collection => {
@@ -58,9 +58,7 @@ export const tagList = collection => {
   return Array.from(tagsSet).sort();
 };
 
-/** Jam genres as a browsable index, kept out of `tags` (like `byCategory`): `genre` is its own field, so pages live at /jams/genres/, never in /tags/.
- * Values are authored as [[wikilinks]] for the graph — brackets are stripped here and must never reach a URL or label.
- * Grouping is BY SLUG, collapsing case drift ("Soundtrack"/"soundtrack") onto one page. Returns [{name, slug, items}] sorted by name, newest jam first within a genre. */
+/** Jam genres for /jams/genres/, kept out of `tags` and grouped by slug so "Soundtrack" and "soundtrack" share a page: [{name, slug, items}] by name, newest jam first. */
 export const genreList = collection => {
   const groups = new Map();
 

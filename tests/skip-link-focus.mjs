@@ -55,7 +55,7 @@ for (const dir of builds) {
     await page.goto(`http://127.0.0.1:${server.address().port}${PAGE}`, { waitUntil: 'load' });
     const before = await page.evaluate(readLink);
     await page.keyboard.press('Tab');
-    // ⚠ Links ease their color, so the focused colors can only be read once that has finished.
+    // Links ease their color, so the focused colors can only be read once that has finished.
     await new Promise(done => setTimeout(done, 400));
     const after = await page.evaluate(readLink);
     await page.close();

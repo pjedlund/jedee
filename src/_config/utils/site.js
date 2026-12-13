@@ -1,4 +1,4 @@
-// The site's language, locale and kind (person or club) from settings.site, and the interface words for that language. ⚠ Paths are relative to the project root, like theme.js.
+// The site's language, locale and kind (person or club) from settings.site, and the interface words for that language. Paths are relative to the project root, like theme.js.
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -20,7 +20,7 @@ export function siteSettings() {
   return {lang, locale, type};
 }
 
-// English, then the chosen language over it (so a word nobody has translated yet shows in English instead of nothing), then the theme's own words.yaml over both (a site's own wording and facts).
+// English, then the chosen language over it (an untranslated word shows in English), then the theme's words.yaml over both (a site's wording and facts).
 export function loadWords() {
   const {lang} = siteSettings();
   const words = readYaml(`${WORDS}/en.yaml`);

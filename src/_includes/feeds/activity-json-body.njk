@@ -1,6 +1,4 @@
-{#-
-  Activity-aware JSON Feed body (jsonfeed.org/version/1.1). Identical to json-body.njk except it prepends the recorded numbers and the race map cover to content_html — see activity-atom-body.njk for the why (100 of the 157 activities have no body, so the plain body would syndicate a title and nothing else). Same stat line, same 1200px cap on the map. Set the same vars as json-body.njk before including.
--#}
+{#- JSON Feed body for activities: json-body.njk plus the stats and the race map in content_html (see activity-atom-body.njk). Expects the same variables as json-body.njk. -#}
 {
   "version": "https://jsonfeed.org/version/1.1",
   "title": "{{ feedTitle }}",

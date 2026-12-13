@@ -1,6 +1,4 @@
-// Updates the variables in the FigCraft design file from the active theme's tokens; the repo is the source, FigCraft the mirror.
-// Usage: `npm run figcraft:tokens` writes; `npm run figcraft:tokens -- --check` only reports. FIGCRAFT_FILE and FIGCRAFT_PORT override the defaults.
-// ⚠ Close the file in FigCraft first, or reopen it after: a window still holding the old version will refuse to save over the new one.
+// Updates the FigCraft file's variables from the active theme's tokens (`-- --check` only reports). Close the file in FigCraft first, or reopen it after: a window holding the old version refuses to save over the new one.
 
 import {execFile, execFileSync} from 'node:child_process';
 import {randomBytes} from 'node:crypto';

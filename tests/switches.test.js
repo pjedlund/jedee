@@ -11,14 +11,14 @@ import { SWITCHES, resolveSwitches } from '../src/_config/utils/switches.js'
 const ROOT = path.resolve(import.meta.dirname, '..')
 const NOTE = '---\ntitle: A small note\ndate: 2026-01-01\n---\n\nHello.\n'
 
-// The page, plus every script file it loads: the deferred scripts are bundled into a file of their own.
+// The page, plus every script file it loads: the deferred scripts are bundled into a separate file.
 function pageAndScripts(site, file) {
   const html = site.read(file)
   const scripts = [...html.matchAll(/<script[^>]*\ssrc="(\/[^"]+\.js)"/g)].map(match => match[1].slice(1)).filter(src => site.exists(src))
   return [html, ...scripts.map(src => site.read(src))].join('\n')
 }
 
-// What each switch puts on the page. ⚠ Look for markup or script text, never a bare class name: the inlined CSS names almost every class.
+// What each switch puts on the page. Look for markup or script text, never a bare class name: the inlined CSS names almost every class.
 const MARKERS = {
   easteregg: '<custom-easteregg',
   shortcuts: 'id="shortcuts"',
@@ -37,10 +37,10 @@ const MARKERS = {
   footer: '<footer class="site-footer',
 }
 
-// Markers that need no posts to show up. The menu needs posts and hideNav off, so it has a case of its own.
+// Markers that need no posts to show up. The menu needs posts and hideNav off, so it has a separate case.
 const PAGE = 'privacy/index.html'
 
-// ⚠ dateLinks has no marker: the throwaway copy has no git history, so its dates never get links either way.
+// dateLinks has no marker: the throwaway copy has no git history, so its dates never get links either way.
 test('every switch has a marker here', () => {
   assert.deepEqual(Object.keys(MARKERS).sort(), SWITCHES.filter(name => name !== 'mainNav' && name !== 'dateLinks').sort())
 })
@@ -79,7 +79,7 @@ test('on by default: the header, menu button area and footer are not empty', asy
   await site.build()
   const page = pageAndScripts(site, PAGE)
   for (const [name, marker] of Object.entries(MARKERS)) assert.ok(page.includes(marker), `${name}: ${marker} is missing with the default settings`)
-  // ⚠ A partial that renders to nothing inside a wrapped include would leave the tags and an empty shell, so look inside.
+  // A partial that renders to nothing inside a wrapped include would leave the tags and an empty shell, so look inside.
   const header = site.read(PAGE).match(/<header class="site-header[^>]*>([\s\S]*?)<\/header>/)[1]
   assert.match(header, /class="skip-link"/)
   assert.match(header, /class="breadcrumb"/)

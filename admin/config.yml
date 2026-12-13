@@ -1,11 +1,11 @@
 # yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@0.248.0/schema/sveltia-cms.json
-# Sveltia CMS at /admin/ — see _local/generated/Reference - Sveltia CMS as the edit layer.md. ⚠ Never add a `category` field: it's inherited from each folder's data file.
+# Sveltia CMS at /admin/; see the wiki "Sveltia CMS". ⚠ Never add a `category` field: it's inherited from each folder's data file.
 
 backend:
   name: github
   repo: pjedlund/jedee
   branch: main
-  # "Sign In with GitHub" asks for write access to public repos only (the default `repo` covers private ones too). ⚠ Needs the GitHub OAuth provider installed in Netlify.
+  # "Sign In with GitHub" asks for write access to public repos only (the default `repo` covers private ones too); needs the GitHub OAuth provider installed in Netlify.
   auth_scope: public_repo
 
 media_folder: src/assets/images
@@ -43,12 +43,12 @@ collections:
     label: Photos
     label_singular: Photo
     folder: src/posts/photos
-    thumbnail: false # ⚠ photo.src is a ./src/… build path Sveltia can't show, and image names don't follow post names
+    thumbnail: false # photo.src is a ./src/… build path Sveltia can't show, and image names don't follow post names
     create: false
     sortable_fields: *by_date
     fields:
       - *title
-      # ⚠ Leave photo.src and photo.downloads undeclared: they're kept as-is on save, and a field would rewrite src's path or retype the R2 byte counts.
+      # Leave photo.src and photo.downloads undeclared: they're kept as-is on save, and a field would rewrite src's path or retype the R2 byte counts.
       - name: photo
         label: Photo
         widget: object
@@ -215,7 +215,7 @@ collections:
     sortable_fields: *by_date
     fields: [*title, { name: inReplyTo, label: Event URL, widget: string }, { name: rsvp, label: RSVP, widget: select, options: ['yes', 'no', 'maybe', 'interested'], required: false }, *description, *date, *tags, *syndication, *draft, *body]
 
-  # Pages with layout: page (About, Accessibility, …). ⚠ Their Nunjucks tags (e.g. {{ personal.address }}) are kept as typed in the plain markdown body; new pages are made on the laptop, since they need a permalink.
+  # Pages with layout: page (About, Accessibility, …). Their Nunjucks tags (e.g. {{ personal.address }}) are kept as typed; new pages are made on the laptop, since they need a permalink.
   - name: pages
     label: Pages
     label_singular: Page
@@ -231,7 +231,7 @@ collections:
       - { name: date, label: Last changed, widget: string, required: false, hint: 'YYYY-MM-DD. On Accessibility and Privacy, bump only when the text changes in substance', pattern: ['^\d{4}-\d{2}-\d{2}', 'Start with YYYY-MM-DD'] }
       - *body
 
-# The site's settings file. ⚠ Sveltia rewrites the whole file on save and drops every comment, so settings.yaml has none: its notes live here, as hints.
+# The site's settings file. Sveltia rewrites the whole file on save and drops every comment, so settings.yaml has none: its notes live here, as hints.
 # @until 1.0.0 — switches.noindexSite in settings.yaml: flip to false at go-live, alongside hideNav. Laptop only, so neither is in the form.
 # @until 1.0.0 — switches.hideNav in settings.yaml: hides the main nav in production only; flip to false at go-live.
 # @until 1.0.0 — switches.hideFeatured in settings.yaml: hides Featured on the start page in production only; flip to false at go-live.
@@ -359,7 +359,7 @@ singletons:
     label: Featured
     file: src/_data/featured.yaml
     fields:
-      # One item per post: pick its type, then the post. Saved as { type: <folder in src/posts>, post: <path in it> }; ⚠ a post that no longer exists stops the build.
+      # One item per post: pick its type, then the post. Saved as { type: <folder in src/posts>, post: <path in it> }; a post that no longer exists stops the build.
       - name: posts
         label: Featured posts
         widget: list
@@ -382,7 +382,7 @@ singletons:
           - { name: replies, label: Reply, widget: object, fields: [{ name: post, label: Reply, widget: relation, collection: replies, search_fields: [title], display_fields: [title], filters: [{ field: draft, values: [true], exclude: true }] }] }
           - { name: reposts, label: Repost, widget: object, fields: [{ name: post, label: Repost, widget: relation, collection: reposts, search_fields: [title], display_fields: [title], filters: [{ field: draft, values: [true], exclude: true }] }] }
           - { name: rsvps, label: RSVP, widget: object, fields: [{ name: post, label: RSVP, widget: relation, collection: rsvps, search_fields: [title], display_fields: [title], filters: [{ field: draft, values: [true], exclude: true }] }] }
-  # /now (nownownow.com): what I'm up to, plus picked jams, films and books. ⚠ Picks are paths inside each folder; a pick that no longer exists stops the build.
+  # /now (nownownow.com): what I'm up to, plus picked jams, films and books. Picks are paths inside each folder; a pick that no longer exists stops the build.
   - name: now
     label: Now
     file: src/pages/now.md

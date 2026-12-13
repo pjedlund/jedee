@@ -1,4 +1,4 @@
-// <place-map> — fills a slotted empty box with a live, maximizable MapLibre map drawn from our own Protomaps tiles. esbuild bundles MapLibre into this file, so nothing loads until the is-land hydrates on idle. The inline map never wheel-zooms, so the page keeps scrolling; the maximize button grows THE SAME instance into a modal overlay where wheel + pinch turn on.
+// <place-map>: a live MapLibre map from this site's Protomaps tiles, loaded when the is-land wakes. Inline it never wheel-zooms; the maximize button moves the same map into an overlay where wheel and pinch work.
 // Three modes, decided by the slotted markup: single pin (data-lat/data-lon on the element), places (a slotted [data-place-list] whose [data-lat] rows are the data AND the no-JS path), route (a slotted GeoJSON LineString).
 import maplibregl from 'maplibre-gl';
 import { Protocol } from 'pmtiles';
@@ -6,7 +6,7 @@ import { layers, namedFlavor } from '@protomaps/basemaps';
 import { countStep, easeInOutQuad } from '../preloader-count.js';
 
 const TILES_URL = 'https://pub-820f82fa11f94b03ab1d34e77b3572f6.r2.dev/maps/sweden-20260916.pmtiles';
-// ⚠ Outside this box the tile file is empty, so a map reaching past it opens on Topographic instead.
+// Outside this box the tile file is empty, so a map reaching past it opens on Topographic instead.
 const COVERAGE = [10.5, 55.0, 24.5, 69.2]; // west, south, east, north
 const ASSETS = '/assets/map';
 const ATTRIB_OSM = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
@@ -30,7 +30,7 @@ const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TRI_HEIGHT = 28;
 const TRI_HALF_WIDTH = 16; // equilateral with TRI_HEIGHT
 const FINISH_OUTER = 20;
-const FINISH_INNER = 14; // ~IOF proportions (5 mm inside 7 mm); ⚠ keep the gap wider than LINE_WEIGHT or the circles merge
+const FINISH_INNER = 14; // ~IOF proportions (5 mm inside 7 mm); keep the gap wider than LINE_WEIGHT or the circles merge
 const LINE_WEIGHT = 4; // the route and both symbols
 
 maplibregl.addProtocol('pmtiles', new Protocol().tile);
@@ -43,7 +43,7 @@ function pageTheme() {
 
 // Any CSS color (var(), color-mix(), oklab…) → "rgba(…)" MapLibre can parse, by painting one pixel.
 const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-const probed = new Map(); // ⚠ each probe forces a page layout; keyed by theme + value, since a light-dark() value reads the same in both themes
+const probed = new Map(); // each probe forces a page layout; keyed by theme + value, since a light-dark() value reads the same in both themes
 function cssColor(el, prop) {
   const value = getComputedStyle(el).getPropertyValue(prop).trim();
   if (!value) return undefined;
@@ -92,15 +92,15 @@ function jedeeFlavor(el, theme) {
 
 const outsideCoverage = ([w, s, e, n]) => w < COVERAGE[0] || s < COVERAGE[1] || e > COVERAGE[2] || n > COVERAGE[3];
 
-// Marker popup: the date in italics, then the place's name on its own line, linked to the post. Styling is in place-map.css.
+// Marker popup: the date in italics, then the place's name on a separate line, linked to the post. Styling is in place-map.css.
 const popupHtml = (p) => {
   const name = p.url ? `<a href="${p.url}">${p.name}</a>` : p.name;
   return p.date ? `<i class="place-popup-date">${p.date}</i>${name}` : name;
 };
 
-// Flash-style preloader: the logo fills clockwise as the number counts 0 → 100 on one eased sequence; the map loading only sets its speed (preloader-count.js). ⚠ The canvas stays hidden until it reaches 100.
+// Preloader: the logo fills clockwise as the count runs 0 → 100; the map loading only sets its speed (preloader-count.js), and the canvas stays hidden until 100.
 const COUNT_PAUSE = 100; // calibration knob: the beat between the reveal and the count
-// Arrived by Back or Forward without the back/forward cache (an extension's unload handler is enough to lose it): the tiles are likely cached, so the count would only delay a map that is ready.
+// Arrived by Back or Forward without the back/forward cache: the tiles are likely cached, so skip the count.
 const CAME_BACK = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
 
 function preloader(box, map) {
@@ -119,7 +119,7 @@ function preloader(box, map) {
   const num = wrap.querySelector('span');
   let loaded = false;
   map.once('idle', () => (loaded = true));
-  const revealed = Promise.all(wrap.getAnimations().map((a) => a.finished)).catch(() => {}); // ⚠ not { subtree: true }: the endless sweep would never finish
+  const revealed = Promise.all(wrap.getAnimations().map((a) => a.finished)).catch(() => {}); // not { subtree: true }: the endless sweep would never finish
   return revealed.then(() => new Promise((r) => setTimeout(r, COUNT_PAUSE))).then(() => new Promise((resolve) => {
     let last; // the first drawn frame, not creation: MapLibre's setup can block the first frames
     let state = { p: 0, speed: 1 };
@@ -266,7 +266,7 @@ function buildOverlay() {
   closeBtn.type = 'button';
   closeBtn.className = 'place-map-overlay-close';
   closeBtn.setAttribute('aria-label', 'Close map');
-  closeBtn.innerHTML = '<svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 256 256" fill="currentColor"><path d="M208.49 191.51a12 12 0 0 1-17 17L128 145l-63.51 63.49a12 12 0 0 1-17-17L111 128L47.51 64.49a12 12 0 0 1 17-17L128 111l63.51-63.52a12 12 0 0 1 17 17L145 128Z"/></svg>'; // ⚠ a copy of misc/x.svg (Phosphor x-bold); this button is built in JS, so the shortcode can't reach it
+  closeBtn.innerHTML = '<svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 256 256" fill="currentColor"><path d="M208.49 191.51a12 12 0 0 1-17 17L128 145l-63.51 63.49a12 12 0 0 1-17-17L111 128L47.51 64.49a12 12 0 0 1 17-17L128 111l63.51-63.52a12 12 0 0 1 17 17L145 128Z"/></svg>'; // a copy of misc/x.svg (Phosphor x-bold): the shortcode can't reach a button built in JS
 
   overlayFrame = document.createElement('div');
   overlayFrame.className = 'place-map-overlay-frame';
@@ -309,19 +309,19 @@ class PlaceMap extends HTMLElement {
     else this.initSinglePin();
   }
 
-  // The live inline slot; its aspect-ratio holds the box, so moving the canvas to the overlay never shifts the page. Every page renders the box server-side and it's adopted here.
+  // The inline box, rendered on the server; its aspect-ratio holds the space, so moving the canvas to the overlay never shifts the page.
   buildBox() {
     this.box = this.querySelector('[data-place-map-box]');
     const adopted = Boolean(this.box);
     if (adopted) {
-      for (const c of [...this.box.children]) if (!c.matches('.place-map-preloader')) c.remove(); // drop the no-JS caption; ⚠ never re-insert the preloader, that restarts its reveal
+      for (const c of [...this.box.children]) if (!c.matches('.place-map-preloader')) c.remove(); // drop the no-JS caption; never re-insert the preloader, that restarts its reveal
     } else {
       this.box = document.createElement('div');
       this.box.className = 'place-map-live';
     }
     this.canvas = document.createElement('div');
     this.canvas.className = 'place-map-canvas';
-    this.box.prepend(this.canvas); // ⚠ before the preloader, which must paint above it
+    this.box.prepend(this.canvas); // before the preloader, which must paint above it
 
     this.maxBtn = document.createElement('button');
     this.maxBtn.type = 'button';
@@ -377,7 +377,7 @@ class PlaceMap extends HTMLElement {
     const lons = places.map((p) => p.lon);
     const lats = places.map((p) => p.lat);
     const bounds = [Math.min(...lons), Math.min(...lats), Math.max(...lons), Math.max(...lats)];
-    // ⚠ Colors are read on every render, not once: a type's color can differ per theme (orienteering does).
+    // Colors are read on every render, not once: a type's color can differ per theme (orienteering does).
     const features = () => places.map((p) => point(p.lon, p.lat, { name: p.name, url: p.url, date: p.date, color: cssColor(p.el, '--place-color') }));
 
     this.buildBox();
@@ -448,7 +448,7 @@ class PlaceMap extends HTMLElement {
     this.finishInit();
   }
 
-  // Start triangle + finish circles, built in screen pixels at the fit zoom and unprojected, so they're geographic shapes. ⚠ The heading aims at the first point ≥ 25 m out: the opening GPS fixes cluster on the spot.
+  // Start triangle and finish circles, drawn in pixels at the fit zoom then turned into map coordinates; the heading aims at the first point 25 m out, as the first GPS fixes cluster.
   routeSymbols(coords) {
     const { map } = this.mapObj;
     const start = maplibregl.LngLat.convert(coords[0]);
@@ -513,7 +513,7 @@ class PlaceMap extends HTMLElement {
         if (this.intro.progress === null) return; // already finished
         this.intro.progress = Math.min(1, (now - t0) / LINE_DRAW);
         if (this.intro.progress >= 1) return finish();
-        // ⚠ A theme flip mid-draw rebuilds the style, and setPaintProperty throws until it's back — skip that frame, the rebuild already carries the progress.
+        // A theme flip mid-draw rebuilds the style and setPaintProperty throws until it's back: skip that frame.
         if (map.isStyleLoaded()) map.setPaintProperty('route', 'line-gradient', ['step', ['line-progress'], this.mapObj.color('--color-route-line'), this.intro.progress, 'rgba(0,0,0,0)']);
         raf = requestAnimationFrame(step);
       };

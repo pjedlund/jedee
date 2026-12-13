@@ -1,12 +1,6 @@
 import Image from '@11ty/eleventy-img';
 
-// Build-time 1200px JPEG of a post's OWN artwork, for og:image — the photo itself, or the album cover. Returns {url, width, height}, or null to fall back to the site's default card.
-//
-// Preferred over a generated title card for any type that already has artwork: no committed JPEG, nothing to strand when a post is retitled, and no `clean:og` to remember. See the wiki page "Open Graph images".
-//
-// Computed data rather than a filter, like coverZoom: Nunjucks can't await an async filter inside the {% if %} that picks the tag's value, and a <meta> needs a plain string.
-//
-// Not a shared derivative with coverZoom — that one is the lightbox's zoom target and drops anything under 448px, a rule that has nothing to do with what a social card needs.
+// 1200px JPEG of a post's artwork for og:image, as {url, width, height} or null (default card). Computed data: Nunjucks can't await a filter inside {% if %}. See the wiki "Open Graph images".
 
 export const ogImage = async source => {
   if (!source) return null;
@@ -20,8 +14,7 @@ export const ogImage = async source => {
       outputDir: './dist/assets/images/og/'
     });
     const card = metadata.jpeg.at(-1);
-    // ⚠ eleventy-img floors the reported height where sharp rounds it, so a non-integer ratio can declare 1px short of the file served. Harmless on a preview card; don't reuse these numbers for layout.
-    // ⚠ Facebook and Mastodon ignore an og:image below 200px on either side, so the default card beats a thumbnail.
+    // The reported height can be 1px short of the file, so don't use these numbers for layout. Facebook and Mastodon ignore an og:image under 200px on a side.
     if (card.width < 200 || card.height < 200) return null;
     return {url: card.url, width: card.width, height: card.height};
   } catch {

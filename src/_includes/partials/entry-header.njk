@@ -1,11 +1,11 @@
-{# Shared chrome header for post-type layouts (post, note, reading, jam, watching, ...). The per-type layout wraps this inside <div class="region"><div class="wrapper flow prose">, so this partial only renders the title/image/meta block. Tags moved to entry-footer.njk. #}
+{# The title, image and meta block of every post layout; the layout wraps it in .region > .wrapper.flow.prose. #}
 
 {# The date line sits above the title as an eyebrow; my star rating is a row in the details card instead (watching, reading). #}
 <p class="meta | cluster gutter-s-m">
   {%- if draft -%}
     <span class="button" data-small-button data-button-variant="tertiary">{{ words.draft }}</span>
   {%- endif %}
-  {# Activity pages only: the activity type with its own glyph, then the day of the event itself, unlinked (no GitHub dates). activityType is set only on activity posts, so this block never renders on other types. Small local icon+label map — the site's four types ("Gym" is the weight-training label). #}
+  {# Activity pages only: the activity type with its glyph, then the unlinked day of the event; "Gym" is the weight-training label. #}
   {%- if activityType %}
     {%- set activityMeta = {
       "orienteering": {"icon": "compass", "label": words.activityOrienteering},
@@ -27,7 +27,7 @@
   {% endif %}
 </p>
 
-{# The page heading is always shown: it's the document outline / SEO / microformats `p-name`. With the breadcrumb on it sits just below the trail (the standard breadcrumb + heading pattern); with the breadcrumb off it's the page's only title. #}
+{# The heading always shows: it is the page outline and the microformats p-name. #}
 {# titleLang comes from front matter, or is detected for Swedish activity titles — see eleventyComputed.js. Otherwise it is undefined, so the h1 stays at the page's language. #}
 {# A subtitle rides in <hgroup> as a <p>, the WHATWG pattern; it isn't part of p-name. #}
 {% if title and subtitle %}
@@ -39,14 +39,14 @@
   <h1 class="p-name"{% if titleLang %} lang="{{ titleLang }}"{% endif %}>{{ title }}</h1>
 {% endif %}
 
-{# A language twin (front-matter `translation:`, see twin.js) gets a link right under the heading, labelled in the twin's own language. #}
+{# A language twin (front-matter `translation:`, see twin.js) gets a link under the heading, worded in the twin's language. #}
 {%- set twin = collections.all | twinOf(page.url, translation) %}
 {%- if twin %}
   {%- set twinLang = twin.data.lang or meta.lang %}
   <p><a class="button" data-small-button href="{{ twin.url }}" hreflang="{{ twinLang }}" lang="{{ twinLang }}" rel="alternate">{{ words.readInSwedish if twinLang == 'sv' else words.readInEnglish }}</a></p>
 {%- endif %}
 
-{# The featured image is always a lightbox. credit renders as the figcaption, outside the clickable area ("credit" was never a shortcode option — the old pass-through silently dropped it). sizes matches the .feature breakout width, same as the photo layout's hero. #}
+{# The featured image is always a lightbox; credit renders as the figcaption, outside the link. sizes matches the .feature width, as on the photo layout. #}
 {% if image %}
   {%
     imageKeys {

@@ -1,11 +1,9 @@
-// Build-time EXIF/IPTC/XMP for photo posts, from an allowlist, split into `capture` (what made the photo) and `scan` (the scanner's settings, kept apart so they never read as the camera's).
-// ⚠ Never return the creator contact fields (address, phone, email) in the file's XMP.
-// ⚠ Format dates from the raw wall-clock string, never a Date: Netlify builds in UTC and would shift a midnight capture a day.
+// Build-time EXIF/IPTC/XMP for photo posts from an allowlist, split into `capture` (the camera) and `scan` (the scanner), and never the creator contact fields. ⚠ Format dates from the raw wall-clock string, never a Date: Netlify builds in UTC and would shift a midnight capture a day.
 import exifr from 'exifr';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-// Normalize a front-matter src ("./src/…", "/assets/…", "assets/…") to a path exifr can read from the project root. Mirrors image.js's ./src prepend.
+// Turns a front-matter src ("./src/…", "/assets/…", "assets/…") into a path from the project root, as image.js does.
 const toFsPath = src => {
   if (src.startsWith('./src')) return src;
   if (src.startsWith('/')) return `./src${src}`;

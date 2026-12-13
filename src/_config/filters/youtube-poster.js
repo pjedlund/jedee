@@ -1,7 +1,6 @@
 import Image from '@11ty/eleventy-img';
 
-// Self-hosts a YouTube poster at build, so a page makes no request to Google. A filter, not WebC, because webc:setup can't run async code.
-// ⚠ maxres (1280 wide) 404s on many videos, including every old This Is My Jam import, so each size falls back to the next smaller one.
+// Self-hosts a YouTube poster at build so a page makes no request to Google (a filter, since webc:setup can't run async). maxres 404s on many videos, so each size falls back to the next smaller one.
 const sizes = ['maxresdefault', 'sddefault', 'hqdefault'];
 
 export const youtubePoster = async slug => {

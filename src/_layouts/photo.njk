@@ -8,7 +8,7 @@ schema: BlogPosting
     {% include 'partials/entry-header.njk' %}
 
     {# The photo is the content, so u-photo goes on the visible <img> via the shortcode's imageClass; keepMetadata carries the licence in the file's XMP. #}
-    {# No figcaption here: the photo IS the content and the body paragraph below describes it. The <photo-lightbox> component still supports an optional @caption (outside the link) for reuse on other pages. The photo breaks out wider than the prose column via .feature; widths + sizes are explicit so retina screens get the 2000w candidate at that wider width. #}
+    {# No figcaption: the body below describes the photo. It breaks out via .feature, with widths and sizes set so retina screens get the 2000w file. #}
     {% if photo.src %}
       {# The full-size raster is the first download entry (carries width/height). #}
       {%- set lbox = false -%}
@@ -29,7 +29,7 @@ schema: BlogPosting
       {{ content | safe }}
     </div>
 
-    {# Capture/scan metadata + download original + public-domain line, with the location map beside it in a square, as a jam's cover. Bare include (no async shortcodes inside) — see the interlinker trap note. <place-map> fills the slotted empty box with a live, maximizable map once it scrolls into view; photoExif carries the GPS. #}
+    {# Capture and scan details, downloads and the public-domain line, with the map beside them in a square; no async shortcodes in this include. #}
     {% set ex = photoExif %}
     {% if ex and ex.gps and not photo.hideMap %}
       {# place-map.njk reads these caller-set variables rather than photoExif, so audio can slot the same box in from plain front matter. #}
@@ -55,7 +55,7 @@ schema: BlogPosting
     {% include 'partials/hidden-author.njk' %}
   </article>
 
-  {# Received webmentions — OUTSIDE the h-entry root (Lene/Max pattern). Bare include, interlinker-safe. webmentionUrl = the entry's u-url = each mention's wm-target. #}
+  {# Received webmentions, outside the h-entry root; webmentionUrl is the entry's u-url, which each mention targets. #}
   {% set webmentionUrl = page.url | url | absoluteUrl(meta.url) %}
   {% include "partials/webmentions.njk" %}
 </div>

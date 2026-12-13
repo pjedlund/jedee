@@ -1,4 +1,4 @@
-// <photo-lightbox> — wires PhotoSwipe to the single <a> inside it. esbuild (src/_config/events/build-js.js) bundles PhotoSwipe into this file; the dynamic import keeps the core inlined in the same minified bundle.
+// <photo-lightbox>: wires PhotoSwipe to the single <a> inside it; esbuild bundles PhotoSwipe into this file.
 import PhotoSwipeLightbox from 'photoswipe/lightbox';
 
 // A 1×1 AVIF; if it decodes, the slides use the link's data-avif-srcset instead of the JPEG srcset. One check per page, shared by every lightbox on it.
@@ -17,7 +17,7 @@ class PhotoLightbox extends HTMLElement {
       gallery: this,
       children: 'a',
       pswpModule: () => import('photoswipe'),
-      // Two-step zoom: open fit-to-screen, then click/tap to 1:1 native detail (ideal for a 9437px-wide 6x17 negative). Explicit levels because PhotoSwipe's defaults cap the second step below native on wide panoramas.
+      // Opens fit to screen, a click zooms to 1:1; set here because PhotoSwipe's default stops short of 1:1 on wide panoramas.
       initialZoomLevel: 'fit',
       secondaryZoomLevel: 1,
       maxZoomLevel: 1,
@@ -25,14 +25,14 @@ class PhotoLightbox extends HTMLElement {
       wheelToZoom: true,
       // Almost black, so the page doesn't show through behind the photo (PhotoSwipe's default is 0.8).
       bgOpacity: 0.95,
-      // ⚠ A copy of misc/x.svg (Phosphor x-bold), in PhotoSwipe's own icon shape: the wider viewBox draws the X 14px across, the size of the zoom magnifier; the <use> paints its outline shadow, 2px at 32px = 24 units at 384.
+      // A copy of misc/x.svg (Phosphor x-bold) in PhotoSwipe's icon shape: the wider viewBox draws the X 14px across, like the zoom magnifier.
       closeSVG: '<svg aria-hidden="true" class="pswp__icn" viewBox="-64 -64 384 384" width="32" height="32"><use class="pswp__icn-shadow" href="#pswp__icn-close" style="stroke-width:24"/><path id="pswp__icn-close" d="M208.49 191.51a12 12 0 0 1-17 17L128 145l-63.51 63.49a12 12 0 0 1-17-17L111 128L47.51 64.49a12 12 0 0 1 17-17L128 111l63.51-63.52a12 12 0 0 1 17 17L145 128Z"/></svg>'
     });
-    // ⚠ Until the check above has finished, slides fall back to the JPEG srcset; it is done long before anyone can click, since this script loads on idle.
+    // Until the AVIF check has finished, slides use the JPEG srcset.
     this.lightbox.addFilter('itemData', itemData => {
-      // ⚠ Without this the detail thumbnail is stretched over the whole map as the loading placeholder.
+      // Without this the detail thumbnail is stretched over the whole map as the loading placeholder.
       if (cropped) delete itemData.msrc;
-      // A center-cut thumbnail (square jam covers, data-pswp-cropped) opens through an uncut copy; its own square file would be stretched to the full shape.
+      // A center-cut thumbnail (square jam covers, data-pswp-cropped) opens through an uncut copy; its square file would be stretched to the full shape.
       if (itemData.element?.dataset.placeholder) itemData.msrc = itemData.element.dataset.placeholder;
       const avif = itemData.element?.dataset.avifSrcset;
       if (avifSupported && avif) {

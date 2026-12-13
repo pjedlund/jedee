@@ -1,16 +1,12 @@
-/*
-PLACE-MAP
-A reusable MapLibre map drawn from our own Protomaps tiles, authored like an image (place-map.webc + place-map.js). Each page renders an empty box; once it scrolls into view the JS fills it with a live map (drag + zoom buttons; wheel/pinch off so the page keeps scrolling). The maximize button grows THE SAME map into a modal overlay where wheel + pinch turn on.
-MapLibre's stylesheet loads after this bundle, so its overrides are scoped under the [data-place-map-canvas] hook (set in JS) to win on specificity instead of !important.
-*/
+/* PLACE-MAP: a MapLibre map from this site's Protomaps tiles (place-map.webc + place-map.js). MapLibre's stylesheet loads after this one, so overrides are scoped under [data-place-map-canvas] to win on specificity, not !important. */
 
-/* In the variables layer, where they were in the shared CSS, so a theme can still override them. */
+/* In the variables layer, so a theme can override them. */
 @layer variables {
   :root {
-    /* Route start marker on the activity map. The accent green is a muted olive that reads gray on the map, so the "start" dot uses a saturated green of its own — one value works on both light and dark tile sets. */
+    /* Route start marker: a saturated green, since the muted accent reads gray on the map; one value works on light and dark tiles. */
     --color-route-start: var(--color-fixed-green-vivid);
 
-    /* A route line (track + start/finish symbols) on the activity map; place-map-places.css swaps in the activity type's color. This fallback is the accent orange, which reads on every tile set (topo green, satellite, light and dark), where a purple vanished on some. Both stay fixed whatever the base, like the activity colors. */
+    /* Route line fallback: the accent orange, which reads on every tile set; place-map-places.css swaps in the activity type's color. Fixed whatever the base. */
     --color-route-line: var(--color-fixed-orange-500);
   }
 }
@@ -19,13 +15,13 @@ place-map {
   display: block;
 }
 
-/* Whatever follows the map inside <place-map> — the activities table here — needs air, or the map sits straight on the table's top rule. ⚠ :not(script, link) — the next sibling can be the route GeoJSON (display:block prints it as text) or the island's injected stylesheet (a phantom gap). */
+/* Space between the map and whatever follows inside <place-map>. :not(script, link): the next sibling can be the route GeoJSON or the island's injected stylesheet. */
 place-map > .place-map-live + :not(script, link) {
   display: block;
   margin-block-start: var(--space-l);
 }
 
-/* Live inline map. Rendered server-side so its ratio holds the space from first paint, and the box keeps its height when the canvas moves out to the overlay. position:relative anchors the maximize button. */
+/* Live inline map, rendered server-side so its ratio holds the space from first paint; position: relative anchors the maximize button. */
 .place-map-live {
   position: relative;
   aspect-ratio: var(--place-map-ratio, 16 / 9);
@@ -35,7 +31,7 @@ place-map > .place-map-live + :not(script, link) {
   background: var(--map-park); /* pre-tile surface: the forest green */
   overflow: hidden;
   isolation: isolate;
-  /* Pads the box down to the next quarter line, as prose-rhythm.css does for images; a % margin measures the box's own column. */
+  /* Pads the box down to the next quarter line, as prose-rhythm.css does for images; a % margin measures the box's column. */
   --place-map-block-size: calc(100% / (var(--place-map-ratio, 16 / 9)));
   margin-block-end: calc(round(up, var(--place-map-block-size), var(--line-quarter, 1px)) - var(--place-map-block-size));
 }
@@ -55,7 +51,7 @@ place-map > .place-map-live + :not(script, link) {
   }
 }
 
-/* Preloader: the logo fills clockwise (from 30deg, so the stem fills last) with a 0–100 count in its hole, over the forest-green box; place-map.js sets --preloader-progress. The activity index renders it in the HTML, so it shows before the script arrives. */
+/* Preloader: the logo fills clockwise with a 0–100 count in its hole; place-map.js sets --preloader-progress. Rendered in the HTML, so it shows before the script arrives. */
 .place-map-preloader {
   --preloader-size: 6rem; /* 120% of the first 5rem, for more room around the number */
   --preloader-fill: color-mix(in oklab, var(--map-park), var(--map-park-shade) 12%); /* the forest green of the box, darkened a touch (lightened in dark mode) */
@@ -85,11 +81,11 @@ place-map > .place-map-live + :not(script, link) {
   aspect-ratio: 1;
   --preloader-stem: clamp(0, (var(--preloader-progress, 0) - 91.667) / 8.333, 1); /* 0→1 over the last 30deg of the sweep, which only the stem's box shows */
   background:
-    linear-gradient(to right, var(--preloader-fill) calc(var(--preloader-stem) * 100%), var(--preloader-track) 0) calc(var(--preloader-size) * 0.5) 0 / calc(var(--preloader-size) * 0.103) calc(var(--preloader-size) * 0.31) no-repeat, /* the stem wipes left to right, as a straight edge, instead of the sweep's slanted wedge; ⚠ box = the stem in logo.svg */
+    linear-gradient(to right, var(--preloader-fill) calc(var(--preloader-stem) * 100%), var(--preloader-track) 0) calc(var(--preloader-size) * 0.5) 0 / calc(var(--preloader-size) * 0.103) calc(var(--preloader-size) * 0.31) no-repeat, /* the stem wipes left to right instead of the sweep's slanted wedge; box = the stem in logo.svg */
     conic-gradient(from 30deg, var(--preloader-fill) calc(var(--preloader-progress, 0) * 1%), var(--preloader-track) 0);
   mask: var(--preloader-logo) center / contain no-repeat;
 }
-/* While waiting for the map script, a comet of the fill color sweeps round inside the logo; place-map.js sets data-counting when the count takes over. */
+/* While waiting for the map script, a comet sweeps round inside the logo; place-map.js sets data-counting when the count takes over. */
 .place-map-preloader-logo::before {
   content: '';
   position: absolute;
@@ -115,7 +111,7 @@ place-map > .place-map-live + :not(script, link) {
   opacity: 0;
 }
 
-/* One thing at a time: the green box fades in, a pause, then the logo and number grow in from 200%. place-map.js starts the count once these have finished. ⚠ Fill mode stays `backwards`, or the held end state blocks the fade-out transition. */
+/* One thing at a time: the box fades in, a pause, then the logo and number grow in; place-map.js starts the count after. Fill mode stays `backwards`, or the held end state blocks the fade-out transition. */
 @media (prefers-reduced-motion: no-preference) {
   .place-map-live {
     animation: place-map-surface-in 350ms var(--ease-out-quad) backwards;
@@ -133,7 +129,7 @@ place-map > .place-map-live + :not(script, link) {
       place-map-comet-in 400ms var(--ease-out-quad) 1400ms backwards; /* calibration knob: the delay; broadband starts counting before it, so never sees the comet */
   }
   .place-map-preloader[data-counting] .place-map-preloader-logo::before {
-    animation-name: place-map-sweep; /* ⚠ drops the fade-in, else it would bring the comet back after the count starts */
+    animation-name: place-map-sweep; /* drops the fade-in, else it would bring the comet back after the count starts */
   }
 }
 /* Reduced motion: no sweep, just a dimmed logo until the count starts. */
@@ -167,7 +163,7 @@ place-map > .place-map-live + :not(script, link) {
   }
 }
 
-/* The map's own colors, read by place-map.js on every render — tweak here or live in devtools, then flip the theme to redraw. ⚠ Set on the canvas, not <place-map>: the canvas moves into the overlay outside it. The box gets them too, for its forest-green loading surface. */
+/* The map's colors, read by place-map.js on every render; tweak here, then flip the theme to redraw. Set on the canvas, not <place-map>: the canvas moves into the overlay outside it. */
 .place-map-live,
 [data-place-map-canvas] {
   --map-land: var(--color-bg);
@@ -203,7 +199,7 @@ place-map > .place-map-live + :not(script, link) {
   }
 }
 
-/* --- MapLibre chrome, token-skinned; inline + overlay alike. .maplibregl-map is repeated so these (0,3,x) selectors beat maplibre-gl.css, which loads later. --- */
+/* --- MapLibre chrome, token-skinned; .maplibregl-map is repeated so these selectors beat maplibre-gl.css, which loads later. --- */
 [data-place-map-canvas].maplibregl-map {
   --place-map-chrome: color-mix(in srgb, var(--color-bg-higher) 90%, transparent);
   --place-map-chrome-border: var(--color-line-strong);
@@ -211,7 +207,7 @@ place-map > .place-map-live + :not(script, link) {
   font-family: var(--font-base);
   font-size: var(--size-step-min-2);
 }
-/* frame clips → inset ring (the custom-youtube play-button lesson) */
+/* frame clips → inset ring */
 [data-place-map-canvas].maplibregl-map canvas:focus-visible {
   outline: 3px solid var(--color-text);
   outline-offset: -4px;
@@ -221,14 +217,14 @@ place-map > .place-map-live + :not(script, link) {
   color: var(--color-text-accent);
   font-size: var(--size-step-min-2);
 }
-/* ⚠ The attribution is a <details>, so inside .prose (route maps) prose-rhythm's `details > summary + *` spacing gave it a half-line top margin. */
+/* The attribution is a <details>, so inside .prose it would take prose-rhythm's `details > summary + *` half-line margin. */
 [data-place-map-canvas].maplibregl-map .maplibregl-ctrl-attrib-inner {
   margin: 0;
 }
 [data-place-map-canvas].maplibregl-map .maplibregl-ctrl-attrib a {
   color: var(--color-text);
 }
-/* In the maximized map the credit is as faint as it may be: a thin backing and muted text, faded until about 4.6:1 on the Map style's land, parks and water in each theme (AA is 4.5; satellite and topographic not measured). */
+/* In the maximized map the credit is as faint as it may be: about 4.6:1 on the Map style's land, parks and water in each theme (AA is 4.5). */
 .place-map-overlay [data-place-map-canvas].maplibregl-map .maplibregl-ctrl-attrib {
   --place-map-credit-bg-light: 50%;
   --place-map-credit-bg-dark: 20%;

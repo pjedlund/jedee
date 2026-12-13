@@ -1,10 +1,4 @@
-// Unit tests for the webmention.io fetch (src/_config/utils/webmention-fetch.js).
-// The point of this module is that it NEVER throws: webmention.io 502s intermittently,
-// the fetch runs in production only, and before 2026-09-05 a failure took the whole
-// Netlify deploy with it. Every case below must come back `false` so the caller keeps
-// its cache and leaves `lastFetched` where it was.
-//
-// Run: npm run test:unit   (or: node --test tests/webmention-fetch.test.js)
+// Unit tests for the webmention.io fetch (src/_config/utils/webmention-fetch.js): it must never throw, and every failure below must return `false` so the caller keeps its cache and `lastFetched`. Run: node --test tests/webmention-fetch.test.js
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -39,8 +33,7 @@ test('a good feed comes back untouched', async () => {
 })
 
 test('an empty feed is a success, not a failure', async () => {
-  // The common case on a quiet day: 200 with zero children. Must NOT be treated as
-  // an error, or lastFetched would never advance and every build would refetch all.
+  // A quiet day: 200 with no children is not an error, or lastFetched would never advance and every build would fetch everything.
   const empty = { children: [] }
   assert.deepEqual(await fetchWebmentions({ ...ok, fetcher: async () => empty }), empty)
 })

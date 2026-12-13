@@ -3,7 +3,7 @@ article h1 {
   font-size: var(--size-step-6);
 }
 
-/* Subtitle under the page title (the <p> in <hgroup>): Source Sans light, upright, four steps below the h1. ⚠ --flow-space sits on the p itself, or prose's "space after a heading" rule wins. */
+/* Subtitle under the page title (the <p> in <hgroup>), four steps below the h1. --flow-space sits on the p itself, or prose's space-after-heading rule wins. */
 hgroup > p {
   --flow-space: var(--line-quarter, var(--space-2xs));
 
@@ -26,7 +26,7 @@ hgroup > p {
   color: var(--color-text-muted);
 }
 
-/* Lede / intro — a slightly larger, gently de-emphasised summary under the title. */
+/* Lede: a slightly larger, gently de-emphasised summary under the title. */
 .intro {
   color: var(--color-text-accent);
   max-inline-size: 54ch;
@@ -41,13 +41,13 @@ article h3 {
   font-size: var(--size-step-2);
 }
 
-/* Featured image always 16/9. Second selector: the featured image is a lightbox now, so the element after the h1 is its div.feature wrapper, not a bare picture/figure. ⚠ A photo post's photo (.u-photo) also follows the h1 since the date moved above it, and keeps its own shape. */
+/* Featured image always 16/9; the second selector covers the lightbox's div.feature wrapper after the h1. A photo post's photo (.u-photo) also follows the h1 and keeps its shape. */
 :is(h1, hgroup) + :is(picture, figure) img:not(.u-photo),
 :is(h1, hgroup) + .feature picture img:not(.u-photo) {
   max-inline-size: var(--max-img-width, 100%);
   block-size: auto;
   aspect-ratio: 16/9;
-  --img-ratio: 9 / 16; /* the prose rhythm pads the image by this, not the file's own ratio */
+  --img-ratio: 9 / 16; /* the prose rhythm pads the image by this, not the file's ratio */
   object-fit: cover;
   object-position: center;
 }

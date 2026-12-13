@@ -1,6 +1,6 @@
 {# The main nav: one disclosure listing every post type, on Manuel Matuzović's progressive-enhancement pattern; without JS it is a plain visible list. See the wiki "The main menu". #}
 {# ⚠ {% svg %} must stay synchronous: an async shortcode through header.njk's {% if %}-wrapped include renders to nothing. #}
-{# ⚠ Nav scripts target #mainnav explicitly: the breadcrumb is a second <nav> before this one. #}
+{# Nav scripts target #mainnav explicitly: the breadcrumb is a second <nav> before this one. #}
 
 <nav id="mainnav" class="mainnav" aria-label="{{ meta.navigation.ariaTop }}">
   <ul id="megamenu" class="megamenu | cluster" role="list" data-no-flash>
@@ -23,7 +23,7 @@
   </ul>
 </nav>
 
-{# The disclosure button only exists when JS can clone it — so the no-JS fallback is "panel already visible". Inserted before the list so Tab order is button → first link. Based on Manuel Matuzović / the Web Accessibility Cookbook. #}
+{# The disclosure button exists only once JS clones it, so without JS the panel is open; it goes before the list so Tab reaches it first. #}
 <template id="menu-template">
   <button data-menu-toggle class="menu-toggle" type="button" aria-expanded="false" aria-controls="megamenu">
     <span>{{ meta.navigation.navLabel }}</span>

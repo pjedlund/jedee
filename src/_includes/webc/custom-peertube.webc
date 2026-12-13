@@ -36,7 +36,7 @@
   custom-peertube {
     display: grid;
   }
-  /* Pads the 16:9 player down to the next quarter line; a % margin measures the player's own column. */
+  /* Pads the 16:9 player down to the next quarter line; a % margin measures the player's column. */
   custom-peertube > is-land {
     --video-block-size: calc(100% * 9 / 16);
     margin-block-end: calc(round(up, var(--video-block-size), var(--line-quarter, 1px)) - var(--video-block-size));

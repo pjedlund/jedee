@@ -1,10 +1,10 @@
 {# One received webmention as an h-cite card. #}
-{# ⚠ No `dt-published` on the date: that property belongs to this site's own posts. ⚠ Never `| safe` on content.text: a remote mention's HTML is untrusted. #}
+{# ⚠ No `dt-published` on the date: that property belongs to this site's posts. Never `| safe` on content.text: a remote mention's HTML is untrusted. #}
 
 <article id="webmention-{{ webmention['wm-id'] }}" class="webmention h-cite | flow">
   <div class="cluster">
     {% if webmention.author and webmention.author.name %}
-      {# h-card's url is implied from this <a href>, so no explicit u-url here — that keeps the h-cite's only u-url the comment permalink (the hidden <data> below), not the author's profile. #}
+      {# No u-url here: the h-card's url comes from this <a href>, which keeps the comment permalink (the <data> below) the h-cite's only u-url. #}
       <a
         class="author p-author h-card"
         href="{{ webmention.author.url or webmention.url }}"

@@ -1,4 +1,4 @@
-// SITE SEARCH — fetches /search.json on first open and filters it in the browser. No search library: a substring scan over ~290 entries is faster than the keystroke that triggered it.
+// Site search: fetches /search.json on first open and filters it in the browser; a plain substring scan is fast enough, so no search library.
 
 const toggle = document.querySelector('#search-toggle');
 const panel = document.querySelector('#search-panel');
@@ -57,7 +57,7 @@ const row = (entry, position) => {
   title.textContent = entry.title;
   link.appendChild(title);
 
-  // Over half the index has no body at all (jams, orienteering activities) — omit the element rather than render an empty one that leaves a ragged gap.
+  // Many entries have no body (jams, orienteering activities): leave the element out rather than render an empty gap.
   if (entry.text) {
     const text = document.createElement('span');
     text.className = 'search-result-text';
@@ -112,7 +112,7 @@ input.addEventListener('input', async () => {
   clear.hidden = !input.value;
   const query = input.value;
   const index = await loadIndex();
-  if (query !== input.value) return; // a later keystroke renders its own results
+  if (query !== input.value) return; // a later keystroke renders its results
   render(query.trim() ? search(index, query) : []);
 });
 
@@ -123,7 +123,7 @@ clear.addEventListener('click', () => {
   input.focus();
 });
 
-// Match on event.key, not event.code: `code` is the physical key position and arrives empty from virtual keyboards and some assistive tech.
+// Match on event.key, not event.code, which is empty from virtual keyboards and some assistive tech.
 panel.addEventListener('keydown', event => {
   if (event.key === 'ArrowDown') {
     event.preventDefault();

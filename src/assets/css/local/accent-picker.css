@@ -1,7 +1,4 @@
-/*
-ACCENT PICKER
-The footer's row of color dots; each dot is a radio painted in the accent it picks. See the wiki "Base color system".
-*/
+/* ACCENT PICKER: the footer's color dots, each a radio painted in the accent it picks. See the wiki "Base color system". */
 @layer blocks {
   .accent-picker {
     --accent-picker-dot: 1rem;
