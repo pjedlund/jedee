@@ -1,5 +1,5 @@
 {# The visible label of the final crumb; default = the page title. `breadcrumbs[].label` (aria, JSON-LD) stays the raw title. Per type:
-   - jam                → "Song by Artist", artist un-wikilinked; a list of artists reads "A, B and C", the "and" italic like "by"; a live show or DJ set (`kind`) reads "Artist at Event", a radio jam "Program on Station"; a classical jam with one composer reads "Work by Composer" (`maker`, jams.11tydata.js)
+   - jam                → "Song by Artist", artist un-wikilinked; a list of artists reads "A, B and C", the "and" italic like "by"; a live show or DJ set (`kind`) reads "Artist at Event", the event being `eventName` or else the title, a radio jam "Program on Station"; a classical jam with one composer reads "Work by Composer" (`maker`, jams.11tydata.js)
    - watching / reading → "Title by Director/Author", a list reading "A, B and C" like jams
    - activity           → "Orienteering: Title"
    - genre archive      → the bare genre name, its description as the tagline
@@ -11,8 +11,8 @@
 {%- set artistNames -%}{% if artist is string %}{{ artist | unwikilink }}{% elif artist %}{% for name in artist | unwikilink %}{% if loop.last and not loop.first %} <span class="breadcrumb-connector">{{ words.and }}</span> {% elif not loop.first %}, {% endif %}{{ name }}{% endfor %}{% endif %}{%- endset -%}
 {%- set makerNames -%}{% if maker is string %}{{ maker | unwikilink }}{% elif maker %}{% for name in maker | unwikilink %}{% if loop.last and not loop.first %} <span class="breadcrumb-connector">{{ words.and }}</span> {% elif not loop.first %}, {% endif %}{{ name }}{% endfor %}{% endif %}{%- endset -%}
 {%- if category == "jam" and jamKind in ["live", "dj-set"] and artist -%}
-  {# A performance puts the performer first: "Four Tet at Way Out West". #}
-  {{ artistNames | safe }} <span class="breadcrumb-connector">{{ words.atEvent }}</span> {{ title }}
+  {# A performance puts the performer first: "Four Tet at Way Out West"; `eventName` names the event when the title is something else. #}
+  {{ artistNames | safe }} <span class="breadcrumb-connector">{{ words.atEvent }}</span> {{ eventName or title }}
 {%- elif category == "jam" and jamKind == "radio" and station and station != title -%}
   {{ title }} <span class="breadcrumb-connector">{{ words.onStation }}</span> {{ station }}
 {%- elif category == "jam" and jamKind == "radio" -%}

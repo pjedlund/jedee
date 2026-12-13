@@ -5,26 +5,22 @@ schema: BlogPosting
 
 <div class="region" style="--region-space-top: var(--cluster-space)">
   <article class="wrapper flow prose h-entry">
-    {# The subtitle names who plays, artist first: "Andrew Lardner"; a live show or DJ set adds where and when ("Four Tet | Slottsskogen, Gothenburg | 14 August 2026"), a broadcast its station; a classical jam adds the conductor. A front-matter subtitle wins. #}
+    {# The subtitle names who plays, artist first: "Andrew Lardner"; a live show or DJ set adds its kind, town and day ("Four Tet | DJ set in Gothenburg | 14 Aug 2026"), a broadcast its station; a classical jam adds the conductor. A front-matter subtitle wins. #}
     {% set kindLabels = {"live": words.kindLive, "dj-set": words.kindDjSet, "radio": words.kindRadio} %}
     {% set placeLine = [(place if place != title else ""), region] | select | join(", ") %}
     {% set eventDay = (eventDate | formatDate(words.dateLong)) if eventDate else "" %}
+    {% set performedWhere = region or place %}
+    {% set performedLine %}{% if jamKind in ["live", "dj-set"] %}{{ kindLabels[jamKind] }}{% if performedWhere %} <span class="subtitle-connector">{{ words.inRegion }}</span> {{ performedWhere }}{% endif %}{% elif kindLabels[jamKind] %}{{ placeLine }}{% endif %}{% endset %}
     {% from 'partials/meta-row.njk' import nameList %}
     {% set performers = (nameList(artist, words.and) | trim) if artist else "" %}
     {% if not subtitle %}
       {% set conductors = (nameList(conductor, words.and) | trim) if conductor else "" %}
-      {% set subtitleParts = [performers, conductors, (station if (station and station != title) else ""), (placeLine if kindLabels[jamKind] else ""), eventDay] | select %}
+      {% set subtitleParts = [performers, conductors, (station if (station and station != title) else ""), performedLine | trim | safe, ((eventDate | formatDate(words.dateMeta)) if eventDate else "")] | select %}
       {% set subtitle %}{% for part in subtitleParts %}{% if not loop.first %} <span class="subtitle-separator">|</span> {% endif %}{{ part }}{% endfor %}{% endset %}
     {% endif %}
     {% include 'partials/entry-header.njk' %}
 
-    {% if source %}<data hidden class="u-listen-of" value="{{ source }}"></data>{% endif %}
-
-    <div class="e-content | wrapper-pass flow">
-      {{ content | safe }}
-    </div>
-
-    {# Optional embedded performance through the custom-youtube WebC component, which works in .njk because WebC runs with useTransform:true. #}
+    {# The embedded performance, under the heading and before the text, through the custom-youtube WebC component, which works in .njk because WebC runs with useTransform:true. #}
     {% if youtubeSlug %}
       {# One slug or a list of them; a bare {% for %} over a string would walk it character by character, same as `genre` below. #}
       {% set slugs = [youtubeSlug] if youtubeSlug is string else youtubeSlug %}
@@ -32,6 +28,12 @@ schema: BlogPosting
         <custom-youtube @slug="{{ slug }}" @poster="{{ slug | youtubePoster }}" @label="{{ slug | youtubeTitle(title) }}"></custom-youtube>
       {% endfor %}
     {% endif %}
+
+    {% if source %}<data hidden class="u-listen-of" value="{{ source }}"></data>{% endif %}
+
+    <div class="e-content | wrapper-pass flow">
+      {{ content | safe }}
+    </div>
 
     {# The post ends with the cover (always square for a jam) beside the music's details, in the order films and books use: who, what it belongs to, when, then links back to the source. #}
     {% from 'partials/meta-row.njk' import metaRow, siteName %}

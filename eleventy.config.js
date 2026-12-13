@@ -218,6 +218,7 @@ export default async function(eleventyConfig) {
   eleventyConfig.addShortcode('image', shortcodes.imageShortcode);
   eleventyConfig.addShortcode('imageKeys', shortcodes.imageKeysShortcode);
   eleventyConfig.addShortcode('lightbox', shortcodes.lightboxShortcode);
+  eleventyConfig.addShortcode('youtube', shortcodes.youtubeShortcode);
   eleventyConfig.addShortcode('year', () => `${new Date().getFullYear()}`);
 
   // --------------------- Events: after build

@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-14] enrich | Live jams: subtitle, eventName, in-text videos
+
+A set or show's subtitle now reads "Four Tet | DJ set *in* Gothenburg | 14 Aug 2026", and `eventName` names the event in the breadcrumb when the title doesn't; [[Music credits]] covers both. A jam's video moved under the heading, and `{% youtube "slug" %}` puts a player in a post's text; see [[The YouTube embed]].
+
 ## [2026-12-13] enrich | Vertical rhythm: cluster spacing
 
 Section and heading gaps now come from one master token, `--cluster-space`, with the section gap at 1.5 times it and the gap under a heading at half. [[Vertical rhythm]] has a new "Cluster spacing" section and its prose snippet follows the new CSS.
