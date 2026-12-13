@@ -186,6 +186,7 @@ kindLive: Live
 kindDjSet: DJ set
 kindRadio: Radio
 atEvent: at
+inRegion: in
 onStation: on
 dateLong: 'D MMMM YYYY'
 filmDetails: About the film
