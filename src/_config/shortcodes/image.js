@@ -142,6 +142,8 @@ const processImage = async options => {
     'decoding': loading === 'eager' ? 'sync' : 'async',
     // An eager image is above the fold and likely the LCP element, so it is fetched first.
     ...(loading === 'eager' && {'fetchpriority': 'high'}),
+    // HTML lets a <source> use sizes="auto" only when its <img> repeats it.
+    ...(String(sizes).startsWith('auto') && {sizes}),
     ...(imageClass && { class: imageClass }),
     'eleventy:ignore': ''
   });

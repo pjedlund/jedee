@@ -34,11 +34,6 @@
   outline: none;
 }
 
-/* WebKit's cancel button is a fixed pixel size and stops matching the row when the page is zoomed; .search-clear is the one that scales. */
-.search-input::-webkit-search-cancel-button {
-  display: none;
-}
-
 /* Placeholder text is text, so it takes the muted tone; the browser default falls below 4.5:1. */
 .search-input::placeholder {
   color: var(--color-text-muted);

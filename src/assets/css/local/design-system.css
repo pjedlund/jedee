@@ -147,8 +147,9 @@
   --table-cell-align: middle;
 }
 
-.design-system .table-wrapper h4 {
-  font-size: inherit;
+/* The token names in the size and space tables, set in capitals like the page's small headings. */
+.design-system :is(.sizes, .spacing) th[scope='row'] {
+  text-transform: uppercase;
 }
 
 .design-system .role-swatch {

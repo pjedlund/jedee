@@ -1,7 +1,7 @@
 ---
 description: "Searching a static site without a server or a search library: a JSON index written at build time, fetched once and filtered in the browser."
 date: 2026-09-02
-updated: 2026-12-05
+updated: 2026-12-13
 ---
 
 A static site has no server to ask, so search has to happen somewhere else. Three places are available, and the choice is mostly about how many entries there are.
@@ -123,11 +123,7 @@ The clear button was the same shape of mistake one property along. It ships with
 
 `[hidden]` is a *UA* rule of `display: none`, and an author rule beats a UA rule at equal specificity — the class does not have to outrank it, only to exist. Here it meant a dead X sat in the field from the moment the panel opened, clearing an already-empty input. The first fix restated `[hidden]` for this one button, as above. Since 2026-11-13 the site's reset does it for every element instead, `[hidden]:not([hidden='until-found']) { display: none !important; }` in `base/reset.css`, so a class that sets `display` can no longer show a hidden element, and the `.search-clear[hidden]` line is gone.
 
-`input[type=search]` draws WebKit's cancel button as well, once there is a value. It works, but it is painted at a fixed pixel size and stops matching the row the moment the page is zoomed, while the styled button — sized in `em` — scales with everything else. Hiding it needs a separate rule, not a shared selector list: Firefox does not know `::-webkit-search-cancel-button`, and an unknown pseudo-element invalidates every selector it is grouped with.
-
-```css
-.search-input::-webkit-search-cancel-button { display: none; }
-```
+The field is `<input type="text" enterkeyhint="search">`, not `type="search"`. [ARIA in HTML](https://www.w3.org/TR/html-aria/) allows `role="combobox"` on a text input but on a search input only its own `searchbox` role, and the W3C checker (`npm run test:html`) reports the pair as an error. `enterkeyhint` keeps the search key on phone keyboards. A side effect: WebKit no longer draws its cancel button, which was painted at a fixed pixel size and needed a `::-webkit-search-cancel-button { display: none; }` rule to keep it from doubling the styled one, sized in `em`.
 
 ### Two panels, one anchor
 

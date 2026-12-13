@@ -37,6 +37,7 @@ npm run rebuild            # Rebuild dist/ with drafts and hidden things include
 npm run compare            # Compare dist/ with the saved build in _local/baseline/ (add -- --shots to compare pictures too)
 npm run bare               # Build a bare page (every switch off, no post types, the sample theme) and print what it weighs and what it asks for
 npm run test:skip-link     # Press Tab on the built pages and check the skip link takes focus (run after a build)
+npm run test:html          # Check the built pages' markup with the W3C checker, offline (run after a build; accepted messages in tests/html-validate-filter.txt)
 npm run design:system      # Rebuild the local design-system bundle in _local/claude-design-system (needs the jedee theme's design-system folder)
 npm run mockups            # Re-shoot the wiki's mockup pictures (npm run mockups:check lists the ones that have drifted)
 npm run flags              # List the @until comments that expire at a milestone
