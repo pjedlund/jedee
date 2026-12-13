@@ -34,13 +34,13 @@ Table: Eagerness levels and Chrome's limits
 
 Support, as of September 2026 ([Can I use](https://caniuse.com/mdn-html_elements_script_type_speculationrules)): Chromium browsers (Chrome, Edge, Opera, Samsung Internet). Safari has it built in but disabled by default since 26.2, so it will switch on with no change to the page. Firefox has no support. The older `<link rel="prefetch">` is supported in Firefox and disabled by default in Safari.
 
-### A prefetch and a service worker do different jobs
+## A prefetch and a service worker do different jobs
 
 A [[The service worker's three strategies|service worker]]'s cache makes a page available with no network at all. Whether it also makes an online click faster depends on its strategy for pages: a network-first worker asks the network every time, so online it saves nothing on the page itself. The prefetch is what removes that wait, and the two don't compete.
 
 **Until Chrome 138 (June 2025), a service worker switched prefetching off.** Chrome cancelled any speculation-rules prefetch whose URL was controlled by a service worker. A worker usually installs on the first page view, so on such a site the rules did nothing from the second page on, which is every page that matters. Since 138 the prefetch goes through the worker's `fetch` handler, and the response is kept for the navigation ([release notes](https://developer.chrome.com/release-notes/138)). The enterprise policy `PrefetchWithServiceWorkerEnabled` controls it.
 
-### Prefetching with a script
+## Prefetching with a script
 
 Before the API, libraries did this in JavaScript. [instant.page](https://instant.page/) (v5.2.0, 1 KB) prefetches after a 65 ms hover; Google's [Quicklink](https://github.com/GoogleChromeLabs/quicklink) (under 2 KB) prefetches every link in the viewport once the browser is idle. Their reach beyond Chromium is smaller than it looks:
 
@@ -48,7 +48,7 @@ Before the API, libraries did this in JavaScript. [instant.page](https://instant
 - Quicklink falls back to `fetch()` or XHR, which only helps if something later reuses that response.
 - Firefox treats a prefetched page like any other cached response and follows its cache headers ([Tim Kadlec](https://timkadlec.com/remembers/2020-06-17-prefetching-at-this-age/), 2020, not rechecked since). A page served `max-age=0, must-revalidate` is checked with the server again on the click, so the prefetch saves the download but not the round-trip.
 
-### Prefetching from analytics
+## Prefetching from analytics
 
 [Guess.js](https://github.com/guess-js/guess) (Google, alpha) built models of page-to-page transitions from Google Analytics and prefetched the likely next pages. Its npm package was last published in May 2022 and the repository has had only bot commits since. The approach needs traffic to learn from: on a small site, a model of "from A, people go to B" is noise, and every wrong guess spends the visitor's data on a page they never open.
 

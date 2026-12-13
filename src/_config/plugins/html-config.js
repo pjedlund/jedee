@@ -8,6 +8,13 @@ export const htmlConfig = eleventyConfig => {
     path && path.endsWith('.html') ? content.replace(/\u26A0(?!\uFE0F)/g, '\u26A0\uFE0F') : content
   );
 
+  // eleventy-img keeps `sizes` on a <source> left with one width and no `w`, which HTML forbids (a cover smaller than its smallest width).
+  eleventyConfig.addTransform('single-source-sizes', (content, path) =>
+    path && path.endsWith('.html')
+      ? content.replace(/<source\b[^>]*>/g, tag => (/\ssrcset="[^",]*"/.test(tag) && !/\ssrcset="[^"]*\s\d+w"/.test(tag) ? tag.replace(/\ssizes="[^"]*"/, '') : tag))
+      : content
+  );
+
   eleventyConfig.addTransform('html-minify', (content, path) => {
     if (path && path.endsWith('.html') && isProduction) {
       return htmlmin.minify(content, {

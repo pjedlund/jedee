@@ -49,7 +49,7 @@ Two details do most of the work. The `[name-start]` / `[name-end]` line names me
 
 `subgrid` is the general answer where the wrapper is yours: a direct child that spans the full track and re-declares `grid-template-columns: subgrid` republishes the parent's named lines to its children, so the breakout classes work one level deeper.
 
-### The second silent failure: a breakout doesn't exist until the content column stops growing
+## The second silent failure: a breakout doesn't exist until the content column stops growing
 
 The technique has a second way to go quietly wrong, and it is the opposite shape of the first. Here the class is on the right element, it is a direct grid child, and it still does nothing — on most screens.
 

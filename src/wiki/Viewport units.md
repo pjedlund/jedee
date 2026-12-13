@@ -15,7 +15,7 @@ So a layout built on `100vw` can be right on the developer's laptop and a scroll
 
 The alternatives measure the space the content actually has: a percentage of the containing block, or [container query units](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_size_and_style_queries#container_query_length_units) (`cqi`), which resolve against a container's content box and so exclude the scrollbar. Better still is not to measure at all: a capped width like `min(40rem, 100%)` and a layout that adapts inside it, the intrinsic approach [Every Layout](https://every-layout.dev) argues for.
 
-### Tests run without scrollbars
+## Tests run without scrollbars
 
 ⚠ Headless Chrome hides scrollbars. Puppeteer passes `--hide-scrollbars` among its default launch arguments, so every page it renders behaves as if it had overlay scrollbars: `100vw` equals the content width and a scrollbar bug cannot appear, at any viewport size. A sweep that finds nothing has only tested the overlay case. To test the classic case, drop that argument:
 

@@ -1,7 +1,7 @@
 {
   "$type": "fontSize",
   "$extensions": {
-    "scaleGenerator": "https://utopia.fyi/type/calculator?c=320,19,1.2,1350,28,1.25,6,2,&s=0.75|0.5|0.25,2|3|5|8|13,s-l&g=s,l,xl,12"
+    "scaleGenerator": "https://utopia.fyi/type/calculator?c=320,19,1.2,1350,28,1.25,6,2,&s=0.75%7C0.5%7C0.25,2%7C3%7C5%7C8%7C13,s-l&g=s,l,xl,12"
   },
   "step-min-2": { "$value": { "min": 13, "max": 16 } },
   "step-min-1": { "$value": { "min": 16, "max": 22 } },
