@@ -1,4 +1,2 @@
-/**
- * Keep only the posts that carry map coordinates (lat + lon in frontmatter). Newest first (collections come date-ascending). Used by the place-map overview (partials/place-map-activities.njk) — Nunjucks' selectattr can't reach nested paths like "data.lat", hence a filter.
- */
+/** The posts with lat and lon in front matter, newest first, for the place-map overview; a filter because selectattr can't reach "data.lat". */
 export const located = (posts) => posts.filter((p) => p.data.lat && p.data.lon).reverse();

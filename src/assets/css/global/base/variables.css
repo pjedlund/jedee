@@ -10,9 +10,9 @@
   --wrapper-width: 97rem;
   --tracking: -0.04ch;
   --tracking-s: -0.075ch;
-  /* Capitals and small caps: 0.16ch is ~8% of the size (1ch = 0.497em), inside Bringhurst's 5–10% (2.1.6). */
+  /* Capitals and small caps: 0.16ch is about 8% of the size, inside Bringhurst's 5–10%. */
   --tracking-wide: 0.16ch;
-  /* The site's one border width. button.css and code.css already referenced --border-thickness, but nothing defined it, so they fell back to `medium` — 3px. Sourced from borderWidth.json, shared with Penpot's border.thin. */
+  /* The site's one border width, from borderWidth.json. */
   --border-thickness: var(--border-width-thin);
   --stroke: var(--border-thickness) solid var(--color-line);
   /* The link underline weight, everywhere a link is underlined. In ex so it grows with the text, unlike the 1px border. */
@@ -42,22 +42,22 @@
   --color-dark: var(--color-gray-900);
   --color-mid: var(--color-gray-400);
 
-  /* One value for every page and both themes: the pale grey it used to take in light (1.67:1) and the deep brown in dark (2.01:1) both failed the 3:1 a graphic needs to be legible. */
+  /* One value for every page and both themes, so the mark keeps the 3:1 a graphic needs. */
   --color-logo-icon: var(--color-accent);
   --color-logo-icon-hover: var(--color-text-strong); /* the magnifier's hover color, so the header icons hover alike */
-  /* The logomark as a mask, for marks painted with a fill animation (breadcrumb, map preloader). ⚠ a copy of the path in the theme's logo.svg: update both */
+  /* The logomark as a mask, for marks painted with a fill animation (breadcrumb, map preloader). ⚠ A copy of the path in the theme's logo.svg: update both. */
   --logo-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='m50 0 .588.003V0h9.706v30.882h-9.706v.009a19 19 0 0 0-.588-.009c-10.558 0-19.118 8.559-19.118 19.118S39.441 69.118 50 69.118 69.118 60.559 69.118 50V30.882C69.118 13.826 82.945 0 100 0v50c0 27.614-22.386 50-50 50S0 77.614 0 50 22.386 0 50 0'/></svg>");
 
   --color-border-height: 1rem;
 }
 
-/* Theme colors: light-dark() picks by the used color-scheme, which the theme toggle sets (global-styles.css). ⚠ Colors only; non-color values stay in the paired blocks below. */
+/* Theme colors: light-dark() picks by the used color-scheme, which the theme toggle sets. Colors only; other values stay in the paired blocks below. */
 :root {
   --color-text: light-dark(var(--color-base-darkest), var(--color-gray-200));
   --color-bg: light-dark(var(--color-base-lightest), var(--color-gray-900));
 
   --color-accent: var(--color-accent-500);
-  /* accent-500 is 3.5:1 on the light bg and 2.9:1 on dark cards; text that carries meaning needs 4.5:1, so light uses 600 and dark 400. */
+  /* accent-500 falls short of the 4.5:1 text needs, so light uses 600 and dark 400. */
   --color-accent-text: light-dark(var(--color-accent-600), var(--color-accent-400));
   --color-accent-blue: light-dark(var(--color-blue), var(--color-blue-subdued));
   --color-accent-green: light-dark(var(--color-green), var(--color-green-subdued));
@@ -70,7 +70,7 @@
 
   --text-glow-lit: none;
 
-  /* Three shadow levels, five equal layers each so a hover between levels grows smoothly. One ink follows the theme: light is the blue-grey text tone at 42% of dark's black. Tune them in the :8090 panel's Shadows section. */
+  /* Three shadow levels, five equal layers each so a hover between levels grows smoothly; tune them in the :8090 panel's Shadows section. */
   --shadow-ink: light-dark(rgb(65 73 88 / 0.42), rgb(0 0 0));
   --shadow-low:
     0 0.13px 0.13px color-mix(in srgb, var(--shadow-ink) 6%, transparent),
@@ -91,22 +91,22 @@
     0 7.25px 7.25px color-mix(in srgb, var(--shadow-ink) 24%, transparent),
     0 14.5px 14.5px color-mix(in srgb, var(--shadow-ink) 24%, transparent);
 
-  /* The lean greys: four surfaces, four text tones, two lines. Paper and ink keep one hue each per theme; tune them in the :8090 panel's Theme colors section. */
+  /* The lean greys: four surfaces, four text tones, two lines; tune them in the :8090 panel's Theme colors section. */
   --color-bg-low: light-dark(color-mix(in oklab, var(--color-bg) 97%, var(--color-base-black)), color-mix(in oklab, var(--color-bg) 80%, var(--color-base-black)));
   --color-bg-high: light-dark(color-mix(in oklab, var(--color-base-white) 45%, var(--color-bg)), color-mix(in oklab, var(--color-base-white) 7%, var(--color-bg)));
   --color-bg-higher: light-dark(var(--color-base-white), var(--color-gray-700));
-  /* ⚠ The lowest mixes that keep 4.5:1 on all four surfaces: light is tightest on bg-low (4.65:1), dark on bg-higher (4.59:1). */
+  /* The lowest mixes that keep 4.5:1 on all four surfaces. */
   --color-text-muted: light-dark(color-mix(in oklab, var(--color-base-darkest) 86%, var(--color-base-lightest)), color-mix(in oklab, var(--color-gray-200) 73%, var(--color-gray-900)));
   --color-text-faint: color-mix(in oklab, var(--color-text) 55%, var(--color-bg));
   /* Hairline rules, warmer than the gray ramp so they sit on the warm page rather than cut across it. */
   --color-line: light-dark(var(--color-base-rule), var(--color-base-rule-dark));
   --color-line-strong: light-dark(var(--color-gray-300), var(--color-gray-600));
-  /* Small marks between items, such as the subtitle's |: the rule color in light mode, halfway to line-strong in dark. ⚠ The rule color alone vanishes on the dark background. */
+  /* Small marks between items, such as the subtitle's |: the rule color in light, halfway to line-strong in dark, where the rule color alone vanishes. */
   --color-separator: light-dark(var(--color-line), color-mix(in oklab, var(--color-line), var(--color-line-strong)));
   --color-secondary: var(--color-accent-blue);
 }
 
-/* The color system: one base drives the greys, the accent, the family colors and the light shadow ink; each role keeps its own lightness. Settings come from colorSystem.json (--color-base, --hue-*, --l-*, --k-*). Browsers without relative colors keep the plain values above. Plan: _local/generated/Plan - Base color system.md */
+/* The color system: one base drives the greys, the accent, the family colors and the light shadow ink, from colorSystem.json; browsers without relative colors keep the plain values above. See the wiki "Base color system". */
 @supports (color: oklch(from red l c h)) {
   :root {
     --color-bg-low: light-dark(oklch(from var(--color-base) var(--l-bg-low-light) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-bg-low-light)) calc(h + var(--hue-bg-low-light))), oklch(from var(--color-base) var(--l-bg-low-dark) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-bg-low-dark)) calc(h + var(--hue-bg-low-dark))));
@@ -120,12 +120,12 @@
     --color-line: light-dark(oklch(from var(--color-base) var(--l-line-light) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-line-light)) calc(h + var(--hue-line-light))), oklch(from var(--color-base) var(--l-line-dark) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-line-dark)) calc(h + var(--hue-line-dark))));
     --color-line-strong: light-dark(oklch(from var(--color-base) var(--l-line-strong-light) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-line-strong-light)) calc(h + var(--hue-line-strong-light))), oklch(from var(--color-base) var(--l-line-strong-dark) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-line-strong-dark)) calc(h + var(--hue-line-strong-dark))));
 
-    /* The accent's hue: the base's plus the accent angle, or the visitor's pick (--accent-pick, an absolute hue set on <html> by accent-picker.js, with --accent-pick-l when that hue needs a lightness of its own). ⚠ `h` only means something inside oklch(from …), so use --accent-h nowhere else. */
+    /* The accent's hue: the base's plus the accent angle, or the visitor's pick (--accent-pick and --accent-pick-l, set on <html> by accent-picker.js). `h` only means something inside oklch(from …), so use --accent-h nowhere else. */
     --accent-h: var(--accent-pick, calc(h + var(--hue-accent)));
     --color-accent: oklch(from var(--color-base) var(--accent-pick-l, var(--l-accent)) var(--c-accent) var(--accent-h));
     --color-accent-text: light-dark(oklch(from var(--color-base) var(--l-accent-text) calc(var(--c-accent) * var(--k-accent-text)) calc(var(--accent-h) + var(--hue-accent-text) - var(--hue-accent))), oklch(from var(--color-base) var(--l-accent-text-dark) calc(var(--c-accent) * var(--k-accent-text-dark)) var(--accent-h)));
 
-    /* ⚠ These replace the palette's --color-red/green/blue from colors.json, which stay as the fallback. */
+    /* These replace colors.json's --color-red/green/blue, which stay as the fallback. */
     --color-red: oklch(from var(--color-base) var(--l-red) var(--c-red) calc(h + var(--hue-red)));
     --color-red-subdued: oklch(from var(--color-base) var(--l-red-subdued) var(--c-red-subdued) calc(h + var(--hue-red-subdued)));
     --color-red-vivid: oklch(from var(--color-base) var(--l-red-vivid) var(--c-red-vivid) calc(h + var(--hue-red-vivid)));
@@ -136,7 +136,7 @@
     --color-blue-subdued: oklch(from var(--color-base) var(--l-blue-subdued) var(--c-blue-subdued) calc(h + var(--hue-blue-subdued)));
     --color-blue-vivid: oklch(from var(--color-base) var(--l-blue-vivid) var(--c-blue-vivid) calc(h + var(--hue-blue-vivid)));
 
-    /* ⚠ These replace the palette from colors.json (ramps, slate greys, role-matched greys), which stays as the fallback. */
+    /* These replace the palette from colors.json (ramps, slate greys, role-matched greys), which stays as the fallback. */
     --color-gray-100: oklch(from var(--color-base) var(--l-gray-100) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-gray-100)) calc(h + var(--hue-ramp-gray)));
     --color-gray-200: oklch(from var(--color-base) var(--l-gray-200) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-gray-200)) calc(h + var(--hue-ramp-gray)));
     --color-gray-300: oklch(from var(--color-base) var(--l-gray-300) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-gray-300)) calc(h + var(--hue-ramp-gray)));
@@ -161,7 +161,7 @@
   }
 }
 
-/* Squircle corners where supported, at 1.5× the round tokens (borderRadius.json) so the curve reads as big; other browsers keep the round values. ⚠ Keep in step with the token file. */
+/* Squircle corners where supported, at 1.5× the round tokens (borderRadius.json); keep in step with the token file. */
 @supports (corner-shape: squircle) {
   :root {
     --border-radius-small: 0.28125rem;

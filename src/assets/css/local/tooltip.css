@@ -1,15 +1,11 @@
-/*
-TOOLTIP
-Label that appears under an icon-only control on hover or keyboard focus. Content comes from data-tooltip; the accessible name still has to be a real .visually-hidden label, because generated content is not a reliable accessible name.
-Adapted from arielsalminen.com's header tooltip, retokenized and given a focus-visible trigger.
-*/
+/* TOOLTIP: a label from data-tooltip under an icon-only control; the control still needs a .visually-hidden name. Adapted from arielsalminen.com's header tooltip. */
 @layer blocks {
 [data-tooltip] {
   --tooltip-bg: var(--color-text);
   --tooltip-color: var(--color-bg);
   --tooltip-arrow-width: 0.75rem;
   --tooltip-arrow-height: 0.375rem;
-  /* ⚠ Clears the focus ring (3px outline at --focus-offset, global-styles.css) plus the arrow, so the arrow's tip never lands on the ring. */
+  /* Clears the focus ring plus the arrow, so the arrow's tip never lands on the ring. */
   --tooltip-offset: calc(3px + var(--focus-offset, 0.3ch) + var(--space-3xs) + var(--tooltip-arrow-height));
   --tooltip-shadow: var(--shadow-high);
   /* Placement is two nudges the exceptions below rewrite, so an align and a position can be combined on one control. */
@@ -34,7 +30,7 @@ Adapted from arielsalminen.com's header tooltip, retokenized and given a focus-v
   font-family: var(--font-base);
   font-size: var(--size-step-min-2);
   font-weight: var(--font-regular);
-  /* Host controls set their own weight, case, tracking and leading — a tooltip reads the same on all of them. */
+  /* Host controls set their weight, case, tracking and leading — a tooltip reads the same on all of them. */
   line-height: var(--leading-fine);
   letter-spacing: normal;
   text-transform: none;
@@ -44,7 +40,7 @@ Adapted from arielsalminen.com's header tooltip, retokenized and given a focus-v
 }
 
 /* The arrow sits at the control's centre, on the side the tooltip opens, so it points at the control whatever the align. */
-/* ⚠ Its box reaches back to the control as a clear band, so the pointer can cross the gap onto the label without losing the hover (WCAG 1.4.13); the clip-path draws only the triangle and the band. */
+/* The box reaches back to the control as a clear band, so the pointer can cross onto the label without losing the hover (WCAG 1.4.13); the clip-path shows only the triangle and the band. */
 [data-tooltip]::before {
   --tooltip-arrow-reach: max(var(--tooltip-arrow-height), var(--tooltip-offset) + 0.5px); /* half a pixel of overlap, so no hairline shows between arrow and box */
   --tooltip-arrow-base: calc(100% - var(--tooltip-arrow-height));
@@ -57,7 +53,7 @@ Adapted from arielsalminen.com's header tooltip, retokenized and given a focus-v
   inline-size: var(--tooltip-arrow-width);
   block-size: var(--tooltip-arrow-reach);
   translate: -50% min(0px, var(--tooltip-offset) - var(--tooltip-arrow-height) + 0.5px);
-  /* ⚠ The fill starts 1px below the arrow's base, or the clear band's bottom edge shows as a hairline above the tip. */
+  /* The fill starts 1px below the arrow's base, or the clear band's bottom edge shows as a hairline above the tip. */
   background: linear-gradient(to bottom, transparent calc(var(--tooltip-arrow-base) + 1px), var(--tooltip-bg) calc(var(--tooltip-arrow-base) + 1px));
   clip-path: polygon(0 0, 100% 0, 100% var(--tooltip-arrow-base), 50% var(--tooltip-arrow-base), 100% 100%, 0 100%, 50% var(--tooltip-arrow-base), 0 var(--tooltip-arrow-base));
   opacity: 0;
@@ -71,14 +67,14 @@ Adapted from arielsalminen.com's header tooltip, retokenized and given a focus-v
   visibility: visible;
 }
 
-/* No tooltip on the page you are already on — the control is inert there, and the reference design suppresses it the same way. */
+/* No tooltip on the page you are already on; the control is inert there. */
 [data-tooltip][aria-current]::after,
 [data-tooltip][aria-current]::before {
   opacity: 0;
   visibility: hidden;
 }
 
-/* Pressing the control dismisses its own tooltip — it has served its purpose and would otherwise sit under the cursor. `:active` covers the press itself; the attribute keeps it dismissed afterwards and is cleared by the control's own script when the pointer or focus leaves. */
+/* Pressing the control dismisses its tooltip; the attribute keeps it dismissed until the control's script clears it when the pointer or focus leaves. */
 [data-tooltip]:active::after,
 [data-tooltip]:active::before,
 [data-tooltip][data-tooltip-dismissed]::after,
@@ -96,7 +92,7 @@ Adapted from arielsalminen.com's header tooltip, retokenized and given a focus-v
   }
 }
 
-/* ⚠ A centred tooltip on a control at either page edge overflows the viewport; anchor it to that edge of the control instead. */
+/* A centred tooltip on a control at a page edge overflows the viewport; anchor it to that edge of the control instead. */
 [data-tooltip][data-tooltip-align='start']::after {
   --tooltip-nudge-inline: 0;
 
@@ -110,7 +106,7 @@ Adapted from arielsalminen.com's header tooltip, retokenized and given a focus-v
   inset-inline-end: 0;
 }
 
-/* ⚠ The same overflow, vertically: a tooltip below a control near the foot of the page adds dead scroll, since a hidden element still takes part in layout. Open upwards there. */
+/* Near the foot of the page, open upwards: a hidden tooltip still takes part in layout and adds dead scroll. */
 [data-tooltip][data-tooltip-position='top']::after {
   --tooltip-nudge-block: calc(var(--tooltip-offset) * -1);
 

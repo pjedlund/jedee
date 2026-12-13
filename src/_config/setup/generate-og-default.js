@@ -1,5 +1,4 @@
-// Draws the fallback Open Graph card — the image every page that is NOT an article shares. Run: npm run og:default
-// ⚠ Chrome renders it, not sharp/resvg, so the woff2s in this repo are the fonts in the picture. The per-post cards in src/common/og-images.njk go the other way and need the theme's og fonts INSTALLED, which is the silent-fallback trap on the wiki page "Open Graph images".
+// Draws the fallback Open Graph card, shared by every page that isn't an article (`npm run og:default`). Chrome renders it, so the repo's woff2s are the fonts in the picture; see the wiki "Open Graph images".
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -7,11 +6,11 @@ import puppeteer from 'puppeteer';
 import { settings, siteName, siteDomain, themeOg, pathToSvgLogo, opengraph_default, opengraph_default_alt } from '../../_data/meta.js';
 import { cardFontFaces, missingCardFonts } from '../utils/og-fonts.js';
 
-// The landing page's own second sentence, kept in step by hand — the intro is prose in the page.
+// The landing page's second sentence, copied by hand: the intro is prose in the page.
 const TAGLINE = settings.identity.tagline;
 if (!TAGLINE) throw new Error('settings.identity.tagline is empty, and the share image prints it under the name.');
 
-// ⚠ NOT meta.domain — that comes from URL and is `localhost` in a local run.
+// ⚠ Not meta.domain: that comes from URL and is `localhost` in a local run.
 const SITE_DOMAIN = siteDomain;
 
 // The per-post cards' palette (theme.json's og block, as src/common/og-images.njk uses it), so the fallback sits in the same set.
@@ -22,7 +21,7 @@ const MUTED = themeOg.muted;
 const OUT = path.join('src', opengraph_default.replace(/^\//, ''));
 const chromePath = process.env.PA11Y_CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
-// The mark's own fill is the single source of truth for the brand color, same as generate-favicons.js. ⚠
+// The brand color is the mark's fill, as in generate-favicons.js.
 const logo = fs.readFileSync(pathToSvgLogo, 'utf8');
 const markPath = logo.match(/\sd="([^"]+)"/)[1];
 const markColor = logo.match(/<svg[^>]*\sfill="([^"]+)"/)?.[1];
@@ -35,13 +34,13 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>
   ${cardFontFaces}
   * { margin: 0; box-sizing: border-box; }
   body { width: 1200px; height: 630px; background: ${PAPER}; position: relative; overflow: hidden; }
-  /* The site's own mark as the ground, where Eleventy Excellent's template puts its star. Bled off two edges so it reads as texture rather than a second logo. */
+  /* The site's mark as the ground, where Eleventy Excellent's template puts its star, bled off two edges so it reads as texture. */
   .watermark { position: absolute; inset-block-start: 96px; inset-inline-end: 96px; line-height: 0; }
   .content { position: absolute; inset-block-start: 200px; inset-inline-start: 160px; }
   /* 80px / 700 / -1 tracking is the per-post card's title treatment, so a shared link and a shared post look like the same site. */
   h1 { font-family: '${themeOg.display.family}', Georgia, serif; font-weight: 700; font-size: 80px; line-height: 1.1; letter-spacing: -1px; color: ${INK}; }
   p { font-family: '${themeOg.body.family}', Arial, sans-serif; font-weight: 400; font-size: 30px; line-height: 1.4; color: ${INK}; opacity: 0.75; margin-block-start: 18px; max-width: 760px; }
-  /* Bottom-right signature, on the per-post card's own baseline (y=580) and right edge. */
+  /* Bottom-right signature, on the per-post card's baseline (y=580) and right edge. */
   .sig { position: absolute; inset-block-end: 38px; inset-inline-end: 160px; display: flex; align-items: center; gap: 12px;
          font-family: '${themeOg.body.family}', Arial, sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.5px; color: ${MUTED}; }
   .sig svg { display: block; }

@@ -1,4 +1,4 @@
-// Directory data for the recipe post type. Ported from recipes.json so the share card can be the dish photo (see src/_config/utils/og-image.js).
+// Recipe defaults, in JS so the share card can be the dish photo (src/_config/utils/og-image.js).
 import { ogImage } from '../../_config/utils/og-image.js';
 
 export default {

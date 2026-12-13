@@ -1,5 +1,5 @@
 // <sortable-table>: turns each column head of the table inside it into a sort button (Adrian Roselli, "Sortable Table Columns": aria-sort on the sorted head only).
-// Markup contract: a cell's data-sort is its raw sort value (numeric, or text where the cell shows something else — an icon; empty = no value, always last); cells without it sort by their text. A head's data-sort-first="ascending" makes the first click start low (pace, and any text column carrying data-sort). The server marks its own order with aria-sort on one head.
+// Markup: a cell's data-sort is its sort value (empty sorts last), else its text sorts; data-sort-first="ascending" on a head makes the first click start low; the server marks its order with aria-sort on one head.
 
 const collator = new Intl.Collator(undefined, {numeric: true});
 

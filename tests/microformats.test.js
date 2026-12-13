@@ -1,10 +1,4 @@
-// mf2 structural verification for the h-entry root promotion (§6).
-// Parses the BUILT html (dist/) of one representative page per post type and
-// asserts the entry root, authorship, and per-type interaction property all
-// parse INSIDE the h-entry — and that received webmentions do NOT pollute it.
-//
-// Requires a prior build:  npm run rebuild
-// Run:  npm run test:unit            (auto-discovered by the tests/*.test.js glob)
+// Checks the built pages' mf2: one page per post type must parse with its entry, author and interaction property inside the h-entry, and received webmentions outside it. Needs a build first (npm run rebuild).
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -16,9 +10,7 @@ import { author } from '../src/_data/meta.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const DIST = join(__dirname, '..', 'dist')
-// Mirror src/_data/meta.js exactly: absolute URLs in the built markup use
-// process.env.URL (set by Netlify; pinned to localhost in .env for local dev),
-// so the entry permalink/author URLs we assert against share that base.
+// Same base as src/_data/meta.js: absolute URLs in the built markup use process.env.URL.
 const BASE = process.env.URL || 'http://localhost:8080'
 const AUTHOR = author.name
 
@@ -56,8 +48,7 @@ function firstEntryHtml(sectionDir) {
 }
 
 function entryOf(html) {
-  // microformats-parser v2 throws ERR_INVALID_URL on a relative <base href>.
-  // Rewrite any relative base href to absolute before parsing.
+  // microformats-parser v2 throws on a relative <base href>, so make it absolute first.
   const fixedHtml = html.replace(
     /(<base\s[^>]*href=")(\/)([^"]*")/i,
     (_, pre, slash, rest) => `${pre}${BASE}/${rest}`
@@ -73,10 +64,7 @@ if (!existsSync(DIST)) {
   for (const [type, sectionDir] of Object.entries(TYPE_DIR)) {
     test(`h-entry root — ${type}`, (t) => {
       const html = firstEntryHtml(sectionDir)
-      // A prod build (no BUILD_DRAFTS) omits draft-only types — every sample of
-      // repost/rsvp/audio/video/recipe/event is currently draft:true, so those
-      // sections build empty. Nothing to check ⇒ skip (as the suite already does
-      // when dist/ is absent), don't red-X. `npm run rebuild` covers them.
+      // A build without BUILD_DRAFTS has no draft-only types: skip them rather than fail (npm run rebuild covers them).
       if (!html) {
         t.skip(`no built sample under dist/${sectionDir}/ — build with BUILD_DRAFTS=1 to cover ${type}`)
         return
@@ -85,11 +73,11 @@ if (!existsSync(DIST)) {
       assert.ok(entry, `${type}: no h-entry root parsed (visible article is not the entry root)`)
       const p = entry.properties
 
-      // Wart 2 — exactly one entry-level u-url (the permalink), not permalink+home
+      // exactly one entry-level u-url (the permalink), not permalink+home
       assert.equal(p.url?.length, 1, `${type}: entry should have exactly one u-url (the permalink)`)
       assert.ok(p.url[0].startsWith(BASE), `${type}: entry u-url should be the absolute permalink`)
 
-      // Wart 3 — author is a complete h-card (name + url + photo)
+      // author is a complete h-card (name + url + photo)
       assert.ok(p.author?.length, `${type}: entry has no p-author`)
       const card = p.author[0]
       assert.ok(card.type?.includes('h-card'), `${type}: author is not an h-card`)
@@ -100,7 +88,7 @@ if (!existsSync(DIST)) {
       // e-content present inside the entry (the whole point: content nested under the root)
       assert.ok(p.content?.length, `${type}: e-content not inside the entry`)
 
-      // Wart 1 — entry p-name is the post title, never the author name
+      // entry p-name is the post title, never the author name
       if (p.name?.length) {
         assert.notEqual(p.name[0].trim(), AUTHOR, `${type}: entry p-name leaked the author name`)
       }

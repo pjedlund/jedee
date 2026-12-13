@@ -1,5 +1,4 @@
-// Pace (foot sports) or speed (wheels, skis) from an activity's stored distance + duration, with the imperial figure alongside. Derived at render; never stored.
-// Usage: {{ activityType | paceOrSpeed(distanceKm, seconds) }}
+// Pace (foot sports) or speed (wheels, skis) from an activity's distance and duration, with the imperial figure beside it: {{ activityType | paceOrSpeed(distanceKm, seconds) }}
 
 const normalize = s => (s || '').replace(/\s+/g, '').toLowerCase();
 const FOOT = new Set(['run', 'trailrun', 'walk', 'hike', 'orienteering']);

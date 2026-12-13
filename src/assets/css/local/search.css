@@ -1,7 +1,4 @@
-/*
-SITE SEARCH
-A disclosure panel dropping from the header row, sharing the mega-menu's surface and shadow so the two read as one system. Local bundle: it only ships when partials/search.njk is included, which is what the settings.yaml dial switches.
-*/
+/* SITE SEARCH: a panel dropping from the header row, on the mega-menu's surface; ships only where partials/search.njk is included. */
 
 .site-search {
   /* Same raised surface as the mega-menu. */
@@ -16,7 +13,7 @@ is-land:not(:defined) .site-search {
   display: none;
 }
 
-/* The header is-land inherits the body's tall line-height (~36px), which would sit the button on an oversized text baseline. Flex-center the wrapper so the magnifier lands level with the MENU trigger and the moon. */
+/* The header is-land inherits the body's tall line-height; flex-centre it so the magnifier sits level with the MENU trigger and the moon. */
 is-land:has(> .site-search) {
   display: flex;
   align-items: center;
@@ -25,7 +22,7 @@ is-land:has(> .site-search) {
 /* ---------- the magnifier ---------- */
 
 .search-toggle {
-  /* Outer box matches .theme-toggle beside it; the glyph is the header icon size, and the padding takes up the difference. ⚠ Size the glyph from a token, not from `em` — the header's inherited font-size is ~27px, which rendered the magnifier half again as big as the sun. */
+  /* Outer box matches .theme-toggle beside it; the padding takes up the difference. Size the glyph from a token, not em: the header's inherited font-size makes an em glyph half again too big. */
   --search-toggle-box: calc(var(--size-step-min-1) + var(--space-2xs) * 2);
   --search-toggle-size: var(--site-header-icon-size, var(--size-step-min-2));
   --search-toggle-color: var(--color-text-muted);
@@ -64,7 +61,7 @@ is-land:has(> .site-search) {
   }
 }
 
-/* open: the same fill + hairline the MENU trigger takes when the mega-menu is open, so the two read as one control set */
+/* open: the MENU trigger's open fill and hairline, so the two read as one set */
 .search-toggle[aria-expanded='true'] {
   --search-toggle-border-color: var(--color-line-strong);
 
@@ -110,7 +107,7 @@ is-land:has(> .site-search) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* ⚠ visibility flips instantly on the way OPEN and only waits out the fade on the way closed — a transitioned `visibility` is still `hidden` for the first frame, and focus() on a hidden input silently does nothing. */
+  /* ⚠ visibility flips instantly on the way open and only waits out the fade on the way closed: focus() on a still-hidden input silently does nothing. */
   .search-panel {
     transform: translateY(-0.5rem);
     transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear;

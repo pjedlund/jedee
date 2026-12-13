@@ -1,13 +1,4 @@
-/**
- * Build the `project/` tree for the "jedee design system" Artifact (claude.ai/artifact/8SUYhAYSZX7ELYM8LhaTzH) into `_local/claude-design-system/`.
- *
- * Workflow:
- *   1. Build the site once so `src/_includes/css/global.css` is current
- *   2. Run `npm run design:system`
- *   3. Ask Claude to publish the folder to the design system's url
- *
- * ⚠ The Artifact type CANNOT read DTCG. Its tokens.json wants a flat LIST per family — a name-to-value map makes the family render empty. This script is the DTCG-to-lists converter; the repo keeps DTCG as the source of truth, exactly as build-penpot-tokens.js does.
- */
+// Builds the folder for the design-system Artifact (claude.ai/artifact/8SUYhAYSZX7ELYM8LhaTzH) in _local/claude-design-system/: build the site, run `npm run design:system`, then publish. ⚠ Its tokens.json wants a flat list per family, not DTCG: a name-to-value map renders the family empty.
 
 import {readFile, writeFile, mkdir, copyFile, rm} from 'node:fs/promises';
 import {dirname, resolve, basename} from 'node:path';
@@ -28,7 +19,7 @@ const globalCss = await readFile(resolve(REPO_ROOT, 'src/_includes/css/global.cs
 
 /* ── Resolve the site's custom properties, per theme ───────────── */
 
-// Brace-walk the compiled CSS collecting :root declarations, so a value here is the one the browser would use rather than a guess. Dark comes from both the media query and the explicit attribute.
+// Collects the :root declarations from the compiled CSS, so each value is the one the browser uses; dark comes from both the media query and the attribute.
 function collectRootVars(css) {
 	const light = {};
 	const dark = {};
@@ -41,7 +32,7 @@ function collectRootVars(css) {
 		const close = matchBrace(css, open);
 		const body = css.slice(open + 1, close);
 		const inDarkMedia = stack.some(s => /prefers-color-scheme\s*:\s*dark/.test(s));
-		// ⚠ The color system's formulas sit in @supports (color: oklch(from …)); the plain values outside it are the ones this format can carry.
+		// The color system's formulas sit in @supports (color: oklch(from …)); the plain values outside it are the ones this format can carry.
 		if (/^@supports.*\bfrom\b/.test(prelude)) {
 			i = close + 1;
 			continue;
@@ -76,7 +67,7 @@ function matchBrace(s, open) {
 	return s.length;
 }
 
-// ⚠ These pieces set :root variables in their files, not in global.css any more, and the tokens still list them.
+// These pieces set :root variables in their files, not in global.css, and the tokens still list them.
 let pieceCss = '';
 for (const name of ['activity-colors', 'code', 'main-nav', 'place-map', 'tooltip']) pieceCss += await readFile(resolve(REPO_ROOT, 'src/_includes/css', `${name}.css`), 'utf8');
 const raw = collectRootVars(globalCss + pieceCss);
@@ -122,7 +113,7 @@ const colorValue = (theme, name) => {
 
 /* ── tokens.json ───────────────────────────────────────────────────── */
 
-// ⚠ The syntax-highlighting tokens are Prism internals built with color-mix(), which this format drops — they are not tokens anyone tunes here.
+// Skipped: the syntax-highlighting colors are built with color-mix(), which this format drops, and nobody tunes them here.
 const SKIP = /^--color-(code-|border-height|fixed-)/;
 
 const USAGE = {
@@ -183,7 +174,7 @@ const color = {
 	}))
 };
 
-// ⚠ Utopia values are {min, max}; the max is the honest single number, the same collapse build-penpot-tokens.js makes.
+// Utopia values are {min, max}; the max stands for both, as in build-penpot-tokens.js.
 const spacingSrc = await readJSON('spacing.json');
 const spacing = {
 	note: 'A Utopia scale: each step is a clamp() between 320px and 1350px. The value shown is the maximum.',
@@ -296,8 +287,7 @@ await mkdir(resolve(OUT, 'fonts'), {recursive: true});
 
 await writeFile(resolve(OUT, 'tokens.json'), JSON.stringify(tokens, null, 2));
 
-// The site's stylesheet rides in as bundle.css, which the type preloads into every preview — so a preview is styled by the real CSS, not a reconstruction. ⚠ Fonts sit a level up from components/.
-// ⚠ custom-card, the chrome and the small pieces ship as per-page bundles, not in global.css — a preview linking a separate stylesheet would be inert here, so they are concatenated in.
+// bundle.css is the site's real stylesheet, preloaded into every preview; the per-page pieces are added to it because a preview's <link> would do nothing. Fonts sit a level up from components/.
 const localBundles = ['custom-card', 'activity-colors', 'button', 'code', 'external-link', 'prose-rhythm', 'prose', 'skip-link', 'nav-menu-cls', 'breadcrumb-leaf', 'breadcrumb', 'main-nav', 'site-header', 'site-logo', 'sun-and-moon', 'theme-toggle', 'site-footer', 'tooltip', 'kbd', 'section', 'textgradient'].map(name => `${name}.css`);
 let localCss = '';
 for (const f of localBundles) localCss += `\n${await readFile(resolve(REPO_ROOT, 'src/_includes/css', f), 'utf8')}`;
@@ -353,7 +343,7 @@ for (const c of COMPONENTS) {
 	await writeFile(resolve(OUT, 'components', c.name, 'preview.html'), html);
 }
 
-// Guidelines sit beside the previews; the cover is a preview with a BARE folder — a README next to it would make it an ordinary component and the system would have no cover.
+// The cover's folder has no README: one would make it an ordinary component and the system would have no cover.
 const DOCS = resolve(THEME_DS, 'docs');
 for (const c of COMPONENTS) {
 	await copyFile(resolve(DOCS, `${c.name}.md`), resolve(OUT, 'components', c.name, 'README.md'));
@@ -361,8 +351,7 @@ for (const c of COMPONENTS) {
 await mkdir(resolve(OUT, 'components/Cover'), {recursive: true});
 await copyFile(resolve(DOCS, 'Cover.html'), resolve(OUT, 'components/Cover/preview.html'));
 
-// The index names the system and is published LAST, because a call replaces the whole file and a stale copy would undo an edit someone made in the page meanwhile.
-// ⚠ On a REPUBLISH, read the live index first and carry its createdOnFiles across — this regenerates the marker, and a reset one is not the same system.
+// Publish the index last, since it replaces the whole file. On a republish, carry the live index's createdOnFiles across: a new one makes it a different system.
 const now = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
 const index = {
 	v: 3,

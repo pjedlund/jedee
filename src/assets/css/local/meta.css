@@ -1,11 +1,8 @@
-/*
-META LINE
-The dim date line above a post title (an eyebrow) or under a wiki title, its dates linked to GitHub (partials/meta-dates.njk). Its links are semi-bold with no underline, and light up on hover.
-*/
+/* META LINE: the dim date line above a post title or under a wiki title (partials/meta-dates.njk). */
 .meta {
   --meta-fade-light: 5%;
   --meta-fade-dark: 23%;
-  /* As faint as text may be: muted text faded toward the page until about 4.6:1 in each theme (AA is 4.5). */
+  /* As faint as text may be: about 4.6:1 in each theme (AA is 4.5). */
   --meta-color: light-dark(color-mix(in oklab, var(--color-text-muted), var(--color-bg) var(--meta-fade-light)), color-mix(in oklab, var(--color-text-muted), var(--color-bg) var(--meta-fade-dark)));
   --meta-color-lit: var(--color-text-lit);
   --meta-glow-lit: var(--text-glow-lit);
@@ -39,7 +36,7 @@ The dim date line above a post title (an eyebrow) or under a wiki title, its dat
 }
 
 
-/* An eyebrow: the title follows a quarter line below. ⚠ Set on the heading itself, or the prose gap between blocks wins. */
+/* An eyebrow: the title follows a quarter line below. Set on the heading itself, or the prose gap between blocks wins. */
 .prose .meta + :is(h1, hgroup) {
   --flow-space: var(--line-quarter, var(--space-2xs));
 }
@@ -49,12 +46,12 @@ The dim date line above a post title (an eyebrow) or under a wiki title, its dat
   --flow-space: var(--line-quarter, var(--space-2xs));
 }
 
-/* One meta item kept on one line: the date with its edit, or an icon with its label. ⚠ Not inline-flex: a flex box takes its baseline from the icon's bottom edge and lifts the label off the line. */
+/* One meta item kept on one line. Not inline-flex: a flex box takes its baseline from the icon's bottom edge and lifts the label off the line. */
 .meta-item {
   white-space: nowrap;
 }
 
-/* ⚠ The reset's `* { text-wrap: pretty }` turns wrapping back on for every child, so without this a link or date inside an item breaks across two lines. */
+/* The reset's `* { text-wrap: pretty }` turns wrapping back on for every child; this keeps an item's link or date on one line. */
 .meta-item * {
   text-wrap-mode: inherit;
 }
@@ -70,7 +67,7 @@ The dim date line above a post title (an eyebrow) or under a wiki title, its dat
   margin-inline-end: calc(0.35em - 1px);
 }
 
-/* The GitHub icon lights up with either date link beside it. ⚠ drop-shadow(none) is invalid, so light mode's `none` glow simply leaves the filter off. */
+/* The GitHub icon lights up with either date link beside it. drop-shadow(none) is invalid, so light mode's `none` glow leaves the filter off. */
 .meta-item:has(a:hover, a:focus-visible) > .meta-icon {
   color: var(--meta-color-lit);
   filter: drop-shadow(var(--meta-glow-lit));
@@ -82,7 +79,7 @@ The dim date line above a post title (an eyebrow) or under a wiki title, its dat
   }
 }
 
-/* Activity pages: the type's icon in its map color (activity-colors.css), sized to stand to its label as the breadcrumb's logo mark does to the trail (about 1.75 × the capital height). */
+/* Activity pages: the type's icon in its map color (activity-colors.css), about 1.75 × the capital height, like the breadcrumb's logo mark. */
 [data-activity] > .meta-icon {
   --meta-icon-size: 1.43em;
 

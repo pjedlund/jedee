@@ -10,7 +10,7 @@ between each item.
 --repel-vertical-alignment How items should align vertically.
 Can be any acceptable flexbox alignment value.
 
---repel-wrap (wrap) Whether the row may stack. Mirrors --cluster-wrap, so a block sharing the row can pin or relax stacking without overriding flex-wrap from outside. [data-nowrap] is sugar over the same property.
+--repel-wrap (wrap) Whether the row may stack, like --cluster-wrap; [data-nowrap] sets it too.
 */
 
 .repel {

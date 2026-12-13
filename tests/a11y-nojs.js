@@ -1,25 +1,5 @@
-/*
-No-JS contrast check — the state pa11y-ci has never seen.
-
-`npm run test:a11y` drives a real browser with JavaScript on, so it only ever sees the
-enhanced nav (MENU button + closed panel). The fallback pill row exists only when scripts
-don't run, and its contrast numbers were hand-measured. This walks the real no-JS page in
-both themes and measures text against its effective background.
-
-Run the dev server first (`npm start` — the nav is only revealed in serve mode), then:
-  ~/.nvm/versions/node/v22.22.3/bin/node tests/a11y-nojs.js
-
-⚠ Why this doesn't just run pa11y: pa11y's runner is async, and in a page where scripting
-is off its promise never resolves — "ProtocolError: Promise was collected", both via
-page.setJavaScriptEnabled(false) and via the launch flag below. Plain (non-async)
-CDP evaluate still works, which is what this uses.
-
-⚠ Turning JS off has to be the launch flag `--blink-settings=scriptEnabled=false`:
-it is the only route that makes `(scripting: none)` match, and that media query is what
-`nav-menu-cls.css` keys the pre-JS hide on. emulateMediaFeatures can't emulate `scripting`
-(Chrome rejects it), and page.setJavaScriptEnabled leaves it reporting `enabled`, so with
-either of those the nav would be measured while display:none — i.e. not measured at all.
-*/
+// No-JS contrast check: walks the no-JS page in both themes and measures text against its real background, a state pa11y (JS on) never sees. Run `npm start` first, then `node tests/a11y-nojs.js`.
+// Not pa11y, whose runner never finishes with scripting off; JS goes off by the launch flag `--blink-settings=scriptEnabled=false`, the only way `(scripting: none)` matches.
 
 import puppeteer from 'puppeteer';
 
@@ -38,8 +18,7 @@ function auditContrast() {
     const [l1, l2] = [relLum(a), relLum(b)].sort((x, y) => y - x);
     return (l1 + 0.05) / (l2 + 0.05);
   };
-  // Computed colors come back as oklab(…) wherever a color-mix() is involved, so parse
-  // nothing by hand — let a 1×1 canvas do the conversion to rgba for any CSS color syntax.
+  // Let a 1×1 canvas turn any CSS color (the oklab(…) a color-mix() gives included) into rgba; parse nothing by hand.
   const ctx = document.createElement('canvas').getContext('2d', {willReadFrequently: true});
   const parse = s => {
     if (!s || s === 'transparent') return [];

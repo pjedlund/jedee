@@ -1,12 +1,12 @@
-/* TABLE OPTIONS — the opt-in data-table-* variants (fixed layout, linked rows, priority columns). Included by base.njk beside table.css, only on pages that use one. */
+/* TABLE OPTIONS: the opt-in data-table-* variants; included by base.njk beside table.css, only on pages that use one. */
 
-/* Equal-width columns, opt-in:wiki tables mix one-word and one-sentence columns. The minimum width makes a narrow screen scroll instead of squeezing. */
+/* Equal-width columns, opt-in; the minimum width makes a narrow screen scroll instead of squeezing. */
 .table-wrapper[data-table-layout='fixed'] table {
   inline-size: max(var(--table-fixed-min-inline-size), 100%);
   table-layout: fixed;
 }
 
-/* Rows that each open a page (data-table-rows="link"): the row header's link covers the row. ⚠ No sticky column here: a sticky cell becomes the link's containing box and shrinks the click area to that cell. */
+/* Rows that each open a page (data-table-rows="link"): the row header's link covers the row. ⚠ No sticky column here: a sticky cell becomes the link's containing box and quietly shrinks the click area to that cell. */
 .table-wrapper[data-table-rows='link'] :is(th, td):first-child {
   position: static;
 }
@@ -28,7 +28,7 @@
   opacity: 1;
 }
 
-/* Asymmetric on purpose: a rule's transition is the one that plays on the way INTO that state, so the resting rule times the fade-out and the hover rule the fade-in. */
+/* Asymmetric on purpose: the resting rule times the fade-out, the hover rule the fade-in. */
 @media (prefers-reduced-motion: no-preference) {
   .table-wrapper[data-table-rows='link'] tbody th a::after {
     transition: opacity var(--table-row-hover-out) var(--table-row-hover-ease);
@@ -39,13 +39,13 @@
   }
 }
 
-/* Long names (Swedish compounds) break at syllables rather than setting the row header's minimum width. ⚠ No opaque background here: the rows are positioned, and Firefox paints a positioned row's cell backgrounds over the table's collapsed rules. */
+/* Long names break at syllables. No opaque background here: Firefox paints a positioned row's cell backgrounds over the collapsed rules. */
 .table-wrapper[data-table-rows='link'] tbody th {
   background-color: transparent;
   hyphens: auto;
 }
 
-/* Columns a narrowing table drops, highest priority number first (data-table-priority on the head and its cells). Only for linked rows, whose pages show everything. ⚠ Each threshold sits just above the min-content width of the table WITHOUT that column, measured on the activities table; re-measure if its columns change. */
+/* Columns a narrowing table drops, highest data-table-priority first; linked rows only. Each threshold is measured on the activities table, so re-measure if its columns change. */
 .table-wrapper:has([data-table-priority]) {
   container-type: inline-size;
 }

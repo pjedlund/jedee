@@ -1,7 +1,4 @@
-/*
-SHORTCUTS
-The keyboard-shortcuts dialog (partials/shortcuts.njk): keys on the left, what they do on the right.
-*/
+/* SHORTCUTS: the keyboard-shortcuts dialog (partials/shortcuts.njk). */
 .shortcuts {
   --shortcuts-bg: var(--color-bg);
   --shortcuts-padding: var(--space-l);

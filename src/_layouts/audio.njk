@@ -3,14 +3,13 @@ layout: base
 schema: BlogPosting
 ---
 
-{# The audio type carries two flavours from one layout: podcast episodes (episode/season/ transcript, file in src/assets/audio) and field recordings (lat/lon, recorder/mic, file on R2). Every block below is guarded on the field that distinguishes them, so a post of either kind renders only what it actually has. #}
+{# Two kinds in one layout: podcast episodes (episode, season, transcript; file in src/assets/audio) and field recordings (place, gear; file on R2). Each block is guarded on its field. #}
 
 <div class="region" style="--region-space-top: var(--space-xl-2xl)">
   <article class="wrapper flow prose h-entry">
     {% include 'partials/entry-header.njk' %}
 
-    {# Artwork is a LOCAL asset → {% image %} (the Photo poster pattern, not the remote-cover plain <img> of reading/watching). Breaks out to .feature width:
-       square podcast art and a landscape field-recording frame both read better wider than the prose column. imageKeys sets its own widths and carries its own PhotoSwipe CSS/JS on the island, so nothing is needed here or in the {% css "local" %} block below. photo.njk's second route — zooming past the page derivatives to a full-size original on R2 — is deliberately not carried over; no poster here has needed it. #}
+    {# The artwork is a local asset, so imageKeys, at .feature width; it brings its PhotoSwipe CSS and JS on the island. #}
     {% if poster %}
       {%
         imageKeys {
@@ -24,7 +23,7 @@ schema: BlogPosting
       %}
     {% endif %}
 
-    {# The recording IS the content, so u-audio rides the visible <audio>. audio.src is either "./src/assets/audio/…" (passthrough-copied — Eleventy Image doesn't move .mp3) or a full R2 URL; stripping "./src" is a no-op on the latter. #}
+    {# u-audio goes on the visible <audio>. audio.src is "./src/assets/audio/…" or an R2 URL; stripping "./src" leaves the latter as it is. #}
     {% if audio.src %}
       <audio class="u-audio" controls preload="metadata" src="{{ audio.src | replace('./src', '') }}" data-session-title="{{ title }}" data-session-artist="{{ meta.author.name }}"></audio>
       {% js "defer" %}{% include "scripts/audio-session.js" %}{% endjs %}
@@ -34,7 +33,7 @@ schema: BlogPosting
       {{ content | safe }}
     </div>
 
-    {# Transcript: native <details> (EE favours it over a JS accordion); v1 links the WebVTT for download, inline rendering is a later add (spec §10). #}
+    {# Transcript in a native <details>; the WebVTT is linked for download. #}
     {% if transcript %}
       <details class="transcript">
         <summary>{{ words.transcript }}</summary>
@@ -42,8 +41,8 @@ schema: BlogPosting
       </details>
     {% endif %}
 
-    {# Recording metadata + downloads + licence. Inline rather than a partial: it has exactly one caller, and audio.njk already inlines the transcript block the same way. Shares media-meta.css with photo-meta.njk. Microformats: p-location (+ nested h-adr) on the place, h-geo on the coordinates — same markup as the photo type. #}
-    {# With a location the map sits beside the details in a square, as a jam's cover does (a preview: see place-map.js); coordinates come from front matter, audio has no EXIF to read. #}
+    {# Recording details, downloads and licence, sharing media-meta.css with photo-meta.njk; p-location with h-adr and h-geo, as on photos. #}
+    {# With a location, the map sits beside the details in a square; the coordinates come from front matter, as audio has no EXIF. #}
     {% set hasMeta = recorder or mic or audio.duration or place or audio.downloads %}
     {% set hasMap = lat and lon and not hideMap %}
     {% if hasMap %}
@@ -64,9 +63,9 @@ schema: BlogPosting
         <dl>
           {% if recorder %}<dt>{{ words.recorder }}</dt><dd>{{ recorder }}</dd>{% endif %}
           {% if mic %}<dt>{{ words.microphone }}</dt><dd>{{ mic }}</dd>{% endif %}
-          {# A list: wind protection stacks (a basket inside a furry, say), so the field takes several. Joined into ONE <dd> rather than emitting one each — the <dl> above is a two-column grid that dt/dd flow straight into, so a second <dd> would land in the label column. #}
+          {# Several items join into ONE <dd>: the <dl> is a two-column grid, so a second <dd> would land in the label column. #}
           {% if windProtection %}<dt>{{ words.windProtection }}</dt><dd>{{ windProtection | join(", ") }}</dd>{% endif %}
-          {# Length only when the player is the whole recording. Once `downloads` exists the files carry their own lengths in their labels, and a lone "Length" row reads as the length of the download rather than of the clip above it. #}
+          {# Length only without `downloads`: the files carry their lengths in their labels. #}
           {% if audio.duration and not audio.downloads %}<dt>{{ words.length }}</dt><dd>{{ audio.duration | itunesDuration }}</dd>{% endif %}
           {% if place %}<dt>{{ words.place }}</dt>
             <dd class="p-location h-adr">
@@ -94,7 +93,7 @@ schema: BlogPosting
         </ul>
         {% endif %}
 
-        {# Tied to `downloads`, not to the block as a whole: the CC0 offer only makes sense where the file is actually being handed over for reuse. A podcast episode has a player and no downloads, and must not claim a licence it wasn't given. #}
+        {# Only with `downloads`: a podcast episode has none, and no CC0 licence to claim. #}
         {% if audio.downloads %}
         <p class="text-step-min-1 media-license">
           <a rel="license" href="https://creativecommons.org/publicdomain/zero/1.0/">{{ words.publicDomain }}</a> {{ words.downloadFree | safe }}

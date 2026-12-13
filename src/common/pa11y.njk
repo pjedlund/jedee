@@ -9,10 +9,8 @@ pagination:
 permalink: "pa11y-{{ scheme }}.json"
 ---
 
-{#
-  Generates pa11y accessibility test config in test environment, one file per color scheme (pa11y-light.json, pa11y-dark.json). Tests all pages by default, or custom paths if defined in meta.tests.pa11y.customPaths
-#}
-{# ⚠ Without the preferredColorScheme flag headless Chrome follows the Mac's own appearance, so the run tests whichever theme the Mac happens to be in. #}
+{# pa11y config for the test environment, one file per color scheme; tests every page, or meta.tests.pa11y.customPaths when set. #}
+{# ⚠ Without the preferredColorScheme flag headless Chrome follows the Mac's appearance, so the run tests whichever theme the Mac happens to be in. #}
 {%- set useCustomPaths = meta.tests.pa11y.customPaths and meta.tests.pa11y.customPaths.length > 0 -%}
 
 {%- if useCustomPaths -%}

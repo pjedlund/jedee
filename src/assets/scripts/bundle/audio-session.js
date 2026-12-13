@@ -15,7 +15,7 @@ if (audio && 'mediaSession' in navigator) {
   const seek = by => () => {
     audio.currentTime = Math.min(Math.max(audio.currentTime + by, 0), audio.duration || Infinity);
   };
-  // ⚠ A browser that doesn't know an action throws instead of ignoring it.
+  // A browser that doesn't know an action throws instead of ignoring it.
   for (const [action, handler] of [['seekbackward', seek(-10)], ['seekforward', seek(10)]]) {
     try {
       navigator.mediaSession.setActionHandler(action, handler);

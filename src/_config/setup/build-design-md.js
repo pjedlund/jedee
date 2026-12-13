@@ -1,5 +1,4 @@
-// Regenerates DESIGN.md's YAML front matter from the design tokens; the markdown body is left untouched, since people own the prose.
-// Workflow: edit the active theme's tokens/ → `npm run design:md` (or `penpot:tokens`, which runs both) → review the diff. Colors are worked out from colorSystem.json (utils/color-tokens.js).
+// Rewrites DESIGN.md's YAML front matter from the active theme's tokens (`npm run design:md`, or `penpot:tokens`, which runs both); the markdown body is written by hand and left alone.
 // Mapping:
 //   semantic roles  -> the SEMANTIC_ROLES map below; edit it to rebrand
 //   surfaces        -> semanticColors.json; dark values get a `-dark` suffix
@@ -17,9 +16,7 @@ import {computedColorTokens} from '../utils/color-tokens.js';
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const OUTPUT_PATH = resolve(REPO_ROOT, themeDir(), 'DESIGN.md');
 
-// =============================================================================
-// Configuration — edit when the design system's semantic mapping changes.
-// =============================================================================
+// ===== Configuration: edit when the design system's semantic mapping changes
 
 const META = {
 	version: 'alpha',
@@ -134,9 +131,7 @@ _Add brand-and-style narrative here._
 ## Do's and Don'ts
 `;
 
-// =============================================================================
-// Helpers
-// =============================================================================
+// ===== Helpers
 
 const readJSON = async name => loadTokens(name);
 
@@ -156,9 +151,7 @@ function paletteHex(name, colors) {
 	return null;
 }
 
-// =============================================================================
-// Build the front-matter data object
-// =============================================================================
+// ===== Build the front-matter data object
 
 async function build() {
 	const {colors, semanticColors} = computedColorTokens();
@@ -253,12 +246,12 @@ async function build() {
 		out.typography[outName] = composite;
 	}
 
-	// Inject letterSpacing on body + headings (matches --tracking in global-styles.css; ch is not a spec-allowed Dimension unit so the closest equivalent in em is emitted).
+	// Body and heading letter spacing: --tracking in global-styles.css, in em because the spec has no ch.
 	for (const k of ['body', 'heading-1', 'heading-2', 'heading-3']) {
 		if (out.typography[k]) out.typography[k].letterSpacing = '-0.04em';
 	}
 
-	// label-caps and code styles aren't in typography.json — derive them from the same atomic tokens so they stay in sync if those change.
+	// label-caps and code aren't in typography.json, so they are built from the same tokens.
 	if (fonts.base) {
 		out.typography['label-caps'] = {
 			fontFamily: fonts.base.penpot ?? fonts.base.$value?.[0],
@@ -291,7 +284,7 @@ async function build() {
 		if (k.startsWith('$')) continue;
 		out.spacing[k] = fluidMaxToPx(v.$value);
 	}
-	// Derived constants from variables.css — kept here so the spec stays honest about what's actually in --gutter and --wrapper-width.
+	// Copies of --gutter and --wrapper-width in variables.css: change them here when those change.
 	out.spacing.gutter = fluidMaxToPx(spacing['m-l']?.$value);
 	out.spacing.wrapper = '1552px';
 
@@ -301,9 +294,7 @@ async function build() {
 	return out;
 }
 
-// =============================================================================
-// Emit
-// =============================================================================
+// ===== Emit
 
 const FRONTMATTER_RE = /^---\n[\s\S]*?\n---\n?/;
 
@@ -327,7 +318,6 @@ try {
 }
 
 const finalText = '---\n' + yamlOut + '---\n\n' + body;
-// docs/ is gitignored on this project, so it may not exist on a fresh clone. Create it before writing.
 await mkdir(dirname(OUTPUT_PATH), {recursive: true});
 await writeFile(OUTPUT_PATH, finalText, 'utf8');
 

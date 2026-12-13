@@ -1,11 +1,11 @@
-{# An archive as a grid of covers only. Each page that uses it includes css/cover-grid.css. The page sets `bylineField` (artist / author / director), optionally `coverItems` (defaults to pagination.items) and `coverShape = "portrait"`. Each tile is painted in its post's `coverColor` (npm run covers:colors). The caption is the link's name, so the image is decorative (alt=""). ⚠ The image is a plain <img> for the HTML transform, never the async {% image %} shortcode: this loop is a plain {% for %}. #}
+{# A grid of covers only. The page sets bylineField, optionally coverItems and coverShape, and includes css/cover-grid.css. Plain <img> for the HTML transform, never {% image %} in this loop. #}
 <ul class="[ cover-grid ] [ grid ]" role="list"{% if coverShape %} data-cover-shape="{{ coverShape }}"{% endif %}>
   {% for item in (coverItems or pagination.items) %}
     {% set byline = item.data[bylineField] %}
     <li data-cover-color="{{ item.data.coverColor or 'gray' }}">
       <a href="{{ item.url | url }}">
         {% if item.data.cover %}
-          {# ⚠ The browser picks a file by the tile's width, so a wide cover cropped to a square would be stretched; it gets larger files, sized for about 1.8× the tile. `coverZoom` (jams only) carries the measured size. #}
+          {# A wide cover cropped square gets larger files, about 1.8× the tile, or the browser picks one too small for the crop; `coverZoom` (jams only) carries the size. #}
           {% set zoom = item.data.coverZoom %}
           {% if zoom and zoom.width > zoom.height * 1.2 %}
             <img eleventy:optional="placeholder" eleventy:output="/assets/images/covers/" src="{{ item.data.cover | safe }}" alt="" loading="lazy" eleventy:widths="448,640,896" sizes="24rem">

@@ -1,7 +1,4 @@
-/*
-CARD BADGES
-Small pills in the content slot of the recipe, audio and video cards; included by those card partials beside custom-card.css.
-*/
+/* CARD BADGES: small pills in the recipe, audio and video cards; included by those card partials beside custom-card.css. */
 
 .card-badges {
   --gutter: var(--space-xs);

@@ -1,12 +1,4 @@
-// Unit tests for the search index builder (src/_config/search-index.js).
-// Pure functions over fake collection items: no Eleventy, no IO.
-//
-// Run: npm run test:unit   (or: node --test tests/search-index.test.js)
-//
-// What is worth pinning: the strip has to survive the markdown this site actually
-// writes (wikilinks, fenced code, image refs), the excerpt has to cope with the 63
-// orienteering posts that have no body at all, and `only` has to narrow activities
-// to orienteering without touching any other type.
+// Unit tests for the search index builder (src/_config/search-index.js): the strip must survive wikilinks, fenced code and image refs, the excerpt must cope with posts that have no body, and `only` must narrow activities to orienteering. Run: node --test tests/search-index.test.js
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'

@@ -1,6 +1,4 @@
-// Dead wikilinks in published content must render as plain text — never raw [[brackets]], never a private wiki URL. Covers the custom interlinker resolving function.
-//
-// Run: npm run test:unit   (or: node --test tests/wikilink-dead-link.test.js)
+// Dead wikilinks in published content must render as plain text, never raw [[brackets]] or a private wiki URL; covers the interlinker's resolving function. Run: node --test tests/wikilink-dead-link.test.js
 
 import {test} from 'node:test';
 import assert from 'node:assert/strict';

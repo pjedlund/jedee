@@ -32,7 +32,7 @@ html:focus-within {
 body {
   min-height: 100vh;
   min-height: 100dvh;
-  /* ⚠ No text-rendering: optimizeSpeed — WebKit turns kerning off with it (wiki: Typographic conventions). */
+  /* No text-rendering: optimizeSpeed; WebKit turns kerning off with it (wiki "Typographic conventions"). */
   line-height: 1.5;
 }
 
@@ -157,4 +157,4 @@ html:has(dialog[open]:modal) {
   }
 }
 
-/* View transition: the @view-transition opt-in EE ships here (4.5+) moved to base/global-styles.css, wrapped in prefers-reduced-motion: no-preference — the reduce clamp above can't reach ::view-transition-* pseudos, so an ungated opt-in here would run the crossfade for reduce users. (Expect a keep-ours conflict on this block at the next EE upgrade.) */
+/* EE's @view-transition opt-in moved to global-styles.css, gated on reduced motion; expect a keep-ours conflict on this block at the next EE upgrade. */

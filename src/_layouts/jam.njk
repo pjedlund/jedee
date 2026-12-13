@@ -24,7 +24,7 @@ schema: BlogPosting
       {{ content | safe }}
     </div>
 
-    {# Optional embedded performance (e.g. an archived This Is My Jam YouTube link). Reuses the shipped custom-youtube WebC component, which renders here because the WebC plugin runs with useTransform:true (same pattern as video.njk). #}
+    {# Optional embedded performance through the custom-youtube WebC component, which works in .njk because WebC runs with useTransform:true. #}
     {% if youtubeSlug %}
       {# One slug or a list of them; a bare {% for %} over a string would walk it character by character, same as `genre` below. #}
       {% set slugs = [youtubeSlug] if youtubeSlug is string else youtubeSlug %}
@@ -59,7 +59,7 @@ schema: BlogPosting
           <section class="media-meta | flow" aria-label="{{ detailsLabels[jamKind] }}">
             <dl>
               {{ metaRow(words.composer, composer) }}
-              {# ⚠ Works go one per line: their names carry commas ("Ayres for the Violin, Book 1"), so a comma-joined list can't be read. #}
+              {# Works go one per line: their names carry commas ("Ayres for the Violin, Book 1"). #}
               {{ metaRow(words.work, work, "<br>") }}
               {{ metaRow(words.arrangement, arranger) }}
               {{ metaRow(words.conductor, conductor) }}
@@ -104,7 +104,7 @@ schema: BlogPosting
     {% include 'partials/hidden-author.njk' %}
   </article>
 
-  {# This Is My Jam likes + comments (recovered from the Internet Archive) — OUTSIDE the h-entry root, like received webmentions, so the h-cite cards don't nest as children of the entry. Bare include, interlinker-safe. Renders nothing when the jam has no recovered social data. #}
+  {# This Is My Jam likes and comments, outside the h-entry like webmentions so the h-cite cards don't nest in it; nothing when there are none. #}
   {% include 'partials/jam-social.njk' %}
 
   {# Received webmentions, outside the h-entry root like post.njk's. #}

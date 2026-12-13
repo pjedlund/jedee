@@ -1,5 +1,4 @@
-// Unit tests for the MusicBrainz genre enrichment (src/_config/setup/enrich-genres.js).
-// The risk in that script is the front-matter rewrite: it edits published posts in place, so a bad match either eats a neighbouring key or silently writes nothing.
+// Unit tests for the MusicBrainz genre enrichment (src/_config/setup/enrich-genres.js): it edits published posts in place, so a bad match eats a neighboring key or silently writes nothing.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

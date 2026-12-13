@@ -1,9 +1,4 @@
-// Unit tests for the pure transform layer of the Health Auto Export adapter.
-// Mirrors tests/micropub.test.js's style/scope: pure functions only, no network/IO.
-//
-// Run: npm run test:unit   (or: node --test tests/health-export.test.js)
-// Lives OUTSIDE netlify/functions/ on purpose (see micropub.test.js's header note —
-// Netlify treats every .js file there as a deployable function).
+// Unit tests for the Health Auto Export adapter's pure functions. Run: node --test tests/health-export.test.js. Kept outside netlify/functions/, where every .js file is deployed as a function.
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'

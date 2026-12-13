@@ -1,9 +1,9 @@
 @layer blocks {
 :root {
-  /* Light first, dark second. Dark orange L=50 → 7:1 on --color-bg-low; dark gray kept at 5:1. */
+  /* Light first, dark second. */
   --code-orange: light-dark(hsl(30, 95%, 26%), hsl(30, 95%, 50%));
   --code-blue: light-dark(hsl(215, 70%, 28%), hsl(205, 100%, 70%));
-  /* ⚠ No red or green: blue and orange carry the differences, after GitHub's color-blind themes. Run _local/generated/scripts/cvd-check.mjs after any change (wiki: Syntax highlighting). */
+  /* No red or green: blue and orange carry the differences. Run _local/generated/scripts/cvd-check.mjs after any change (wiki "Syntax highlighting"). */
   --code-purple: light-dark(hsl(270, 60%, 44%), hsl(270, 75%, 70%));
   --code-gold: light-dark(hsl(35, 80%, 16%), hsl(45, 90%, 65%));
   --code-gray: light-dark(hsl(0, 0%, 33%), hsla(0, 0%, 70%, 0.75));
@@ -12,7 +12,7 @@
   --code-border-style: solid;
 }
 
-/* Each syntax color takes a smidgeon of a theme color, so code sits in the site's palette. ⚠ Either knob moves every color pair: re-measure the rendered colors, as on the wiki page Syntax highlighting. */
+/* Each syntax color takes a smidgeon of a theme color. Either knob moves every color pair, so re-measure the rendered colors (wiki "Syntax highlighting"). */
 :root {
   --code-tint: var(--color-accent);
   --code-tint-amount: 20%;
@@ -28,7 +28,7 @@ code,
 pre {
   font-family: var(--font-mono);
   font-size: var(--size-step-min-1);
-  /* ⚠ Source Code Pro has no italic, so code is never italic, even inside an <em>. Bold is real (weights 200–900). */
+  /* Source Code Pro has no italic, so code is never italic, even inside an <em>. */
   font-style: normal;
   background-color: var(--color-bg-low);
 }
@@ -44,19 +44,18 @@ pre[class*='language-'] {
 
 /* Specific Styles for <pre> Elements */
 pre {
-  --code-shadow: color-mix(in oklab, var(--color-text) 40%, transparent); /* twice the table one: at 20% the glow vanished on the dark code background */
+  --code-shadow: color-mix(in oklab, var(--color-text) 40%, transparent); /* twice the table's; less vanishes on the dark code background */
 
   grid-column: popout !important;
   overflow-x: auto;
   padding: var(--space-l) var(--space-l);
 
   border-radius: var(--border-radius-medium);
-  /* Was `border-size: var(--button-border-size)` — no such property or variable, so --code-border-size above was never consumed. */
   border-width: var(--code-border-size);
   border-style: var(--code-border-style);
   border-color: var(--color-line);
 
-  /* Scroll cues, as on tables (see the wiki page Tables): covers scroll with the code and hide each edge shadow once that edge is reached. */
+  /* Scroll cues, as on tables (wiki "Tables"): covers scroll with the code and hide each edge shadow once that edge is reached. */
   background:
     linear-gradient(to right, var(--color-bg-low) 30%, transparent),
     linear-gradient(to left, var(--color-bg-low) 30%, transparent) 100% 0,
@@ -68,15 +67,15 @@ pre {
   background-attachment: local, local, scroll, scroll;
 }
 
-/* ⚠ The inner code must stay see-through, or its own background hides the cues behind every line. */
+/* ⚠ The inner code must stay see-through, or its background hides the cues behind every line. */
 pre code {
   background: none;
 }
 
 /* Style Adjustments for <code> within different contexts */
-/* Inline code sits in a raised chip, adapted from arielsalminen.com. ⚠ Keep it display: inline — inline-block adds the padding to the line height and stops long code wrapping. */
+/* Inline code sits in a raised chip, adapted from arielsalminen.com. Keep it display: inline; inline-block adds the padding to the line height and stops long code wrapping. */
 :where(:not(pre)) > code {
-  font-size: 0.8em; /* ⚠ em, not a step: the chip follows the text around it (body, caption, heading, table), at the 0.8 ratio mono needs to look level with the sans */
+  font-size: 0.8em; /* em, not a step: the chip follows the text around it, at the 0.8 ratio mono needs to look level with the sans */
   --inline-code-bg: var(--color-bg-high);
   --inline-code-shadow: var(--shadow-low);
   --inline-code-pad-block: var(--space-3xs);
@@ -93,7 +92,7 @@ pre code {
   padding: var(--inline-code-pad-block) 0.3em;
 }
 
-/* ⚠ A link's underline can't be switched off on a child but skips inline-blocks, so a chip in a link goes inline-block; the negative margin cancels its height so the prose rhythm holds. */
+/* A link's underline skips inline-blocks, so a chip in a link goes inline-block; the negative margin cancels its height so the prose rhythm holds. */
 a :where(:not(pre)) > code, a > code {
   display: inline-block;
   line-height: normal;

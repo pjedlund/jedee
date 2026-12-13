@@ -1,9 +1,6 @@
-/*
-BREADCRUMB NAME REVEAL — start page only
-The wordmark types itself in beside the logomark, the caret blinks twice, then backspaces it away. Hovering or focusing the logomark types it in again and holds it.
-*/
+/* BREADCRUMB NAME REVEAL, start page only: the wordmark types in beside the logomark, the caret blinks twice, then it backspaces away; hover or focus types it in again. */
 
-/* Positioning context for the out-of-flow name below. Scoped with :has so it only applies where the reveal actually renders. */
+/* Positioning context for the name; :has() limits it to where the reveal renders. */
 .breadcrumb-home:has(> .breadcrumb-reveal) {
   position: relative;
 }
@@ -21,14 +18,14 @@ The wordmark types itself in beside the logomark, the caret blinks twice, then b
   --reveal-at-out: calc(var(--reveal-at-blink) + var(--reveal-blink) * 2);
   --reveal-at-end: calc(var(--reveal-at-out) + var(--reveal-out));
 
-  /* Out of flow: the name keeps its width once hidden, which left the logomark's focus ring wrapped around a wide empty box. It is pointer-events: none, so it was never part of the click target and loses nothing by leaving the flow. */
+  /* Out of flow, so the logomark's focus ring doesn't wrap a wide empty box; it is pointer-events: none, so the click target loses nothing. */
   position: absolute;
   inset-inline-start: 100%;
-  /* ⚠ Out of flow, the name shrink-to-fits against the narrow logomark box and wraps onto two lines — max-content is what keeps it on one. */
+  /* max-content keeps the out-of-flow name on one line; otherwise it shrinks to the narrow logomark box and wraps. */
   inline-size: max-content;
   /* Anchored to the square's edge, so the gap has to drop the slack the square adds past the mark. */
   margin-inline-start: calc(var(--breadcrumb-gap) - var(--breadcrumb-mark-slack));
-  /* ⚠ The caret is pinned to this box's inline end, and its `100%` resolves against the PADDING box — so the gap after the last glyph has to carry the caret's width too. */
+  /* The caret is pinned to this box's inline end, and its 100% resolves against the padding box, so the gap after the last glyph carries the caret's width too. */
   padding-inline-end: calc(var(--reveal-caret-gap) + var(--reveal-caret-width));
   color: var(--color-text);
   /* Hidden at rest, so no-motion and unsupporting browsers get the bare logomark. Negative block insets keep the caret unclipped. */
@@ -55,7 +52,7 @@ The wordmark types itself in beside the logomark, the caret blinks twice, then b
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* ⚠ No forwards fill and the backspace listed FIRST: each step's backwards fill holds the gap before it, and once the run ends nothing is held, so the hover transitions below can take over. */
+  /* ⚠ No forwards fill, and the backspace listed first: each step's backwards fill holds the gap before it, and once the run ends nothing is held, so the hover transitions below can take over. */
   .breadcrumb-reveal {
     animation:
       reveal-backspace var(--reveal-out) ease-in var(--reveal-at-out) backwards,
@@ -63,7 +60,7 @@ The wordmark types itself in beside the logomark, the caret blinks twice, then b
     transition: clip-path var(--reveal-out) ease-in;
   }
 
-  /* Same durations and easings as the clip above, so the caret rides its edge. A % inset is the one length that tracks the name's width without CSS knowing it. */
+  /* Same durations and easings as the clip, so the caret rides its edge; a % inset tracks the name's width. */
   .breadcrumb-caret {
     animation:
       reveal-caret-back var(--reveal-out) ease-in var(--reveal-at-out) backwards,

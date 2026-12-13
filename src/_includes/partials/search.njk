@@ -1,6 +1,5 @@
-{# SITE SEARCH — a disclosure panel that drops from the header row, built like the mega-menu (partials/main-nav.njk) and sharing its surface. The magnifier lives inside <is-land> so a control that cannot work never appears; there is no no-JS fallback by design.
-   The result rows are built client-side, so their icons cannot be rendered per result — one <template> per searchable type is emitted here instead and cloned by search.js.
-   ⚠ header.njk wraps this include in an {% if %}. That shape blanks a partial to zero bytes if any shortcode it calls is async — keep {% svg %} synchronous. #}
+{# Site search: a disclosure panel under the header, built like the mega menu; the magnifier sits in <is-land>, so without JS it never shows. #}
+{# ⚠ Keep {% svg %} synchronous: header.njk wraps this include in an {% if %}, where an async shortcode blanks the whole partial. #}
 
 <is-land on:idle>
   <div class="site-search">
@@ -34,7 +33,7 @@
       </search>
 
       <ul id="search-results" class="search-results" role="listbox" aria-label="{{ meta.search.resultsLabel }}"></ul>
-      {# The two result-count strings ride on data attributes so meta.js stays the single source of truth — search.js reads them rather than carrying its own copy. #}
+      {# search.js reads the result-count words from these data attributes rather than keeping a copy. #}
       <p id="search-more" class="search-more" aria-live="polite" data-more="{{ meta.search.more }}" data-empty="{{ meta.search.empty }}"></p>
     </div>
 

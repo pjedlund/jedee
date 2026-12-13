@@ -11,7 +11,7 @@
 import dotenv from 'dotenv';
 dotenv.config();
 
-// add yaml support (js-yaml 5 is ESM-only and dropped its default export)
+// add yaml support
 import {load as yamlLoad} from 'js-yaml';
 import fs from 'node:fs';
 
@@ -40,12 +40,11 @@ export default async function(eleventyConfig) {
   eleventyConfig.on('eleventy.before', async ({runMode}) => {
     await events.buildAllCss();
     await events.buildAllJs();
-    // ⚠ Must come after the first buildAllCss — the watcher only recompiles, it does not write the first copy.
+    // Must come after the first buildAllCss: the watcher only recompiles, it does not write the first copy.
     if (runMode === 'serve' && !cssWatcher) cssWatcher = events.watchGlobalCss();
   });
 
-  // create a build time for serviceworker.njk
-  // TODO: is this the correct way?
+  // The service worker's cache name: a new value each build makes browsers drop the old cache.
   eleventyConfig.addGlobalData('buildTime', () => new Date());
 
   // --------------------- custom watch targets
@@ -63,16 +62,16 @@ export default async function(eleventyConfig) {
     });
   }
 
-  // ⚠ Keep these ignored or every build retriggers itself: `eleventy.before` rewrites both dirs; .gitignore covers them today, this is the net if it stops. See the wiki "Watch loops".
+  // Keep these ignored or every build retriggers itself, since `eleventy.before` rewrites both folders. See the wiki "Watch loops".
   eleventyConfig.watchIgnores.add('src/_includes/css/**');
   eleventyConfig.watchIgnores.add('src/_includes/scripts/**');
-  // ⚠ Global CSS stays out of the watcher: watchGlobalCss recompiles it and the dev server swaps it in place, where a rebuild would cost every page. See the wiki "The dev server's memory".
+  // Global CSS is left to watchGlobalCss, which the dev server swaps in place; a rebuild would cost every page. See the wiki "The dev server's memory".
   eleventyConfig.watchIgnores.add('src/assets/css/global/**');
-  // ⚠ Same for a theme's CSS. Its fonts and DESIGN.md feed no page, so saving them shouldn't rebuild every page either.
+  // Same for a theme's CSS; its fonts and DESIGN.md feed no page.
   eleventyConfig.watchIgnores.add('src/_includes/themes/*/*.{css,md}');
   eleventyConfig.watchIgnores.add('src/_includes/themes/*/fonts/**');
   eleventyConfig.setServerOptions({watch: ['dist/assets/css/global.css']});
-  // ⚠ The Obsidian vault is src/, and Eleventy reads the .gitignore line `.obsidian` as ./.obsidian at the repo root, so without this every Obsidian click (workspace.json) triggers a full rebuild. See the wiki "Watch loops".
+  // The .gitignore line `.obsidian` only covers the repo root, not the vault in src/: without this every click in Obsidian rebuilds the site. See the wiki "Watch loops".
   eleventyConfig.watchIgnores.add('src/.obsidian/**');
   eleventyConfig.ignores.add('src/.obsidian/**');
 
@@ -98,7 +97,7 @@ export default async function(eleventyConfig) {
   eleventyConfig.addLayoutAlias('tags', 'tags.njk');
 
   //	---------------------  Collections
-  // Per-type collections each filter on `data.category` (set in src/posts/<type>/<type>.json). POST_TYPES drives registration — add a new type's category to that array in collections.js. collections.posts (firehose) is still auto-created by Eleventy from the `tags: "posts"` string in each folder JSON.
+  // One collection per post type, filtered on `data.category`; a new type's category goes in POST_TYPES in collections.js. collections.posts comes from `tags: "posts"` in each folder's data file.
   POST_TYPES.forEach(type => eleventyConfig.addCollection(type, byCategory(type)));
   eleventyConfig.addCollection('showInSitemap', showInSitemap);
   eleventyConfig.addCollection('tagList', tagList);
@@ -114,7 +113,7 @@ export default async function(eleventyConfig) {
   await ignoreWikilinksInCode();
 
   eleventyConfig.addPlugin(plugins.interlinker, {
-    // stubUrl false → a dead wikilink arrives at the resolver with href === false instead of the plugin's default "/stubs/" link, so it can render as plain text.
+    // stubUrl false hands a dead wikilink to the resolver with href false instead of a "/stubs/" link, so it can print as plain text.
     stubUrl: false,
     resolvingFns: new Map([['default', resolveOrPlainText]])
   });
@@ -129,7 +128,7 @@ export default async function(eleventyConfig) {
   eleventyConfig.addPlugin(plugins.webc, {
     components: ['./src/_includes/webc/**/*.webc'],
     useTransform: true,
-    // ⚠ A transform sees no global data of its own: without this a component's $data.words is undefined.
+    // ⚠ A transform sees no global data: without this a component's $data.words is undefined.
     transformData: {words: loadWords()}
   });
 
@@ -153,8 +152,7 @@ export default async function(eleventyConfig) {
   // 	--------------------- Library and Data
   eleventyConfig.setLibrary('md', plugins.markdownLib);
 
-  // Appends markdown-it-abbr definitions from a `glossary` data key, so <abbr> comes from one list instead of per-page markup. Only src/wiki/ sets the key.
-  // ⚠ The key must NOT be called `abbreviations`: markdown-it-abbr reads `env.abbreviations`, and Eleventy passes page data as the env.
+  // Appends markdown-it-abbr definitions from a `glossary` data key (only src/wiki/ sets it). ⚠ Never call the key `abbreviations`: markdown-it-abbr reads `env.abbreviations`, and Eleventy passes page data as the env.
   eleventyConfig.addPreprocessor('glossary', 'md', (data, content) => {
     if (!data.glossary) return;
     const defs = Object.entries(data.glossary).map(([short, long]) => `*[${short}]: ${long}`);
@@ -193,23 +191,23 @@ export default async function(eleventyConfig) {
   eleventyConfig.addFilter('dtcgItems', filters.dtcgItems);
   eleventyConfig.addFilter('colorRef', filters.colorRef);
   eleventyConfig.addFilter('colorSystemView', filters.colorSystemView);
-  // Recipe durations (§9): integer minutes OR PT…M → normalized PT…M + human-readable.
+  // Recipe durations: whole minutes or PT…M in, PT…M and a readable form out.
   eleventyConfig.addFilter('toISODuration', filters.toISODuration);
   eleventyConfig.addFilter('formatDuration', filters.formatDuration);
-  // Activity pace/speed (/activities/): derive min/km (+ /mi) or km/h (+ mph) from stored raw distance + duration at render — the activity post type never stores the derived value. withMiles pairs a stored km distance with its mi equivalent.
+  // Activity pace or speed, worked out from the stored distance and duration; withMiles adds miles to a km distance.
   eleventyConfig.addFilter('paceOrSpeed', filters.paceOrSpeed);
   eleventyConfig.addFilter('pace', filters.pace);
   eleventyConfig.addFilter('withMiles', filters.withMiles);
-  // Event archive partition (§9): build-time upcoming/past split + event-date sorts.
+  // Events: the upcoming/past split at build time and the sorts by start date.
   eleventyConfig.addFilter('filterUpcoming', filters.filterUpcoming);
   eleventyConfig.addFilter('filterPast', filters.filterPast);
   eleventyConfig.addFilter('sortByStartAsc', filters.sortByStartAsc);
   eleventyConfig.addFilter('sortByStartDesc', filters.sortByStartDesc);
-  // Audio/Video podcast feed (spec §8–§10): itunes:duration clock + <enclosure> byte-length/MIME stat'd from the source media file at build.
+  // Podcast feeds: itunes:duration, and the <enclosure> size and type read from the media file at build.
   eleventyConfig.addFilter('itunesDuration', filters.itunesDuration);
   eleventyConfig.addFilter('enclosureBytes', filters.enclosureBytes);
   eleventyConfig.addFilter('enclosureType', filters.enclosureType);
-  // Webmention render (Phase 2): three composable slicers; the partial groups.
+  // Webmentions: three filters the partial combines; the partial does the grouping.
   eleventyConfig.addFilter('webmentionGetForUrl', filters.webmentionGetForUrl);
   eleventyConfig.addFilter('webmentionisOwn', filters.webmentionisOwn);
   eleventyConfig.addFilter('webmentionSort', filters.webmentionSort);
@@ -233,7 +231,7 @@ export default async function(eleventyConfig) {
     eleventyConfig.addPassthroughCopy(path)
   );
 
-  // -- the active theme's fonts, at the same address whichever theme it is; ⚠ a glob here flattens the family folders, so filter instead, which keeps _source/ unpublished
+  // -- the active theme's fonts, at the same address whichever theme it is; a glob here flattens the family folders, so filter instead, which keeps _source/ unpublished
   eleventyConfig.addPassthroughCopy({ [`${themeDir()}/fonts`]: 'assets/fonts' }, { filter: ['**/*.woff2', '!**/_source/**'] });
 
   eleventyConfig.addPassthroughCopy({
@@ -246,11 +244,11 @@ export default async function(eleventyConfig) {
 
     // -- node_modules
     'node_modules/lite-youtube-embed/src/lite-yt-embed.{css,js}': `assets/components/`,
-    // Single-file (non-glob) source: must name the destination file explicitly. A trailing-slash dir target writes a file literally named `components`, clobbering the lite-youtube glob's directory (Eleventy 3.x behaviour).
+    // A single file needs its destination file named: a folder target writes a file called `components` over the lite-youtube folder.
     'node_modules/photoswipe/dist/photoswipe.css': `assets/components/photoswipe.css`,
     // MapLibre's JS is bundled into place-map.js by esbuild; only its stylesheet needs copying.
     'node_modules/maplibre-gl/dist/maplibre-gl.css': `assets/components/maplibre-gl.css`,
-    // ⚠ A corrected copy of is-land 5.0.1: on:visible read only the first report and could stay asleep. Go back to node_modules once is-land fixes it; see the wiki, "is-land".
+    // A corrected copy of is-land 5.0.1, where on:visible could stay asleep; go back to node_modules once is-land fixes it. See the wiki "is-land".
     'src/assets/vendor/is-land.min.js': `assets/components/is-land.min.js`
   });
 
@@ -263,7 +261,7 @@ export default async function(eleventyConfig) {
   }
   if (!switches.serviceWorker) eleventyConfig.ignores.add('src/common/serviceworker.njk');
 
-  // A switched-off post type builds nothing: no posts, no archive page, no feeds. ⚠ A type name in settings.postTypes that doesn't exist stops the build.
+  // A switched-off post type builds nothing: no posts, no archive page, no feeds.
   const postTypesOn = enabledPostTypes(settings);
   for (const [type, dir] of Object.entries(POST_TYPE_DIRS)) {
     if (postTypesOn.includes(type)) continue;
@@ -277,8 +275,7 @@ export default async function(eleventyConfig) {
     eleventyConfig.ignores.add('src/common/pa11y.njk');
   }
 
-  // ---------------------- LLM wiki (src/wiki/): "private" never builds it, "local" builds it outside production only, "public" builds it everywhere.
-  // ⚠ A production build (what Netlify runs) includes the wiki only when the dial is explicitly "public".
+  // ---------------------- LLM wiki (src/wiki/): "private" never builds it, "local" builds it outside production (so not on Netlify), "public" builds it everywhere.
   const wikiVisibility = settings?.wiki?.visibility;
   if (!['private', 'local', 'public'].includes(wikiVisibility)) {
     throw new Error(

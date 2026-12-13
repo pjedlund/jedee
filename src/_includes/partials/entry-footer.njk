@@ -1,4 +1,4 @@
-{# The footer of every post type, after a rule: "Tagged This Is My Jam and live. Also on Mastodon.", then a private email and a GitHub edit link, then a webmention form. Inside the h-entry, so p-category and u-syndication stay entry properties. #}
+{# The footer of every post type: tags, syndication, email and GitHub edit links, then a webmention form. Inside the h-entry, so p-category and u-syndication stay entry properties. #}
 {% from 'partials/meta-row.njk' import siteName %}
 {%- set revision = page.inputPath | gitRevision(date) %}
 {%- set showRepo = revision and meta.switches.dateLinks %}

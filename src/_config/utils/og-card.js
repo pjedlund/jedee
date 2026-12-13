@@ -5,8 +5,7 @@ import { unwikilink } from '../filters/unwikilink.js';
 
 const CARDS_DIR = 'src/assets/og-images';
 
-// The composited social card drawn by `npm run og:cards` — cover art beside the title and its one line of credit. Returns the URL, or null so the head falls back to the bare artwork.
-// ⚠ Generated on the laptop and committed, like the favicons: a post added since the last run has no card until it is re-run, which is what the existsSync is for.
+// The social card drawn by `npm run og:cards`, or null so the head falls back to the bare artwork; cards are made on the laptop and committed, so a new post has none until it is re-run.
 export const ogCard = (type, slug) => {
   if (!type || !slug) return null;
   const file = `${slugifyString(slug)}.jpeg`;
@@ -18,11 +17,9 @@ const credit = (value, separator = ', ') => list(unwikilink(value)).join(separat
 const genres = data => list(unwikilink(data.genre)).join(', ');
 const join = parts => parts.filter(Boolean).join(' · ');
 
-// The line a post falls back to when it carries no `description:` of its own — the site-wide description says nothing about a record, a film or a book.
-// Each builds what its card cannot already show, from fields the posts already carry. Returns null rather than a bare fragment when there is nothing to say.
+// A card's line when a post has no `description:`, built from fields the posts carry; null when there is nothing to say.
 export const autoDescription = {
-  // 6 of 120 jams carry a description; artist is 120/120, genre 113, year 99. The album is dropped when it merely repeats the title, which is the usual case.
-  // A classical jam leads with the composer, then performers and conductor, and drops the album: "Anton Bruckner — Tonhalle-Orchester Zürich, Paavo Järvi (2024)". A recital of three or more composers leads with the performers instead.
+  // The album is dropped when it only repeats the title; a classical jam leads with the composer (three or more: the performers) and drops the album.
   jam: data => {
     const composer = list(data.composer).length <= 2 ? credit(data.composer, ' & ') : '';
     const artist = composer
@@ -35,6 +32,6 @@ export const autoDescription = {
   },
   // Every watching post carries a `plot` — a real sentence about the film, and better than anything composable.
   watching: data => data.plot || join([credit(data.director), data.year, genres(data)]) || null,
-  // 7 of 8 reading posts already carry a description, so this is the thin case — thin enough that the author's name alone would read as a caption rather than a sentence. Author is 8/8.
+  // A sentence, since the author's name alone would read as a caption.
   reading: data => (credit(data.author) ? join([`A book by ${credit(data.author)}`, genres(data)]) : null)
 };

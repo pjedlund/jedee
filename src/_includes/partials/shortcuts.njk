@@ -1,4 +1,4 @@
-{# KEYBOARD SHORTCUTS — a native dialog that ⌥L opens (shortcuts.js). Mac symbols are the default; a `data-pc` label replaces each one on other systems. The heading takes the opening focus, so a screen reader starts with the title rather than "Close, button". #}
+{# Keyboard shortcuts: a native dialog opened with ⌥L (shortcuts.js); a `data-pc` label replaces each Mac symbol on other systems. The heading takes first focus, so a screen reader starts with the title. #}
 {%- if meta.switches.shortcuts -%}
 <dialog id="shortcuts" class="shortcuts | flow" aria-labelledby="shortcuts-title" closedby="any">
   <h2 id="shortcuts-title" tabindex="-1" autofocus>{{ words.keyboardShortcuts }}</h2>
@@ -27,7 +27,7 @@
   </form>
 </dialog>
 {% js "defer" %}{% include "scripts/shortcuts.js" %}{% endjs %}
-{# ⚠ kbd.css and button.css keep a block of their own: a page's CSS only drops a repeat when the whole block matches, and base.njk loads them the same way. #}
+{# ⚠ kbd.css and button.css stay separate blocks, loaded as in base.njk: a page drops a repeated CSS block only when the whole block matches. #}
 {%- css "local" -%}{%- include 'css/button.css' -%}{%- endcss -%}
 {%- css "local" -%}{%- include 'css/kbd.css' -%}{%- endcss -%}
 {%- css "local" -%}{%- include 'css/shortcuts.css' -%}{%- endcss -%}

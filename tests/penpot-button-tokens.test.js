@@ -1,21 +1,4 @@
-// Regression test for the per-theme button colors in the Penpot token export
-// (the theme's tokens/buttonColors.json → build-penpot-tokens.js).
-//
-// Why this exists: importing a DTCG file into Penpot REPLACES any token set
-// whose name matches, and the build generates theme/light + theme/dark. Twelve
-// button colors used to live only inside the Penpot file, so the next import
-// would have deleted them — and ten Button variants bind their fill to one of
-// them, so the component would have broken with no error anywhere. Emitting
-// them from a JSON source makes the import reproduce them instead.
-//
-// Two things must hold, and a plausible refactor breaks either one:
-//   1. All twelve names survive into the generated theme sets.
-//   2. They are emitted VERBATIM — not under the `color.*` prefix that the
-//      semanticColors entries get. The Penpot bindings reference them as
-//      `button.tertiary.bg`; prefixing renames them, which reads as a delete
-//      plus an unused new token.
-//
-// Run: npm run test:unit   (or: node --test tests/penpot-button-tokens.test.js)
+// Guards the twelve per-theme button colors in the Penpot export: all must be emitted verbatim (not under color.*), or a re-import deletes them and the Button fills break. Run: node --test tests/penpot-button-tokens.test.js
 
 import { test, after } from 'node:test'
 import assert from 'node:assert/strict'
@@ -88,8 +71,7 @@ test('every button color in the source survives into the generated theme sets, v
 })
 
 test('the semanticColors entries still DO get the color.* prefix', async () => {
-  // Guards the other direction: the button colors are the exception, not a new
-  // rule. If a refactor unified the two loops, these would lose their prefix.
+  // The other direction: the button colors are the exception, so if the two loops were merged these would lose their prefix.
   const dtcg = await generate()
   const light = flatten(dtcg['theme/light'])
 

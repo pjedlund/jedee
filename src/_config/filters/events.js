@@ -1,6 +1,4 @@
-/** Event date helpers (spec §9). "Now" is frozen at build time — an event only moves Upcoming → Past on rebuild.
- * Boundary rule: an in-progress event (started, not ended) counts as upcoming until its `end`; with no `end`, its `start`.
- * Status never enters here — a cancelled event still partitions by date (spec §7); the badge is presentation, not a filter. */
+/** Event dates against build time, so an event moves from Upcoming to Past only on a rebuild; it stays upcoming until its `end` (or `start`), cancelled or not. */
 
 /** True while event.end (or event.start, if no end) is at/after build time. */
 export const isUpcoming = event => {
@@ -11,12 +9,11 @@ export const isUpcoming = event => {
 
 export const isPast = event => !isUpcoming(event);
 
-/** Collection filters for events.njk (§7) — partition collections.event. */
+/** Upcoming and past events for events.njk. */
 export const filterUpcoming = posts => posts.filter(p => isUpcoming(p.data.event));
 export const filterPast = posts => posts.filter(p => isPast(p.data.event));
 
-/** Upcoming wants soonest event first; byCategory() returns newest-PUBLISHED
- * first, so the page re-sorts by event.start (a page concern, not a collection change). Past wants most-recent event first — the descending counterpart. */
+/** byCategory() gives newest-published first, so the page sorts by event.start: soonest first for upcoming, latest first for past. */
 export const sortByStartAsc = posts =>
   posts.toSorted((a, b) => new Date(a.data.event.start) - new Date(b.data.event.start));
 export const sortByStartDesc = posts =>

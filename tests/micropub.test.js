@@ -1,13 +1,4 @@
-// Unit tests for the pure transform layer of the Micropub Function.
-// These cover the three "patch points" that make a posted entry indistinguishable
-// from a clipped one — folder routing, timestamp-prefix stripping, and the
-// kebab->camelCase frontmatter rewrite — plus the title-less slug strategy.
-//
-// Run: npm run test:unit   (or: node --test tests/micropub.test.js)
-// Lives OUTSIDE netlify/functions/ on purpose: Netlify treats every .js file in
-// that directory as a deployable function, so a test file there breaks the deploy.
-// (Real-client auth is exercised against the token endpoint after the domain
-// move — see the sequencing note in _local/project_docs/micropub-pattern.html.)
+// Unit tests for the Micropub Function's pure functions: folder routing, timestamp stripping, the front-matter rewrite and title-less slugs. Run: node --test tests/micropub.test.js. Kept outside netlify/functions/, where every .js file is deployed as a function.
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -72,10 +63,7 @@ test('rewriteFrontmatter: renames kebab target keys to the layout keys (patch 3)
   assert.deepEqual(rewriteFrontmatter({ 'listen-of': 'https://x' }), { source: 'https://x' })
 })
 
-// Sparkles' Movie/Book/Listen editors nest the media's identity in an h-cite
-// (name/photo/url/published/author/content) and send the poster again top-level
-// as `featured`. We destructure the cite into the layout contract: title (the
-// missing piece), cover, identity url/link/source, + year/author/plot.
+// Sparkles' Movie/Book/Listen editors nest the media in an h-cite and send the poster again as `featured`; the cite becomes title, cover, url/link/source, year, author and plot.
 test('rewriteFrontmatter: watch-of h-cite -> title/cover/url/year/plot (Sparkles film shape)', () => {
   const out = rewriteFrontmatter({
     'watch-of': {
@@ -121,16 +109,13 @@ test('rewriteFrontmatter: read-of h-cite -> link + author (book)', () => {
   assert.equal(out.cover, 'https://img/cover.jpg')
   assert.equal(out.author, 'Jane Austen')
   assert.equal(out.year, '1813')
-  // read/watch are unaffected by the listen split: creator stays `author`, and the
-  // jam-only `artist`/`album` keys are never introduced.
+  // read/watch are unaffected by the listen split: the creator stays `author`, and no `artist`/`album` keys appear
   assert.ok(!('artist' in out))
   assert.ok(!('album' in out))
 })
 
 test('rewriteFrontmatter: listen-of h-cite -> source + title/album/cover/artist (jam)', () => {
-  // a jam diverges from watch/read: the cite `name` fills BOTH `title` and `album`,
-  // and the cite `author` becomes `artist` (NOT `author`) — matching the jam clippers
-  // (apple-music / bandcamp) and the jam layout.
+  // a jam differs: the cite `name` fills both `title` and `album`, and the cite `author` becomes `artist`, matching the jam clippers and layout
   const out = rewriteFrontmatter({
     'listen-of': {
       type: 'cite',
@@ -192,8 +177,7 @@ test('rewriteFrontmatter: drops mf2/engine noise and client directives', () => {
 })
 
 test('rewriteFrontmatter: never carries `category` (it is inherited from the folder)', () => {
-  // the engine maps Micropub category -> tags, so a stray `category` would be
-  // unusual, but if one arrives it must not survive as the post-type field.
+  // a stray `category` must not survive as the post-type field
   const out = rewriteFrontmatter({ 'like-of': 'https://x', tags: ['css'] })
   assert.ok(!('category' in out))
 })
@@ -223,8 +207,7 @@ test('rewriteFrontmatter: visibility public / stray value -> dropped, never leak
 })
 
 test('rewriteFrontmatter: tags carry only the user tags; the folder JSON adds "posts"', () => {
-  // the folder JSON's tags:"posts" is concatenated by Eleventy's data cascade, so
-  // we must NOT re-add it here or the post double-tags ("posts" + "posts").
+  // the folder data file adds tags:"posts", so re-adding it here would double it
   assert.deepEqual(rewriteFrontmatter({ tags: ['css', 'webdev'] }).tags, ['css', 'webdev'])
   assert.deepEqual(rewriteFrontmatter({ tags: 'css' }).tags, ['css'])
   // a client that sends "posts" itself must not reintroduce the duplicate
@@ -251,8 +234,7 @@ test('flatten: string / array / object', () => {
   assert.equal(flatten({ name: 'X' }), 'X')
 })
 
-// upgradeCoverUrl — thumbnail cover URLs from Sparkles' editors are upscaled to a
-// full-resolution variant so the build self-hosts a sharp image, not a tiny one.
+// upgradeCoverUrl: thumbnail cover URLs from Sparkles' editors become full-size ones, since the build never upscales.
 test('upgradeCoverUrl: Apple Music (mzstatic) 100x100 -> 1000x1000', () => {
   assert.equal(
     upgradeCoverUrl('https://is1-ssl.mzstatic.com/image/thumb/Features123/v4/aa/mza_1627.jpg/100x100bb.jpg'),
@@ -327,9 +309,7 @@ test('slugify: lowercase, kebab, punctuation dropped', () => {
   assert.equal(slugify('  spaced   out  '), 'spaced-out')
 })
 
-// resolveFilename — the title-less re-slug guard. Re-slugging fires ONLY when the
-// engine produced a bare timestamp (it had nothing to name from). A user mp-slug,
-// a cite-derived slug, and any titled post are all left untouched.
+// resolveFilename re-slugs only a bare timestamp; a user mp-slug, a cite-derived slug and any titled post are left alone.
 
 test('resolveFilename: title-less + bare-timestamp slug -> re-slugged from content (no derived title)', () => {
   // fallback path: with no derived title passed, the content-slug still drives it
@@ -395,8 +375,7 @@ test('resolveFilename: cite-derived slug (star-wars-1977) -> preserved (not a ba
 })
 
 test('resolveFilename: titled post -> Obsidian Title-Case filename (patch #2)', () => {
-  // a film/book/note WITH a title is renamed to the title verbatim so Obsidian
-  // [[wikilinks]] resolve; the permalink slugifies it, so the URL stays clean.
+  // a titled film/book/note is renamed to its title so Obsidian [[wikilinks]] resolve; the permalink keeps the URL clean
   const { finalName } = resolveFilename(
     'src/posts/watching/project-hail-mary-2026.md',
     { title: 'Project Hail Mary' },
@@ -415,8 +394,7 @@ test('resolveFilename: titled post already named from its title -> unchanged', (
 })
 
 test('resolveFilename: a titled post keeps its Obsidian filename even with a custom slug (slug -> URL)', () => {
-  // rewriteFrontmatter writes data.slug for a titled mp-slug post; the title still
-  // names the file, and the slug only drives the URL (via the titled-type permalink).
+  // a titled mp-slug post: the title names the file, the slug only drives the URL
   const { finalName } = resolveFilename(
     'src/posts/watching/custom-slug.md',
     { title: 'Project Hail Mary', slug: 'custom-slug' },
@@ -439,15 +417,12 @@ test('resolveFilename: bare timestamp with neither content nor target -> keeps t
 })
 
 test('resolveFilename: a filename that does not match dir/folder/slug -> returned unchanged', () => {
-  // the engine always emits CONTENT_DIR/<folder>/<slug>.md, but the helper must
-  // pass anything else straight through rather than throw
+  // anything not shaped CONTENT_DIR/<folder>/<slug>.md passes straight through rather than throwing
   assert.deepEqual(resolveFilename('flat.md', {}, 'body'), { finalName: 'flat.md', location: null })
   assert.deepEqual(resolveFilename('', {}, ''), { finalName: '', location: null })
 })
 
-// Title derivation — every post should carry a title (a title-less post degrades
-// in <title>, OG tags, feeds, the notes card headline, and the h-entry p-name).
-// Media/article keep their own title; these cover the title-less types.
+// Title derivation for the title-less types: a post with no title shows blank in <title>, OG tags, feeds, cards and p-name.
 
 test('titleFromContent: first line, trailing periods trimmed, opening capitalized', () => {
   assert.equal(titleFromContent('Lorem ipsum dolar sit amet..'), 'Lorem ipsum dolar sit amet')
@@ -546,9 +521,7 @@ test('ensureTitle: a truly empty post (no content, no target) stays title-less',
   assert.deepEqual(ensureTitle({ draft: true }, ''), { draft: true })
 })
 
-// Workout (Apple Watch -> iOS Shortcut). The Shortcut POSTs flat properties; the
-// store maps them to the activity post's frontmatter, coerces the numbers, derives
-// a title, and reroutes the file to src/posts/activities/.
+// Workout: flat properties become the activity's front matter, numbers coerced, a title derived, the file moved to src/posts/activities/.
 
 test('rewriteFrontmatter: maps the workout properties + coerces the numbers', () => {
   const out = rewriteFrontmatter({

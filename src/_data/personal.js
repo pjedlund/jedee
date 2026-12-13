@@ -1,4 +1,4 @@
-// Lene's `personal.*` names, filled from settings.yaml. ⚠ Default export only — Eleventy 3 ignores a default export sitting beside named ones.
+// Lene's `personal.*` names, filled from settings.yaml. ⚠ Default export only: Eleventy 3 ignores a default export beside named ones.
 import {settings} from './meta.js';
 
 const {identity, profiles} = settings;

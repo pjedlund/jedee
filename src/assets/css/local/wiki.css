@@ -1,7 +1,4 @@
-/*
-WIKI EYEBROW
-The "part of the AI wiki" banner at the top of every wiki page. Reads like a code block — same background, border and corner radius — and fills the popout column the same way; its text keeps the paragraphs' measure. Uses the code tokens so it tracks any future change to them.
-*/
+/* WIKI EYEBROW: the banner at the top of every wiki page, styled like a code block from the code tokens. */
 .wiki-eyebrow {
   --wiki-eyebrow-bg: var(--color-bg-low);
   --wiki-eyebrow-border: var(--color-line);
@@ -29,30 +26,24 @@ The "part of the AI wiki" banner at the top of every wiki page. Reads like a cod
   max-inline-size: var(--wiki-prose-measure);
 }
 
-/* ⚠ Needs .prose to outrank the `.prose p` 54ch rule, which would hold it narrower than the popout column. */
+/* Needs .prose to outrank `.prose p`'s 54ch, which would hold it narrower than the popout column. */
 .prose .wiki-eyebrow {
   max-inline-size: none;
 }
 
-/*
-WIKI LOG ENTRIES
-_log.md is a run of dated records whose h2 is the whole record — "[2026-08-29] ingest | The PhotoSwipe lightbox" — not a chapter title. At the global h2 size each one wraps to two lines and the page reads as forty chapters. Scoped by data-wiki-log (set in wiki.njk) so ordinary wiki headings keep the display size.
-*/
+/* WIKI LOG ENTRIES: each _log.md h2 is a whole record, so it is set small; scoped by data-wiki-log (wiki.njk) so other wiki headings keep the display size. */
 .prose[data-wiki-log] h2 {
   --flow-space: var(--line-1h);
 
   font-size: var(--size-step-1);
   line-height: round(nearest, calc(1em * var(--leading-standard)), var(--line-quarter));
   padding-block-start: var(--line-half);
-  /* --color-line-strong, not var(--stroke): it matches the site's own <hr>, a step darker than --stroke's --color-line. An inset shadow, not a border, so the rule adds no height to the rhythm. */
+  /* --color-line-strong, to match the site's <hr>; an inset shadow, not a border, so the rule adds no height. */
   box-shadow: inset 0 var(--border-thickness) 0 var(--color-line-strong);
 }
 
-/*
-WIKI CAPTIONS
-Italic and a step smaller than the prose, starting on the prose's edge and held to the paragraphs' measure, so its right edge lines up with theirs. A breakout figure hands its caption the content column through subgrid.
-*/
-/* ⚠ Registered as a length so 54ch resolves at the body size on .prose and inherits as px; an unregistered 54ch would re-resolve at the caption's smaller size. */
+/* WIKI CAPTIONS: italic, a step smaller, held to the paragraphs' measure; a breakout figure hands its caption the content column through subgrid. */
+/* ⚠ Registered as a length so 54ch resolves at body size and inherits as px; unregistered, it would re-resolve at the caption's smaller size. */
 @property --wiki-prose-measure {
   syntax: '<length>';
   inherits: true;
@@ -68,10 +59,7 @@ Italic and a step smaller than the prose, starting on the prose's edge and held 
   text-wrap: pretty;
 }
 
-/*
-DARK FIGURES
-A shot with a dark twin ships both images (the wiki-dark-figures preprocessor); these rules show the one matching the theme, keyed like variables.css so the theme toggle wins over the system setting. The hidden one is lazy and never downloads.
-*/
+/* DARK FIGURES: a shot with a dark twin ships both images (the wiki-dark-figures preprocessor); these show the one matching the theme, keyed like variables.css. The hidden one is lazy and never downloads. */
 [data-wiki-dark] {
   display: none;
 }
@@ -94,15 +82,12 @@ A shot with a dark twin ships both images (the wiki-dark-figures preprocessor); 
   display: revert;
 }
 
-/*
-MOCKUP SHOTS
-Shot on transparency (shoot-mockups.js strips the specimen's paper) and set here on a borderless panel the color of a code block. A popout shot sits in the text column, so its left edge meets the prose on every screen, and the panel reaches a fixed inset past it; a feature shot is padded inside its own width. Needs the breakout subgrid from global-styles.css.
-*/
+/* MOCKUP SHOTS: shot on transparency (shoot-mockups.js) and set on a borderless panel the color of a code block. Needs the breakout subgrid from global-styles.css. */
 figure[data-wiki-mockup] {
   --wiki-mockup-bg: var(--color-bg-low);
   --wiki-mockup-radius: var(--border-radius-medium);
   --wiki-mockup-pad: var(--line);
-  /* 2rem is the popout gutter at full width; ⚠ capped at the page gap so a phone never scrolls sideways. */
+  /* 2rem is the popout gutter at full width, capped at the page gap so a phone never scrolls sideways. */
   --wiki-mockup-inset: min(2rem, var(--gap));
 }
 

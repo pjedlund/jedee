@@ -6,7 +6,7 @@
   event: "card-event.njk", recipe: "card-recipe.njk", activity: "card-blog.njk",
   bookmark: "card-response.njk", like: "card-response.njk", reply: "card-response.njk", repost: "card-response.njk", rsvp: "card-response.njk"
 } %}
-{# Soft-launch: hidden in production (settings.yaml → switches.hideFeatured, read through meta.hideFeatured), always shown in `eleventy --serve`, like the main nav. #}
+{# Soft-launch: hidden in production (switches.hideFeatured), always shown under `eleventy --serve`. #}
 {% if collections.featured.length and ((not meta.hideFeatured) or (eleventy.env.runMode === "serve")) %}
   <section class="region wrapper prose-wrapper flow" aria-labelledby="featured-heading">
     <h2 id="featured-heading">{{ words.featured }}</h2>

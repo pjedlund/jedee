@@ -1,4 +1,4 @@
-{# Archive card for the Recipe type. Image-led: the dish photo fills <custom-card>'s image slot as a plain <img>, since `cover` may be remote and the {% image %} shortcode is local-only. Degrades to a text-led card without one. Default 16/9 suits dish photos, so no aspect override. #}
+{# Recipe card: the dish photo as a plain <img>, since `cover` may be remote and {% image %} is local-only; text only without one. #}
 
 {% set headingLevel = headingLevel | default("h2") %}
 {% set definedDate = definedDate | default(item.date) %}

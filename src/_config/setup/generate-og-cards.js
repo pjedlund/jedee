@@ -1,6 +1,4 @@
-// Draws the composited Open Graph card for the artwork-bearing post types — cover beside the title and its one line of credit, filling a proper 1200x630. Run: npm run og:cards [type] [slug…]
-// ⚠ Chrome renders it, like generate-og-default.js and unlike the SVG per-post cards, so this repo's woff2s are the fonts in the picture and nothing has to be installed.
-// Without this, a shared jam previews as the bare square cover (src/_config/utils/og-image.js) — correct, but a small tile in a feed built for a wide card.
+// Draws the 1200x630 Open Graph card for the post types with artwork, cover beside title and credit (`npm run og:cards [type] [slug…]`). Chrome renders it, so the repo's woff2s are the fonts in the picture.
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -13,7 +11,7 @@ import { cardFontFaces, missingCardFonts } from '../utils/og-fonts.js';
 
 const SITE_DOMAIN = new URL(author.website).hostname;
 
-// One layout, three types: only the eyebrow and the line under the title differ. A jam's cover is square, a poster and a book cover are portrait — the art is sized by HEIGHT so all three sit in the same 438px band.
+// One layout for three types; only the eyebrow and the line under the title differ.
 const TYPES = {
   jam: {dir: 'src/posts/jams', eyebrow: 'Listening to', credit: data => ([data.composer].flat().filter(Boolean).length && [data.composer].flat().length <= 2 ? [data.composer, data.conductor] : [data.artist]).map(names => [names].flat().filter(Boolean).map(name => unwikilink(String(name))).join(' & ')).filter(Boolean).join(' · ')},
   watching: {dir: 'src/posts/watching', eyebrow: 'Watching', credit: data => [data.director, data.year].flat().filter(Boolean)},
@@ -36,9 +34,9 @@ const mark = (size, color, opacity = 1) =>
 
 const escape = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 
-// ⚠ The site's own slugify filter, not a mirror of it: the filename is the key on both sides, and a hand-rolled copy drifts the moment a title contains a colon or an ampersand.
+// The site's slugify filter, not a copy: the file name is the key on both sides, and a copy drifts on the first colon or ampersand.
 
-// ⚠ Inlined as a data: URI, never a file:// or remote src. A setContent document has no origin, so a file:// image fails silently and the card ships with a blank square — the same trap as the fonts (utils/og-fonts.js).
+// ⚠ Inlined as a data: URI: a setContent page has no origin, so a file:// image fails silently and the card ships with a blank square.
 const coverUri = async cover => {
   if (cover.startsWith('/')) {
     const local = path.join('src', cover.replace(/^\//, ''));
@@ -120,7 +118,7 @@ for (const post of posts) {
   }
   await page.setContent(cardHtml(post, cover, post.type), { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
-  // ⚠ A card silently set in a system fallback, or with a blank square where the art should be, is a valid JPEG that is simply wrong. Assert both before shooting.
+  // A card in a fallback font, or with a blank square for the art, is still a valid JPEG, so check both before shooting.
   const bad = await missingCardFonts(page);
   const artLoaded = await page.evaluate(() => {
     const art = document.querySelector('.art');

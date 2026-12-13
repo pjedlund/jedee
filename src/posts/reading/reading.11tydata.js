@@ -1,4 +1,4 @@
-// Directory data for the reading post type. Ported from reading.json so the cover's lightbox target can be computed at build time (see src/_config/utils/cover-zoom.js).
+// Reading defaults, in JS so the cover's lightbox target is worked out at build (src/_config/utils/cover-zoom.js).
 import { coverZoom } from '../../_config/utils/cover-zoom.js';
 import { ogImage } from '../../_config/utils/og-image.js';
 import { ogCard, autoDescription } from '../../_config/utils/og-card.js';

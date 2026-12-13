@@ -1,8 +1,4 @@
-{#-
-  The link line + description for one link post, shared by link-atom-body.njk and link-json-body.njk. Reads `post` from the enclosing loop.
-
-  The wording matches each type's layout exactly (like.njk, bookmark.njk, reply.njk, rsvp.njk) so a post reads the same in a reader as on its page. RSVP is tested before reply because an RSVP post carries `inReplyTo` too. No async shortcodes in here on purpose — this is included inside a {% set %} capture inside a {% for %}, which is exactly the shape the interlinker plugin blanks when an async shortcode is involved.
--#}
+{#- The link line of one link post, worded as in like.njk, bookmark.njk, reply.njk and rsvp.njk; reads `post` from the loop. RSVP comes before reply (an RSVP carries inReplyTo too), and no async shortcode may go in here: it runs inside a {% set %} capture. -#}
 {%- if post.data.likeOf -%}
 <p>{{ words.liked }} <a href="{{ post.data.likeOf }}">{{ post.data.likeOf }}</a></p>
 {%- elif post.data.bookmarkOf -%}

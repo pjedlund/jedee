@@ -15,7 +15,7 @@
   --nums-fraction: diagonal-fractions;
 }
 
-/* ⚠ Source Sans has no slashed old-style zero, so this sets lining figures too, as codes and serials want anyway. */
+/* Source Sans has no slashed old-style zero, so this sets lining figures too. */
 .slashed-zero {
   --nums-figure: lining-nums;
   --nums-zero: slashed-zero;

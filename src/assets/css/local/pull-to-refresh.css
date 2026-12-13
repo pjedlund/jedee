@@ -1,9 +1,6 @@
-/*
-PULL TO REFRESH
-Home Screen app only. pull-to-refresh.js sets data-ptr (ios|android), data-pull (drag|settle), data-spin, --pull (px moved) and --p (0–1 towards a refresh).
-*/
+/* PULL TO REFRESH, Home Screen app only. pull-to-refresh.js sets data-ptr (ios|android), data-pull (drag|settle), data-spin, --pull (px moved) and --p (0–1 towards a refresh). */
 @layer blocks {
-:root[data-ptr] { overscroll-behavior-y: none; } /* ⚠ or the phone's own bounce or stretch runs on top of ours */
+:root[data-ptr] { overscroll-behavior-y: none; } /* or the phone's bounce or stretch runs on top of ours */
 
 .ptr { display: none; position: fixed; inset-inline-start: 50%; z-index: 10; overflow: visible; }
 :root[data-pull] .ptr { display: block; }
@@ -21,7 +18,7 @@ Home Screen app only. pull-to-refresh.js sets data-ptr (ios|android), data-pull 
 :root[data-ptr='ios'] .arc { display: none; }
 :root[data-ptr='ios'] .ptr line { opacity: clamp(0, var(--p) * 8 - var(--s), 1); }
 :root[data-ptr='ios'][data-spin] .ptr line { opacity: calc(0.25 + var(--s) * 0.107); }
-:root[data-ptr='ios'][data-spin] .ptr { animation: ptr-spin 0.8s steps(8) infinite; } /* ⚠ on the svg, not its <g>: Safari ignores CSS rotate inside an svg */
+:root[data-ptr='ios'][data-spin] .ptr { animation: ptr-spin 0.8s steps(8) infinite; } /* on the svg, not its <g>: Safari ignores CSS rotate inside an svg */
 :root[data-ptr='ios'][data-pull] body > :not(.ptr) { translate: 0 var(--pull); }
 
 /* Android: a round disc drops over the still page with a blue ring that grows, then spins. */

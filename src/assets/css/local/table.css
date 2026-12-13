@@ -1,9 +1,9 @@
-/* TABLE — data tables and the scroll region around them. Included by base.njk only on pages with a table; markdown.js writes the wrapper (see the wiki page Tables). */
+/* TABLE: data tables and the scroll region around them; markdown.js writes the wrapper (wiki "Tables"). */
 
 .table-wrapper {
   /* The look of every table: tweak here. Cells inherit these from the wrapper. */
   --table-bg: var(--color-bg);
-  --table-head-bg: light-dark(color-mix(in srgb, var(--color-base-dark) 35%, var(--color-bg)), color-mix(in srgb, var(--color-base-dark) 15%, var(--color-bg))); /* ⚠ opaque on purpose: a sticky head cell shows the scrolled rows through a translucent one. In srgb: it stands in for a 40% alpha wash. */
+  --table-head-bg: light-dark(color-mix(in srgb, var(--color-base-dark) 35%, var(--color-bg)), color-mix(in srgb, var(--color-base-dark) 15%, var(--color-bg))); /* opaque on purpose: a sticky head cell shows the scrolled rows through a translucent one; srgb stands in for a 40% alpha wash */
   --table-stripe: transparent; /* off, after Rutter and Barker; color-mix(in oklab, var(--color-text) 4%, transparent) turns them on */
   --table-rule-color: var(--color-line);
   --table-rule: var(--border-thickness) solid var(--table-rule-color);
@@ -11,15 +11,15 @@
   --table-radius: var(--border-radius-medium);
   --table-font-size: 1em; /* body cells at the text size: Rutter warns against shrinking a table to fit */
   --table-head-size: var(--size-step-min-1); /* type.table.header sets the head a step below the body text, not level with it */
-  --table-head-color: var(--color-text); /* ⚠ not text-muted: that is 4.26:1 on the tinted head in light */
+  --table-head-color: var(--color-text); /* not text-muted: that is 4.26:1 on the tinted head in light */
   --table-head-caps: normal; /* small caps instead: all-small-caps here, and --table-head-tracking carries the extra letter-spacing they want */
   --table-head-transform: none;
   --table-head-weight: var(--font-regular); /* small caps replace bold rather than add to it (Butterick) */
   --table-head-tracking: var(--tracking-wide);
   --table-cell-padding-block: var(--line-quarter, var(--space-s));
   --table-cell-padding-inline: var(--space-s);
-  --table-edge-padding: var(--space-m-l); /* the caption's, first column's and last column's inset; kept equal to the prose one on purpose so every table matches (picked 2026-09-29) — a prose table takes the popout one below instead */
-  --table-popout-edge-padding: var(--space-m-l); /* ⚠ keep this on the 2rem popout track: its 31px maximum is what lands a prose table's text on the prose's own edge */
+  --table-edge-padding: var(--space-m-l); /* the caption's, first and last columns' inset, equal to the prose one so every table matches; a prose table takes the popout one below */
+  --table-popout-edge-padding: var(--space-m-l); /* keep this on the 2rem popout track: its 31px maximum lands a prose table's text on the prose's edge */
   --table-cell-align: baseline;
   --table-caption-size: var(--size-step-min-1);
   --table-shadow: color-mix(in oklab, var(--color-text) 20%, transparent);
@@ -30,7 +30,7 @@
   --table-row-hover-ease: var(--ease-out-quad);
 
   overflow-x: auto;
-  /* ⚠ Prose breaks words anywhere below sm, which would shrink columns to single letters instead of letting the table scroll. */
+  /* Prose breaks words anywhere below sm, which would shrink columns to single letters instead of letting the table scroll. */
   overflow-wrap: normal;
   word-break: normal;
   hyphens: manual;
@@ -48,7 +48,7 @@
   background-attachment: local, local, scroll, scroll;
 }
 
-/* The markdown renderer wraps every table in a prose body in .popout, where the inset has that job to do; a standalone table (activities, styleguide) is in no popout track and is free to take any inset. */
+/* markdown.js wraps every prose table in .popout, where the inset lines the text up; a standalone table is free to take any inset. */
 /* A full line after a table, a step up from prose's three-quarter gap, so the next paragraph doesn't read as its caption. */
 .prose .table-wrapper + * {
   --flow-space: var(--line);
@@ -78,12 +78,12 @@ td {
   vertical-align: var(--table-cell-align);
 }
 
-/* Fixed at every width: at full popout width the text lines up with the prose, and a narrower box keeps the same inset. ⚠ Tables outside a prose body (activities, styleguide) are not in popout, so there the inset lines up with nothing. */
+/* Fixed at every width: at full popout width the text lines up with the prose. Outside a prose body (activities, styleguide) it lines up with nothing. */
 .table-wrapper :is(caption, tr > :first-child) {
   padding-inline-start: var(--table-edge-padding);
 }
 
-/* The same inset on the closing edge, so an end-aligned last column sits as far from the table's edge as the first column does — and a sort chevron drawn outside its head's box has room. */
+/* The same inset on the closing edge, so an end-aligned last column sits as far in as the first, and a sort chevron has room. */
 .table-wrapper tr > :last-child {
   padding-inline-end: var(--table-edge-padding);
 }
@@ -111,12 +111,12 @@ thead th {
     inset 0 calc(var(--border-thickness) * -2) 0 var(--table-rule-color);
 }
 
-/* With no box around the table, the last body row closes it; a tfoot carries its own rule. */
+/* With no box around the table, the last body row closes it; a tfoot carries its rule. */
 tbody:last-child > tr:last-child > * {
   box-shadow: inset 0 calc(var(--border-thickness) * -2) 0 var(--table-rule-color);
 }
 
-/* Row rules match the band rules: doubled, in --table-rule-color. Painted, not bordered, so they add no height and stay clear of the last row's closing box-shadow. */
+/* Row rules match the band rules: doubled, and painted, not bordered, so they add no height and stay clear of the last row's closing box-shadow. */
 tbody tr + tr > * {
   --table-rule-layer: linear-gradient(
     to bottom,
@@ -139,7 +139,7 @@ tfoot {
   font-weight: var(--font-bold);
 }
 
-/* Row headers stay put while the rest scrolls; ⚠ a sticky cell needs its own background or the scrolled cells show through it. */
+/* Row headers stay put while the rest scrolls; a sticky cell needs a background or the scrolled cells show through it. */
 table:has(tbody th) :is(th, td):first-child {
   position: sticky;
   inset-inline-start: 0;

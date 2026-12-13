@@ -41,15 +41,15 @@ async function createFavicons() {
   if (!/viewBox="0 0 100 100"/.test(tabSource)) throw new Error(`${pathToSvgLogo}: expected viewBox="0 0 100 100" to pad — check the logo before trusting the favicons.`);
   fs.writeFileSync(`${outputDir}/favicon.svg`, tabSource.replace('viewBox="0 0 100 100"', `viewBox="${offset.toFixed(3)} ${offset.toFixed(3)} ${box.toFixed(3)} ${box.toFixed(3)}"`));
 
-  // Manifest icons: shown as-is on the install sheet and the splash, so they carry their own corners.
+  // Manifest icons: shown as they are on the install sheet and the splash, so their corners are baked in.
   await (await roundedTile(192)).toFile(`${outputDir}/icon-192x192.png`);
   await (await roundedTile(512)).toFile(`${outputDir}/icon-512x512.png`);
 
-  // apple-touch + maskable: square edge to edge on purpose — iOS and Android launchers apply their own mask, and baked corners would punch holes through it. ⚠
+  // apple-touch and maskable: square to the edge, since iOS and Android launchers apply a mask and baked corners would punch holes in it.
   await tile(180).toFile(`${outputDir}/apple-touch-icon.png`);
   await tile(512).toFile(`${outputDir}/maskable-icon.png`);
 
-  // ICO icon — hand sharpsToIco a finished buffer, not a pending pipeline: its own resize() overrides ours and the extend() then pads on top of that. ⚠
+  // ⚠ ICO icon: hand sharpsToIco a finished buffer, not a pending pipeline, or its resize() overrides ours and the extend() pads on top of that.
   const icoBuffer = await padded(tabBuffer, 32, TAB_PAD).png().toBuffer();
   await sharpsToIco([sharp(icoBuffer)], `${outputDir}/favicon.ico`, { sizes: [32] });
 

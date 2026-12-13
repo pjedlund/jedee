@@ -1,7 +1,4 @@
-/*
-SUN AND MOON
-The theme toggle's icon: switching to dark grows the sun's disc, fades and rotates its beams, and slides a masked circle in to carve the crescent. Motion gated on prefers-reduced-motion. The button itself is theme-toggle.css.
-*/
+/* SUN AND MOON: the theme toggle's icon; the button is theme-toggle.css. */
 @layer blocks {
 /* sun, moon-mask and beams share a center pivot */
 .sun-and-moon > :is(.moon, .sun, .sun-beams) {
@@ -13,7 +10,7 @@ The theme toggle's icon: switching to dark grows the sun's disc, fades and rotat
   stroke-width: 2px;
 }
 
-/* DARK = moon: the disc grows, the beams fade, and the mask circle slides in to bite the crescent (cx where supported, translateX as a fallback). */
+/* DARK = moon: the disc grows, the beams fade, and the mask slides in to bite the crescent (cx where supported, translateX as the fallback). */
 [data-theme='dark'] .sun-and-moon > .sun {
   transform: scale(1.75);
 }
@@ -33,7 +30,7 @@ The theme toggle's icon: switching to dark grows the sun's disc, fades and rotat
   }
 }
 
-/* Motion only when the user is OK with it; reduced-motion gets an instant swap (the dark-state rules above still apply, minus the transitions). */
+/* Motion only with no-preference; reduced motion gets an instant swap. */
 @media (prefers-reduced-motion: no-preference) {
   .sun-and-moon > .sun {
     transition: transform 0.5s var(--ease-elastic-3);

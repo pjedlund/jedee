@@ -1,4 +1,4 @@
-/* TABLE COLUMNS — figures, units, numeric and icon columns, and dates inside cells. Included by base.njk beside table.css. */
+/* TABLE COLUMNS: figures, units, numeric and icon columns, and dates in cells; included by base.njk beside table.css. */
 
 /* Lining, tabular figures wherever digits meet columns, in .prose or not; same slot list as utilities/numerals.css. */
 .table-wrapper {
@@ -8,7 +8,7 @@
   font-variant-numeric: var(--nums-figure,) var(--nums-spacing,) var(--nums-fraction,) var(--nums-zero,);
 }
 
-/* A unit or qualifier on its own line under a column head: "km", "avg/max". */
+/* A unit or qualifier on a separate line under a column head: "km", "avg/max". */
 thead th small {
   display: block;
   font-size: inherit;
@@ -19,7 +19,7 @@ thead th small {
   text-align: end;
 }
 
-/* An icon column: the head's label and the icon under it share the column's centre, so neither needs to know the other's width. The 1% keeps the column at that label's width instead of letting it take a share of the table's spare width, which would push the centre — and the first column's inset with it — off by half the slack; ⚠ under table-layout: fixed it would be taken literally. */
+/* Icon column: label and icon share the column's centre. The 1% keeps it at the label's width; under table-layout: fixed it would be read literally. */
 :is(th, td)[data-icon] {
   inline-size: 1%;
   white-space: nowrap;

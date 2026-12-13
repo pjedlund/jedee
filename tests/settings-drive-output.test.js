@@ -4,10 +4,10 @@ import assert from 'node:assert/strict'
 import { makeTempSite } from './lib/temp-site.mjs'
 import { siteDomain } from '../src/_data/meta.js'
 
-// ⚠ The analytics script is left out when the build's URL is localhost, so these builds set a deployed-looking one.
+// The analytics script is left out when the build's URL is localhost, so these builds set a deployed-looking one.
 const DEPLOYED = { URL: 'https://analytics-test.example' }
 
-// ⚠ A dotted host name is only valid inside quotes: without them browsers drop the whole rule and no external link shows its arrow.
+// A dotted host name is only valid inside quotes: without them browsers drop the whole rule and no external link shows its arrow.
 const namesHost = host => new RegExp(`href\\*=(["'])${host.replaceAll('.', '\\.')}\\1`)
 
 test('analytics script appears with the id from settings', async t => {

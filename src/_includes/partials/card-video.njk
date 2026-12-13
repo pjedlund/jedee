@@ -1,4 +1,4 @@
-{# Archive card for the Video type (video spec §7). Media-led: the poster fills <custom-card>'s image slot via {% image %}, default 16/9. data-video draws the play icon as a grid pseudo-element — no hoisted child, so it sidesteps the webc:nokeep grid trap. Degrades to a text-led card without a poster. #}
+{# Video card: the poster via {% image %}, 16/9; data-video draws the play icon as a pseudo-element, so no child gets hoisted into the card grid. #}
 
 {% set headingLevel = headingLevel | default("h2") %}
 {% set definedDate = definedDate | default(item.date) %}

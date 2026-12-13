@@ -1,11 +1,9 @@
-/** RSS 2.0 <enclosure> derivation for the Audio + Video podcast feed (audio spec §9, video spec §10). An <enclosure> needs a byte `length` and MIME `type`, both statted from the real file on disk at build time. Shared by both types (Video only for the `file` provider; embeds carry no enclosure).
- *
- * Media lives under src/assets/ and is referenced as "./src/assets/…" — disk-relative from the project root, so statSync reads it directly and the public URL is that path minus "./src". */
+/** The <enclosure> length and type for the podcast feeds (video only with the `file` provider), read from the media file at build; a "./src/assets/…" path minus "./src" is its public URL. */
 
 import { statSync } from 'node:fs';
 import path from 'node:path';
 
-/** Extension → MIME, covering the audio/video container formats we ship. */
+/** Extension → MIME for the audio and video formats in use. */
 const MIME_BY_EXT = {
   '.mp3': 'audio/mpeg',
   '.m4a': 'audio/mp4',
@@ -20,8 +18,7 @@ const MIME_BY_EXT = {
   '.mov': 'video/quicktime'
 };
 
-/** Byte length of the source media file ("./src/assets/…" → disk path).
- * Returns 0 when the file is missing so the feed still builds (the missing file is the real problem to surface, not a thrown build). */
+/** Byte length of the media file, or 0 when it's missing so the feed still builds. */
 export const enclosureBytes = src => {
   if (typeof src !== 'string' || !src) return 0;
   try {

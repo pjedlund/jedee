@@ -1,8 +1,4 @@
-// GLOBAL COMPUTED DATA
-//
-// `breadcrumbs` — a URL-derived breadcrumb trail, computed once per page and consumed by BOTH the visible partial (partials/breadcrumb.njk) and the structured data (schemas/BreadcrumbList.njk), so the two can never drift.
-//
-// Each entry: { isHome, url, label, current }. First is always home (the logomark), intermediate crumbs are section archives, last is the current page — whose visible leaf may be enriched per type in partials/breadcrumb-leaf.njk. Every post URL is single-segment and every section has an archive, so the trail never invents a dead crumb. Pagination segments are dropped.
+// `breadcrumbs` feeds both partials/breadcrumb.njk and schemas/BreadcrumbList.njk, so the two never drift; each entry is { isHome, url, label, current }.
 
 import {looksSwedish} from '../_config/utils/looks-swedish.js';
 
@@ -17,7 +13,7 @@ const titleCase = segment =>
 const sectionLabel = (segment, words) => extraLabels(words)[segment] || titleCase(segment);
 
 export default {
-  // A front-matter titleLang wins; otherwise activity titles (a Swedish/English mix from Strava) get flagged when Swedish, so the shared entry-header h1 can carry lang="sv". See utils/looks-swedish.js for the detection rationale. ⚠ Not on a Swedish site: there every title is already Swedish.
+  // A front-matter titleLang wins; otherwise a Swedish-looking activity title gets lang="sv" (not on a Swedish site, where every title already is).
   titleLang: data =>
     data.titleLang ?? (data.category === 'activity' && data.meta?.lang !== 'sv' && looksSwedish(data.title) ? 'sv' : undefined),
 

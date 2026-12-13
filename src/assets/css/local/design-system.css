@@ -22,7 +22,7 @@
   --region-space-top: var(--space-l-xl);
 }
 
-/* ⚠ :not(.rhythm-sample *) here and below: the vertical-rhythm sample is prose and must show the site's own headings, code and tables; the sample cards keep their own headlines too. */
+/* :not(.rhythm-sample *) here and below: the vertical-rhythm sample is prose and must show the site's headings, code and tables. */
 .design-system :is(h3, h4):not(.rhythm-sample *, custom-card *) {
   font-size: var(--size-step-0);
   font-family: var(--font-base);
@@ -108,7 +108,7 @@
   box-shadow: var(--shadow-low);
 }
 
-/* ⚠ A list that opens a sample keeps the browser's 1em above it, off the lattice. */
+/* A list that opens a sample keeps the browser's 1em above it, off the lattice. */
 .design-system .type-sample > :first-child {
   margin-block-start: 0;
 }
@@ -118,7 +118,7 @@
   font-weight: var(--font-bold);
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
-  line-height: var(--rhythm-small-leading, normal); /* ⚠ in prose it would inherit the body line as a length */
+  line-height: var(--rhythm-small-leading, normal); /* in prose it would inherit the body line as a length */
   color: var(--color-text-muted);
 }
 
@@ -131,7 +131,7 @@
   text-transform: none;
 }
 
-/* The Plain list sample is a prose list with the browser's own markers, so only the markers differ from the Site sample beside it. */
+/* The Plain list sample keeps the browser's markers, so only the markers differ from the Site sample beside it. */
 .design-system [data-sample='plain'] li::marker {
   content: normal;
   color: inherit;
@@ -245,10 +245,7 @@
   padding-block-end: var(--space-s);
 }
 
-/*
-VERTICAL RHYTHM
-A prose sample (partials/rhythm-sample.njk) with a toggle for the rhythm lines: a checkbox and :has(), no script.
-*/
+/* VERTICAL RHYTHM: a prose sample (partials/rhythm-sample.njk) with a checkbox and :has() toggling the rhythm lines, no script. */
 .rhythm-demo {
   --rhythm-grid-line: color-mix(in oklab, var(--color-secondary) 45%, transparent);
   --rhythm-grid-quarter: color-mix(in oklab, var(--color-secondary) 14%, transparent);
@@ -274,7 +271,7 @@ A prose sample (partials/rhythm-sample.njk) with a toggle for the rhythm lines: 
   position: relative;
 }
 
-/* Laid over the sample from the first block's top, the point the lines are counted from; blended like .dev-rhythm, so they cross images and tables and stay under the text. */
+/* Laid over the sample from the first block's top, where the lines are counted from; blended like .dev-rhythm. */
 .rhythm-demo:has(.rhythm-toggle :checked) .rhythm-sample > .wrapper-pass::after {
   content: '';
   position: absolute;
@@ -290,15 +287,12 @@ A prose sample (partials/rhythm-sample.njk) with a toggle for the rhythm lines: 
     );
 }
 
-/* The page sits in the wide 97rem wrapper, so its running text takes prose's 54ch measure; keep the two in step. */
+/* The page's running text takes prose's 54ch measure; keep the two in step. */
 .design-system p:not(.rhythm-sample *) {
   max-inline-size: 54ch;
 }
 
-/*
-ICON SPECIMENS
-Each icon large, with its name and file.
-*/
+/* ICON SPECIMENS: each icon large, with its name and file. */
 .design-system .icon-specimens {
   --grid-min-item-size: 9rem;
   --gutter: var(--space-s);
@@ -317,10 +311,7 @@ Each icon large, with its name and file.
   block-size: var(--size-step-3);
 }
 
-/*
-THE PAGE ON THE LATTICE
-Every line box and gap on the page is a whole number of quarter lines, as in prose (prose-rhythm.css); the page's own spaces are kept, snapped to the nearest quarter line. Wiki: Vertical rhythm.
-*/
+/* THE PAGE ON THE LATTICE: every line box and gap is a whole number of quarter lines, as in prose (prose-rhythm.css). Wiki: "Vertical rhythm". */
 /* ⚠ Without round() (Baseline 2024) the registered --line falls to 0px, so older browsers keep the page's plain spacing. */
 @supports (width: round(1px, 1px)) {
   .design-system {
@@ -359,7 +350,7 @@ Every line box and gap on the page is a whole number of quarter lines, as in pro
     margin-block-start: var(--line-half);
   }
 
-  /* Color's part heading sits inside its band, where the first section has no padding of its own. */
+  /* Color's part heading sits inside its band, where the first section has no padding. */
   .design-system section > .part + * {
     margin-block-start: var(--line-1h);
   }
@@ -395,7 +386,7 @@ Every line box and gap on the page is a whole number of quarter lines, as in pro
     margin-block-start: var(--line-1h);
   }
 
-  /* ⚠ The type samples set their own size, so a line-height inherited as a length would let them overflow the table; ⚠ under 1.3em the letters themselves overflow it, and it scrolls. Half lines, so a sample centered in its row stays on a quarter line. */
+  /* The type samples set their size, so a line-height inherited as a length would let them overflow the table, as does anything under 1.3em. Half lines keep a centred sample on a quarter line. */
   .design-system .sizes-example p {
     line-height: round(up, 1.3em, var(--line-half));
   }
@@ -473,7 +464,7 @@ Every line box and gap on the page is a whole number of quarter lines, as in pro
     padding-block: var(--line-quarter) 0;
   }
 
-  /* SWATCHES: the color is four lines tall rather than 4:3. ⚠ A size container on the card would measure its width but cancels its subgrid, so the panels stop lining up. */
+  /* SWATCHES: the color is four lines tall rather than 4:3. A size container on the card would cancel its subgrid, so the panels stop lining up. */
   .design-system .colors ul {
     row-gap: round(nearest, var(--gap), var(--line-quarter));
   }
@@ -492,7 +483,7 @@ Every line box and gap on the page is a whole number of quarter lines, as in pro
     line-height: round(up, 1.25em, var(--line-quarter));
   }
 
-  /* ⚠ The name is set larger than its label; with a line-height of its own it stretches the line by a pixel or two. */
+  /* The name is set larger than its label; with a line-height set on it, it stretches the line by a pixel or two. */
   .design-system .colors li strong {
     line-height: 0;
   }
@@ -519,7 +510,7 @@ Every line box and gap on the page is a whole number of quarter lines, as in pro
     padding-block: 0;
   }
 
-  /* ⚠ The swatch is taller than a small line; negative margins keep it from stretching its table row. */
+  /* The swatch is taller than a small line; negative margins keep it from stretching its table row. */
   .design-system .role-swatch {
     margin-block: -0.5em;
   }
@@ -529,12 +520,12 @@ Every line box and gap on the page is a whole number of quarter lines, as in pro
     line-height: var(--line-3q);
   }
 
-  /* ⚠ Inline code is another font and size; with a line-height of its own it stretches the line by a fraction of a pixel. */
+  /* Inline code is another font and size; with a line-height it stretches the line by a fraction of a pixel. */
   .design-system :is(code, kbd, samp, sup, sub):not(pre *, .prose *) {
     line-height: 0;
   }
 
-  /* ⚠ Code that is a flex item is a block, so the 0 above would flatten it. */
+  /* Code that is a flex item is a block, so the 0 above would flatten it. */
   .design-system :is(.icon-specimens li, .activity-swatches li) > code {
     padding-block: 0;
     line-height: inherit;
@@ -550,7 +541,7 @@ Every line box and gap on the page is a whole number of quarter lines, as in pro
   }
 }
 
-/* PICTURES ON THE LATTICE: blocks whose height follows a picture's width round up to a quarter line. ⚠ calc-size() is Chromium-only (2025); elsewhere these four stay a few pixels off. */
+/* PICTURES ON THE LATTICE: blocks whose height follows a picture's width round up to a quarter line. calc-size() is Chromium-only, so elsewhere these four stay a few pixels off. */
 @supports (block-size: calc-size(auto, round(up, size, 1px))) {
   .design-system :is(.card-samples, .cover-grid-demo, :has(> .pamphlet), :has(> .book)) {
     block-size: calc-size(auto, round(up, size, var(--line-quarter)));

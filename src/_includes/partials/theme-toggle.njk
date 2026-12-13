@@ -1,5 +1,5 @@
-{# Light/dark toggle showing the current theme; inside <is-land> so it appears only once JS can run it. The no-flash theme is set by the inline theme-toggle.js, not this button. #}
-{# ⚠ No `title`: the script sets a tooltip whose wording follows the theme, while the accessible name must not change. #}
+{# Light/dark toggle, inside <is-land> so it shows only once JS can run it; the inline theme-toggle.js sets the theme before paint. #}
+{# No `title`: the script sets a tooltip whose wording follows the theme, while the accessible name must not change. #}
 {%- if meta.switches.themeToggle -%}
 <is-land on:idle>
   <button type="button" id="theme-toggle" class="theme-toggle" data-theme-toggle aria-pressed="false" data-tooltip-align="end">

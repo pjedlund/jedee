@@ -2,7 +2,7 @@
 const storageKey = 'accent-preference';
 // The hues on offer (data/accentPicker.js), each with the accent lightness it needs or '' for the default; a stored hue no longer offered is ignored.
 const offered = Object.fromEntries('{% for hue in accentPicker.hues %}{{ hue.hue }}:{{ hue.l }}{% if not loop.last %},{% endif %}{% endfor %}'.split(',').map(pair => pair.split(':')));
-// ⚠ Without relative colors the accent can't change hue, so neither the stored choice nor the picker applies.
+// Without relative colors the accent can't change hue, so neither the stored choice nor the picker applies.
 const supported = window.CSS && CSS.supports('color', 'oklch(from red l c h)');
 
 function storedHue() {

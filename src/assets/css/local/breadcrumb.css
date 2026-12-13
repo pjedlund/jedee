@@ -1,7 +1,4 @@
-/*
-BREADCRUMB
-Top-left wayfinding that replaces the old site logo: the home crumb is the logomark, the final crumb carries the page title (partials/breadcrumb.njk + breadcrumb-leaf.njk). Separators are CSS-drawn chevrons (the "›" glyph isn't in the font subset) and are inert to assistive tech.
-*/
+/* BREADCRUMB: top-left wayfinding; the home crumb is the logomark, the last carries the page title (partials/breadcrumb.njk). Separators are CSS-drawn chevrons, inert to assistive tech. */
 @property --breadcrumb-fill {
   syntax: "<number>";
   inherits: true;
@@ -13,17 +10,17 @@ Top-left wayfinding that replaces the old site logo: the home crumb is the logom
   --breadcrumb-size: var(--size-step-min-2);
   /* Halfway between two scale steps: xs looked cramped, s too loose. */
   --breadcrumb-gap: calc((var(--space-xs) + var(--space-s)) / 2);
-  /* The crumb links' box, and so their focus ring: the MENU trigger's block padding around one line. The home crumb uses it on BOTH axes to ring the logomark in a square. */
+  /* The crumb links' box, and so their focus ring: the MENU trigger's block padding around one line; the home crumb uses it on both axes for a square. */
   --breadcrumb-box: calc(1em + var(--space-xs) * 2 + var(--border-thickness) * 2);
   --breadcrumb-mark-height: var(--site-header-icon-size, 1em);
   --breadcrumb-mark: calc(var(--breadcrumb-mark-height) * 0.96);
-  /* How far the square stands out past the mark on each side — handed back as negative margin so the square rings the logo without spacing the trail off it. */
+  /* How far the square stands out past the mark on each side, handed back as negative margin. */
   --breadcrumb-mark-slack: calc((var(--breadcrumb-box) - var(--breadcrumb-mark)) / 2);
   --breadcrumb-color-ancestor: var(--color-text-muted);
   --breadcrumb-color-current: var(--color-text-muted);
   --breadcrumb-color-hover: var(--color-text-strong);
   --breadcrumb-color-separator: var(--color-line-strong);
-  /* The leaf's taller line box is what sets the header row's height, and the home page has no leaf — hence one shared line so the row doesn't jump between home and everywhere else. */
+  /* The leaf's taller line box sets the header row's height and the home page has no leaf, so one shared line keeps the row from jumping. */
   --breadcrumb-leaf-leading: 1.35;
   --breadcrumb-line: calc(1em * var(--breadcrumb-leaf-leading));
 
@@ -38,7 +35,7 @@ Top-left wayfinding that replaces the old site logo: the home crumb is the logom
   line-height: var(--leading-flat);
 }
 
-/* The breadcrumb shares the header row with the theme toggle / nav. Keep the row on one line: the trail shrinks (its leaf truncating) while the controls stay pinned to the end. The hook is on the header's repel (header.njk); main-nav.css relaxes both pins in the no-JS state. */
+/* Keep the header row on one line: the trail shrinks while the controls stay pinned to the end (the hook is on the header's repel, header.njk); main-nav.css relaxes both pins without JS. */
 .breadcrumb-bar {
   --repel-wrap: nowrap;
 }
@@ -74,7 +71,7 @@ Top-left wayfinding that replaces the old site logo: the home crumb is the logom
 
 /* links: muted, brightening to full contrast on hover/keyboard focus (focus ring is global) */
 .breadcrumb a {
-  /* The focus ring is drawn on the box, so the box carries the MENU trigger's block padding + radius and every crumb rings up the same shape and height as the header buttons. The negative margin hands the extra height straight back, so the header row is unchanged. */
+  /* The box carries the MENU trigger's block padding and radius, so every crumb's ring matches the header buttons; the negative margin hands the height back. */
   display: inline-flex;
   align-items: center;
   block-size: var(--breadcrumb-box);
@@ -84,28 +81,28 @@ Top-left wayfinding that replaces the old site logo: the home crumb is the logom
   text-decoration: none;
 }
 
-/* ⚠ Check the color after a theme flip if this changes: a color transition here once stuck on the old theme's value in Chromium (not reproducible 2026-10-26). */
+/* Check the color after a theme flip if this changes: a color transition here once stuck on the old theme's value in Chromium. */
 @media (prefers-reduced-motion: no-preference) {
   .breadcrumb a {
     transition: color var(--transition-duration) var(--transition-timing);
   }
 }
 
-/* Contrast alone carries the hover — no underline. Every item in a breadcrumb is a link, so position says what's clickable and WCAG 1.4.1's in-body-text case doesn't apply; keyboard focus still gets the ring. */
+/* Contrast alone carries the hover: every crumb is a link, so WCAG 1.4.1's in-body-text case doesn't apply. */
 .breadcrumb a:hover,
 .breadcrumb a:focus-visible {
   color: var(--breadcrumb-color-hover);
 }
 
-/* home crumb = the logomark, in a square: the ring is already the box's height, so matching the width rings the mark evenly on all four sides instead of hugging its 15px width. */
+/* home crumb = the logomark, in a square, so the ring sits evenly on all four sides. */
 .breadcrumb-home {
   inline-size: var(--breadcrumb-box);
   justify-content: center;
-  /* ⚠ Give the square's extra width back, or every crumb after the mark — and the home page's name reveal — sits a slack's worth too far out. The mark keeps the content edge; only the ring reaches past it. */
+  /* Give the square's extra width back, or every crumb after the mark, and the home page's name reveal, sits too far out. */
   margin-inline: calc(var(--breadcrumb-mark-slack) * -1);
 }
 
-/* Header icon size, not the trail's cap height: the mark matches the magnifier and the sun/moon. Painted like the map preloader (orange sweeps clockwise from 30deg, the stem wipes last) through the logo mask, with --breadcrumb-fill 0–100 driving it. */
+/* Header icon size, so the mark matches the magnifier and the sun/moon. Painted like the map preloader through the logo mask, with --breadcrumb-fill 0–100 driving it. */
 .breadcrumb-mark {
   --breadcrumb-mark-track: var(--color-logo-icon);
   --breadcrumb-mark-fill: var(--color-logo-icon-hover);
@@ -119,7 +116,7 @@ Top-left wayfinding that replaces the old site logo: the home crumb is the logom
   mask: var(--logo-mask) center / contain no-repeat;
 }
 
-/* Orange on every page in both themes. Inner pages: the hover color (the magnifier's) sweeps in on hover/focus and back out, faster, on leave. The home page stays full orange; its hover replays the name reveal instead (breadcrumb-reveal.css). */
+/* Orange on every page. Inner pages: the hover color sweeps in on hover/focus and back out, faster, on leave; the home page replays the name reveal instead (breadcrumb-reveal.css). */
 .breadcrumb-home:is(:hover, :focus-visible) .breadcrumb-mark,
 .breadcrumb-home[aria-current="page"] .breadcrumb-mark {
   --breadcrumb-fill: 100;
@@ -163,7 +160,7 @@ Top-left wayfinding that replaces the old site logo: the home crumb is the logom
   border: solid var(--breadcrumb-color-separator);
   border-width: 0.1em 0.1em 0 0;
   rotate: 45deg;
-  /* Nudge onto the cap height's optical centre, and left onto the box's: rotating a square 45deg leaves the two drawn borders entirely in the box's RIGHT half, which reads as the chevron sitting closer to the crumb after it. */
+  /* Nudge onto the cap height's optical centre, and left: a square rotated 45deg has both drawn borders in its right half. */
   translate: -0.08em -0.05em;
 }
 }

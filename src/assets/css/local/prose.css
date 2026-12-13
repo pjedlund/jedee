@@ -4,12 +4,12 @@
 .prose {
   --wrapper-width: 64rem;
 
-  /* Old-style figures in running text (Bringhurst 3.2.1), set as slots so the numerals utilities add to them rather than replace them. */
+  /* Old-style figures in running text, set as slots so the numerals utilities add to them rather than replace them. */
   --nums-figure: oldstyle-nums;
   --nums-spacing: proportional-nums;
 }
 
-/* ⚠ Same slot list as utilities/numerals.css; every element that changes a slot must redeclare it, or it inherits .prose's value. */
+/* Same slot list as utilities/numerals.css; every element that changes a slot must redeclare it, or it inherits .prose's value. */
 .prose,
 .prose :is(table, abbr) {
   font-variant-numeric: var(--nums-figure,) var(--nums-spacing,) var(--nums-fraction,) var(--nums-zero,);
@@ -25,7 +25,7 @@
   --nums-figure: lining-nums;
 }
 
-/* ⚠ Source Code Pro has old-style figures too, so code would inherit them. */
+/* Source Code Pro has old-style figures too, so code would inherit them. */
 .prose :is(code, kbd, samp, pre) {
   font-variant-numeric: normal;
 }
@@ -42,7 +42,7 @@
   }
 }
 
-/* Measure is in ch, so each type size finds its own line length and the short blocks hang from the start edge on purpose — never add margin-inline: auto here. See the wiki's "Line length". */
+/* Measure is in ch and the short blocks hang from the start edge on purpose; never add margin-inline: auto here. See the wiki "Line length". */
 /* Plain lists take the measure on the list, so the bullet indent comes out of it rather than pushing items past the paragraphs' edge. */
 .prose :is(p, li, dl, blockquote, ul:not([class]), ol:not([class])) {
   max-inline-size: 54ch;
@@ -70,25 +70,25 @@
 
 .prose mark {
   background-color: var(--color-accent-green);
-  /* Light text keeps the highlight bold and saturated while passing AA on the dark-olive green in both themes. */
+  /* Light text keeps the highlight passing AA on the dark-olive green in both themes. */
   color: var(--color-light);
 }
 
 /* marker only for "regular lists" */
 .prose :is(ul:not([class]):not([role='list'])) li::marker {
   color: var(--color-accent-text);
-  /* A thin space and a punctuation space (a period's width) stand in for the numbers' ". ", so the ring sits over their last digit. ⚠ ◦ is added to the Source Sans subset by hand; a new marker glyph needs the same (see Font subsetting). */
+  /* A thin space and a punctuation space stand in for the numbers' ". ", so the ring sits over their last digit. ⚠ ◦ was added to the Source Sans subset by hand; a new marker glyph needs the same (wiki "Font subsetting"). */
   content: '◦\2009\2008 ';
 }
 
-/* One text edge for both kinds, indented one line-height like Bringhurst's paragraph indent (2.3.2); it holds "10. " but not "100. ". */
+/* One text edge for both kinds, indented one line-height; it holds "10. " but not "100. ". */
 .prose :is(ul, ol):not([class]) {
   padding-inline-start: 1lh;
 }
 
 .prose ol li::marker {
   color: var(--color-accent-text);
-  /* ⚠ The browser gives ::marker tabular-nums, which also resets it to lining, so the figure slot is restated here. */
+  /* The browser gives ::marker tabular-nums, which also resets it to lining, so the figure slot is restated here. */
   font-variant-numeric: var(--nums-figure,) tabular-nums;
 }
 

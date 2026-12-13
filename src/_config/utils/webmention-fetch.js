@@ -1,5 +1,4 @@
-// Fetches webmention.io's JF2 feed. Returns `false` on EVERY failure — no domain, no token, a bad response, an unparseable body — so the caller falls back to its cache and leaves `lastFetched` untouched, meaning the next build retries from the same point.
-// ⚠ webmention.io 502s intermittently; before 2026-09-05 an unguarded throw here failed the whole production build, and on Netlify that means their flakiness blocks a deploy.
+// Fetches webmention.io's JF2 feed and returns `false` on every failure, never throws (webmention.io 502s now and then), so the caller keeps its cache and the next build retries from the same point.
 import EleventyFetch from '@11ty/eleventy-fetch';
 
 const API = 'https://webmention.io/api';
@@ -26,7 +25,7 @@ export const fetchWebmentions = async ({domain, token, since, perPage = 10000, f
     return false;
   }
 
-  // A 200 carrying something that isn't a JF2 feed is a failure too — merging it would advance `lastFetched` past mentions we never received.
+  // A 200 that isn't a JF2 feed is a failure too: merging it would move `lastFetched` past mentions never received.
   if (!Array.isArray(feed?.children)) {
     console.warn('>>> unable to fetch webmentions, keeping the cache: response was not a JF2 feed');
     return false;

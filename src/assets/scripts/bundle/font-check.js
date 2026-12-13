@@ -1,6 +1,6 @@
 // Dev server only: greys out characters the web font lacks and outlines text set in a style with no real font file. See the wiki "Font subsetting".
 // ponytail: skips ::before/::after text and emoji; the wiki's cmap scan covers the whole built site.
-const BLANK = 'd09GMgABAAAAAAE0AAoAAAAAArAAAADtAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAWAoYNgE2AiQDCAsGAAQgBXsHLBsWAgAeB3aM+IYDoYnOhpYtInDNZpO0D+gI1AtHpCxIcVK+ZCNJF3R0m+L373s8PhFVMAyiqL5c3eA4ooEHgGmy9VFHG2wecFxhtzE84ozqBdbsoppZBiONKMD9AE56r8f9gnrsDQBwDCoq9lXJscxvNMdoMXjsnU/1VwFrYB8QnCi9I6CAhqBhBGggtNS1YjbMgCD8nP6JjZv5Yq3/8PsdUciQGaoCwpyrMsNLBgEAlMwAQdEEFAAANGcCYhMBxYJNVdqSOLZVW7Hu3MQKWyh2VT5MtVHYxgXPijMNnixqNOHS6yUOFlwhZXQMAAA='; // one zero-width glyph for every code point up to U+2FFFF, built with fontTools; ⚠ .notdef must have an outline or Chrome rejects the font ("glyf: zero-length table")
+const BLANK = 'd09GMgABAAAAAAE0AAoAAAAAArAAAADtAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAWAoYNgE2AiQDCAsGAAQgBXsHLBsWAgAeB3aM+IYDoYnOhpYtInDNZpO0D+gI1AtHpCxIcVK+ZCNJF3R0m+L373s8PhFVMAyiqL5c3eA4ooEHgGmy9VFHG2wecFxhtzE84ozqBdbsoppZBiONKMD9AE56r8f9gnrsDQBwDCoq9lXJscxvNMdoMXjsnU/1VwFrYB8QnCi9I6CAhqBhBGggtNS1YjbMgCD8nP6JjZv5Yq3/8PsdUciQGaoCwpyrMsNLBgEAlMwAQdEEFAAANGcCYhMBxYJNVdqSOLZVW7Hu3MQKWyh2VT5MtVHYxgXPijMNnixqNOHS6yUOFlwhZXQMAAA='; // one zero-width glyph for every code point up to U+2FFFF, built with fontTools; .notdef must have an outline or Chrome rejects the font ("glyf: zero-length table")
 
 const name = f => f.replace(/["']/g, '').trim();
 const num = w => ({normal: 400, bold: 700})[w] ?? parseFloat(w);
@@ -35,7 +35,7 @@ const check = async () => {
     const listed = cs.fontFamily.split(',').map(name);
     const family = listed[0];
     const own = faces.filter(f => f.family === family);
-    const webFamilies = listed.filter(l => !/ Fallback$/.test(l) && faces.some(f => f.family === l)); // ⚠ the metric-matched "… Fallback" faces are local system fonts: counting them would pass every character
+    const webFamilies = listed.filter(l => !/ Fallback$/.test(l) && faces.some(f => f.family === l)); // the metric-matched "… Fallback" faces are system fonts: counting them would pass every character
     if (!own.length) continue;
 
     const italic = cs.fontStyle !== 'normal';

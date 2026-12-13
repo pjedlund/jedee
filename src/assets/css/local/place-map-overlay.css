@@ -1,9 +1,6 @@
-/*
-PLACE-MAP OVERLAY
-The maximize button and the modal overlay it opens; part of place-map.css, included beside it.
-*/
+/* PLACE-MAP OVERLAY: the maximize button and its modal overlay; part of place-map.css, included beside it. */
 
-/* Maximize button over the map's top-right corner. The global :focus-visible ring is fine here since the button sits outside the clipped map. */
+/* Maximize button over the map's top-right corner. */
 .place-map-maximize {
   --place-map-btn-surface: color-mix(in srgb, var(--color-bg-higher) 92%, transparent);
 
@@ -53,7 +50,7 @@ The maximize button and the modal overlay it opens; part of place-map.css, inclu
   inset: 0;
   z-index: 2000;
   display: none;
-  /* ⚠ Fixed to the screen, so the body's safe-area padding does not reach it: never less than the notch on any side. */
+  /* Fixed to the screen, so the body's safe-area padding doesn't reach it; keep the notch insets here. */
   padding: max(var(--place-map-overlay-inset), env(safe-area-inset-top, 0px)) max(var(--place-map-overlay-inset), env(safe-area-inset-right, 0px)) max(var(--place-map-overlay-inset), env(safe-area-inset-bottom, 0px)) max(var(--place-map-overlay-inset), env(safe-area-inset-left, 0px));
   background: color-mix(in srgb, var(--color-gray-900) 97%, transparent);
 }
@@ -74,7 +71,7 @@ The maximize button and the modal overlay it opens; part of place-map.css, inclu
   inline-size: 100%;
 }
 
-/* a little zoom on open — the "enlarge" gesture, like the image lightbox */
+/* a little zoom on open, like the image lightbox */
 @media (prefers-reduced-motion: no-preference) {
   .place-map-overlay[data-open] .place-map-overlay-frame {
     animation: place-map-zoom-in 220ms ease-out;
@@ -108,7 +105,7 @@ The maximize button and the modal overlay it opens; part of place-map.css, inclu
   line-height: var(--leading-flat);
   cursor: pointer;
 }
-/* ⚠ The global svg rule sizes icons to 0.6lh; the X takes the button's font-size instead. */
+/* The global svg rule sizes icons to 0.6lh; the X takes the button's font-size instead. */
 .place-map-overlay-close svg {
   inline-size: 1em;
   block-size: 1em;

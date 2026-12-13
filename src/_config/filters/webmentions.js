@@ -1,6 +1,6 @@
 import {author} from '../../_data/meta.js';
 
-// Three small, composable webmention filters. Ported from Lene Saile's pattern — the TEMPLATE (partials/webmentions.njk) does the grouping; these just slice the flat JF2 `children` array. Registered in eleventy.config.js and re-exported from the filters.js barrel. Unit-tested in tests/webmentions.test.js.
+// Three small webmention filters that slice the flat JF2 `children`; partials/webmentions.njk does the grouping (Lene Saile's pattern).
 
 /** All mentions whose `wm-target` is this page's absolute URL — or any of a list, so language twins share theirs. One source reacting the same way to both twins counts once. */
 export const webmentionGetForUrl = (webmentions, urls) => {
@@ -15,21 +15,19 @@ export const webmentionGetForUrl = (webmentions, urls) => {
   });
 };
 
-/** True if the mention is one of the site owner's own / a self-echo, so the template can exclude it. Two cases:
- * (1) Bridgy backfeeds the silo POST itself: `wm-source` is a brid.gy `/post/` URL (vs `/comment/`, `/like/`, `/repost/`) — never a genuine response, always drop.
- * (2) the author is one of the site owner's own identities (POSSE copies bouncing back). NB: silo profiles (e.g. Flickr) are excluded, so his own genuine `/comment/` mentions still render. */
+/** True when the mention is this site echoing itself, so the template can leave it out; silo profiles such as Flickr aren't in the identity list, so genuine comments still show. */
 export const webmentionisOwn = webmention => {
-  // (1) Self-syndication echo: the silo post mentioning itself.
+  // (1) Bridgy backfeeds the silo post itself: a brid.gy `/post/` source, never a real response.
   const source = webmention['wm-source'] || '';
   if (/^https?:\/\/brid\.gy\/post\//.test(source)) return true;
 
-  // (2) Author is one of the site owner's own identities.
+  // (2) The author is one of this site's identities (POSSE copies coming back).
   const urls = [author.website, ...author.me];
   const authorUrl = webmention.author ? webmention.author.url : false;
   return authorUrl && urls.includes(authorUrl);
 };
 
-/** Oldest-first by `published`. NB: sorts in place (matches Lene's original). */
+/** Oldest first by `published`; sorts in place, as Lene's original does. */
 export const webmentionSort = mentions => {
   return mentions.sort((a, b) => {
     if (a['published'] < b['published']) {

@@ -63,7 +63,7 @@ self.addEventListener('activate', (event) => {
   self.clients.claim()
 })
 
-// ⚠ Never let a failed put (redirects, partial 206s) swallow a good network response.
+// Never let a failed put (redirects, partial 206s) swallow a good network response.
 const cacheCopy = (event, response) => {
   const copy = response.clone()
   event.waitUntil(
@@ -101,7 +101,7 @@ self.addEventListener('fetch', (event) => {
     return
   }
 
-  // ponytail: Assets are cache-first, filled on a miss. The cache is unbounded, but its name changes every build, so each deploy clears it.
+  // Assets are cache-first, filled on a miss. The cache is unbounded, but its name changes every build, so each deploy clears it.
   event.respondWith(
     (async () => {
       const cache = await caches.open(CACHE_NAME)

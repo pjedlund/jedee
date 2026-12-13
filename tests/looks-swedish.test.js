@@ -26,8 +26,7 @@ const swedish = [
   'Gotland dag 8: Gotland 3-dagars etapp 1',
 ];
 
-// English (or bare proper-noun) titles that must NOT be flagged — they stay at `en`.
-// Note "Orienteering" (en) must not match while "Orientering" (sv) does.
+// English (or bare proper-noun) titles that must not be flagged: "Orienteering" (en) must not match while "Orientering" (sv) does.
 const notSwedish = [
   'Afternoon Run',
   'Afternoon Weight Training',

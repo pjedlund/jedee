@@ -1,4 +1,4 @@
-// The service worker's settings (settings.pwa), with defaults. ⚠ A bad value stops the build and names the setting.
+// The service worker's settings (settings.pwa), with defaults; a bad value stops the build and names the setting.
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';

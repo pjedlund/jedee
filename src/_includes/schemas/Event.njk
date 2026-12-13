@@ -1,4 +1,4 @@
-{#- Real schema.org/Event JSON-LD (spec §10) — the strongest rich-results candidate, so it breaks the BlogPosting v1 pattern the other media types keep. ⚠ Ships WITH `schema: Event` in event.njk: head/schema.njk includes "schemas/" + schema + ".njk" and THROWS on a missing template. String values go through `| dump` so quotes in event text can't break the JSON. Location is v1-simple: url and no location → VirtualLocation, else Place { name }. -#}
+{#- schema.org/Event JSON-LD. Needs `schema: Event` in event.njk, or schema.njk throws on the missing template; strings go through `| dump` so quotes can't break the JSON. -#}
 {%- set eventStatusMap = {
   "scheduled": "EventScheduled",
   "cancelled": "EventCancelled",

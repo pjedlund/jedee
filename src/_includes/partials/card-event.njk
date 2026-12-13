@@ -1,4 +1,4 @@
-{# Archive card for the Event type (spec §6). Date-led, not image-led: a stacked day/month/year badge from event.start fills the card's lead row, then title, location, excerpt, and a status badge when the event isn't `scheduled`. The date badge is styled in custom-card.css because it needs the card's grid; the status badge is a site-wide block. #}
+{# Event card, led by a day/month/year badge from event.start; a status badge shows when the event isn't `scheduled`. The date badge is styled in custom-card.css, as it needs the card's grid. #}
 
 {% set headingLevel = headingLevel | default("h2") %}
 {% set definedDate = definedDate | default(item.date) %}

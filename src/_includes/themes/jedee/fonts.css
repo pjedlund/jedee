@@ -1,4 +1,4 @@
-/* ⚠ Don't re-add EE's `font-size-adjust: from-font` on body — it re-scales these fallbacks by x-height and cancels the size-adjust width match. See the wiki "Layout shift". */
+/* Don't re-add EE's `font-size-adjust: from-font` on body: it cancels the fallbacks' size-adjust width match. See the wiki "Layout shift". */
 
 /* Source serif 700 with Georgia Bold as fallback for headlines*/
 @font-face {
@@ -18,7 +18,7 @@
   src: url('/assets/fonts/source-serif/source-serif-bold-italic.woff2') format('woff2');
 }
 
-/* ⚠ size-adjust is measured against the shipped subset, not taken from Capsize, whose width doesn't describe it; the other overrides are Capsize's, rescaled. See the wiki "Layout shift". */
+/* size-adjust is measured against the shipped subset, not taken from Capsize; the other overrides are Capsize's, rescaled. See the wiki "Layout shift". */
 @font-face {
   font-family: 'Source Serif Fallback';
   src: local('Georgia');
@@ -36,7 +36,7 @@
   src: url('/assets/fonts/source-sans/source-sans.woff2') format('woff2');
 }
 
-/* Source Sans draws ⌘ and ⌥ a full em wide and ⌘ taller than the capitals; this face shrinks just those two to cap height. Same file, so no extra download. ⚠ Must come after the face above: the later of two matching faces wins. */
+/* Source Sans draws ⌘ and ⌥ a full em wide; this face shrinks just those two to cap height, from the same file. Must come after the face above: the later of two matching faces wins. */
 @font-face {
   font-family: 'Source Sans';
   font-style: normal;
@@ -47,7 +47,7 @@
   size-adjust: 75%; /* calibration knob: 660 cap ÷ 876 ⌘ height */
 }
 
-/* ⚠ Same treatment as the serif: 92.5% scored 12/13 viewport widths against Capsize's 93.7639% at 10/13, overrides rescaled to keep the vertical box identical. */
+/* Same treatment as the serif: size-adjust measured, the overrides rescaled to keep the vertical box. */
 @font-face {
   font-family: 'Source Sans Fallback';
   src: local('Arial'), local('ArialMT');
@@ -65,7 +65,7 @@
   src: url('/assets/fonts/source-sans/source-sans-italic.woff2') format('woff2');
 }
 
-/* Cyrillic (modern plus pre-1918 ѣ ѳ ѵ): a family of its own, reached only by text marked lang="ru" (rule below), so it downloads only where it is used. ⚠ Not in the main font list: in Safari a listed web font that has not downloaded stops every link underline skipping descenders. */
+/* Cyrillic: a separate family reached only by text marked lang="ru", so it downloads only where used. Not in the main font list: in Safari a listed web font that hasn't downloaded stops every link underline skipping descenders. */
 @font-face {
   font-family: 'Source Sans Cyrillic';
   font-style: normal;
@@ -100,7 +100,7 @@
   size-adjust: 99.9837%;
 }
 
-/* ⚠ Cyrillic not marked lang="ru" falls back to Arial; the dev server's font check greys it out. */
+/* Cyrillic not marked lang="ru" falls back to Arial; the dev server's font check greys it out. */
 :lang(ru) {
   font-family: 'Source Sans', 'Source Sans Cyrillic', 'Source Sans Fallback', sans-serif;
 }

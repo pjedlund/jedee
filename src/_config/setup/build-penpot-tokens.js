@@ -1,12 +1,11 @@
-// Builds a DTCG JSON of the design tokens for Penpot's Tokens panel; full mapping notes in _local/penpot/penpot-tokens.md.
-// Workflow: edit the active theme's tokens/ → `npm run penpot:tokens` → import `_local/penpot/penpot-tokens.dtcg.json` in Penpot. Colors are worked out from colorSystem.json here (utils/color-tokens.js), so they match the site even before `npm run colors`.
+// Builds a DTCG JSON of the active theme's tokens for Penpot's Tokens panel: run `npm run penpot:tokens`, then import _local/penpot/penpot-tokens.dtcg.json. Mapping notes are in _local/penpot/penpot-tokens.md.
 // Mapping:
 //   nesting            -> dot names (gray.100 -> color.gray.100)
 //   fluid { min, max } -> the max, in px
-//   border radii       -> px ⚠ Penpot's radius binding rejects rem, though rem imports fine
+//   border radii       -> px (Penpot's radius binding rejects rem, though rem imports fine)
 //   viewports.json     -> "<n>px" dimensions
 //   light_dark colors  -> the value to theme/light, .subdued to theme/dark
-// ⚠ Type names are plural (fontFamilies…) because Penpot's importer expects them; if themes import empty, set their members by hand in Penpot's Themes tab.
+// Type names are plural (fontFamilies…) as Penpot's importer expects; if themes import empty, set their members by hand in Penpot's Themes tab.
 
 import {mkdir, writeFile} from 'node:fs/promises';
 import {dirname, resolve} from 'node:path';
@@ -21,7 +20,7 @@ const OUTPUT_PATH = process.env.PENPOT_TOKENS_OUT || resolve(REPO_ROOT, '_local/
 // Top-level keys in colors.json that have a .subdued sibling and represent the light/dark semantic colors.
 const LIGHT_DARK_COLOR_NAMES = ['red', 'blue', 'green'];
 
-// Set order matters in Penpot: when the same token name exists in multiple active sets, the latter wins. theme/* must come last so it overrides core/*.
+// When two active sets hold the same token, Penpot takes the later one, so theme/* comes after core/*.
 const CORE_SETS = ['core/colors', 'core/typography', 'core/spacing', 'core/layout', 'core/button'];
 const SET_ORDER = [...CORE_SETS, 'theme/light', 'theme/dark'];
 
@@ -115,7 +114,7 @@ export async function build() {
 			setLeaf(themeDark, `color.semantic.${name}`, token(data.subdued.$value, 'color'));
 		}
 	}
-	// Semantic functional colors (bg, text, headline, etc.) — names mirror the --color-* CSS variables. Values are references to palette tokens, kept in sync via the {curly.brackets} DTCG reference syntax.
+	// Semantic colors (bg, text, headline …), named after the --color-* variables, as {references} to palette tokens.
 	const semanticType = semanticColors.$type ?? 'color';
 	for (const [name, value] of Object.entries(semanticColors.themes?.light ?? {})) {
 		setLeaf(themeLight, `color.${name}`, token(value, semanticType));
@@ -123,7 +122,7 @@ export async function build() {
 	for (const [name, value] of Object.entries(semanticColors.themes?.dark ?? {})) {
 		setLeaf(themeDark, `color.${name}`, token(value, semanticType));
 	}
-	// Component colors (buttons, mega-menu, audio player) and the theme-visibility opacity switches. Names emitted verbatim — no color.* prefix — to match the bindings the Penpot components already carry. `core` goes to its own core set, `themes` holds the color-mix() results, flattened per theme.
+	// Component colors and the theme opacity switches, with no color.* prefix to match the bindings in the Penpot components; `core` goes to a core set, `themes` holds the color-mix() results per theme.
 	for (const componentColors of [buttonColors, megamenuColors, audioPlayerColors, themeVisibility]) {
 		const componentType = componentColors.$type ?? 'color';
 		const coreSetName = componentColors.$penpotCoreSet;
@@ -140,7 +139,7 @@ export async function build() {
 			setLeaf(themeDark, name, token(value, componentType));
 		}
 	}
-	// Shadows. The JSON pairs each recipe with a `-dark` sibling for tailwind's flat :root; Penpot wants one name in both theme sets, so the pairs are split apart again here. Layers pass through as-is.
+	// Shadows: each `-dark` twin in the JSON becomes the same name in the dark theme set.
 	const shadowType = shadows.$type ?? 'shadow';
 	for (const [k, v] of Object.entries(shadows)) {
 		if (k.startsWith('$')) continue;
@@ -156,7 +155,7 @@ export async function build() {
 	const coreTypo = {};
 	for (const [k, v] of Object.entries(fonts)) {
 		if (k.startsWith('$')) continue;
-		// Penpot only knows specific font names from its registry (e.g. "Source Serif 4"), not the full CSS fallback stack. Use the explicit `penpot` field if present; otherwise fall back to the first family in the $value array.
+		// Penpot knows font names from its registry, not a CSS stack: use the `penpot` field, else the first family.
 		const family = v.penpot ?? (Array.isArray(v.$value) ? v.$value[0] : v.$value);
 		setLeaf(coreTypo, `font.family.${k}`, token([family], 'fontFamilies', v.$description));
 	}
@@ -176,7 +175,7 @@ export async function build() {
 	for (const [k, v] of Object.entries(typography.letterSpacing ?? {})) {
 		setLeaf(coreTypo, `font.letterSpacing.${k}`, token(v.$value, 'letterSpacing', v.$description));
 	}
-	// Typography composite tokens — bundled type styles (family + weight + size + lineHeight). Inner keys are singular per Penpot's `typography` token shape.
+	// Typography composites (family, weight, size, line height); inner keys are singular, as Penpot's `typography` token expects.
 	const typographyType = typography.$type ?? 'typography';
 	for (const [styleName, parts] of Object.entries(typography.styles ?? {})) {
 		setLeaf(coreTypo, `type.${styleName}`, token(parts, typographyType));

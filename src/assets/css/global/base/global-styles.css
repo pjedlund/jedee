@@ -18,12 +18,12 @@ html[data-theme='dark'] {
   color-scheme: dark;
 }
 
-/* ⚠ Chrome's light audio player (#F1F3F4) all but vanishes on the light page, so the player stays dark in both themes. */
+/* Chrome's light audio player all but vanishes on the light page, so the player stays dark in both themes. */
 audio {
   color-scheme: dark;
 }
 
-/* Firefox draws its player as a see-through dark bar, 40px tall at the foot of the element; this grey under it matches Chrome's dark player, clipped to the bar as a pill. */
+/* Firefox's player is a see-through dark bar; this grey under it matches Chrome's dark player, clipped to the bar as a pill. */
 @supports (-moz-appearance: none) {
   audio {
     background-color: #ababab;
@@ -31,7 +31,7 @@ audio {
   }
 }
 
-/* Cross-document view transitions: a crossfade between same-origin pages instead of a white flash. ⚠ The only @view-transition opt-in, and it must stay gated: the reset's reduced-motion clamp doesn't reach ::view-transition-* pseudos. */
+/* Cross-document view transitions. ⚠ The only @view-transition opt-in, and it must stay gated: the reset's reduced-motion clamp doesn't reach ::view-transition-* pseudos. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
@@ -48,7 +48,7 @@ body {
   color: var(--color-text);
   background-color: var(--color-bg);
   accent-color: var(--color-accent);
-  /* ⚠ Goes with viewport-fit=cover in base.njk: keeps the page clear of the notch, the clock and the home bar. Physical sides on purpose, as the insets are. */
+  /* Goes with viewport-fit=cover in base.njk: keeps the page clear of the notch, the clock and the home bar. Physical sides on purpose, as the insets are. */
   padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
   /* Wherever hyphens: auto is on, leave two letters behind and take three forward (Bringhurst 2.4.1). */
   hyphenate-limit-chars: auto 2 3;
@@ -56,24 +56,24 @@ body {
   border-block-start: var(--line-quarter, var(--color-border-height)) solid var(--color-bg-low);
 }
 
-/* THE LINE: the unit of the vertical rhythm, here and not with the prose because the page chrome (top bar, site header) sits on the same lattice. Wiki: Vertical rhythm. */
-/* ⚠ Registered as a length so the line resolves once, at the body's size, and inherits as px; unregistered, each element would resolve its own (wiki: Typographic conventions). ⚠ The initial value must be absolute, or the registration is dropped whole, silently. */
+/* THE LINE: the vertical rhythm's unit, here because the page chrome sits on the same lattice as the prose. Wiki: "Vertical rhythm". */
+/* Registered as a length so the line resolves once, at body size, and inherits as px. ⚠ The initial value must be absolute, or the registration is dropped whole, silently. */
 @property --line {
   syntax: '<length>';
   inherits: true;
   initial-value: 0px;
 }
 
-/* The line before its pixel rounding; registered for the same reason as --line. Headings count their quarter lines against it, so the count never drops as the screen widens (wiki: Vertical rhythm). */
+/* The line before its pixel rounding, registered like --line; headings count their quarter lines against it so the count never drops as the screen widens. */
 @property --line-exact {
   syntax: '<length>';
   inherits: true;
   initial-value: 0px;
 }
 
-/* ⚠ Without round() (Baseline 2024) the registered --line falls to 0px and every prose line collapses, so older browsers get prose without the rhythm. */
+/* Without round() (Baseline 2024) the registered --line falls to 0px and every prose line collapses, so older browsers get prose without the rhythm. */
 @supports (width: round(1px, 1px)) {
-  /* ⚠ The line is a whole pixel, or a lattice of 1/64px-rounded fractions drifts ~0.05px a block. Fluid from 1.4 at the type scale's 320px end to 1.5 at its 1350px end; ⚠ the middle term is tuned to --size-step-0's ends and needs redoing if they change. Set on body so the page chrome (top bar, site header) sits on the same lattice as the prose, counted from the top of the page. */
+  /* The line is a whole pixel, or rounding drifts the lattice. Fluid 1.4 to 1.5; the middle term is tuned to --size-step-0's ends, so redo it if they change. */
   body {
     --line-exact: clamp(1.4em, 1.3635rem + 1.4951vw, 1.5em);
     --line: round(var(--line-exact), 1px);
@@ -128,7 +128,7 @@ blockquote > * + * {
   margin-block-start: var(--space-m-l);
 }
 
-/* The source line. ⚠ `>` keeps it off the line's own last child, which unset the italic of a closing *Title*; `:not(:only-child)` keeps a quote without one at quote size. */
+/* The source line. `>` keeps it off the line's last child, which unset a closing *Title*'s italic; `:not(:only-child)` keeps a quote without one at quote size. */
 blockquote > :last-child:not(:only-child) {
   font-family: var(--font-base);
   font-style: normal;
@@ -151,7 +151,7 @@ strong {
   font-weight: var(--font-bold);
 }
 
-/* Dots drawn as a background, since a dotted underline can't set its gap. ⚠ The row is placed from the bottom of the text box, not the baseline, so --abbr-lift places it, not an underline offset. */
+/* Dots drawn as a background, since a dotted underline can't set its gap; --abbr-lift places the row, measured from the bottom of the text box. */
 abbr[title] {
   --abbr-dot: var(--underline-thickness); /* the link underline's thickness */
   --abbr-gap: 0.25em; /* calibration knob: dot to dot; 10 under WCAG in body text */
@@ -172,7 +172,7 @@ hr {
   background-color: var(--color-line-strong);
 }
 
-/* An image figure is as wide as its image, and the caption wraps inside that width instead of widening it. ⚠ Breakouts and non-image figures (a video embed has no width of its own) keep the full column. */
+/* An image figure is as wide as its image, the caption wrapping inside it. Breakouts and non-image figures (a video embed has no width) keep the full column. */
 figure:has(> picture, > img, > a > picture):not(.popout, .feature, .full, :is(.popout, .feature, .full) *) {
   inline-size: fit-content;
 }

@@ -1,8 +1,4 @@
-/*
-SITE LOGO
-The classic header brand — logomark + wordmark, linking home — shown when settings.yaml sets breadcrumb: false, the alternative to the breadcrumb header. The markup pairs `.logo` with the `.cluster` composition for the row + gap.
-Active-home state comes from aria-current (base.njk's indicateActiveHome), not the old body.pageIndex hook.
-*/
+/* SITE LOGO: the header brand shown when settings.yaml sets breadcrumb: false. The active home state comes from aria-current (indicateActiveHome in base.njk). */
 @layer blocks {
 .logo {
   --gutter: var(--space-xs);

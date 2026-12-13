@@ -1,5 +1,5 @@
 // Compares two builds of the site: node tests/compare-builds.mjs <before> <after> [--shots] [--allowed file] [--sample file]
-// Addresses: every page, feed and text file (including _redirects and _headers) in <before> must exist in <after>, and nothing new may appear. Markup: the HTML must match once scripts (JSON-LD kept), styles and a few moving parts are removed. Text files: feeds, sitemap, manifest, search index and redirects must match as written. Pictures (--shots): the sample pages are photographed in both builds and compared pixel by pixel.
+// Checks addresses (every page, feed and text file, _redirects and _headers included, in <before> exists in <after>, and nothing new), markup (the HTML minus scripts, styles and a few moving parts; JSON-LD kept), text files (as written) and, with --shots, pictures of the sample pages.
 // tests/compare-allowed.json declares the intended differences: {"added": [{path, reason}], "changed": [{path, reason}]}, plus an optional "removed". A "changed" path is excused for markup, text and pictures. Every allowance used is printed.
 import { createServer } from 'node:http';
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
@@ -71,7 +71,7 @@ for (const p of added) {
 }
 
 // --- markup
-// ⚠ Every rule here hides a difference: add one only for something that moves on its own between two builds of the same code.
+// ⚠ Every rule here hides a difference: add one only for something that changes between two builds of the same code.
 function normalise(html) {
   return html
     .replace(/(<style\b[^>]*>)[\s\S]*?(<\/style>)/gi, '$1$2')
@@ -112,7 +112,7 @@ if (markupDiffs.length) {
 }
 
 // --- text files
-// Compared exactly as written: nothing in them moves between two builds of the same code. ⚠ Add a rule only for a stamp that does (a feed's updated date, say); today none is needed.
+// Compared exactly as written: nothing in them changes between two builds of the same code; add a rule only for a stamp that does (a feed's updated date, say).
 const textDiffs = [];
 for (const p of [...before].filter(p => !p.endsWith('.html') && after.has(p)).sort()) {
   const a = readFileSync(path.join(beforeDir, p), 'utf8');
@@ -126,7 +126,7 @@ if (textDiffs.length) {
 }
 
 // --- the menu must be in the builds
-// ⚠ Production hides the main menu and Featured. A build made without SHOW_HIDDEN=1 (npm run rebuild sets it) would compare nothing there, so it fails here instead.
+// Production hides the main menu and Featured; a build without SHOW_HIDDEN=1 (npm run rebuild sets it) would compare nothing there, so it fails here instead.
 for (const [name, dir] of [['old', beforeDir], ['new', afterDir]]) {
   const home = path.join(dir, 'index.html');
   if (!existsSync(home) || !readFileSync(home, 'utf8').includes('id="mainnav"')) fail(`the ${name} build's home page has no id="mainnav": rebuild with SHOW_HIDDEN=1 BUILD_DRAFTS=1 (npm run rebuild does)`);
@@ -155,7 +155,7 @@ async function serveFolder(dir) {
 const maxHeight = 6000;
 const channelTolerance = 16;
 const failAbove = 0.001;
-// ⚠ A small change on a tall page (a menu label, a colour on one button) is a tiny share of all pixels, so a patch of this size with this many changed pixels fails on its own.
+// A small change on a tall page (a menu label, a color on one button) is a tiny share of all pixels, so a patch of this size with this many changed pixels fails by itself.
 const patchSize = 48;
 const patchLimit = 40;
 
@@ -167,9 +167,9 @@ async function photograph(browser, base, p, width, scheme) {
     await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: scheme }, { name: 'prefers-reduced-motion', value: 'reduce' }]);
     const response = await page.goto(`${base}${p}`, { waitUntil: 'networkidle0', timeout: 60000 });
     if (!response || response.status() !== 200) return { error: `status ${response?.status()}` };
-    // ⚠ Reduced motion leaves some loops running (the map's loading spinner), so every animation is jumped to its end state and held there. ⚠ Maps (canvas and their counting preloader) are hidden: they draw live remote tiles, so no two shots match.
+    // Reduced motion leaves some loops running, so every animation jumps to its end and holds; maps are hidden, as their live tiles never match between shots.
     await page.addStyleTag({ content: '*, *::before, *::after { animation-duration: 0.001s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; } .place-map-preloader, canvas { visibility: hidden !important; }' });
-    // ⚠ A full-page capture stitches strips together and repeats sticky headers, so the window is made as tall as the page instead. Lazy images are made eager so both builds load the same ones.
+    // A full-page capture stitches strips and repeats sticky headers, so the window is made as tall as the page; lazy images are made eager so both builds load the same ones.
     await page.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach(img => (img.loading = 'eager')));
     const height = Math.min(await page.evaluate(() => document.documentElement.scrollHeight), maxHeight);
     await page.setViewport({ width, height, deviceScaleFactor: 1 });
@@ -219,7 +219,7 @@ async function comparePixels(a, b, diffFile) {
 if (args.includes('--shots')) {
   const sampleFile = path.resolve(flagValue('--sample') || path.join(here, 'compare-sample.json'));
   const sample = JSON.parse(readFileSync(sampleFile, 'utf8'));
-  // puppeteer arrives transitively under pa11y-ci and hunts for its own pinned build — point it at an installed Chrome, same as shoot-mockups.js.
+  // puppeteer comes with pa11y-ci and looks for a pinned Chrome build; point it at an installed Chrome, as shoot-mockups.js does.
   const executablePath = process.env.PA11Y_CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
   const [serverBefore, serverAfter] = await Promise.all([serveFolder(beforeDir), serveFolder(afterDir)]);
   const browser = await puppeteer.launch({ executablePath, headless: 'new', args: launchArgs });
@@ -230,7 +230,7 @@ if (args.includes('--shots')) {
   // Returns what's wrong with one view, or nothing if the two builds match.
   const shootAndCompare = async (p, width, scheme, slug) => {
     try {
-      // ⚠ One page at a time: tabs open side by side get painted in strips and come out garbled.
+      // One page at a time: tabs open side by side get painted in strips and come out garbled.
       const a = await photograph(browser, serverBefore.base, p, width, scheme);
       const b = await photograph(browser, serverAfter.base, p, width, scheme);
       if (a.error || b.error) return `could not load (before: ${a.error ?? 'ok'}, after: ${b.error ?? 'ok'})`;
@@ -246,7 +246,7 @@ if (args.includes('--shots')) {
       const { p, width, scheme } = jobs.shift();
       const label = `${p} at ${width} ${scheme}`;
       const slug = `${p.replace(/^\/|\/$/g, '').replace(/\//g, '_') || 'home'}-${width}-${scheme}`;
-      // ⚠ Chrome can paint a scaled picture slightly differently between runs, so a failing view is shot once more and only a difference that repeats fails. The limits above don't change.
+      // Chrome can paint a scaled picture slightly differently between runs, so a failing view is shot again and only a repeated difference fails.
       const first = await shootAndCompare(p, width, scheme, slug);
       if (!first) continue;
       const second = await shootAndCompare(p, width, scheme, slug);

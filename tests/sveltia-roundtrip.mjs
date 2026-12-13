@@ -9,7 +9,7 @@ import { SWITCHES } from '../src/_config/utils/switches.js';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const require = createRequire(`${ROOT}/package.json`);
 const matter = require('gray-matter');
-const jsyaml = require(`${ROOT}/node_modules/@11ty/eleventy/node_modules/js-yaml`); // ⚠ the js-yaml Eleventy passes to gray-matter, not gray-matter's own
+const jsyaml = require(`${ROOT}/node_modules/@11ty/eleventy/node_modules/js-yaml`); // the js-yaml Eleventy passes to gray-matter, not the one gray-matter brings
 const YAML = require('yaml'); // same library Sveltia uses
 
 const KIND = { string: 'string', text: 'string', select: 'string', image: 'string', list: 'list', boolean: 'boolean', number: 'number' };
@@ -30,7 +30,7 @@ const singletons = (config.singletons ?? []).map((s) => ({ file: s.file, data: /
 const FM = /^---\n(?:(?<head>[\s\S]*?))\n---(?:\n(?<body>[\s\S]*))?$/s;
 const isEmpty = (v) => v === undefined || v === null || v === '' || (Array.isArray(v) && !v.length) || (v && typeof v === 'object' && !Array.isArray(v) && !(v instanceof Date) && !Object.keys(v).length);
 const eleventy = (text) => { const r = matter(text, { engines: { yaml: (s) => jsyaml.load(s) } }); return { data: r.data, body: r.content.trim() }; };
-const compare = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' }).compare; // Sveltia's own (from @sveltia/utils)
+const compare = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' }).compare; // Sveltia's (from @sveltia/utils)
 const flatten = (o, prefix = '', out = {}) => { for (const [k, v] of Object.entries(o)) { const p = prefix ? `${prefix}.${k}` : k; if (v && typeof v === 'object' && Object.keys(v).length) flatten(v, p, out); else out[p] = v; } return out; };
 const unflatten = (map) => { const res = {}; for (const [p, v] of Object.entries(map)) { const parts = p.split('.'); let cur = res; parts.forEach((part, i) => { if (i === parts.length - 1) cur[part] = v; else cur = cur[part] ??= /^\d+$/.test(parts[i + 1]) ? [] : {}; }); } return res; };
 const dottedKeys = (o, p = '') => (o && typeof o === 'object' ? Object.entries(o).flatMap(([k, v]) => [...(k.includes('.') ? [p + k] : []), ...dottedKeys(v, `${p}${k}.`)]) : []);

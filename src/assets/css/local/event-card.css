@@ -1,9 +1,6 @@
-/*
-EVENT CARD
-The event card's date badge and meta line; included by card-event.njk beside custom-card.css.
-*/
+/* EVENT CARD: the date badge and meta line; included by card-event.njk beside custom-card.css. */
 
-/* Date-led lead for the event card (card-event.njk): a stacked day/month/year block in the card's `image` grid row instead of a photo. `grid-row: image` overrides the default `custom-card > p` → `desc` placement so the badge leads the card. */
+/* Date badge in the card's `image` row instead of a photo; grid-row: image overrides the default `custom-card > p` placement. */
 
 .event-date-badge {
   grid-row: image;
@@ -34,7 +31,7 @@ The event card's date badge and meta line; included by card-event.njk beside cus
   font-size: var(--size-step-min-1);
 }
 
-/* Event card meta line (card-event.njk): location + status on one wrapping line below the description — the same shape as .card-badges, so the status pill is a content-sized flex item rather than a stretched grid child. The pill's colors live in local/event-status.css; this only spaces the line. */
+/* Meta line: location and status on one wrapping line, shaped like .card-badges so the pill is content-sized; its colors are in event-status.css. */
 
 .event-card-meta {
   --gutter: var(--space-xs);

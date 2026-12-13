@@ -1,7 +1,4 @@
-/*
-GENRE LIST
-The "More genres" heading on a genre page: the design system page's small uppercase h3.
-*/
+/* GENRE LIST: the "More genres" heading on a genre page, as the design system page's small uppercase h3. */
 @layer blocks {
 .genre-more {
   font-family: var(--font-base);

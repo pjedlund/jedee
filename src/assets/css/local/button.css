@@ -20,7 +20,7 @@
   --button-font-size: var(--size-step-0);
   --button-text-transform: none;
   --button-tracking: normal;
-  --focus-color: var(--color-text); /* ⚠ not the default currentColor: on a filled variant that is the button text, nearly the page color, so the ring vanished */
+  --focus-color: var(--color-text); /* not currentColor: on a filled variant that is the button text, nearly the page color, so the ring vanishes */
   --external-color-rest: color-mix(in oklab, currentColor 60%, transparent); /* the ↗ of an outbound button (external-link.css) follows the button text, not the accent */
   --external-color-hover: currentColor;
 
@@ -81,7 +81,7 @@
 
 .button[data-button-variant='tertiary'] {
   --button-hover-mix: var(--color-bg);
-  /* Draft badge. Tint the page bg with accent green — soft green in light, dark green in dark; --color-text flips to match, keeping AA contrast in both. */
+  /* Draft badge: the page bg tinted with accent green; --color-text flips to match, keeping AA in both themes. */
   --button-bg: color-mix(in oklab, var(--color-accent-green) 20%, var(--color-bg));
   --button-color: var(--color-text);
 }
@@ -100,7 +100,7 @@
   color: var(--button-color);
 }
 
-/* Geometry and type match `.menu-toggle` in main-nav.css, so the small button and the nav trigger read as one family — keep the two in step. Color is deliberately not copied: this keeps the .button colors so `data-button-variant` still works. */
+/* Geometry and type match `.menu-toggle` in main-nav.css; keep the two in step. Colors stay the .button ones so data-button-variant still works. */
 .button[data-small-button] {
   --button-border-width: var(--border-thickness);
   --button-font-size: var(--size-step-min-2);
@@ -120,7 +120,7 @@
 }
 
 .button[data-icon] {
-  /* Minimum tap target: glyph stays small, hit area held at 48×48px for WCAG 2.5.5. Override per context, e.g. --button-icon-min-size: 0 to opt out. */
+  /* Minimum tap target: the glyph stays small, the hit area 48×48px (WCAG 2.5.5); set --button-icon-min-size: 0 to opt out. */
   --button-icon-min-size: 3rem;
   --button-padding: var(--space-2xs);
   --button-bg: var(--color-bg);

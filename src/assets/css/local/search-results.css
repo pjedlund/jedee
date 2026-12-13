@@ -1,7 +1,4 @@
-/*
-SEARCH RESULTS
-The result list inside the search panel; included by search.njk beside search.css.
-*/
+/* SEARCH RESULTS: the result list in the search panel; included by search.njk beside search.css. */
 
 .search-results {
   list-style: none;
@@ -10,7 +7,7 @@ The result list inside the search panel; included by search.njk beside search.cs
 }
 
 .search-result a {
-  --search-result-icon: var(--search-result-text-rest); /* ⚠ not currentColor: the link's color fades, so the icon would go orange → bright → muted on mouse-out */
+  --search-result-icon: var(--search-result-text-rest); /* not currentColor: the link's color fades, so the icon would go orange → bright → muted on mouse-out */
   --search-result-text-rest: var(--color-text-muted);
   --search-result-text-color: var(--search-result-text-rest);
   --search-result-bg: transparent;
@@ -37,7 +34,7 @@ The result list inside the search panel; included by search.njk beside search.cs
 
 @media (prefers-reduced-motion: no-preference) {
   .search-result svg {
-    transition: color 0.2s ease-out; /* matches the link's own fade */
+    transition: color 0.2s ease-out; /* matches the link's fade */
   }
 }
 
@@ -48,7 +45,7 @@ The result list inside the search panel; included by search.njk beside search.cs
 
 .search-result-text {
   grid-column: 2;
-  /* Two lines, then an ellipsis — 140 characters runs to three on a wide panel. */
+  /* Two lines, then an ellipsis. */
   display: -webkit-box;
   -webkit-line-clamp: 2;
   line-clamp: 2;

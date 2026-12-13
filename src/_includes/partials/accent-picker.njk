@@ -1,4 +1,4 @@
-{# The visitor's accent color: a row of dots in the footer. Unhidden by accent-picker.js (inlined in <head>) only where relative colors work, so it never shows without the script that makes it work. #}
+{# The visitor's accent color, a row of dots in the footer; accent-picker.js unhides it only where relative colors work. #}
 {%- if meta.switches.accentPicker and accentPicker.hues | length -%}
 <fieldset id="accent-picker" class="accent-picker" hidden>
   <legend class="visually-hidden">{{ words.accentPicker }}</legend>

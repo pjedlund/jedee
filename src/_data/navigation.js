@@ -1,10 +1,9 @@
 export default {
-  // The post-type mega-menu (the main nav). Each entry:
+  // The main menu, in the order it shows. Each entry:
   //   text       — visible name
   //   url        — section archive URL
-  //   icon       — Phosphor fill glyph in src/assets/svg/posts/ (swap = one-word edit)
-  //   collection — Eleventy collection key, used for the per-type count
-  // NB: Jam is asymmetric — URL /jams/ but collection key `jam` (see collections.js). Order here is the reading order shown in the panel, not the POST_TYPES order.
+  //   icon       — Phosphor fill glyph in src/assets/svg/posts/
+  //   collection — collection key, for the per-type count (jams: URL /jams/, key `jam`)
   postTypes: [
     {text: 'Articles', url: '/articles/', icon: 'newspaper', collection: 'article'},
     {text: 'Notes', url: '/notes/', icon: 'pencil', collection: 'note'},

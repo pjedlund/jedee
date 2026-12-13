@@ -1,7 +1,4 @@
-/*
-PROSE RHYTHM
-Every vertical gap in prose, and every line box that is not body text, is a whole number of quarter lines of body text. The unit itself, --line, is on body in global-styles.css, since the page chrome uses it too. The rest of the prose block is prose.css; components with their own spacing take the line steps in their own stylesheets (meta, media-meta, table, activity, event-status, post, wiki). Wiki: Vertical rhythm.
-*/
+/* PROSE RHYTHM: every vertical gap in prose, and every line box that is not body text, is a whole number of quarter lines; --line is on body (global-styles.css). Wiki: "Vertical rhythm". */
 
 @layer blocks {
 /* ⚠ Without round() (Baseline 2024) the registered --line falls to 0px and every prose line collapses, so older browsers get prose without the rhythm. */
@@ -18,13 +15,12 @@ Every vertical gap in prose, and every line box that is not body text, is a whol
     line-height: var(--line);
   }
 
-  /* SMALL TEXT
-  Four lines of it take three lines of body text. ⚠ A length line-height inherits as a length, so anything in prose set smaller without a line-height of its own belongs on this list. */
+  /* SMALL TEXT: four lines of it take three of body text. A length line-height inherits as a length, so anything smaller in prose without a line-height set on it belongs on this list. */
   .prose :is(figcaption, caption, thead, pre, .meta, .media-meta, .footnotes, [class*='text-step-min'], .credit, .place-map-pending, .wiki-eyebrow, .activity-stats dt, .event-status, custom-youtube-link, custom-peertube-link) {
     line-height: var(--rhythm-small-leading);
   }
 
-  /* ⚠ Inline code, sup and sub are another font or size, and on a length line-height their boxes stretch a line by a fraction of a pixel; with no line-height of their own they can't. */
+  /* Inline code, sup and sub are another font or size; on a length line-height they stretch a line by a fraction of a pixel, at 0 they can't. */
   .prose :is(code, kbd, samp, sup, sub):not(pre *) {
     line-height: 0;
   }
@@ -34,8 +30,7 @@ Every vertical gap in prose, and every line box that is not body text, is a whol
     line-height: normal;
   }
 
-  /* PILLS
-  Tags, genre chips and download buttons are padded text, 25px on a phone; snapped to the nearest quarter line, and wrapped rows a quarter line apart. ⚠ A pill in a list item sits on the item's text line, which adds 2px under it; as a flex item it is exactly its own height. */
+  /* PILLS: tags, genre chips and download buttons, snapped to the nearest quarter line, wrapped rows a quarter line apart. A pill in a list item adds 2px under it, so each is a flex item. */
   .prose :is(.meta .button, .cluster .button, .button[data-small-button]) {
     block-size: round(nearest, calc(2 * var(--space-xs) + 1em + 2 * var(--border-thickness)), var(--line-quarter));
     padding-block: 0;
@@ -49,13 +44,12 @@ Every vertical gap in prose, and every line box that is not body text, is a whol
     display: flex;
   }
 
-  /* ⚠ The rating's stars are a 16px row, short of a small-text line, so a meta line that wraps onto them would leave the lattice. */
+  /* The rating's stars are a 16px row, short of a small-text line, so a meta line that wraps onto them would leave the lattice. */
   .prose .meta-rating {
     min-block-size: var(--rhythm-small-leading);
   }
 
-  /* LISTS AND CODE
-  Items a quarter line apart. Lists and code blocks get more space below than above: half a line on top of the gap. */
+  /* LISTS AND CODE: items a quarter line apart; lists and code blocks get half a line more below than above. */
   .prose :is(ul, ol):not([class]) li + li,
   .prose :is(ul, ol):not([class]) li > :is(ol, ul) {
     padding-block-start: var(--line-quarter);
@@ -75,7 +69,7 @@ Every vertical gap in prose, and every line box that is not body text, is a whol
     margin-block-start: var(--rhythm-gap);
   }
 
-  /* ⚠ The browser's 1em above an ol is 1em of footnote text, off the lattice. */
+  /* The browser's 1em above an ol is 1em of footnote text, off the lattice. */
   .prose .footnotes-list {
     margin-block-start: var(--line-half);
   }
@@ -84,15 +78,14 @@ Every vertical gap in prose, and every line box that is not body text, is a whol
     margin-block-start: var(--line-quarter);
   }
 
-  /* ⚠ A border adds its width to the height, so a 1px frame pushes everything after it 2px off the lattice; an inset shadow draws the same frame inside the padding. */
+  /* A border adds its width to the height and pushes everything after it off the lattice; an inset shadow draws the same frame inside the padding. */
   .prose pre {
     padding-block: var(--line-3q);
     border: none;
     box-shadow: inset 0 0 0 var(--code-border-size) var(--color-line);
   }
 
-  /* FIGURES
-  A line above, a line and a half after. No hairline on images or videos: the --shadow shadow edges images. */
+  /* FIGURES: a line above, a line and a half after; no hairline on images or videos, the --shadow edges them. */
   .prose :is(figure, picture) {
     --flow-space: var(--line);
   }
@@ -101,14 +94,14 @@ Every vertical gap in prose, and every line box that is not body text, is a whol
     --flow-space: var(--line-1h);
   }
 
-  /* Pads the image down to the next quarter line. The ratio comes from the img's own width and height attributes, and a % margin measures the box the image fills, so it holds beside a caption too. ⚠ Typed attr() has no Safari yet, where the figure sits off by its remainder. --img-ratio overrides. */
+  /* Pads the image down to the next quarter line, from its width and height attributes; --img-ratio overrides. Safari lacks typed attr(), so there the figure sits off by its remainder. */
   .prose :is(figure, picture) img {
     --img-block-size: calc(100% * var(--img-ratio, attr(height type(<number>)) / attr(width type(<number>))));
 
     margin-block-end: calc(round(up, var(--img-block-size), var(--line-quarter)) - var(--img-block-size));
   }
 
-  /* ⚠ Padding, not margin: eleventy-img wraps the image in a block <picture>, and its pad margin would collapse into a caption margin. */
+  /* Padding, not margin: eleventy-img wraps the image in a block <picture>, and a margin would collapse into a caption margin. */
   .prose figcaption {
     margin-block-start: 0;
     padding-block: var(--line-quarter) 0;
@@ -119,8 +112,7 @@ Every vertical gap in prose, and every line box that is not body text, is a whol
     block-size: round(nearest, 54px, var(--line-quarter));
   }
 
-  /* BLOCKQUOTE
-  Its larger lines keep the standard leading, snapped to the nearest quarter line; the source line is body text again. */
+  /* BLOCKQUOTE: its larger lines keep the standard leading, snapped to the nearest quarter line; the source line is body text again. */
   .prose blockquote {
     line-height: round(nearest, calc(1em * var(--leading-standard)), var(--line-quarter));
     padding-block: var(--line-3q);
@@ -134,14 +126,12 @@ Every vertical gap in prose, and every line box that is not body text, is a whol
     line-height: var(--line);
   }
 
-  /* LARGER TEXT
-  A lede set a step up (.intro text-step-1) keeps the standard leading, snapped to the nearest quarter line; ⚠ without this it inherits the body text's line as a length. */
+  /* LARGER TEXT: a lede a step up (.intro text-step-1) keeps the standard leading, snapped to the nearest quarter line; without this it inherits the body line as a length. */
   .prose .intro {
     line-height: round(nearest, calc(1em * var(--leading-standard)), var(--line-quarter));
   }
 
-  /* RULE
-  One line tall with the hairline painted across its middle, so the space on both sides is equal. */
+  /* RULE: one line tall with the hairline across its middle, so the space on both sides is equal. */
   .prose hr {
     block-size: var(--line);
     margin-block-end: 0;
@@ -152,9 +142,8 @@ Every vertical gap in prose, and every line box that is not body text, is a whol
     margin-block-start: var(--line-half);
   }
 
-  /* HEADINGS
-  Last, so a heading's own space wins over the one set by the element before it, and the space after a heading wins over the next element's own. Line boxes snap to the nearest quarter line. */
-  /* --heading-leading is the target; the line box is the nearest whole number of quarter lines to it. ⚠ The count is taken against --line-exact (tan(atan2()) divides two lengths), not round(…, var(--line-quarter)): against the rounded line the count drops back as the screen widens and the heading jumps while resizing. */
+  /* HEADINGS: last, so a heading's space wins over its neighbors'; line boxes snap to the nearest quarter line. */
+  /* The line box is the nearest whole number of quarter lines to --heading-leading, counted against --line-exact, not the rounded line, or headings jump while resizing. */
   .prose :is(h1, h2, h3, h4) {
     --heading-leading: 1.2;
 

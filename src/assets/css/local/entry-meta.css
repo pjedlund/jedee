@@ -1,7 +1,4 @@
-/*
-ENTRY META
-The footer at every post's end: tags, syndication and ways to reply (partials/entry-footer.njk). Smaller and dimmer than the post, with ordinary underlined prose links.
-*/
+/* ENTRY META: the footer at every post's end (partials/entry-footer.njk): tags, syndication and ways to reply. */
 @layer blocks {
   .entry-meta {
     --entry-meta-color: var(--color-text-muted);
@@ -26,7 +23,7 @@ The footer at every post's end: tags, syndication and ways to reply (partials/en
     margin-block-start: var(--space-s);
   }
 
-  /* The form's own field styles. ⚠ Not forms.css: that one styles every label and fieldset on the page, and broke the footer's accent picker. */
+  /* The form's field styles. Not forms.css: that styles every label and fieldset on the page and breaks the footer's accent picker. */
   .entry-meta label {
     display: block;
     font-weight: var(--font-bold);

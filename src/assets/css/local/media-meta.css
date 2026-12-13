@@ -1,9 +1,5 @@
-/*
-MEDIA-META
-Capture metadata, download actions and the public-domain line for the media post types. Shared by partials/photo-meta.njk (photographs) and the metadata block in audio.njk (recordings); video.njk is the next likely caller. Loaded per-page via {% css "local" %}, so it ships only where a media post is rendered.
-Type-specific pieces stay with their type: `.photo-tech` below is the photograph's scan/technical disclosure and has no audio equivalent.
-*/
-/* The card's lightness in each theme, shared with the jam, book and film card (cover.css), which loads with this file. */
+/* MEDIA-META: capture metadata, downloads and the public-domain line for media posts (partials/photo-meta.njk, audio.njk). */
+/* The card's lightness in each theme, shared with the cover card (cover.css), which loads with this file. */
 :root {
   --card-l-light: 0.935;
   --card-l-dark: 0.135;
@@ -26,7 +22,7 @@ Type-specific pieces stay with their type: `.photo-tech` below is the photograph
   padding-inline: var(--media-meta-padding-inline);
 }
 
-/* The page's own color at the card lightness, so it sits as far from the page as the cover card does, without a color family. */
+/* The page's color at the card lightness, without a color family. */
 @supports (color: oklch(from red l c h)) {
   .media-meta {
     --media-meta-bg: light-dark(oklch(from var(--color-bg) var(--card-l-light) c h), oklch(from var(--color-bg) var(--card-l-dark) c h));
@@ -55,7 +51,7 @@ Type-specific pieces stay with their type: `.photo-tech` below is the photograph
   color: var(--color-text-accent);
 }
 
-/* Collapsible scan/technical block — a plain native <details> (the audio.njk precedent), not the .details accordion partial. Only the disclosure chrome; the inner <dl> inherits the grid above. */
+/* Collapsible scan/technical block: a plain native <details>, not the .details accordion partial; the inner <dl> takes the grid above. */
 .photo-tech > summary {
   cursor: pointer;
   font-weight: var(--font-bold);
@@ -72,7 +68,7 @@ Type-specific pieces stay with their type: `.photo-tech` below is the photograph
   margin-block-start: var(--space-xs);
 }
 
-/* On photo and audio posts with a location the map sits beside this box in a .cover-meta card (cover.css); its own styles are in css/place-map.css. */
+/* With a location, the map sits beside this box in a .cover-meta card (cover.css); its styles are in place-map.css. */
 
 /* download actions wrap as a button cluster; keep list semantics without bullets */
 .media-downloads {

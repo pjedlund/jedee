@@ -39,7 +39,7 @@ if (standalone) {
   const end = (e) => {
     for (const t of ['touchmove', 'touchend', 'touchcancel']) e.currentTarget.removeEventListener(t, t === 'touchmove' ? move : end);
     pullStart = null;
-    if (!('pull' in root.dataset)) return; // ⚠ a plain tap: data-pull would put body's children on separate layers, and the page would cover the open search panel as the click lands
+    if (!('pull' in root.dataset)) return; // a plain tap: data-pull would put the page on separate layers that cover the open search panel as the click lands
     if (!fired && pulled >= TRIGGER) pullRefresh(); // Android starts on release
     if ('spin' in root.dataset) setPull(REST, 'settle');
     else letGo();
@@ -48,7 +48,7 @@ if (standalone) {
     if (scrollY > 0 || 'spin' in root.dataset || document.querySelector('dialog[open]')) return;
     pullStart = e.touches[0].clientY;
     fired = false;
-    // ⚠ on the touched element, not window: if that element leaves the page, Safari stops sending the finger's events to window
+    // on the touched element, not window: if that element leaves the page, Safari stops sending the finger's events to window
     for (const t of ['touchmove', 'touchend', 'touchcancel']) e.target.addEventListener(t, t === 'touchmove' ? move : end, { passive: true });
   }, { passive: true });
 }

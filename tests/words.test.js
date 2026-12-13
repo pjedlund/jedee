@@ -8,7 +8,7 @@ import { makeTempSite } from './lib/temp-site.mjs'
 
 const root = path.resolve(import.meta.dirname, '..')
 
-// Every .njk and .webc file that could hold a template, leaving out the content folders and tools' own folders.
+// Every .njk and .webc file that could hold a template, leaving out the content folders and the tools' folders.
 const SKIP = new Set(['node_modules', '_raw', 'posts', 'wiki', '.obsidian', '.git'])
 const templates = dir =>
   readdirSync(dir, { withFileTypes: true }).flatMap(entry => {

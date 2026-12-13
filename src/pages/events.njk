@@ -10,7 +10,7 @@ pagination:
   size: 100000
 ---
 
-{# Two-section archive (spec §7). Unlike other types this does NOT reuse archive-listing.njk: the collection is partitioned at build time into Upcoming (soonest first) and Past (most-recent first) via the events.js date filters. "Now" is frozen at build (static site). Cancelled events are NOT filtered out — status drives the badge, date drives the section. No pagination for v1 (if Past grows long, paginate it, not Upcoming). No feed (spec §8). Section headings are <h2>, so cards render <h3>. #}
+{# Two sections, Upcoming and Past, split at build time; not archive-listing.njk. Cancelled events stay (the badge shows the status). No pagination, no feed. #}
 
 {%- set upcoming = collections.event | filterUpcoming | sortByStartAsc -%}
 {%- set past = collections.event | filterPast | sortByStartDesc -%}

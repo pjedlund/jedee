@@ -2,11 +2,10 @@
   - `photoExif`        build-time, render-safe (src/_config/utils/exif.js)
   - `photo.format` / `photo.exposure` / `photo.film` / `photo.development`   authored capture facts
   - `photo.downloads`  the FIRST entry is the full-size raster, and drives the lightbox and the Resolution row
-  - `metaInCard`       set when the layout puts it in a .cover-meta card beside the map (drops its own popout)
+  - `metaInCard`       set when the layout puts it in a .cover-meta card beside the map (drops its popout)
 #}
 {% set ex = photoExif %}
 
-{# First download is the full-size raster (JPEG) — drives Resolution + the lightbox. #}
 {% set raster = false %}
 {% if photo.downloads %}{% set raster = photo.downloads[0] %}{% endif %}
 
