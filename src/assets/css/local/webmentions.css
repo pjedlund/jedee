@@ -65,8 +65,10 @@
   --flow-space: var(--space-2xs);
   --webmention-reply-avatar: var(--size-step-3);
   --webmention-reply-gap: var(--space-xs);
+  --webmention-reply-hang: calc((var(--webmention-reply-avatar) - 1lh) / 2);
 
   font-size: var(--size-step-min-1);
+  padding-block-start: var(--webmention-reply-hang); /* room for the avatar that hangs above the name, so the card starts where its picture does */
 }
 
 .webmention > .cluster {
@@ -83,7 +85,7 @@
   aspect-ratio: 1;
   inline-size: var(--webmention-reply-avatar);
   block-size: var(--webmention-reply-avatar);
-  margin-block: calc((1lh - var(--webmention-reply-avatar)) / 2); /* hangs past the name's line both ways, so the comment sits right under the name, not under the avatar */
+  margin-block: calc(var(--webmention-reply-hang) * -1); /* hangs past the name's line both ways, so the comment sits right under the name, not under the avatar */
   overflow: clip;
   border-radius: 50%;
   corner-shape: round;
