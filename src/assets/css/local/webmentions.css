@@ -22,6 +22,15 @@
   font-size: var(--size-step-0);
 }
 
+/* Each group (reactions, replies) is a cluster: the cluster gap above it, its small heading on the group's flow gap as on the design-system page. */
+.webmentions > .flow {
+  margin-block-start: var(--cluster-space);
+}
+
+.webmentions h3 + * {
+  --flow-space: inherit;
+}
+
 .webmentions .kinds {
   font-size: var(--size-step-min-1);
   font-weight: var(--font-regular);
