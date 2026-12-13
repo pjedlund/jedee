@@ -4,8 +4,23 @@
  * Can either be configured by setting --region-space or use a default from the space scale
  */
 .region {
-  --region-space-fallback: var(--region-space, var(--space-l-xl));
+  --region-space-fallback: var(--region-space, var(--section-space));
 
   padding-block-start: var(--region-space-top, var(--region-space-fallback));
   padding-block-end: var(--region-space-bottom, var(--region-space-fallback));
+}
+
+/* Regions in a row share one gap, and a region last inside another leaves the bottom gap to it. */
+.region + .region {
+  margin-block-start: 0;
+  padding-block-start: 0;
+}
+
+.region > .region:last-child {
+  padding-block-end: 0;
+}
+
+/* A nested region takes the section gap, not the page-top value set on its parent. */
+.region .region {
+  --region-space-top: initial;
 }

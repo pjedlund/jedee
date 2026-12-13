@@ -33,8 +33,6 @@
 
 /* WIKI LOG ENTRIES: each _log.md h2 is a whole record, so it is set small; scoped by data-wiki-log (wiki.njk) so other wiki headings keep the display size. */
 .prose[data-wiki-log] h2 {
-  --flow-space: var(--space-xl);
-
   font-size: var(--size-step-1);
   line-height: var(--leading-standard);
   padding-block-start: var(--space-m);

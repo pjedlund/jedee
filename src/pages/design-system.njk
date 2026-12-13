@@ -66,8 +66,8 @@ colorGroups:
 
 <!-- Inspired by: https://stevenwoodson.com/blog/eleventy-style-guide-generator-step-by-step-guide-adding-to-an-existing-site/ -->
 
-<article class="design-system | wrapper flow">
-  <header class="intro | flow region">
+<article class="design-system | wrapper flow region">
+  <header class="intro | flow">
     <h1 class="gradient-text-linear">{{ title }}</h1>
     <p>The type, color, spacing and parts this site is built from. Swatches and scales on this page are read from the design tokens, so they always match the CSS.</p>
     <nav aria-label="Sections">
@@ -78,12 +78,12 @@ colorGroups:
       </ul>
     </nav>
   </header>
-  <header class="part | flow region">
+  <header class="part | flow">
     <p class="part-number">01</p>
     {# ⚠ tabindex="-1" on each section heading lets a jump link focus it: that is what turns on the smooth scroll (html:focus-within in reset.css) and moves keyboard focus to the section. #}
     <h2 id="typography" tabindex="-1">Typography</h2>
   </header>
-  <section class="fonts | flow region">
+  <section class="fonts | flow">
     <h3 class="heading-line">Fonts</h3>
 
     <ul class="fonts flow" role="list">
@@ -132,7 +132,7 @@ colorGroups:
       </div>
     </section>
   </div>
-  <section class="type-features | flow region">
+  <section class="type-features | flow">
     <h3 class="heading-line">Type features</h3>
     <p>Typographic defaults from Bringhurst's <cite>The Elements of Typographic Style</cite> and Butterick's <cite>Practical Typography</cite>. Each pair shows the plain setting, then the site's.</p>
 
@@ -271,7 +271,7 @@ colorGroups:
       </div>
     </div>
   </section>
-  <section class="blockquotes | flow region">
+  <section class="blockquotes | flow">
     <h3 class="heading-line">Blockquotes</h3>
     <p>A quotation set off from the text: a rule on the start edge, a larger size, balanced lines, and no quote marks. The source goes inside the quote as its last paragraph, which the site sets two steps smaller.</p>
 
@@ -291,7 +291,7 @@ colorGroups:
       </div>
     </div>
   </section>
-  <section class="prose-spacing | flow region">
+  <section class="prose-spacing | flow">
     <h3 class="heading-line">Prose spacing</h3>
     <p>Prose spaces its blocks with the space tokens: one flow gap between blocks, more above a heading than below it, more around figures (<code>src/assets/css/local/prose.css</code>).</p>
     <div class="prose-sample | wrapper flow prose">
@@ -300,7 +300,7 @@ colorGroups:
       </div>
     </div>
   </section>
-  <header class="part | flow region">
+  <header class="part | flow">
     <p class="part-number">02</p>
     <h2 id="links" tabindex="-1">Links and buttons</h2>
   </header>
@@ -445,11 +445,11 @@ colorGroups:
       </ul>
     </section>
   </div>
-  <header class="part | flow region">
+  <header class="part | flow">
     <p class="part-number">04</p>
     <h2 id="grid" tabindex="-1">Grid</h2>
   </header>
-  <section class="flow region">
+  <section class="flow">
     <h3 class="heading-line">Columns</h3>
     <p>Twelve columns of 6.25rem with 2rem gutters make the 97rem page; the middle eight make the 64rem column that prose sits in. As the window narrows, the outer columns go first, then the eight scale down with the text. <kbd><kbd data-pc="Alt">⌥</kbd><kbd>G</kbd></kbd> lays the grid over any page.</p>
     <figure class="grid-figure">
@@ -459,7 +459,7 @@ colorGroups:
       <figcaption>The twelve columns, with the eight of the prose column darker.</figcaption>
     </figure>
   </section>
-  <section class="flow region">
+  <section class="flow">
     <h3 class="heading-line">Breakouts</h3>
     <p>Anything on the page can step out of its column by a fixed amount: <code>.popout</code> by a gutter each side, <code>.feature</code> by a column and a gutter, <code>.full</code> to the window's edges. The bands below are drawn by those classes at their real widths, around the 64rem prose column, as in a post; widen the window to see each step.</p>
   </section>
@@ -471,11 +471,11 @@ colorGroups:
     <div class="breakout-band | full">.full</div>
   </div>
 
-  <header class="part | flow region">
+  <header class="part | flow">
     <p class="part-number">05</p>
     <h2 id="spacing" tabindex="-1">Spacing</h2>
   </header>
-  <section class="spacing | wrapper-pass flow region">
+  <section class="spacing | wrapper-pass flow">
     <h3 class="heading-line">Scale</h3>
 
     <p>
@@ -508,11 +508,11 @@ colorGroups:
     </table>
     </div>
   </section>
-  <header class="part | flow region">
+  <header class="part | flow">
     <p class="part-number">06</p>
     <h2 id="icons" tabindex="-1">Icons</h2>
   </header>
-  <section class="flow region">
+  <section class="flow">
     <h3 class="heading-line">Post types</h3>
     <p>Icons are filled, to match the solid logo mark. They come from <a href="https://phosphoricons.com/">Phosphor's</a> fill weight, drawn on a 256 grid and colored by <code>currentColor</code>, so an icon takes the color of the text beside it. Each file sits in <code>src/assets/svg/</code> under its old name, and <code>{% raw %}{% svg %}{% endraw %}</code> inlines it.</p>
     <ul class="icon-specimens | grid" role="list">
@@ -521,7 +521,7 @@ colorGroups:
       {%- endfor %}
     </ul>
   </section>
-  <section class="flow region">
+  <section class="flow">
     <h3 class="heading-line">Interface</h3>
     <ul class="icon-specimens | grid" role="list">
       {%- for i in uiIcons %}
@@ -529,7 +529,7 @@ colorGroups:
       {%- endfor %}
     </ul>
   </section>
-  <section class="flow region">
+  <section class="flow">
     <h3 class="heading-line">Platforms</h3>
     <p>Platform logos come from <a href="https://simpleicons.org/" data-external-tuck>Simple Icons</a>, each brand's own mark in one color. Phosphor has no mark for several of them, and two sets side by side in the footer would differ in size.</p>
     <ul class="icon-specimens | grid" role="list">
@@ -538,11 +538,11 @@ colorGroups:
       {%- endfor %}
     </ul>
   </section>
-  <header class="part | flow region">
+  <header class="part | flow">
     <p class="part-number">07</p>
     <h2 id="patterns" tabindex="-1">Patterns</h2>
   </header>
-  <section class="flow region">
+  <section class="flow">
     <h3 class="heading-line">Meta line</h3>
     <p>Under every post title: the date, and once the page has been updated, the update date. Both link to GitHub behind its icon: the date to the page as first written, the update date to every change since. Activities show their type instead, with its icon in the activity color, and the day of the event, not linked.</p>
     <p class="meta | cluster gutter-s-m">
@@ -552,7 +552,7 @@ colorGroups:
       <span class="meta-item" data-activity="orienteering">{% svg 'posts/compass', '', 'meta-icon' %}Orienteering, <time datetime="2025-12-07">{{ '2025-12-07' | formatDate(words.dateEvent) }}</time></span>
     </p>
   </section>
-  <section class="flow region">
+  <section class="flow">
     <h3 class="heading-line">Activity colors</h3>
     <p>Each activity type has one color, used for its map dots, its route lines and its icons. Orienteering changes shade so it is never as light as the hike green: the two are told apart by lightness alone under red–green color blindness. On a map it follows the map under it, so satellite takes the light orange and topographic the dark one.</p>
     <ul class="activity-swatches | cluster" role="list">
@@ -561,7 +561,7 @@ colorGroups:
       {%- endfor %}
     </ul>
   </section>
-  <section class="flow region">
+  <section class="flow">
     <h3 class="heading-line">Cards</h3>
     <p>Archive pages list posts as cards: one card per post type, each filling the same slots (image, date, headline, text, footer). These are the newest jam, book and note.</p>
   <div class="card-samples | grid" data-layout="thirds">
@@ -576,12 +576,12 @@ colorGroups:
     {%- endif %}{% endfor %}
   </div>
   </section>
-  <section class="flow region">
+  <section class="flow">
     <h3 class="heading-line">Cover grid</h3>
     <p>Jams, the genre pages, Reading and Watching list posts as covers only. Each tile is painted in its cover's color family, and hovering brings in a duotone of that family with the title and artist. These are the newest jam of each family. The wiki page <a href="/wiki/duotone/">Duotone</a> explains how.</p>
     {% include "partials/cover-grid-demo.njk" %}
   </section>
-  <section class="flow region">
+  <section class="flow">
     <h3 class="heading-line">Maps</h3>
     <p>Maps are drawn from the site's own map tiles in its own colors, and load only when scrolled to. A map shows places (the <a href="/activities/">activities</a> overview), a single pin (a photo's location) or a recorded route. The wiki page <a href="/wiki/the-place-map/">The place map</a> covers how.</p>
     {%- set mapLat = 55.43287 %}{%- set mapLon = 13.93232 %}{%- set mapPlace = "Nybrostrand Beach, Skåne" %}
@@ -591,7 +591,7 @@ colorGroups:
       </place-map>
     </div>
   </section>
-  <section class="flow region">
+  <section class="flow">
     <h3 class="heading-line">Pamphlet</h3>
     <div>
       {%- set pamphlet = { svg: "covers/betanken-eder", label: "Cover of Betänken Eder! by Leo Tolstoy, Stockholm 1904" } %}
@@ -599,7 +599,7 @@ colorGroups:
       <p>A cover can be shown as the object it belongs to. A stapled pamphlet lies on the table, floated into the text it sits in across two of the prose grid's eight columns; where the text would get too narrow it lies flat above it instead. It is built in CSS 3D around the cover, and settles face-on on hover.</p>
     </div>
   </section>
-  <section class="flow region">
+  <section class="flow">
     <h3 class="heading-line">Book</h3>
     <div>
       {%- set book = { src: "https://standardebooks.org/ebooks/leo-tolstoy/the-kingdom-of-god-is-within-you/leo-wiener/downloads/cover.jpg", alt: "Cover of The Kingdom of God Is Within You by Leo Tolstoy, translated by Leo Wiener" } %}
@@ -608,11 +608,11 @@ colorGroups:
     </div>
   </section>
 
-  <header class="part | flow region">
+  <header class="part | flow">
     <p class="part-number">08</p>
     <h2 id="tokens" tabindex="-1">Tokens</h2>
   </header>
-  <section class="flow region">
+  <section class="flow">
     <p>Every value on this page starts in a <a href="{{ settings.repos.site }}/tree/main/src/_includes/themes/{{ meta.theme }}/tokens" data-external-tuck>design token file</a>, in the <a href="https://www.designtokens.org/" data-external-tuck>W3C design tokens format</a>. The build turns them into the CSS custom properties the site uses, token files for Penpot and Figma, and <code>DESIGN.md</code>, a written summary for people and tools.</p>
   </section>
 </article>

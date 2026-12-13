@@ -3,7 +3,7 @@ layout: base
 ---
 
 {# Wiki page with the full site chrome, but not an h-entry: no microformats, webmentions, feed or entry footer. #}
-<div class="region" style="--region-space-top: var(--space-xl-2xl)">
+<div class="region" style="--region-space-top: var(--cluster-space)">
   {# _log is dated entries, not an essay, so its h2s get the compact entry style in wiki.css. #}
   <article class="wrapper flow prose"{% if page.fileSlug == "_log" %} data-wiki-log{% endif %}>
     <p class="wiki-eyebrow | popout">

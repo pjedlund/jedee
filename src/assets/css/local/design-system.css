@@ -1,5 +1,5 @@
 .design-system {
-  --region-space-top: var(--space-xl-2xl);
+  --region-space-top: var(--cluster-space);
   --spot-color: var(--color-bg-low);
 }
 
@@ -17,9 +17,33 @@
   font-size: var(--size-step-min-1);
 }
 
-.design-system section {
-  --region-space-bottom: var(--space-l-xl);
-  --region-space-top: var(--space-l-xl);
+/* CLUSTERS: the site's cluster gap above a section or heading, the section gap above a part, the heading gap below a heading. */
+.design-system > * + *,
+.design-system :is(section, .section__inner) > * + h3 {
+  margin-block-start: var(--cluster-space);
+}
+
+.design-system > :is(.part, .section:has(.part)) {
+  margin-block-start: var(--section-space);
+}
+
+.design-system > .part + *,
+.design-system :is(section, .section__inner) > :is(.part, h3) + * {
+  margin-block-start: var(--heading-space);
+}
+
+/* A group opened by an h4 is a cluster too; :where() keeps the heading gap on a group that follows its h3 straight away. */
+.design-system :is(section, .section__inner) > :where(:has(> h4:first-child)) {
+  margin-block-start: var(--cluster-space);
+}
+
+.design-system :is(section, .section__inner) > * > h4:first-child + * {
+  margin-block-start: var(--heading-space);
+}
+
+/* A full-width band pads its content by the cluster gap. */
+.design-system .section__inner {
+  --region-space: var(--cluster-space);
 }
 
 /* :not(.prose-sample *) here and below: the prose sample is prose and must show the site's headings, code and tables. */
@@ -33,9 +57,8 @@
   letter-spacing: var(--tracking-wide);
 }
 
-/* A numbered part: the number in the accent, the part's name at heading size, sitting close above its first section. */
+/* A numbered part: the number in the accent, close above the part's name at heading size. */
 .design-system .part {
-  --region-space-bottom: 0;
   --flow-space: var(--space-3xs);
 }
 

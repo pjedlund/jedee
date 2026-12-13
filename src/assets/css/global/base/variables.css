@@ -3,6 +3,10 @@
 /* Basic variable definitions for color schemes */
 :root {
   --gutter: var(--space-m-l);
+  /* Cluster spacing: one master, the other two derived from it; the tuner's Spacing slider moves the master. */
+  --cluster-space: var(--space-xl);
+  --section-space: calc(var(--cluster-space) * 1.5);
+  --heading-space: calc(var(--cluster-space) / 2);
   --transition-duration: 250ms;
   --transition-timing: ease;
   /* Quad easing (easings.net), for motion that should start or stop gently rather than linearly. */
