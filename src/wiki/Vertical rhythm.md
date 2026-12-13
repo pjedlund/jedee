@@ -301,7 +301,7 @@ Prose takes its gaps from `--flow-space`, the published property of the flow com
 Everything larger than a paragraph gap comes from one master token in `variables.css`, so one change moves the whole site:
 
 ```css
---cluster-space: var(--space-xl-2xl);
+--cluster-space: var(--space-xl);
 --section-space: calc(var(--cluster-space) * 1.5);
 --heading-space: calc(var(--cluster-space) / 2);
 ```
