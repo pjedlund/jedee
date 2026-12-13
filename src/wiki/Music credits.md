@@ -1,7 +1,7 @@
 ---
 description: "Who a recording is credited to depends on the genre: one artist for most music, composer, work and performers for classical. What schema.org and Apple's two music sites carry, and how jedee's jams store it."
 date: 2026-11-28
-updated: 2026-12-10
+updated: 2026-12-14
 ---
 
 Most recorded music is credited to its **artist**: the person or band who made and performs it. A split release or a collaboration names two or more; a guest is usually written into the track title as "feat.", which is how streaming services print it. Jazz names a leader and leaves the rest of the band to the liner notes. A film score has a composer.
@@ -74,7 +74,7 @@ region: Gothenburg
 eventDate: 2026-08-14
 ```
 
-The page then reads "Four Tet *at* Way Out West" in the breadcrumb, and the heading gets a subtitle, "Four Tet | Slottsskogen, Gothenburg | 14 August 2026", which a front-matter `subtitle:` overrides. Every jam's subtitle starts with the artist, names joined "A, B and C"; until 2026-12-10 a set's started with "DJ set" or "Live" instead. The separator is a vertical line in its own span, `.subtitle-separator` in `post.css`, in `--color-separator`, fainter than the breadcrumb chevron: the rule color in light mode, halfway to `--color-line-strong` in dark, where the rule color alone vanishes. A set with no `eventDate` is dated by its `year`, labelled Performed rather than Released. Because many sets share an event name, the file name carries the artist and year (`Four Tet at Way Out West 2026.md`, so the address is unique) while the title stays short. ⚠ There is no `event:` field: the event post type already uses `event:` for an object with a start date, so a set names its event in the title.
+The page then reads "Four Tet *at* Way Out West" in the breadcrumb, and the heading gets a subtitle, "Four Tet | DJ set *in* Gothenburg | 14 Aug 2026", which a front-matter `subtitle:` overrides. Every jam's subtitle starts with the artist, names joined "A, B and C"; a set or show follows with its kind and town (`region`, or `place` when there is no region), and its day in the short date format; the venue stays in the details list. Until 2026-12-10 a set's subtitle started with "DJ set" or "Live", and until 2026-12-14 it named the venue in place of the kind. A radio jam still shows its place. The separator is a vertical line in its own span, `.subtitle-separator` in `post.css`, in `--color-separator`, fainter than the breadcrumb chevron: the rule color in light mode, halfway to `--color-line-strong` in dark, where the rule color alone vanishes. A set with no `eventDate` is dated by its `year`, labelled Performed rather than Released. Because many sets share an event name, the file name carries the artist and year (`Four Tet at Way Out West 2026.md`, so the address is unique) while the title stays short. When the title is not the event ("Make Mats-Morgan Great Again"), `eventName: Fasching` names it for the breadcrumb, "Mats/Morgan *at* Fasching". ⚠ The field is `eventName`, not `event`: the event post type already uses `event:` for an object with a start date.
 
 ### The clipper templates
 
