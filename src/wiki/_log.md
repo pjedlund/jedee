@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-13] enrich | Vertical rhythm: the quarter-line system retired
+
+The quarter-line rhythm was behind most of the site's pixel-exact CSS, as the day's lint found, and was retired for the flow composition and the space tokens. [[Vertical rhythm]]'s "In jedee" now describes the spacing as it is and keeps the rhythm as history, with its pictures; its mockup went with it. [[Tables]], [[Typographic conventions]], [[The place map]], [[Syntax highlighting]], [[Keyboard shortcuts]], [[Configuring a layout composition]] and [[Microformats]] lost their quarter-line wording.
+
 ## [2026-12-13] fix | Code snippets after the comment clean-up
 
 A pass over the site's code comments shortened them and kept the ⚠ only for traps that fail without saying so. The comments quoted in [[The accessibility test]] and [[Forced layout]] now match the code again.

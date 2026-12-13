@@ -1,7 +1,7 @@
 ---
 description: "The book-typography rules for figures, small caps, capitals, captions, line breaks, superscripts, ordinals, dates, list markers, subtitles, kerning, hyphenation and hard spaces, where they come from, and what each costs in accessibility."
 date: 2026-09-10
-updated: 2026-12-05
+updated: 2026-12-13
 ---
 
 Typography carries a set of conventions older than the web, most of them written down in two books. Robert Bringhurst's *The Elements of Typographic Style* (1992; 4th edition 2012) is adapted rule by rule for CSS at [webtypography.net](http://webtypography.net/). Matthew Butterick's *Practical Typography* is a free online book. The two agree more than they differ, and where they differ Butterick is the milder. This page covers the part CSS can switch on, given fonts that carry the features; the switches themselves are on [[OpenType features]].
@@ -158,7 +158,7 @@ Both kinds of list start at `1lh`, so the indent and the leading make the square
 
 ### Paragraph spacing
 
-Paragraphs are separated by space, not indented, so Bringhurst's indent rule (2.3.2) does not apply. Every gap in prose is a whole number of quarter lines of body text, set in `prose-rhythm.css`; see [[Vertical rhythm]]. Lists and code blocks keep an extra half line below them, on purpose.
+Paragraphs are separated by space, not indented, so Bringhurst's indent rule (2.3.2) does not apply. Every gap in prose comes from the space tokens, set in `prose.css`; see [[Vertical rhythm]]. Lists and code blocks keep a little extra space below them, on purpose.
 
 ### Subtitles
 

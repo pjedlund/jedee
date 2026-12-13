@@ -1,7 +1,7 @@
 ---
 description: "The MapLibre map component, drawn from jedee's Protomaps tiles, that upgrades server-rendered location data into a live map, and its three modes — single pin, a list of places, and a recorded route line."
 date: 2026-08-11
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 An interactive web map is a JavaScript widget: a library like [Leaflet](https://leafletjs.com) or [MapLibre](https://maplibre.org) draws tiled imagery and vector shapes onto a scrollable canvas. That means it does nothing without JavaScript, and its keyboard and screen-reader story is often poor. The durable way to ship one is progressive enhancement — server-render the underlying data as ordinary HTML that stands by itself (a list of places with a link each, or a static map image), then let JavaScript find that markup and grow the live map above it. The HTML is the answer for no-JS visitors and assistive tech; the map is a convenience layered on top.
@@ -110,7 +110,7 @@ The `display: block` is deliberate: on `/activities/` the element after the map 
 
 Two things worth keeping. The first is that `display: block` on a `+ *` selector is a wider hazard than it looks: the sibling combinator picks the next *element*, and `<script>`, `<template>`, `<style>` and `<link>` are all elements that happen to be hidden only by a default. The second is a small relief — `:not(script)` takes the specificity of its argument, a type selector, so the fix raised the selector from (0,1,1) to (0,1,2) rather than lowering it, and nothing that had been winning against it started losing.
 
-The same thing happens from the other direction: a route map sits inside `.prose`, so the prose rules reach into MapLibre's markup. Its attribution is a `<details>`, and [[Vertical rhythm|prose-rhythm]]'s `.prose details > summary + *` gave the text inside a half-line top margin, doubling the white box behind it. `place-map.css` sets that margin back to 0. Any third-party widget placed inside `.prose` inherits the prose spacing, so check its built markup for elements the prose rules target.
+The same thing happens from the other direction: a route map sits inside `.prose`, so the prose rules reach into MapLibre's markup. Its attribution is a `<details>`, and `prose.css`'s `.prose details > summary + *` gave the text inside a top margin, doubling the white box behind it. `place-map.css` sets that margin back to 0. Any third-party widget placed inside `.prose` inherits the prose spacing, so check its built markup for elements the prose rules target.
 
 ### Our tiles
 

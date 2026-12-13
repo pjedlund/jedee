@@ -1,7 +1,7 @@
 ---
 description: "How a static site colors its code blocks at build time with Prism, and what happens to a fence whose language the highlighter has never heard of."
 date: 2026-08-23
-updated: 2026-12-05
+updated: 2026-12-13
 ---
 
 Syntax highlighting on a static site is a build-time job. The markdown processor hands each fenced code block to a highlighter, which wraps the interesting substrings in `<span class="token …">` elements; a stylesheet colors those classes. No JavaScript reaches the browser, and the highlighting is part of the HTML.
@@ -130,7 +130,7 @@ Table: Inline code: Ariel Salminen's chip and jedee's
 
 The code text shares the prose baseline because nothing moves it: no `vertical-align`, no offset. Eleventy Excellent's version of this rule adds `position: relative; top: -0.05em`, which lifts the chip, letters and all, off the baseline. That is an optical correction for EE's fonts, not a mistake. It arrived as `-0.1em` in January 2024 and was halved to `-0.05em` in February (commit `7ad2693`), when EE set Figtree with Roboto Mono.
 
-A chip inside a link carries no underline (since 2026-12-03). A link's underline can't be switched off on a child, but it skips inline-blocks, so `code.css` makes a linked chip `display: inline-block` with a negative block margin equal to half its line height plus its padding, and `prose-rhythm.css` gives it back the line height it zeroes for inline code. The margin box is then no taller than the line, so the prose rhythm holds; links with words around the code still underline the words.
+A chip inside a link carries no underline (since 2026-12-03). A link's underline can't be switched off on a child, but it skips inline-blocks, so `code.css` makes a linked chip `display: inline-block` with a negative block margin equal to half its line height plus its padding, with `line-height: normal`. The margin box is then no taller than the line, so the lines around it stay evenly spaced; links with words around the code still underline the words.
 
 Table: Where the chip's middle sits against the middle of the body text's capitals (positive = low), code at 0.8 of body size
 | Fonts | No nudge | `-0.05em` | `-0.1em` |
