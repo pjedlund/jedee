@@ -293,16 +293,12 @@ colorGroups:
       </div>
     </div>
   </section>
-  <section class="rhythm | flow region">
-    <h3 class="heading-line">Vertical rhythm</h3>
-    <p>Prose, where every gap, and every line of text that is not body text, is a whole number of quarter lines of body text (<code>src/assets/css/local/prose-rhythm.css</code>). The wiki page <a href="/wiki/vertical-rhythm/">Vertical rhythm</a> explains and measures it. <kbd><kbd data-pc="Alt">⌥</kbd><kbd>R</kbd></kbd> draws the same lines over any page, counted from the top of the page.</p>
-
-    <div class="rhythm-demo | flow">
-      <label class="rhythm-toggle"><input type="checkbox"> Show the rhythm lines: whole lines strong, quarter lines faint</label>
-      <div class="rhythm-sample | wrapper flow prose">
-        <div class="wrapper-pass | flow">
-          {% include "partials/rhythm-sample.njk" %}
-        </div>
+  <section class="prose-spacing | flow region">
+    <h3 class="heading-line">Prose spacing</h3>
+    <p>Prose spaces its blocks with the space tokens: one flow gap between blocks, more above a heading than below it, more around figures (<code>src/assets/css/local/prose.css</code>).</p>
+    <div class="prose-sample | wrapper flow prose">
+      <div class="wrapper-pass | flow">
+        {% include "partials/prose-sample.njk" %}
       </div>
     </div>
   </section>

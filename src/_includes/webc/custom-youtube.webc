@@ -61,15 +61,6 @@
       animation: none;
     }
   }
-  /* A grid, so the player's pad below never collapses into the caption link's margin. */
-  custom-youtube {
-    display: grid;
-  }
-  /* Pads the 16:9 player down to the next quarter line; a % margin measures the player's column. */
-  custom-youtube > is-land {
-    --video-block-size: calc(100% * 9 / 16);
-    margin-block-end: calc(round(up, var(--video-block-size), var(--line-quarter, 1px)) - var(--video-block-size));
-  }
   /* In the page grid the player takes the popout width (data-width="feature" widens it, "prose" narrows it) and the caption link stays in the text column. A markdown body wraps the embed in a <div>, which passes the columns through too. */
   @supports (grid-template-columns: subgrid) {
     :is(.wrapper, .wrapper-pass) > div:has(> custom-youtube),

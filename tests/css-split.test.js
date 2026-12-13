@@ -87,8 +87,6 @@ test('bare page has no article or code CSS', async t => {
   const style = styleOf(site, 'bare/index.html')
   assert.doesNotMatch(style, PROSE)
   for (const piece of ['pre[class', '.button', 'activity', 'place-map', '.token', '.skip-link', '.divider']) assert.ok(!style.includes(piece), `${piece} is in the CSS of a bare page`)
-  assert.ok(style.includes('--line:'), 'the line unit is part of the basics: the page chrome is spaced by it')
-  assert.ok(style.includes('@property --line'), 'the line unit has lost its registration')
 })
 
 test('article page has them', async t => {
@@ -97,7 +95,7 @@ test('article page has them', async t => {
   await site.build()
   const style = styleOf(site, PAGE)
   assert.match(style, PROSE)
-  assert.ok(style.includes('.prose hr'), 'the rhythm is missing')
+  assert.ok(style.includes('.prose hr'), 'the prose spacing is missing')
   assert.ok(/\.design-system\)[^{]*a\[href\^=/.test(style), 'the external-link arrow is missing')
   assert.ok(style.includes('.button'), 'the footer brings its buttons')
   assert.ok(!style.includes('.token'), 'a page with no code has the code CSS')

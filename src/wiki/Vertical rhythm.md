@@ -1,7 +1,7 @@
 ---
-description: "Spacing a page in fractions of its body text's line-height, how far CSS can hold headings, lists, figures, tables and small text to that beat, its musical side, Ariel Salminen's Scale.css, and a quarter-line system for jedee tried on the style guide."
+description: "Spacing a page in fractions of its body text's line-height, how far CSS can hold headings, lists, figures, tables and small text to that beat, its musical side, Ariel Salminen's Scale.css, and the quarter-line system jedee ran in late 2026 and then retired."
 date: 2026-09-30
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 **Vertical rhythm** is spacing a page in measured intervals of one unit, the line-height of its body text, so that the text resumes on the same beat after every interruption: a heading, a list, a figure, a table. Bringhurst puts it as a musical analogy: "Space in typography is like time in music. It is infinitely divisible, but a few proportional intervals can be much more useful than a limitless choice of arbitrary quantities." His rule for it is to [add and delete vertical space in measured intervals](http://webtypography.net/2.2.2).
@@ -69,7 +69,7 @@ In a single column of prose nobody compares baselines: there is no second column
 
 ## Element by element
 
-Measured in the mockup below at 375px and 1360px, on the same prose sample under the site's CSS and under the prototype.
+How the quarter-line system jedee ran until 2026-12-13 held each element to the lattice, measured at 375px and 1360px on one prose sample under the old CSS and under the prototype (the pictures are under "In jedee").
 
 Table: What each element takes now and in the quarter-line prototype (375px / 1360px)
 | element | now | prototype | how |
@@ -271,9 +271,40 @@ arielsalminen.com could not be opened from the session. The 2012 article is quot
 
 ## In jedee
 
-### Before
+jedee spaced its prose on a quarter-line rhythm from 2026-10-01 to 2026-12-13, and has used a spacing system since: the flow composition and the space tokens, the approach Eleventy Excellent ships.
 
-Until 2026-10-01 everything vertical came from one rule, `.flow > * + *` in `global/compositions/flow.css`, fed by Eleventy Excellent's Utopia tokens and the element rules in `global/blocks/prose.css` (now `src/assets/css/local/prose.css`). Nothing was measured in lines.
+### The spacing now
+
+Prose takes its gaps from `--flow-space`, the published property of the flow composition ([[Configuring a layout composition]]), set from the Utopia space tokens in `src/assets/css/local/prose.css`:
+
+```css
+.prose {
+  --flow-space: var(--space-l);
+}
+
+.prose :is(figure, picture),
+.prose :is(figure, picture) + * {
+  --flow-space: var(--space-xl);
+}
+
+.prose h2 {
+  --flow-space: var(--space-2xl);
+}
+
+.prose :is(h3, h4) {
+  --flow-space: var(--space-xl);
+}
+
+.prose :is(h1, h2, h3, h4) + * {
+  --flow-space: var(--space-m);
+}
+```
+
+Line heights are the leading tokens as plain numbers: 1.45 for text, 1.2 for headings, 1.1 for the page title. A number is inherited as a number, so every element works out its line from its own font size, and small text, inline code and quotes need no rules of their own. The space tokens grow with the screen between 320px and 1350px, so the spacing stays in proportion to the text without being counted in lines.
+
+### The quarter-line rhythm, 2026-10-01 to 2026-12-13
+
+For ten weeks the unit was one line of body text, registered as a length, `--line`, rounded to a whole pixel, and every gap in prose and every line box that was not body text was a whole number of quarter lines of it. Headings counted their quarter lines with `round()` and `tan(atan2())`; images, maps and video players were padded down to the next quarter line from their width and height; table rules were painted as inset shadows so they added no height; the header was two lines tall and the first region rounded itself back onto the lattice under it. <kbd><kbd>⌥</kbd><kbd>R</kbd></kbd> drew the lines over any page, and the design system page had a demo and a section of its own on the lattice. A sweep of 147 pages on 2026-10-01 found 291 of 294 views on the lattice.
 
 <figure class="popout" data-wiki-mockup>
   <img eleventy:formats="webp,png" src="/assets/images/wiki/vertical-rhythm-drift-top.png" alt="Two copies of the same prose sample, 375 pixels wide, side by side over blue rules at every body line and fainter ones at every quarter line. A label beside each block gives its distance in pixels from the nearest quarter line. Left, the site's current CSS: the heading 0, meta line +1.3, the two paragraphs −2.5 and −1.6, the h3 −2.1, the list +1.8, the paragraph after it 0, the figure +1.0, the paragraph after the figure −1.5; two of nine blocks on the lattice. Right, the prototype: every label reads 0, nine of nine." width="2152" height="2302">
@@ -285,86 +316,11 @@ Until 2026-10-01 everything vertical came from one rule, `.flow > * + *` in `glo
   <figcaption>The second half, from the table on. The lattice is still counted from the page's first block.</figcaption>
 </figure>
 
-Four of the sample's twenty blocks start on a quarter line at 375px, and two at 1360px, where the misses reach 4.3px. A quarter line is 7–10px, so no block can be more than 3.5–5px off, and a miss this size is not visible by itself. What is visible is the spread: the gap between paragraphs, the space around a rule, the height of a table row each follow their token.
+The pictures compare the old spacing with the rhythm's prototype on a phone. Their mockup was removed with the rhythm; the pictures are kept as the record.
 
-Both figures are `src/wiki/_sources/vertical-rhythm.html`, frozen since the old CSS left the site: re-shot now, both halves would be the same page. It fetches the style guide's sample (`src/_includes/partials/rhythm-sample.njk`), renders it in 375px iframes, once plain and once under the prototype, with the built `global.css` and the same local stylesheets on both, and measures every block's top from the page's first. `?w=1360` measures the widest step instead. Those runs are where the numbers on this page come from.
+A lint of the whole site on 2026-12-13 found the rhythm behind most of its pixel-exact CSS: the heading arithmetic, a hand-kept list of small-text elements that needed a line height of their own because a length line-height inherits as a length, typed `attr()` (which Safari lacks) for the image padding, the painted table rules, header controls sized by hand, and about 240 lines of rules for the design system page alone. The misses it corrected were 2–5px, not visible by themselves, which is the point the section on strict grids and soft rhythm makes. It was retired the same day for the spacing above.
 
-### The system
-
-Prose is the system: `src/assets/css/local/prose-rhythm.css` holds every rule above, scoped to `.prose`, beside `prose.css`, whose old spacing rules it replaced. The `--line` unit itself and its steps are the exception: they sit in `src/assets/css/global/base/global-styles.css`, because the page chrome is spaced by them too. Every page that sets `.prose` runs on it, which is every post type, wiki page, plain page, listing page and the webmentions box. It was built as a scoped prototype (`[data-rhythm]`, a page-level stylesheet, a dev-only `?rhythm=off` switch with scroll-synced tabs for comparing) and folded in on 2026-10-01 once it covered everything. The unit and its steps:
-
-```css
-body {
-  --line: round(clamp(1.4em, 1.3635rem + 1.4951vw, 1.5em), 1px);
-  --line-quarter: calc(var(--line) / 4);
-  --line-half: calc(var(--line) / 2);
-  --line-3q: calc(var(--line) * 0.75);
-  --line-1h: calc(var(--line) * 1.5);
-  --line-2: calc(var(--line) * 2);
-}
-
-.prose {
-  line-height: var(--line);
-  --rhythm-gap: var(--line-3q);
-  --rhythm-after-heading: var(--line-half);
-  --rhythm-small-leading: var(--line-3q);
-  --flow-space: var(--rhythm-gap);
-}
-```
-
-The unit sits on `body` rather than `.prose` since 2026-10-12, so the page chrome can use it too (see "The page above the prose" below). Body and prose share a font size, so the value is the same. It changes no token, and `flow.css` is untouched: it works through `--flow-space`, the published property of the flow composition ([[Configuring a layout composition]]).
-
-⚠ **Global CSS is in cascade layers; an unlayered page-level stylesheet wins whatever its selector.** Not every page-level file is unlayered: the block files moved out of the global bundle (`prose.css`, `prose-rhythm.css`, `button.css` and others) wrap themselves in `@layer blocks` to keep their old place. The components below are unlayered. A component whose stylesheet sets the same property as the rhythm keeps its value, so each such component takes the line steps in its file, with the old value as the fallback outside prose: `table.css` (cell and caption padding, band rules painted into the cells), `media-meta.css`, `activity.css`, `event-status.css`, `post.css` (the subtitle and the 16:9 featured image), and the two video-link components. The `--line` registration still works from inside a layer.
-
-**A length line-height inherits as a length.** Anything inside prose that sets its font size without a line-height gets the body's line: the wiki's eyebrow and the entry footer's `text-step-min-*` lines came out at 1.9. They are on the small-text list now; a new small element inside an article needs the same.
-
-**Inline code stretches its line.** `code`, `kbd`, `samp`, `sup` and `sub` are another font or size, and on a length line-height their inline boxes push the line box a fraction of a pixel taller. The wiki's page was 17 of 91 blocks on the lattice until they were given `line-height: 0`; then 91 of 91.
-
-**A code block inside a list item** keeps the browser's 1em above it, since a list item is not a flow container. It gets the paragraph gap instead. The wiki log's compact headings had their leading, padding and border, and are on quarter lines in `wiki.css` now.
-
-**Components bring their spacing.** The other post types surfaced the rest, each now on quarter lines: pills (the draft badge in the meta line, tags, genre chips, download buttons) snapped to the nearest quarter line, with wrapped rows a quarter line apart and a pill in a list item made a flex item, since its text line added 2px under it; the rating's 16px row of stars given a small-text line; lists of pills stripped of a utility's or the browser's margin; the footnote list's 1em bottom margin; the activity stats, the event status badge and the subtitle under a title; the [[External-link icons|external-link arrow]], once a 1em inline-block that stretched small-text lines by 0.75px, now an inline box on the prose's line-height, which can't. Video embeds are 16:9, so the player pads itself down to the next quarter line with a percentage margin and the credit link sits a quarter line under it (the pad moved from the link onto the player on 2026-10-02, when the player went to popout width and stopped sharing the link's width); Chrome's 54px audio player (the one [[Media Session]] hands to the lock screen) is set to the nearest quarter line; a featured image is cropped to 16:9 whatever the file's ratio, so it is padded as 16:9.
-
-Measured on 2026-10-01 after the fold, at 375px and 1360px with a headless sweep of 147 pages (every wiki page and article, two to four posts of each other type, every plain and listing page, and posts with webmentions): 291 of 294 clean. Every block lands on the lattice or follows an image, map or embed; the favicons page's icon grid shifts the text after it, and the style guide's smallest labels are loose at the widest step, since no quarter-line leading suits that size at both ends.
-
-The paragraph gap is three-quarters of a line, chosen over half a line on 2026-10-01: half a line kept the phone at today's 14px but made the space under a heading the same as the gap between paragraphs, so headings stopped sitting closer to their text.
-
-The heading rules come last in the file. A heading's space above then wins over the space set by the element before it (a figure's line and a half, say), and the half line under a heading wins over the next element's.
-
-### On the design system page
-
-`/design-system/` has a **Vertical rhythm** section, under Typography, with the prose sample (`partials/rhythm-sample.njk`) and a checkbox that lays the lattice over it, across the image and the table too (a checkbox and `:has()`, no script).
-
-The page itself is not prose, and until 2026-12-06 it ran off the lattice: its paragraphs took the plain 1.45 line-height (35px against a 36px line) and its gaps came from the space scale. It now runs on the lattice too, from rules of its own at the end of `src/assets/css/local/design-system.css` rather than the `.prose` class, which would have brought prose's lists, links and headings with it. Body text takes `--line`, small text three quarters of it, and the page's spaces are kept but snapped with `round(nearest, …, var(--line-quarter))`. A few parts needed more than that: the color swatches are four lines tall instead of 4:3, since a size container on the card would have broken the subgrid that keeps the label panels level; each spacing sample square is padded down to the next half line, so the label centered beside it stays on a quarter line; the icon button's 48px tap target is rounded up to 54px. ⚠ The rules exclude every `.prose` block on the page, because the page's stylesheet is unlayered and would otherwise override the prose samples' own rhythm. The live components under Patterns (cards, the cover grid, the map, the book) keep their own sizes, so text after each of them starts a few pixels off the lattice; putting the cards on it would change them on every archive page.
-
-### On any page
-
-<kbd><kbd>⌥</kbd><kbd>R</kbd></kbd> draws the same lattice over any page, and <kbd><kbd>⌥</kbd><kbd>G</kbd></kbd> the column grid ([[Keyboard shortcuts]]); both stay on for the tab. The lines are drawn in the body's `--line` from the top of the page, so they are the same on every page; the script only stretches the layer to the page's height. Until 2026-10-12 they were phased to the prose's first block instead, and a page with no prose used the body's fractional line height, so the lines moved from page to page.
-
-The lines started out as the body's background, and every card, table row and section with a background hid them. They are now a separate layer laid over the page and blended into it. In light mode the layer uses `mix-blend-mode: darken`, which keeps the darker of the two colors at each pixel: a blue line darkens a white card, but black text is already darker than the line, so the text stays on top. In dark mode it uses `lighten` for the same reason. The result reads as lines above the backgrounds and below the text, without either knowing the other exists.
-
-```css
-.dev-rhythm {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline: 0;
-  pointer-events: none;
-  mix-blend-mode: darken;
-}
-
-[data-theme='dark'] .dev-rhythm {
-  mix-blend-mode: lighten;
-}
-```
-
-The overlay's code is `local/dev-grid.css` and `bundle/dev-grid.js`, shipped on every page since 2026-10-07 for about 2 KB.
-
-### Not done
-
-- **Page-level space.** Region padding and the footer stay on the Utopia tokens. They frame the text rather than interrupt it. Archive pages, which open with the blue banner, are not on the lattice.
-
-### The page above the prose
-
-Since 2026-10-12 the top of the page is counted in lines too. The color bar at the top is a border on `body`: a border takes up real space, so everything below starts after it, which is what the lattice needs (a shadow or an overlay would not push the page down). It was half a line thick at first and has been a quarter line since 2026-10-14. The site header is two lines tall under it, and since 2026-10-26 it has no bottom rule: the band ends in space. The first region on the page then rounds its top padding to the lattice (`utilities/region.css`); that rounding still subtracts half a line, the old bar's thickness, and has not been re-checked against the quarter-line bar. Where a line's pixels don't divide by four the bar is a fraction of a pixel, and the screen rounds it.
+Each line step had a space token within a few pixels of it across the fluid range (¾ line and `--space-l`, ½ line and `--space-m`, 1½ lines and `--space-xl`, 2 lines and `--space-2xl`, ¼ line and `--space-xs`), so the swap moved pages by a few pixels to about 50 in total height, and nothing jumped.
 
 Source: research session 2026-09-30. jedee's CSS was audited in the repository, and Eleventy Excellent's read from [its repository](https://github.com/madrilene/eleventy-excellent). Bernat's article and Roberts' post were read from their sources on GitHub, and the browser support dates are from the web-features data. The Every Layout and Piccalilli pages could not be fetched from the session; they are paraphrased, not quoted.
 

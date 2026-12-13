@@ -1,7 +1,7 @@
 ---
 description: "Keyboard shortcuts on a website: which key combinations WCAG allows, the browser keys a site must not take, why an Option shortcut has to be read from the key's position, and a shortcuts list in a native dialog."
 date: 2026-10-07
-updated: 2026-12-01
+updated: 2026-12-13
 ---
 
 A website can listen for key presses and give them meaning: <kbd>/</kbd> or <kbd><kbd>⌘</kbd><kbd>K</kbd></kbd> to search, <kbd>j</kbd> and <kbd>k</kbd> to move between posts. Done carelessly it takes keys away from the people who need them most, so WCAG sets a rule and the browsers set a few more.
@@ -53,11 +53,10 @@ Since 2026-10-07 the whole site has four shortcuts, listed in a dialog, and <kbd
 | --- | --- |
 | <kbd><kbd>⌘</kbd><kbd>K</kbd></kbd> / <kbd><kbd>Ctrl</kbd>+<kbd>K</kbd></kbd> | opens the search and puts the cursor in it |
 | <kbd><kbd>⌥</kbd><kbd>G</kbd></kbd> / <kbd><kbd>Alt</kbd>+<kbd>G</kbd></kbd> | shows or hides the column grid |
-| <kbd><kbd>⌥</kbd><kbd>R</kbd></kbd> / <kbd><kbd>Alt</kbd>+<kbd>R</kbd></kbd> | shows or hides the rhythm lines ([[Vertical rhythm]]) |
 | <kbd><kbd>⌥</kbd><kbd>L</kbd></kbd> / <kbd><kbd>Alt</kbd>+<kbd>L</kbd></kbd> | opens the list of shortcuts |
-| <kbd>Esc</kbd> | closes the search, a menu or the list; with nothing open, turns off the grid and rhythm lines (since 2026-12-01) |
+| <kbd>Esc</kbd> | closes the search, a menu or the list; with nothing open, turns off the grid (since 2026-12-01) |
 
-Inside the search, <kbd>↑</kbd> and <kbd>↓</kbd> move through the results and <kbd>Enter</kbd> opens one; those only work while the search has focus, which is the third way through 2.1.4. The grid and rhythm overlays began as a development aid on bare <kbd>G</kbd> and <kbd>V</kbd>. Taking them to the live site was what forced the change: they became <kbd><kbd>⌥</kbd><kbd>G</kbd></kbd> and <kbd><kbd>⌥</kbd><kbd>R</kbd></kbd>, and the rhythm key moved off <kbd>V</kbd> because <kbd><kbd>Alt</kbd>+<kbd>V</kbd></kbd> opens Firefox's View menu.
+Inside the search, <kbd>↑</kbd> and <kbd>↓</kbd> move through the results and <kbd>Enter</kbd> opens one; those only work while the search has focus, which is the third way through 2.1.4. The grid and rhythm overlays began as a development aid on bare <kbd>G</kbd> and <kbd>V</kbd>. Taking them to the live site was what forced the change: they became <kbd><kbd>⌥</kbd><kbd>G</kbd></kbd> and <kbd><kbd>⌥</kbd><kbd>R</kbd></kbd>, and the rhythm key moved off <kbd>V</kbd> because <kbd><kbd>Alt</kbd>+<kbd>V</kbd></kbd> opens Firefox's View menu. The rhythm overlay went with the rhythm on 2026-12-13.
 
 The dialog is `partials/shortcuts.njk`, included from `base.njk`, with `bundle/shortcuts.js` and `local/shortcuts.css`, which also holds the styling of the footer button, so a site with the shortcuts switched off carries none of it. The markup uses the Mac symbols; on any other system the script swaps the symbol in each `<kbd>` that has a `data-pc` attribute for that attribute's text, so ⌘ becomes Ctrl. ⌘ and ⌥ were added to the Source Sans subset for the key caps ([[Font subsetting]]). Every `<kbd>` on the site, in the dialog and in prose, is drawn as a key cap by `src/assets/css/local/kbd.css`; the outer `<kbd>` of a combination stays plain (`kbd:not(:has(kbd))`). The dialog's heading takes the opening focus (`tabindex="-1"` and `autofocus`), so a screen reader starts with the title rather than "Close, button"; it gets no focus ring, since it can't be pressed. ⚠ `autofocus` on the `<dialog>` itself is the spec's way to focus the box, but Chromium ignores it and focuses Close.
 

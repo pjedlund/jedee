@@ -25,8 +25,8 @@
   --cover-meta-c-light: 0.0025;
   --cover-meta-c-dark: 0.0125;
   --cover-meta-bg: var(--color-bg-high);
-  --cover-meta-padding-block: var(--line-3q, var(--space-s-m));
-  --cover-meta-space-above: var(--line-1h, var(--space-l));
+  --cover-meta-padding-block: var(--space-l);
+  --cover-meta-space-above: var(--space-xl);
   --cover-meta-padding-inline: var(--space-m-l);
   --cover-meta-leader-gap: 0.5em;
   --cover-meta-leader-fade: 40%;

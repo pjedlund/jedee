@@ -82,8 +82,8 @@
   --megamenu-width: min(40rem, 100%);
 
   position: absolute;
-  /* On the lattice just under the buttons (site-header.css); without round(), just under the centred buttons. Not 100% minus the row's spare height: that slides the panel over the button. */
-  inset-block-start: var(--site-header-panel-top, calc(100% - var(--space-3xs)));
+  /* Just under the buttons. Not 100% minus the row's spare height: that slides the panel over the button. */
+  inset-block-start: calc(100% - var(--space-3xs));
   inset-inline-end: 0;
   z-index: 5;
 
@@ -91,11 +91,11 @@
   align-items: stretch; /* without this, the cluster's align-items:center leaks in and stops a wrapped row from filling its track */
   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
   column-gap: var(--space-l);
-  row-gap: 0; /* each row is 1¼ lines tall (below), so the rows sit on the lattice */
+  row-gap: 0;
 
   inline-size: var(--megamenu-width);
-  /* Half a line top and bottom keeps the first row on the lattice; the wider inline padding sets the rows off the panel's edge. */
-  padding: var(--line-half, var(--space-s)) var(--space-m);
+  /* The wider inline padding sets the rows off the panel's edge. */
+  padding: var(--space-s) var(--space-m);
   background: var(--megamenu-bg);
   border-radius: var(--border-radius-medium);
   /* No resting border: the lighter surface and the shadow separate it; forced-colors gets an edge back below. */
@@ -144,10 +144,10 @@
   transition: none;
 }
 
-/* Rows 1¼ lattice lines each, so every row starts on a quarter line; the icon 1.2× the text, like the logomark beside the breadcrumb. */
+/* The icon 1.2× the text, like the logomark beside the breadcrumb. */
 .menu-toggle + .megamenu a {
-  padding-block: 0;
-  line-height: calc(var(--line, 1.2em) * 1.25);
+  padding-block: var(--space-2xs);
+  line-height: var(--leading-standard);
 }
 
 .menu-toggle + .megamenu a svg {
@@ -285,12 +285,3 @@
 }
 }
 
-@layer blocks {
-@supports (width: round(1px, 1px)) {
-  /* Its natural height, evened up or down so both edges centred on line 1½ fall on whole pixels; a fractional edge snaps and the frame sits off-centre. */
-  .site-header .menu-toggle {
-    block-size: calc(var(--line) - round(var(--line) - (1em + 2 * var(--space-xs) + 2 * var(--border-thickness)), 2px));
-    padding-block: 0;
-  }
-}
-}

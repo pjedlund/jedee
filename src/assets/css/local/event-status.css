@@ -6,7 +6,7 @@
 
   display: inline-block;
   padding-inline: var(--space-xs);
-  padding-block: calc(var(--line-quarter, 0.4em) / 2);
+  padding-block: var(--space-2xs);
   border-radius: var(--border-radius-medium);
   font-size: var(--size-step-min-1);
   font-weight: var(--font-bold);

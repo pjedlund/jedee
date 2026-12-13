@@ -288,7 +288,7 @@ await mkdir(resolve(OUT, 'fonts'), {recursive: true});
 await writeFile(resolve(OUT, 'tokens.json'), JSON.stringify(tokens, null, 2));
 
 // bundle.css is the site's real stylesheet, preloaded into every preview; the per-page pieces are added to it because a preview's <link> would do nothing. Fonts sit a level up from components/.
-const localBundles = ['custom-card', 'activity-colors', 'button', 'code', 'external-link', 'prose-rhythm', 'prose', 'skip-link', 'nav-menu-cls', 'breadcrumb-leaf', 'breadcrumb', 'main-nav', 'site-header', 'site-logo', 'sun-and-moon', 'theme-toggle', 'site-footer', 'tooltip', 'kbd', 'section', 'textgradient'].map(name => `${name}.css`);
+const localBundles = ['custom-card', 'activity-colors', 'button', 'code', 'external-link', 'prose', 'skip-link', 'nav-menu-cls', 'breadcrumb-leaf', 'breadcrumb', 'main-nav', 'site-header', 'site-logo', 'sun-and-moon', 'theme-toggle', 'site-footer', 'tooltip', 'kbd', 'section', 'textgradient'].map(name => `${name}.css`);
 let localCss = '';
 for (const f of localBundles) localCss += `\n${await readFile(resolve(REPO_ROOT, 'src/_includes/css', f), 'utf8')}`;
 const bundleCss = (globalCss + localCss).replace(/url\(\/assets\/fonts\/[^/)]*\/([^/)]+\.woff2)\)/g, 'url(../fonts/$1)');

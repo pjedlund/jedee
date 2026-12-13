@@ -92,7 +92,7 @@ pre code {
   padding: var(--inline-code-pad-block) 0.3em;
 }
 
-/* A link's underline skips inline-blocks, so a chip in a link goes inline-block; the negative margin cancels its height so the prose rhythm holds. */
+/* A link's underline skips inline-blocks, so a chip in a link goes inline-block; the negative margin cancels its height so the lines around it stay evenly spaced. */
 a :where(:not(pre)) > code, a > code {
   display: inline-block;
   line-height: normal;

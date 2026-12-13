@@ -62,7 +62,6 @@
   --webmention-reply-gap: var(--space-xs);
 
   font-size: var(--size-step-min-1);
-  line-height: var(--rhythm-small-leading);
 }
 
 .webmention > .cluster {

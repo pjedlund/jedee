@@ -33,11 +33,11 @@
 
 /* WIKI LOG ENTRIES: each _log.md h2 is a whole record, so it is set small; scoped by data-wiki-log (wiki.njk) so other wiki headings keep the display size. */
 .prose[data-wiki-log] h2 {
-  --flow-space: var(--line-1h);
+  --flow-space: var(--space-xl);
 
   font-size: var(--size-step-1);
-  line-height: round(nearest, calc(1em * var(--leading-standard)), var(--line-quarter));
-  padding-block-start: var(--line-half);
+  line-height: var(--leading-standard);
+  padding-block-start: var(--space-m);
   /* --color-line-strong, to match the site's <hr>; an inset shadow, not a border, so the rule adds no height. */
   box-shadow: inset 0 var(--border-thickness) 0 var(--color-line-strong);
 }
@@ -86,7 +86,7 @@
 figure[data-wiki-mockup] {
   --wiki-mockup-bg: var(--color-bg-low);
   --wiki-mockup-radius: var(--border-radius-medium);
-  --wiki-mockup-pad: var(--line);
+  --wiki-mockup-pad: var(--space-l-xl);
   /* 2rem is the popout gutter at full width, capped at the page gap so a phone never scrolls sideways. */
   --wiki-mockup-inset: min(2rem, var(--gap));
 }

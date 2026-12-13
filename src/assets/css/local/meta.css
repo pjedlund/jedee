@@ -36,14 +36,14 @@
 }
 
 
-/* An eyebrow: the title follows a quarter line below. Set on the heading itself, or the prose gap between blocks wins. */
+/* An eyebrow: the title follows just below. Set on the heading itself, or the prose gap between blocks wins. */
 .prose .meta + :is(h1, hgroup) {
-  --flow-space: var(--line-quarter, var(--space-2xs));
+  --flow-space: var(--space-xs);
 }
 
-/* The wiki keeps its date line under the title, a quarter line below it. */
+/* The wiki keeps its date line just under the title. */
 .prose h1 + .meta {
-  --flow-space: var(--line-quarter, var(--space-2xs));
+  --flow-space: var(--space-xs);
 }
 
 /* One meta item kept on one line. Not inline-flex: a flex box takes its baseline from the icon's bottom edge and lifts the label off the line. */
