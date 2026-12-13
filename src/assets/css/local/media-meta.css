@@ -8,9 +8,9 @@
 .media-meta {
   --media-meta-label-color: var(--color-text-accent);
   --media-meta-column-gap: var(--space-s-m);
-  --media-meta-row-gap: var(--line-quarter, var(--space-xs));
+  --media-meta-row-gap: var(--space-xs);
   --media-meta-bg: var(--color-bg-high);
-  --media-meta-padding-block: var(--line-half, var(--space-s-m));
+  --media-meta-padding-block: var(--space-m);
   --media-meta-padding-inline: var(--space-s-m);
   --media-meta-radius: var(--border-radius-medium);
 

@@ -97,7 +97,7 @@ test('article page has them', async t => {
   await site.build()
   const style = styleOf(site, PAGE)
   assert.match(style, PROSE)
-  assert.ok(style.includes('.prose hr'), 'the rhythm is missing')
+  assert.ok(style.includes('.prose hr'), 'the prose spacing is missing')
   assert.ok(/\.design-system\)[^{]*a\[href\^=/.test(style), 'the external-link arrow is missing')
   assert.ok(style.includes('.button'), 'the footer brings its buttons')
   assert.ok(!style.includes('.token'), 'a page with no code has the code CSS')

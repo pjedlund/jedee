@@ -165,13 +165,6 @@
 }
 }
 
-@layer blocks {
-@supports (width: round(1px, 1px)) {
-  .site-header .breadcrumb {
-    padding-block: 0;
-  }
-}
-}
 
 @keyframes breadcrumb-swoop {
   from { --breadcrumb-fill: 0; }

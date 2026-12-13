@@ -4,15 +4,4 @@
   /* One size for every glyph in the header row — logomark, magnifier, sun/moon; the MENU caret keeps a smaller size. */
   --site-header-icon-size: calc(var(--size-step-min-2) * 1.2);
 }
-
-/* Two lines tall under the quarter-line top bar, so its row centres on line 1¼. */
-@supports (width: round(1px, 1px)) {
-  .site-header {
-    min-block-size: var(--line-2);
-    align-content: center;
-    /* Panels (mega-menu, search) open a quarter line above the header's bottom edge, on line 2 of the lattice. */
-    --site-header-panel-top: calc(50% + var(--line-2) / 2 - var(--line-quarter));
-  }
-
-}
 }

@@ -16,7 +16,7 @@
   --table-head-transform: none;
   --table-head-weight: var(--font-regular); /* small caps replace bold rather than add to it (Butterick) */
   --table-head-tracking: var(--tracking-wide);
-  --table-cell-padding-block: var(--line-quarter, var(--space-s));
+  --table-cell-padding-block: var(--space-xs);
   --table-cell-padding-inline: var(--space-s);
   --table-edge-padding: var(--space-m-l); /* the caption's, first and last columns' inset, equal to the prose one so every table matches; a prose table takes the popout one below */
   --table-popout-edge-padding: var(--space-m-l); /* keep this on the 2rem popout track: its 31px maximum lands a prose table's text on the prose's edge */
@@ -49,14 +49,14 @@
 }
 
 /* markdown.js wraps every prose table in .popout, where the inset lines the text up; a standalone table is free to take any inset. */
-/* A full line after a table, a step up from prose's three-quarter gap, so the next paragraph doesn't read as its caption. */
+/* More space after a table than prose's gap, so the next paragraph doesn't read as its caption. */
 .prose .table-wrapper + * {
-  --flow-space: var(--line);
+  --flow-space: var(--space-l-xl);
 }
 
-/* The same full line before a table, unless a caption already sits above the frame and gives that space. */
+/* The same space before a table, unless a caption already sits above the frame and gives that space. */
 .prose .table-wrapper:not(:has(caption)) {
-  --flow-space: var(--line);
+  --flow-space: var(--space-l-xl);
 }
 
 .table-wrapper.popout {
@@ -89,7 +89,7 @@ td {
 }
 
 caption {
-  padding-block: var(--line-quarter, var(--space-xs));
+  padding-block: var(--space-xs);
   font-size: var(--table-caption-size);
 }
 
@@ -104,7 +104,7 @@ thead th {
   background: var(--table-head-bg);
 }
 
-/* The band rules are painted inside the cells like the row rules, so they add no height to the prose rhythm. */
+/* The band rules are painted inside the cells, like the row rules. */
 :is(thead, tfoot) > tr > * {
   box-shadow:
     inset 0 calc(var(--border-thickness) * 2) 0 var(--table-rule-color),

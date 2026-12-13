@@ -1,6 +1,6 @@
 /* ACTIVITY STATS: the recorded-data block on an activity post (activity.njk). */
 .activity-stats {
-  row-gap: var(--line-half, var(--gutter, var(--space-s-l)));
+  row-gap: var(--space-m);
 }
 
 .activity-stats > div {

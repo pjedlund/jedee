@@ -1,7 +1,6 @@
 <style>
   custom-peertube-link {
-    /* A quarter line under the player, which pads itself down to the lattice. */
-    --flow-space: var(--line-quarter, 1em);
+    --flow-space: var(--space-xs);
     --caption-icon-size: var(--size-step-0);
     --caption-icon-gap: var(--space-xs);
     --caption-icon-color: var(--color-text-muted);

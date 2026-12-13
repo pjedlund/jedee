@@ -31,9 +31,6 @@ place-map > .place-map-live + :not(script, link) {
   background: var(--map-park); /* pre-tile surface: the forest green */
   overflow: hidden;
   isolation: isolate;
-  /* Pads the box down to the next quarter line, as prose-rhythm.css does for images; a % margin measures the box's column. */
-  --place-map-block-size: calc(100% / (var(--place-map-ratio, 16 / 9)));
-  margin-block-end: calc(round(up, var(--place-map-block-size), var(--line-quarter, 1px)) - var(--place-map-block-size));
 }
 .place-map-canvas {
   block-size: 100%;
@@ -217,7 +214,7 @@ place-map > .place-map-live + :not(script, link) {
   color: var(--color-text-accent);
   font-size: var(--size-step-min-2);
 }
-/* The attribution is a <details>, so inside .prose it would take prose-rhythm's `details > summary + *` half-line margin. */
+/* The attribution is a <details>, so inside .prose it would take prose's `details > summary + *` margin. */
 [data-place-map-canvas].maplibregl-map .maplibregl-ctrl-attrib-inner {
   margin: 0;
 }
