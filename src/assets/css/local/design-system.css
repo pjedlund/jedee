@@ -32,6 +32,15 @@
   margin-block-start: var(--heading-space);
 }
 
+/* A group opened by an h4 is a cluster too; :where() keeps the heading gap on a group that follows its h3 straight away. */
+.design-system :is(section, .section__inner) > :where(:has(> h4:first-child)) {
+  margin-block-start: var(--cluster-space);
+}
+
+.design-system :is(section, .section__inner) > * > h4:first-child + * {
+  margin-block-start: var(--heading-space);
+}
+
 /* A full-width band pads its content by the cluster gap. */
 .design-system .section__inner {
   --region-space: var(--cluster-space);
