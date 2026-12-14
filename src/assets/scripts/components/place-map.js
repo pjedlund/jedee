@@ -254,6 +254,7 @@ const point = (lon, lat, properties = {}) => ({ type: 'Feature', properties, geo
 let overlay;
 let overlayFrame;
 let closeBtn;
+const PREVIEW_ZOOM_OUT = 2; // how many zoom steps further out a details card's small map starts than the post's mapZoom
 let active = null; // the PlaceMap currently maximized
 
 function buildOverlay() {
@@ -344,17 +345,29 @@ class PlaceMap extends HTMLElement {
     const lon = Number(this.dataset.lon);
     if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
 
+    const preview = Boolean(this.closest('.cover-meta-map'));
     this.buildBox();
     this.mapObj = makeMap(this.canvas, {
       center: [lon, lat],
-      zoom: Number(this.dataset.zoom) || 13,
+      zoom: (Number(this.dataset.zoom) || 13) - (preview ? PREVIEW_ZOOM_OUT : 0),
       place: this.place,
       base: outsideCoverage([lon, lat, lon, lat]) ? 'Topographic' : 'Map',
-      preview: Boolean(this.closest('.cover-meta-map')),
+      preview,
       overlays: () => dotLayers(this.mapObj, [point(lon, lat)]),
     });
     this.mapObj.render();
+    if (preview) this.previewOpensOnClick();
     this.finishInit();
+  }
+
+  // A preview is a picture of the place: a click anywhere on it opens the full-screen map (the maximize button stays the keyboard way in), and it only pans there.
+  previewOpensOnClick() {
+    const { map } = this.mapObj;
+    map.dragPan.disable();
+    map.doubleClickZoom.disable();
+    map.on('click', () => {
+      if (active !== this) this.open();
+    });
   }
 
   // Places mode: every [data-lat] row becomes a dot, named and linked from the row's first link. Rows without coordinates stay in the table, unmapped.
@@ -527,6 +540,10 @@ class PlaceMap extends HTMLElement {
     overlayFrame.append(this.canvas); // move the SAME map into the overlay
     this.preview = 'placeMapPreview' in this.canvas.dataset;
     delete this.canvas.dataset.placeMapPreview;
+    if (this.preview) {
+      this.mapObj.map.dragPan.enable();
+      this.mapObj.map.doubleClickZoom.enable();
+    }
     overlay.setAttribute('data-open', '');
     overlay.setAttribute('aria-label', this.place ? `Map showing ${this.place}` : 'Interactive map');
     this.mapObj.map.getCanvas().setAttribute('aria-label', this.place ? `Interactive map of ${this.place}` : 'Interactive map of this location');
@@ -544,7 +561,11 @@ class PlaceMap extends HTMLElement {
     overlay.removeAttribute('data-open');
     document.body.style.overflow = '';
     this.box.prepend(this.canvas); // move the map back inline
-    if (this.preview) this.canvas.dataset.placeMapPreview = '';
+    if (this.preview) {
+      this.canvas.dataset.placeMapPreview = '';
+      this.mapObj.map.dragPan.disable();
+      this.mapObj.map.doubleClickZoom.disable();
+    }
     this.mapObj.map.getCanvas().setAttribute('aria-label', this.place ? `Map of ${this.place}` : 'Map of this location');
     requestAnimationFrame(() => this.mapObj.map.resize());
     active = null;

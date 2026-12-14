@@ -239,6 +239,10 @@ place-map > .place-map-live + :not(script, link) {
 [data-place-map-preview].maplibregl-map :is(.maplibregl-ctrl-group, .place-map-tiles, .maplibregl-ctrl-attrib) {
   display: none;
 }
+/* A click on the preview opens the full-screen map. */
+[data-place-map-preview].maplibregl-map .maplibregl-canvas-container.maplibregl-interactive {
+  cursor: zoom-in;
+}
 [data-place-map-canvas].maplibregl-map .maplibregl-ctrl-group {
   background: var(--place-map-chrome);
   border: 1px solid var(--place-map-chrome-border);

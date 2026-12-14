@@ -136,6 +136,23 @@
   padding: 0;
 }
 
+/* Beside the details the map stretches to their height, as a Sidebar's children do by default, and never gets shorter than its own ratio; stacked, it keeps the ratio. */
+.cover-meta > .cover-meta-map {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+}
+
+.cover-meta-map :is(is-land, place-map) {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.cover-meta-map .place-map-live {
+  flex-grow: 1;
+}
+
 /* A photo's map in the cover's place: the cover's corners, and no padding down to the next line inside the card. */
 .cover-meta-map .place-map-live {
   border-radius: var(--cover-radius, var(--border-radius-medium));
