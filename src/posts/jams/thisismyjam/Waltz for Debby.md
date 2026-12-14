@@ -9,13 +9,13 @@ coverColor: gray
 genre:
   - '[[jazz]]'
 draft: false
-album: null
+album: Waltz for Debby
 artist: '[[Monica Zetterlund with Bill Evans Trio]]'
 favoriteTrack: null
 favoriteTrackUrl: null
 odesliUrl: null
 similar: null
 source: https://www.youtube.com/watch?v=sTc01k-F5c0
-year: null
+year: 1964
 youtubeSlug: sTc01k-F5c0
 ---

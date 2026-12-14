@@ -1,9 +1,9 @@
 ---
-title: Spiderland (Full Album)
+title: Spiderland
 draft: false
 date: 2014-08-07
 artist: "[[Slint]]"
-album:
+album: Spiderland
 source: https://www.youtube.com/watch?v=q-o3l8uKloM
 cover: /assets/images/listening/2014-08-07-spiderland-full-album.jpg
 coverColor: gray

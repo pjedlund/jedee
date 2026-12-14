@@ -1,7 +1,9 @@
 ---
-title: "Dracula Mountian"
+title: "Dracula Mountain"
 draft: false
 date: 2014-05-10
+redirectFrom:
+  - /jams/dracula-mountian/
 artist: "[[Lightning Bolt]]"
 album: "Wonderful Rainbow"
 source: https://music.apple.com/us/album/dracula-mountain/1462800875

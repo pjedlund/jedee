@@ -2,6 +2,8 @@
 title: "Jan Johansson quartet live 196x"
 draft: false
 date: 2013-12-27
+redirectFrom:
+  - /jams/jon-johansson-quartet-live-196x/
 artist: "[[Jan Johansson quartet]]"
 kind: live
 album:
