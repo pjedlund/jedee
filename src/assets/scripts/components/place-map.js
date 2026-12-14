@@ -266,7 +266,7 @@ function buildOverlay() {
   closeBtn.type = 'button';
   closeBtn.className = 'place-map-overlay-close';
   closeBtn.setAttribute('aria-label', 'Close map');
-  closeBtn.innerHTML = '<svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 256 256" fill="currentColor"><path d="M208.49 191.51a12 12 0 0 1-17 17L128 145l-63.51 63.49a12 12 0 0 1-17-17L111 128L47.51 64.49a12 12 0 0 1 17-17L128 111l63.51-63.52a12 12 0 0 1 17 17L145 128Z"/></svg>'; // a copy of misc/x.svg (Phosphor x-bold): the shortcode can't reach a button built in JS
+  closeBtn.innerHTML = '<svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 256 256" fill="currentColor"><path d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m37.66 130.34a8 8 0 0 1-11.32 11.32L128 139.31l-26.34 26.35a8 8 0 0 1-11.32-11.32L116.69 128l-26.35-26.34a8 8 0 0 1 11.32-11.32L128 116.69l26.34-26.35a8 8 0 0 1 11.32 11.32L139.31 128Z"/></svg>'; // a copy of misc/x-circle.svg (Phosphor x-circle-fill): the shortcode can't reach a button built in JS
 
   overlayFrame = document.createElement('div');
   overlayFrame.className = 'place-map-overlay-frame';
