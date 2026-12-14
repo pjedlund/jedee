@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-14] enrich | Music credits: plain subtitle words, placeUrl, the empty-part separator
+
+[[Music credits]] now says the subtitle's "and" and "in" are plain type, that `placeUrl` links a venue in the details list, and why a studio jam's subtitle ended in a stray separator: Nunjucks's `| safe` makes an empty string count as filled in, so `| select` kept it.
+
 ## [2026-12-14] enrich | Live jams: subtitle, eventName, in-text videos
 
 A set or show's subtitle now reads "Four Tet | DJ set *in* Gothenburg | 14 Aug 2026", and `eventName` names the event in the breadcrumb when the title doesn't; [[Music credits]] covers both. A jam's video moved under the heading, and `{% youtube "slug" %}` puts a player in a post's text; see [[The YouTube embed]].
