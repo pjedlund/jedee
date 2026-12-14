@@ -10,7 +10,7 @@ schema: BlogPosting
     {% set placeLine = [(place if place != title else ""), region] | select | join(", ") %}
     {% set eventDay = (eventDate | formatDate(words.dateLong)) if eventDate else "" %}
     {% set performedWhere = region or place %}
-    {% set performedLine %}{% if jamKind in ["live", "dj-set"] %}{{ kindLabels[jamKind] }}{% if performedWhere %} <span class="subtitle-connector">{{ words.inRegion }}</span> {{ performedWhere }}{% endif %}{% elif kindLabels[jamKind] %}{{ placeLine }}{% endif %}{% endset %}
+    {% set performedLine %}{% if jamKind in ["live", "dj-set"] %}{{ kindLabels[jamKind] }}{% if performedWhere %} {{ words.inRegion }} {{ performedWhere }}{% endif %}{% elif kindLabels[jamKind] %}{{ placeLine }}{% endif %}{% endset %}
     {% from 'partials/meta-row.njk' import nameList %}
     {% set performers = (nameList(artist, words.and) | trim) if artist else "" %}
     {% if not subtitle %}
