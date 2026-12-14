@@ -5,6 +5,7 @@ draft: false
 date: 2026-12-07T20:31:22+01:00
 artist: "[[Four Tet]]"
 place: Slottsskogen
+placeUrl: https://www.wayoutwest.se/
 region: Gothenburg
 eventDate: 2026-08-14
 source: https://www.youtube.com/watch?v=Jt5o-KdPC4A
