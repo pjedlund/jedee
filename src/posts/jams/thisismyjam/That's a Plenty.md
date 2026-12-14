@@ -10,6 +10,7 @@ coverColor: green
 description:
 genre:
   - "[[dixieland]]"
+  - "[[instrumental]]"
 year: 2000
 favoriteTrack:
 favoriteTrackUrl:

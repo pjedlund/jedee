@@ -11,6 +11,7 @@ description:
 genre:
   - "[[bluegrass]]"
   - "[[country]]"
+  - "[[instrumental]]"
 year: 2005
 favoriteTrack:
 favoriteTrackUrl:
