@@ -1,3 +1,5 @@
+import {unwikilink} from './filters/unwikilink.js';
+
 // Builds the /search.json index. Pure functions over collection items, so the whole thing is unit-testable without Eleventy — see tests/search-index.test.js.
 
 // ⚠ Order matters: fenced code and images go before links, or their inner brackets are eaten as link syntax first.
@@ -37,6 +39,18 @@ const activityLine = data => {
   return (place.length ? place : fallback).join(' · ');
 };
 
+// A live, DJ-set or radio jam's breadcrumb line ("Four Tet at Way Out West", "Title on BBC"), put before its excerpt; mirrors breadcrumb-leaf.njk.
+const names = (value, and) => {
+  const list = [unwikilink(value)].flat().filter(Boolean);
+  return list.length > 1 ? `${list.slice(0, -1).join(', ')} ${and} ${list.at(-1)}` : list.join('');
+};
+export const eventLine = (data, words = {}) => {
+  if (data.category !== 'jam') return '';
+  if (['live', 'dj-set'].includes(data.jamKind) && data.artist) return `${names(data.artist, words.and ?? 'and')} ${words.atEvent ?? 'at'} ${data.eventName || data.title}`;
+  if (data.jamKind === 'radio' && data.station && data.station !== data.title) return `${data.title} ${words.onStation ?? 'on'} ${data.station}`;
+  return '';
+};
+
 // The line shown under a result whose post has no body: its description, the computed one jams, films and books get (og-card.js), or the activity line.
 const summaryLine = data => data.description || data.autoDescription || (data.category === 'activity' ? activityLine(data) : '');
 
@@ -56,7 +70,7 @@ export const fieldText = (data, path) => {
 };
 
 // `searchTerms:` in front matter adds words the page doesn't say itself (acronyms, nicknames) to the match text only; `fields` (settings.yaml `search.fields`) adds the type's front-matter fields, such as a jam's artist.
-const toEntry = (item, fields = [], typeWords = '') => {
+const toEntry = (item, fields = [], typeWords = '', words = {}) => {
   const {title = '', description = '', tags = [], searchTerms = ''} = item.data;
   const body = item.data.page?.rawInput ?? '';
   const searchableTags = tags.filter(tag => tag !== 'posts' && tag !== 'searchable');
@@ -65,17 +79,17 @@ const toEntry = (item, fields = [], typeWords = '') => {
     title,
     type: item.data.category || 'page',
     date: item.date ? item.date.getTime() : 0,
-    text: excerpt(body) || excerpt(summaryLine(item.data)),
+    text: excerpt([eventLine(item.data, words), stripMarkdown(body) || summaryLine(item.data)].filter(Boolean).join(' · ')),
     ...((searchTerms.length || typeWords) && {terms: fold(`${[searchTerms].flat().join(' ')} ${typeWords}`.trim().toLowerCase())}),
     keywords: fold(stripMarkdown(`${title} ${description} ${searchableTags.join(' ')} ${[searchTerms].flat().join(' ')} ${fields.map(path => fieldText(item.data, path)).join(' ')} ${typeWords} ${body}`).toLowerCase())
   };
 };
 
 // `postTypes` (navigation.js) puts the type's name — "jam", "Jams" — in every post's `terms`, so a post outranks pages that merely mention its type, and adds one entry per archive page, dated just after its newest post so it leads the title matches.
-export const buildIndex = (collections, {types = [], only = {}, fields = {}} = {}, postTypes = []) =>
+export const buildIndex = (collections, {types = [], only = {}, fields = {}} = {}, postTypes = [], words = {}) =>
   types.flatMap(type => {
     const nav = postTypes.find(postType => postType.collection === type);
-    const entries = (collections[type] || []).filter(item => matchesOnly(item, only[type])).map(item => toEntry(item, fields[type], nav ? `${type} ${nav.text}` : ''));
+    const entries = (collections[type] || []).filter(item => matchesOnly(item, only[type])).map(item => toEntry(item, fields[type], nav ? `${type} ${nav.text}` : '', words));
     if (!nav || !entries.length) return entries;
     const archive = {url: nav.url, title: nav.text, type, date: Math.max(...entries.map(entry => entry.date)) + 1, text: '', keywords: `${type} ${nav.text}`.toLowerCase()};
     return [archive, ...entries];

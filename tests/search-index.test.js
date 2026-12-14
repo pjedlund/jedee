@@ -201,3 +201,17 @@ test('buildIndex: a body-less training with only numbers shows its type and dist
   const [entry] = buildIndex({ activity: [item({ title: 'MOK Thursday', category: 'activity', eventType: 'training', distanceKm: 6.18 })] }, { types: ['activity'] })
   assert.equal(entry.text, 'Training · 6.18 km')
 })
+
+test('buildIndex: a live jam puts "Artist at Event" before its excerpt', () => {
+  const jams = [
+    item({ title: 'Way Out West', category: 'jam', jamKind: 'dj-set', artist: '[[Four Tet]]' }, 'Embedding it here.'),
+    item({ title: 'Joke title', category: 'jam', jamKind: 'live', artist: ['[[A]]', '[[B|Bee]]', 'C'], eventName: 'Fasching' }),
+    item({ title: 'Show', category: 'jam', jamKind: 'radio', station: 'BBC' }),
+    item({ title: 'Album', category: 'jam', jamKind: 'album', artist: 'X' }, 'Body')
+  ]
+  const [a, b, c, d] = buildIndex({ jam: jams }, { types: ['jam'] })
+  assert.equal(a.text, 'Four Tet at Way Out West · Embedding it here.')
+  assert.equal(b.text, 'A, Bee and C at Fasching')
+  assert.equal(c.text, 'Show on BBC')
+  assert.equal(d.text, 'Body')
+})
