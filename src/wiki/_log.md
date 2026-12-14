@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-14] enrich | Search: a line for every result, accents ignored
+
+[[Site search]]: a post with no body now shows its description, the computed share-card line (jams, films, books) or an activity summary under its title, instead of the title alone; `keywords` and the query drop accents, so *agren* finds Ågren; and `search.fields` gained film plots, jam venues and events, orienteering maps and race details. The panel mockup re-shot. Written by Claude Code.
+
 ## [2026-12-14] enrich | Music credits: plain subtitle words, placeUrl, the empty-part separator
 
 [[Music credits]] now says the subtitle's "and" and "in" are plain type, that `placeUrl` links a venue in the details list, and why a studio jam's subtitle ended in a stray separator: Nunjucks's `| safe` makes an empty string count as filled in, so `| select` kept it.
