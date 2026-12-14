@@ -215,3 +215,9 @@ test('buildIndex: a live jam puts "Artist at Event" before its excerpt', () => {
   assert.equal(c.text, 'Show on BBC')
   assert.equal(d.text, 'Body')
 })
+
+test('buildIndex: an archive entry shows its line from archiveLines', () => {
+  const postTypes = [{ text: 'Jams', url: '/jams/', collection: 'jam' }]
+  const [archive] = buildIndex({ jam: [item({ title: 'X', category: 'jam' }, 'Body')] }, { types: ['jam'] }, postTypes, {}, { jam: 'Mostly instrumental.' })
+  assert.equal(archive.text, 'Mostly instrumental.')
+})
