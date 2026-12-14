@@ -6,6 +6,10 @@ date: 2026-07-31
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
 
+
+## [2026-12-14] enrich | Search: archive entries get a line too
+
+[[Site search]]: the archive entries (*Jams*, *Activities*…) now show their breadcrumb tagline, or their archive page's description, under the title. Written by Claude Code.
 ## [2026-12-14] enrich | Search: live jams lead with their breadcrumb line
 
 [[Site search]]: a live, DJ-set or radio jam's result line now starts with its breadcrumb words (*Four Tet at Way Out West*) before the excerpt. Written by Claude Code.

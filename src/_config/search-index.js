@@ -85,12 +85,13 @@ const toEntry = (item, fields = [], typeWords = '', words = {}) => {
   };
 };
 
+// `archiveLines` maps a type to the line under its archive entry (its breadcrumb tagline, else its archive page's description).
 // `postTypes` (navigation.js) puts the type's name — "jam", "Jams" — in every post's `terms`, so a post outranks pages that merely mention its type, and adds one entry per archive page, dated just after its newest post so it leads the title matches.
-export const buildIndex = (collections, {types = [], only = {}, fields = {}} = {}, postTypes = [], words = {}) =>
+export const buildIndex = (collections, {types = [], only = {}, fields = {}} = {}, postTypes = [], words = {}, archiveLines = {}) =>
   types.flatMap(type => {
     const nav = postTypes.find(postType => postType.collection === type);
     const entries = (collections[type] || []).filter(item => matchesOnly(item, only[type])).map(item => toEntry(item, fields[type], nav ? `${type} ${nav.text}` : '', words));
     if (!nav || !entries.length) return entries;
-    const archive = {url: nav.url, title: nav.text, type, date: Math.max(...entries.map(entry => entry.date)) + 1, text: '', keywords: `${type} ${nav.text}`.toLowerCase()};
+    const archive = {url: nav.url, title: nav.text, type, date: Math.max(...entries.map(entry => entry.date)) + 1, text: excerpt(archiveLines[type] ?? ''), keywords: `${type} ${nav.text}`.toLowerCase()};
     return [archive, ...entries];
   });

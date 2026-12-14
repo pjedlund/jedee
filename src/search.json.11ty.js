@@ -15,7 +15,9 @@ export default class {
     };
   }
 
-  render({collections, words}) {
-    return JSON.stringify({search: buildIndex(collections, search, navigation.postTypes, words)});
+  render({collections, words, settings}) {
+    const archivePages = Object.fromEntries((collections.all ?? []).filter(item => item.data.archiveType).map(item => [item.data.archiveType, item.data.description]));
+    const archiveLines = Object.fromEntries((search.types ?? []).map(type => [type, settings.taglines?.[type] || archivePages[type] || '']));
+    return JSON.stringify({search: buildIndex(collections, search, navigation.postTypes, words, archiveLines)});
   }
 }
