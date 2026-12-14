@@ -3,13 +3,15 @@ title: "Rodeohead"
 draft: false
 date: 2012-12-20
 artist: "[[Hard 'n Phirm]]"
-album:
+album: Horses and Grasses
 source: https://www.youtube.com/watch?v=-BGFAP6JJrk
 cover: /assets/images/listening/2012-12-20-hard-n-phirm.jpg
 coverColor: red
 description:
 genre:
-year:
+  - "[[bluegrass]]"
+  - "[[country]]"
+year: 2005
 favoriteTrack:
 favoriteTrackUrl:
 similar:

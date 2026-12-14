@@ -12,7 +12,7 @@ genre:
   - "[[doom]]"
   - "[[noise]]"
   - "[[rock]]"
-year:
+year: 2008
 favoriteTrack:
 favoriteTrackUrl:
 similar:

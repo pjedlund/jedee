@@ -9,6 +9,9 @@ cover: /assets/images/listening/2013-07-22-n-r-solen-g-r-ner.jpg
 coverColor: green
 description:
 genre:
+  - "[[reggae]]"
+  - "[[dancehall]]"
+  - "[[hip-hop]]"
 year:
 favoriteTrack:
 favoriteTrackUrl:

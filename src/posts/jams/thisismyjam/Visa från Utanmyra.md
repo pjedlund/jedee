@@ -11,6 +11,7 @@ description:
 genre:
   - "[[jazz]]"
   - "[[folk]]"
+  - "[[instrumental]]"
 year: 2005
 favoriteTrack:
 favoriteTrackUrl:

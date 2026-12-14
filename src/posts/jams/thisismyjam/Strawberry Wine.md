@@ -12,7 +12,7 @@ genre:
   - "[[shoegaze]]"
   - "[[dream pop]]"
   - "[[noise pop]]"
-year:
+year: 1987
 favoriteTrack:
 favoriteTrackUrl:
 similar:

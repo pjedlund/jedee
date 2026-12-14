@@ -7,6 +7,7 @@ coverColor: orange
 genre:
   - '[[folk]]'
   - '[[classical]]'
+  - "[[instrumental]]"
 draft: false
 album: null
 arranger:

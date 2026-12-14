@@ -12,6 +12,7 @@ genre:
   - "[[electronic]]"
   - "[[downtempo]]"
   - "[[idm]]"
+  - "[[instrumental]]"
 year: 2010
 favoriteTrack:
 favoriteTrackUrl:

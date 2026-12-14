@@ -11,9 +11,10 @@ cover: https://f4.bcbits.com/img/a0714402240_10.jpg
 coverColor: gray
 description: 65/Milo by Kiasmos & Rival Consoles, released 27 March 20091. Kiasmos - 652. Kiasmos - Walled3. Rival Consoles - Milo4. Rival Consoles - Func5. Rival Consoles - ARPÓlafur Arnalds' new minimal techno side project KIASMOS shares split 12” debut with label colleague Ryan Lee West aka RIVAL CONSOLES. Icelandic neo-classical prodigy Ólafur Arnalds teams up with Bloodgroup mastermind Janus Rasmussen for a new project – KIASMOS. Erased Tapes Records release their first tracks ‘65’ and ‘Walled’ on March 30, 2009. As huge fans of label colleague Ryan Lee West alias RIVAL CONSOLES, Arnalds and Rasmussen share this debut split 12”/Download release ‘65/Milo’ with West, who contributes three more acidy, electro-laden tracks - ‘Milo’, ‘Func’ and ‘ARP’.
 genre:
-  - "[[Electronic]]"
-  - "[[Techno]]"
+  - "[[electronic]]"
+  - "[[techno]]"
   - "[[electronica]]"
+  - "[[instrumental]]"
 year: 2009
 favoriteTrack: "65"
 favoriteTrackUrl:

@@ -12,7 +12,7 @@ genre:
   - "[[post-rock]]"
   - "[[math-rock]]"
   - "[[post-hardcore]]"
-year:
+year: 1991
 favoriteTrack:
 favoriteTrackUrl:
 similar:

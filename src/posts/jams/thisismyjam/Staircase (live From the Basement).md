@@ -3,6 +3,9 @@ title: "Staircase (live From the Basement)"
 draft: false
 date: 2013-10-18
 artist: "[[Radiohead]]"
+kind: live
+eventName: From the Basement
+region: London
 album:
 source: https://www.youtube.com/watch?v=BhzQzyJUJTQ
 cover: /assets/images/listening/2013-10-18-staircase-live-from-the-basement.jpg
@@ -12,7 +15,7 @@ genre:
   - "[[alternative rock]]"
   - "[[art rock]]"
   - "[[rock]]"
-year:
+year: 2011
 favoriteTrack:
 favoriteTrackUrl:
 similar:

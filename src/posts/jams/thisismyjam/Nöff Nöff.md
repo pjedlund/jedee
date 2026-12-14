@@ -9,6 +9,8 @@ cover: /assets/images/listening/2014-06-23-n-ff-n-ff.jpg
 coverColor: red
 description:
 genre:
+  - "[[rock]]"
+  - "[[punk]]"
 year:
 favoriteTrack:
 favoriteTrackUrl:

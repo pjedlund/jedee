@@ -11,7 +11,6 @@ description:
 genre:
   - "[[alternative]]"
   - "[[post-rock]]"
-  - "[[instrumental]]"
 year: 2001
 favoriteTrack:
 favoriteTrackUrl:

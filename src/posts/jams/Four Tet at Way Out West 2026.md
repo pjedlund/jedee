@@ -9,6 +9,7 @@ region: Gothenburg
 eventDate: 2026-08-14
 source: https://www.youtube.com/watch?v=Jt5o-KdPC4A
 cover: https://i.ytimg.com/vi/Jt5o-KdPC4A/maxresdefault.jpg
+coverColor: blue
 description: Four Tet at Way Out West, Gothenburg, the 14th of August, 2026
 genre:
   - "[[house]]"

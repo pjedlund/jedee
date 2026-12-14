@@ -12,7 +12,7 @@ genre:
   - "[[rock]]"
   - "[[alternative rock]]"
   - "[[indie rock]]"
-year:
+year: 1988
 favoriteTrack:
 favoriteTrackUrl:
 similar:

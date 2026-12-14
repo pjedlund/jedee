@@ -12,6 +12,7 @@ genre:
   - "[[rock]]"
   - "[[post-rock]]"
   - "[[experimental]]"
+  - "[[instrumental]]"
 year: 2011
 favoriteTrack:
 favoriteTrackUrl:

@@ -6,6 +6,7 @@ date: 2026-12-01T21:07:31+01:00
 artist:
   - "[[Röyksopp]]"
 place: Ritter Butzke
+placeUrl: https://club.ritterbutzke.com/
 region: Berlin
 source: https://www.youtube.com/watch?v=g1xoRFCSLNQ
 cover: https://i.ytimg.com/vi/g1xoRFCSLNQ/maxres1.jpg
