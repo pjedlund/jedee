@@ -27,6 +27,19 @@ export const excerpt = (text, limit = 140) => {
   return (lastSpace > 0 ? cut.substring(0, lastSpace) : cut).trim();
 };
 
+// Drops accents so "agren" finds "Ågren"; search.js folds the query the same way.
+export const fold = text => String(text).normalize('NFD').replace(/\p{Diacritic}/gu, '');
+
+// A body-less activity's line: where and how long, or for a club training with only numbers, "Training · 6.18 km".
+const activityLine = data => {
+  const place = [data.organiser, data.map, data.region, data.raceDistance].filter(Boolean);
+  const fallback = [data.eventType && data.eventType[0].toUpperCase() + data.eventType.slice(1), data.distanceKm && `${data.distanceKm} km`].filter(Boolean);
+  return (place.length ? place : fallback).join(' · ');
+};
+
+// The line shown under a result whose post has no body: its description, the computed one jams, films and books get (og-card.js), or the activity line.
+const summaryLine = data => data.description || data.autoDescription || (data.category === 'activity' ? activityLine(data) : '');
+
 // Every key in the `only` map for a type has to match that item's frontmatter, or the item is dropped.
 const matchesOnly = (item, rules) =>
   !rules || Object.entries(rules).every(([key, value]) => item.data[key] === value);
@@ -52,9 +65,9 @@ const toEntry = (item, fields = [], typeWords = '') => {
     title,
     type: item.data.category || 'page',
     date: item.date ? item.date.getTime() : 0,
-    text: excerpt(body),
-    ...((searchTerms.length || typeWords) && {terms: `${[searchTerms].flat().join(' ')} ${typeWords}`.trim().toLowerCase()}),
-    keywords: stripMarkdown(`${title} ${description} ${searchableTags.join(' ')} ${[searchTerms].flat().join(' ')} ${fields.map(path => fieldText(item.data, path)).join(' ')} ${typeWords} ${body}`).toLowerCase()
+    text: excerpt(body) || excerpt(summaryLine(item.data)),
+    ...((searchTerms.length || typeWords) && {terms: fold(`${[searchTerms].flat().join(' ')} ${typeWords}`.trim().toLowerCase())}),
+    keywords: fold(stripMarkdown(`${title} ${description} ${searchableTags.join(' ')} ${[searchTerms].flat().join(' ')} ${fields.map(path => fieldText(item.data, path)).join(' ')} ${typeWords} ${body}`).toLowerCase())
   };
 };
 

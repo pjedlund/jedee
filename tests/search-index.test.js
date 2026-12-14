@@ -3,7 +3,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
-import { stripMarkdown, excerpt, buildIndex } from '../src/_config/search-index.js'
+import { stripMarkdown, excerpt, fold, buildIndex } from '../src/_config/search-index.js'
 
 // Minimal stand-in for an Eleventy collection item.
 const item = (data, rawInput = '', url = '/x/') => ({
@@ -143,7 +143,7 @@ test('buildIndex: `fields` adds front-matter values, wikilinks, lists and nested
   const jam = item({ title: 'Röd Jord', category: 'jam', artist: '[[Kapten Röd]]', genre: ['[[reggae]]'] }, 'Body')
   const photo = item({ title: 'Pier', category: 'photo', photo: { caption: 'Harbour pier at dusk', film: 'Kodak Ektar 100' } }, 'Body')
   const [j, p] = buildIndex({ jam: [jam], photo: [photo] }, { types: ['jam', 'photo'], fields: { jam: ['artist', 'genre', 'missing'], photo: ['photo.caption', 'photo.film'] } })
-  assert.match(j.keywords, /kapten röd/)
+  assert.match(j.keywords, /kapten rod/)
   assert.match(j.keywords, /reggae/)
   assert.match(p.keywords, /harbour pier at dusk/)
   assert.match(p.keywords, /kodak ektar/)
@@ -169,4 +169,35 @@ test('buildIndex: postTypes adds the type name to each post and an archive entry
 
 test('buildIndex: an empty type gets no archive entry', () => {
   assert.deepEqual(buildIndex({ jam: [] }, { types: ['jam'] }, [{ text: 'Jams', url: '/jams/', collection: 'jam' }]), [])
+})
+
+test('fold: drops accents but keeps the letters', () => {
+  assert.equal(fold('Ågren Öberg Järvi café'), 'Agren Oberg Jarvi cafe')
+})
+
+test('buildIndex: keywords and terms are folded, so a plain-letter query finds an accented name', () => {
+  const [entry] = buildIndex({ jam: [item({ title: 'X', category: 'jam', searchTerms: 'Ågren' }, 'Mats Öberg')] }, { types: ['jam'] })
+  assert.match(entry.keywords, /mats oberg/)
+  assert.equal(entry.terms, 'agren')
+})
+
+test('buildIndex: a body-less post shows its description, then its computed description', () => {
+  const [a, b] = buildIndex({ jam: [item({ title: 'A', category: 'jam', description: 'Hand-written line', autoDescription: 'Computed' }), item({ title: 'B', category: 'jam', autoDescription: 'Monica Zetterlund (1964) · jazz' })] }, { types: ['jam'] })
+  assert.equal(a.text, 'Hand-written line')
+  assert.equal(b.text, 'Monica Zetterlund (1964) · jazz')
+})
+
+test('buildIndex: the body wins over the description for the shown text', () => {
+  const [entry] = buildIndex({ note: [item({ title: 'N', category: 'note', description: 'Desc' }, 'Body')] }, { types: ['note'] })
+  assert.equal(entry.text, 'Body')
+})
+
+test('buildIndex: a body-less activity shows organiser, map, region and race distance', () => {
+  const [entry] = buildIndex({ activity: [item({ title: 'O', category: 'activity', organiser: 'Lunds OK', region: 'Småland', raceDistance: 'Long' })] }, { types: ['activity'] })
+  assert.equal(entry.text, 'Lunds OK · Småland · Long')
+})
+
+test('buildIndex: a body-less training with only numbers shows its type and distance', () => {
+  const [entry] = buildIndex({ activity: [item({ title: 'MOK Thursday', category: 'activity', eventType: 'training', distanceKm: 6.18 })] }, { types: ['activity'] })
+  assert.equal(entry.text, 'Training · 6.18 km')
 })
