@@ -15,7 +15,7 @@ export default class {
     };
   }
 
-  render({collections}) {
-    return JSON.stringify({search: buildIndex(collections, search, navigation.postTypes)});
+  render({collections, words}) {
+    return JSON.stringify({search: buildIndex(collections, search, navigation.postTypes, words)});
   }
 }

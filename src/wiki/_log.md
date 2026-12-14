@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+
+## [2026-12-14] enrich | Search: live jams lead with their breadcrumb line
+
+[[Site search]]: a live, DJ-set or radio jam's result line now starts with its breadcrumb words (*Four Tet at Way Out West*) before the excerpt. Written by Claude Code.
 ## [2026-12-14] enrich | Search: a line for every result, accents ignored
 
 [[Site search]]: a post with no body now shows its description, the computed share-card line (jams, films, books) or an activity summary under its title, instead of the title alone; `keywords` and the query drop accents, so *agren* finds Ågren; and `search.fields` gained film plots, jam venues and events, orienteering maps and race details. The panel mockup re-shot. Written by Claude Code.
