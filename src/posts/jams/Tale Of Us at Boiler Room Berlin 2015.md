@@ -4,6 +4,8 @@ kind: dj-set
 draft: false
 date: 2026-06-03
 artist: "[[Tale Of Us]]"
+place: Arena Berlin
+placeUrl: https://www.arena.berlin/
 region: Berlin
 eventDate: 2015-11-05
 source: https://album.link/us/i/1504731675
