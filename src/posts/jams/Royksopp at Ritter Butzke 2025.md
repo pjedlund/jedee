@@ -8,6 +8,7 @@ artist:
 place: Ritter Butzke
 placeUrl: https://club.ritterbutzke.com/
 region: Berlin
+eventDate: 2025-02-28
 source: https://www.youtube.com/watch?v=g1xoRFCSLNQ
 cover: https://i.ytimg.com/vi/g1xoRFCSLNQ/maxres1.jpg
 coverColor: blue
