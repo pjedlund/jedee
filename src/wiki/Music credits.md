@@ -63,7 +63,7 @@ The 120 older jams store `artist` as a plain string. The code reads both forms, 
 
 ## Sets, live shows and radio
 
-A DJ set or a concert has no album: what names it is the event. Such a jam sets `kind:` (`live`, `dj-set` or `radio`; every other jam is worked out as an album when its title is its album's name, otherwise a track, as `jamKind` in `jams.11tydata.js`). The title is the event ("Way Out West"), the performer stays in `artist`, and `place`, `region` and `eventDate` say where and when, the same `place` and `region` that field recordings use. A radio jam names its `station`.
+A DJ set or a concert has no album: what names it is the event. Such a jam sets `kind:` (`live`, `dj-set` or `radio`; every other jam is worked out as an album when its title is its album's name, otherwise a track, as `jamKind` in `jams.11tydata.js`). The title is the event ("Way Out West"), the performer stays in `artist`, and `place`, `region` and `eventDate` say where and when, the same `place` and `region` that field recordings use; `placeUrl` links the venue's name in the details list ("[Fasching](https://www.fasching.se/), Stockholm"), the town staying plain. A radio jam names its `station`.
 
 ```yaml
 title: Way Out West

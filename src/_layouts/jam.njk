@@ -70,7 +70,12 @@ schema: BlogPosting
               {{ metaRow(artistLabel, artist) }}
               {{ metaRow(words.album, album) }}
               {# A row that only repeats the heading is left out: a set is titled by its venue, a radio jam may be titled by its station. #}
-              {{ metaRow(words.place, placeLine) }}
+              {# `placeUrl` links the venue's name, the town after it stays plain. #}
+              {% if placeUrl and place and place != title %}
+                <dt>{{ words.place }}</dt><dd><a href="{{ placeUrl }}">{{ place | unwikilink }}</a>{% if region %}, {{ region }}{% endif %}</dd>
+              {% else %}
+                {{ metaRow(words.place, placeLine) }}
+              {% endif %}
               {{ metaRow(words.station, station if station != title else "") }}
               {# A set, show or broadcast is dated by when it happened (its year if that's all there is); a record by its release year. #}
               {% if kindLabels[jamKind] %}
