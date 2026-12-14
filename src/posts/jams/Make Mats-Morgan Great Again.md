@@ -18,6 +18,7 @@ genre:
   - "[[jazz]]"
   - "[[experimental]]"
   - "[[progressive rock]]"
+  - "[[instrumental]]"
 year: 2023
 favoriteTrack:
 favoriteTrackUrl:
