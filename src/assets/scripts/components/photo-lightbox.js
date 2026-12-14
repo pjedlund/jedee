@@ -25,8 +25,8 @@ class PhotoLightbox extends HTMLElement {
       wheelToZoom: true,
       // Almost black, so the page doesn't show through behind the photo (PhotoSwipe's default is 0.8).
       bgOpacity: 0.95,
-      // A copy of misc/x.svg (Phosphor x-bold) in PhotoSwipe's icon shape: the wider viewBox draws the X 14px across, like the zoom magnifier.
-      closeSVG: '<svg aria-hidden="true" class="pswp__icn" viewBox="-64 -64 384 384" width="32" height="32"><use class="pswp__icn-shadow" href="#pswp__icn-close" style="stroke-width:24"/><path id="pswp__icn-close" d="M208.49 191.51a12 12 0 0 1-17 17L128 145l-63.51 63.49a12 12 0 0 1-17-17L111 128L47.51 64.49a12 12 0 0 1 17-17L128 111l63.51-63.52a12 12 0 0 1 17 17L145 128Z"/></svg>'
+      // A copy of misc/x-circle.svg (Phosphor x-circle-fill) in PhotoSwipe's icon shape: the wider viewBox draws the circle 20px across.
+      closeSVG: '<svg aria-hidden="true" class="pswp__icn" viewBox="-32 -32 320 320" width="32" height="32"><use class="pswp__icn-shadow" href="#pswp__icn-close" style="stroke-width:24"/><path id="pswp__icn-close" d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m37.66 130.34a8 8 0 0 1-11.32 11.32L128 139.31l-26.34 26.35a8 8 0 0 1-11.32-11.32L116.69 128l-26.35-26.34a8 8 0 0 1 11.32-11.32L128 116.69l26.34-26.35a8 8 0 0 1 11.32 11.32L139.31 128Z"/></svg>'
     });
     // Until the AVIF check has finished, slides use the JPEG srcset.
     this.lightbox.addFilter('itemData', itemData => {
