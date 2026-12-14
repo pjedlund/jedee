@@ -29,16 +29,19 @@ const iconFor = type => {
   return template ? template.content.cloneNode(true) : document.createDocumentFragment();
 };
 
+// Drops accents, as the index does (search-index.js), so "agren" and "ågren" both find Ågren.
+const fold = text => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+
 // Title and searchTerms matches rank above body-only matches; newest first within each group.
 const rank = (entries, query) => {
-  const titled = entry => `${entry.title} ${entry.terms || ''}`.toLowerCase().includes(query);
+  const titled = entry => fold(`${entry.title} ${entry.terms || ''}`).includes(query);
   return entries.sort((a, b) => titled(b) - titled(a) || b.date - a.date);
 };
 
 const search = (index, query) => {
-  const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const terms = fold(query).split(/\s+/).filter(Boolean);
   if (!terms.length) return [];
-  return rank(index.filter(entry => terms.every(term => entry.keywords.includes(term))), query.toLowerCase());
+  return rank(index.filter(entry => terms.every(term => entry.keywords.includes(term))), fold(query));
 };
 
 const row = (entry, position) => {
@@ -57,7 +60,7 @@ const row = (entry, position) => {
   title.textContent = entry.title;
   link.appendChild(title);
 
-  // Many entries have no body (jams, orienteering activities): leave the element out rather than render an empty gap.
+  // An entry with neither body nor summary line has no text: leave the element out rather than render an empty gap.
   if (entry.text) {
     const text = document.createElement('span');
     text.className = 'search-result-text';

@@ -106,11 +106,17 @@ search:
     activity:
       - organiser
       - region
+      - map
+      - class
+      - discipline
+      - raceDistance
+      - eventClassification
     audio:
       - place
       - region
       - recorder
       - mic
+      - windProtection
     event:
       - event.location
     jam:
@@ -123,20 +129,32 @@ search:
       - genre
       - favoriteTrack
       - similar
+      - kind
+      - eventName
+      - place
+      - region
+      - station
+      - aliases
     photo:
       - photo.caption
       - photo.film
       - photo.format
+      - photo.exposure
+      - photo.development
+      - photo.scanner
     reading:
       - subtitle
       - author
       - translator
       - publisher
       - genre
+      - firstPublished
     watching:
       - director
       - cast
       - genre
+      - year
+      - plot
   only:
     activity:
       activityType: orienteering

@@ -1,7 +1,7 @@
 ---
 description: "Searching a static site without a server or a search library: a JSON index written at build time, fetched once and filtered in the browser."
 date: 2026-09-02
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 A static site has no server to ask, so search has to happen somewhere else. Three places are available, and the choice is mostly about how many entries there are.
@@ -40,8 +40,8 @@ search:
     activity:
       activityType: orienteering
   fields:
-    jam: [artist, album, genre, favoriteTrack, similar]
-    photo: [photo.caption, photo.film, photo.format]
+    jam: [artist, album, genre, favoriteTrack, similar, eventName, place]
+    watching: [director, cast, genre, year, plot]
 ```
 
 `enabled: false` does three things at once and only one of them is written anywhere: the index template's `permalink` returns `false` so no `/search.json` is emitted; one `{% if %}` in `partials/header.njk` skips the partial; and because the partial is what pulls in its CSS and JS through `{% css "local" %}` and `{% js "defer" %}`, skipping it is what actually stops both from shipping. That last point is why the panel is a plain Nunjucks partial rather than a WebC component — the same reason [[The main menu]] is one.
@@ -50,7 +50,7 @@ search:
 
 Activities are the one type where the whole collection is the wrong unit, so `only` narrows them by a front-matter key: 113 of 180 are orienteering, with real event and forest names worth looking up months later, while the rest carry Strava's defaults including 24 posts called "Morning Run". `only` is deliberately a general key/value match rather than an orienteering flag — it is the same few lines either way, and it keeps the answer to "what is searchable?" inside the dial.
 
-`fields` (shortened above; the file has one list per type) adds a type's front-matter values to `keywords`, because several types keep their most searched words outside the body: a jam's artist, a book's author and translator, a film's director and cast, a photo's film stock, an event's venue, a recording's gear, an orienteering race's club and region. A dotted path reaches into an object (`photo.caption`, `event.location`), and lists and wikilinks are flattened like the body. ⚠ Until 2026-11-26 none of these were indexed: *Kapten Röd* found nothing, because the artist lives only in `artist: "[[Kapten Röd]]"`. A new post type with new fields needs its list here too.
+`fields` (shortened above; the file has one list per type) adds a type's front-matter values to `keywords`, because several types keep their most searched words outside the body: a jam's artist, a book's author and translator, a film's director and cast, a film's plot, a photo's film stock, an event's venue, a recording's gear, a live jam's venue and event, an orienteering race's club, region and map. A dotted path reaches into an object (`photo.caption`, `event.location`), and lists and wikilinks are flattened like the body. ⚠ Until 2026-11-26 none of these were indexed: *Kapten Röd* found nothing, because the artist lives only in `artist: "[[Kapten Röd]]"`. A new post type with new fields needs its list here too.
 
 Standalone prose pages are not in any post collection, so they opt in with `tags: ["searchable"]`, which gives a real `collections.searchable` the index can list beside the post types. `searchable` has to join `SYSTEM_TAGS` in `src/_config/collections.js` in the same edit — every other tag on this site is a public page, and without that one word `/tags/searchable/` quietly appears in the tag index.
 
@@ -65,7 +65,9 @@ eleventyImport: {collections: search.types}
 
 `permalink` as a function receives the **data object**, so it is `data.settings`, not a bare `settings`. And `eleventyImport.collections` is resolved *before* the data cascade runs, so the type list cannot come from `data` — the template reads `settings.yaml` off disk at module load, the same way `eleventy.config.js` already does for the wiki dial.
 
-Each entry carries `url`, `title`, `type`, `date`, a ~140-character `text` excerpt, and a lowercased `keywords` string holding title, description, tags, the type's `fields` and the whole body. Only `keywords` is matched against; the rest is for rendering.
+Each entry carries `url`, `title`, `type`, `date`, a ~140-character `text` excerpt, and a `keywords` string holding title, description, tags, the type's `fields` and the whole body. Only `keywords` is matched against; the rest is for rendering.
+
+`keywords` and `terms` are lowercased and have their accents removed (`fold()`: `normalize('NFD')`, then drop `\p{Diacritic}`), and `search.js` folds the query the same way, so *agren* and *ågren* both find Ågren. Before 2026-12-14 the letters had to be typed exactly, which on a site full of Swedish names meant a keyboard without å, ä and ö found nothing.
 
 The type's name is in every post too. `search.json.11ty.js` passes `navigation.postTypes` to the builder, which adds the collection key and the menu label (`jam Jams`, `watching Watching`) to each post's `keywords` and `terms`, and adds one entry per archive page (*Jams*, `/jams/`), dated a millisecond after its newest post so it leads. Before 2026-11-29 *jam* found only *Jamie* in a title and pages mentioning jams in passing, because no post names its type.
 
@@ -88,11 +90,11 @@ The rest of the strip is ordinary markdown: fenced code and images before links,
 
 Result rows are built client-side, so their per-type icons cannot be rendered per result. The partial emits one `<template data-search-icon="<type>">` per searchable type and the script clones the matching one.
 
-Close to half the index has no body at all — 153 of 342 entries counted on 2026-09-20, mostly jams (82) and orienteering activities (63), which carry a title and front matter and nothing else. It was 153 of 289 and a clear majority until the wiki joined the searchable types; the bodyless count has not moved, the bodied one grew around it. A row with only an icon and a title is still the common case rather than the edge case, so the row omits the excerpt element entirely rather than rendering an empty one that leaves a ragged gap in the list. Design a result row against the body-less half, not against the posts that happen to have prose.
+Close to half the index has no body at all — 153 of 342 entries counted on 2026-09-20, mostly jams (82) and orienteering activities (63), which carry a title and front matter and nothing else. Until 2026-12-14 those rows showed an icon and a title only. Now `text` falls back when the body is empty: the hand-written `description`, then the `autoDescription` that jams, films and books compute for their share cards (`og-card.js` — a jam's artist, year and genre, a film's plot, a book's author), then for an activity its organiser, map, region and race distance, or for a club training with only numbers its type and distance (*Training · 6.18 km*). The line also shows why a post matched: *Monica* finds *Waltz for Debby* by its artist, and the row now says so. Only the archive entries are left without one, and the row still omits the excerpt element when `text` is empty rather than leave a gap.
 
 <figure class="popout" data-wiki-mockup>
-  <img eleventy:formats="webp,png" src="/assets/images/wiki/site-search-panel.png" alt="A browser window with the search panel open under the header. The field holds the word night; below it seven results, each with a small type icon and a bold title. The first two, both orienteering activities, are a single line with no excerpt; the five below them — three wiki pages, a recipe and a jam — each carry two lines of gray excerpt text." width="1284" height="754">
-  <figcaption>The panel open on seven real hits for <code>night</code>, at a 1280px window. The top two rows are the common shape — icon and title, nothing else — and the row simply omits the excerpt element rather than leaving an empty one.</figcaption>
+  <img eleventy:formats="webp,png" src="/assets/images/wiki/site-search-panel.png" alt="A browser window with the search panel open under the header. The field holds the word night; below it seven results, each with a small type icon and a bold title. The first two, both orienteering activities, carry one short line naming the clubs, the region and the race length; the five below them — three wiki pages, a recipe and a jam — each carry two lines of gray excerpt text." width="1284" height="790">
+  <figcaption>The panel open on seven real hits for <code>night</code>, at a 1280px window. The two activities have no body, so their line is built from the clubs, region and race length.</figcaption>
 </figure>
 
 The include in `header.njk` is wrapped in an `{% if %}`, and the partial calls `{% svg %}`. That is the exact shape that once blanked the entire nav — see [[The interlinker's second render pass]]. It is safe only because `{% svg %}` is synchronous. If the panel ever renders empty with a green build, that is the first thing to check, not a template typo.
