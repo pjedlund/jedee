@@ -254,7 +254,7 @@ const point = (lon, lat, properties = {}) => ({ type: 'Feature', properties, geo
 let overlay;
 let overlayFrame;
 let closeBtn;
-const PREVIEW_ZOOM_OUT = 2; // how many zoom steps further out a details card's small map starts than the post's mapZoom
+const PREVIEW_ZOOM_OUT = 1; // how many zoom steps further out a details card's small map starts than the post's mapZoom
 let active = null; // the PlaceMap currently maximized
 
 function buildOverlay() {

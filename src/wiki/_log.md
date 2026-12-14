@@ -9,7 +9,7 @@ Append-only. One entry per ingest / query-filed / lint, newest first. Entry form
 
 ## [2026-12-14] enrich | The place map: the details-card map opens on click
 
-[[The place map]]: the small map in the details card stretches to the details' height, starts two zoom steps further out, and opens full screen on a click. Written by Claude Code.
+[[The place map]]: the small map in the details card stretches to the details' height, starts one zoom step further out, and opens full screen on a click. Written by Claude Code.
 
 ## [2026-12-14] enrich | Search: archive entries get a line too
 
