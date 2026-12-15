@@ -20,57 +20,49 @@ schema: BlogPosting
       </place-map>
     {% endif %}
 
-    {# The race map, small beside the stats and whole in the lightbox. Always a local scan, so {% imageKeys %} is safe here; `crop` shows a detail, moved by `coverFocus: "x% y%"`. #}
-    {% if cover %}
-      {%
-        imageKeys {
-          "src": cover,
-          "alt": coverAlt | default(words.coverFor | replace('{title}', title)),
-          "containerClass": "cover-zoom",
-          "imageClass": "cover",
-          "widths": [900, null],
-          "sizes": "14rem",
-          "crop": {"focus": coverFocus or "50% 50%"},
-          "lightbox": true
-        }
-      %}
-    {% endif %}
-
-    {# The recorded stats as a plain <dl>, since mf2 has no property for them; pace and speed are worked out here from the stored numbers. #}
-    <dl class="activity-stats | cluster">
-      {% if distanceKm %}
-        <div><dt>{{ words.distance }}</dt><dd>{{ distanceKm | withMiles }}</dd></div>
-      {% endif %}
-      <div><dt>{{ words.duration }}</dt><dd>{{ duration | itunesDuration }}</dd></div>
-      {% set pace = activityType | paceOrSpeed(distanceKm, duration) %}
-      {% if pace %}
-        <div><dt>{{ words.pace }}</dt><dd>{{ pace }}</dd></div>
-      {% endif %}
-      {% if hrAvg %}
-        <div><dt>{{ words.heartRate }}</dt><dd>{{ hrAvg }}{% if hrMax %} ({{ hrMax }} {{ words.max }}){% endif %}</dd></div>
-      {% endif %}
-      {% if elevationGain %}
-        <div><dt>{{ words.elevation }}</dt><dd>+{{ elevationGain }}&nbsp;m{% if elevationLoss %} / -{{ elevationLoss }}&nbsp;m{% endif %}</dd></div>
-      {% endif %}
-      {% if energyKcal %}
-        <div><dt>{{ words.energy }}</dt><dd>{{ energyKcal }}&nbsp;kcal</dd></div>
-      {% endif %}
-    </dl>
-
-    {% if stravaUrl or liveloxUrl or eventorUrl %}
-      <p class="cluster gutter-xs-s">
-        {% if stravaUrl %}<a class="button" data-small-button href="{{ stravaUrl }}">{{ words.viewOn }} Strava</a>{% endif %}
-        {% if liveloxUrl %}<a class="button" data-small-button href="{{ liveloxUrl }}">{{ words.viewOn }} Livelox</a>{% endif %}
-        {% if eventorUrl %}<a class="button" data-small-button href="{{ eventorUrl }}">{{ words.viewOn }} Eventor</a>{% endif %}
-      </p>
-    {% endif %}
-
     {# Captions are almost always Swedish, so activities.json sets captionLang "sv"; an English one sets `captionLang: en`. #}
     {% if content %}
       <div class="e-content | wrapper-pass flow"{% if captionLang %} lang="{{ captionLang }}"{% endif %}>
         {{ content | safe }}
       </div>
     {% endif %}
+
+    {# The race map beside the recorded stats, laid out like a jam's cover and details; mf2 has no property for the stats, so they are a plain <dl>. #}
+    {% set pace = activityType | paceOrSpeed(distanceKm, duration) %}
+    <div class="cover-meta | popout{% if cover %} sidebar{% endif %}">
+      {# Always a local scan, so {% imageKeys %} is safe here; `crop` shows a detail, moved by `coverFocus: "x% y%"`. #}
+      {% if cover %}
+        {%
+          imageKeys {
+            "src": cover,
+            "alt": coverAlt | default(words.coverFor | replace('{title}', title)),
+            "containerClass": "cover-zoom",
+            "imageClass": "cover",
+            "widths": [900, null],
+            "sizes": "14rem",
+            "crop": {"focus": coverFocus or "50% 50%"},
+            "lightbox": true
+          }
+        %}
+      {% endif %}
+      <section class="media-meta activity-stats | flow" aria-label="{{ words.activityDetails }}">
+        <dl>
+          {% if distanceKm %}<dt>{{ words.distance }}</dt><dd>{{ distanceKm | withMiles }}</dd>{% endif %}
+          <dt>{{ words.duration }}</dt><dd>{{ duration | itunesDuration }}</dd>
+          {% if pace %}<dt>{{ words.pace }}</dt><dd>{{ pace }}</dd>{% endif %}
+          {% if hrAvg %}<dt>{{ words.heartRate }}</dt><dd>{{ hrAvg }}{% if hrMax %} ({{ hrMax }} {{ words.max }}){% endif %}</dd>{% endif %}
+          {% if elevationGain %}<dt>{{ words.elevation }}</dt><dd>+{{ elevationGain }}&nbsp;m{% if elevationLoss %} / -{{ elevationLoss }}&nbsp;m{% endif %}</dd>{% endif %}
+          {% if energyKcal %}<dt>{{ words.energy }}</dt><dd>{{ energyKcal }}&nbsp;kcal</dd>{% endif %}
+        </dl>
+        {% if stravaUrl or liveloxUrl or eventorUrl %}
+          <p class="cluster gutter-xs-s">
+            {% if stravaUrl %}<a class="button" data-small-button href="{{ stravaUrl }}">{{ words.viewOn }} Strava</a>{% endif %}
+            {% if liveloxUrl %}<a class="button" data-small-button href="{{ liveloxUrl }}">{{ words.viewOn }} Livelox</a>{% endif %}
+            {% if eventorUrl %}<a class="button" data-small-button href="{{ eventorUrl }}">{{ words.viewOn }} Eventor</a>{% endif %}
+          </p>
+        {% endif %}
+      </section>
+    </div>
 
     {% include 'partials/backlinks.njk' %}
     {% include 'partials/entry-footer.njk' %}
@@ -86,5 +78,6 @@ schema: BlogPosting
   {%- include 'css/post.css' -%}
   {%- include 'css/activity.css' -%}
   {%- include 'css/cover.css' -%}
+  {%- include 'css/media-meta.css' -%}
   {%- if page.inputPath | routeGeoJSON -%}{%- include 'css/place-map.css' -%}{%- include 'css/place-map-overlay.css' -%}{%- include 'css/place-map-places.css' -%}{%- endif -%}
 {%- endcss -%}

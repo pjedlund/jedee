@@ -1,20 +1,5 @@
-/* ACTIVITY STATS: the recorded-data block on an activity post (activity.njk). */
-.activity-stats {
-  row-gap: var(--space-m);
-}
-
-.activity-stats > div {
-  display: flex;
-  flex-direction: column;
-}
-
-.activity-stats dt {
-  font-size: var(--size-step-min-1);
-}
-
+/* ACTIVITY STATS: the recorded numbers in an activity's details card (activity.njk), on top of media-meta.css. */
 .activity-stats dd {
-  margin-inline-start: 0;
-  font-size: var(--size-step-1);
   /* Same slot list as utilities/numerals.css, so the prose's old-style figures stay. */
   --nums-spacing: tabular-nums;
   font-variant-numeric: var(--nums-figure,) var(--nums-spacing,) var(--nums-fraction,) var(--nums-zero,);
