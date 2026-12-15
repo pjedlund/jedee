@@ -2,6 +2,8 @@
 title: "Månadens bana Bokskogen"
 date: "2025-03-08T13:04:13+01:00"
 activityType: orienteering
+place: Bokskogen
+town: Torup
 eventType: training
 distanceKm: 5.14
 duration: 2788

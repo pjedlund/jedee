@@ -5,24 +5,11 @@
   {%- if draft -%}
     <span class="button" data-small-button data-button-variant="tertiary">{{ words.draft }}</span>
   {%- endif %}
-  {# Activity pages only: the activity type with its glyph, then the unlinked day of the event; "Gym" is the weight-training label. #}
-  {%- if activityType %}
-    {%- set activityMeta = {
-      "orienteering": {"icon": "compass", "label": words.activityOrienteering},
-      "weight training": {"icon": "dumbbell", "label": words.activityGym},
-      "run": {"icon": "footprints", "label": words.activityRun},
-      "hike": {"icon": "mountain", "label": words.activityHike}
-    } -%}
-    {%- set at = activityMeta[activityType] -%}
-    {%- if at %}
-      <span class="meta-item" data-activity="{{ activityType | slugify }}">{% svg 'posts/' + at.icon, '', 'meta-icon' %}{{ at.label }}{% if date %}, <time class="dt-published" datetime="{{ date | toIsoString }}">{{ date | formatDate(words.dateEvent) }}</time>{% endif %}</span>
-    {%- endif %}
-  {%- endif %}
   {# The dates linked to GitHub, as one unbreakable item (meta-dates.njk, shared with wiki.njk); types that are logged rather than revised show no update date. #}
   {%- set loggedTypes = ['activity', 'bookmark', 'jam', 'like', 'repost', 'reply', 'rsvp'] %}
   {%- set hideUpdate = category in loggedTypes %}
   {%- set revision = page.inputPath | gitRevision(date) %}
-  {% if date and not (activityType and at) %}
+  {% if date %}
     {%- set mf2 = true %}{% include "partials/meta-dates.njk" %}
   {% endif %}
 </p>
