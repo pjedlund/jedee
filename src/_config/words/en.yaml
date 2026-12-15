@@ -91,6 +91,7 @@ metaTypoEmail: email it
 metaTypoSubject: Typo
 webmentionSource: The address of your response
 webmentionSend: Send
+webmentionPlaceholder: https://example.com/your-post
 webmentionAbout: 'It is sent as a'
 draft: draft
 readInSwedish: Läs på svenska
