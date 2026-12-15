@@ -74,14 +74,16 @@
 
   .entry-meta .button[data-small-button] {
     --button-padding: var(--space-xs) var(--space-l);
-    --button-font-weight: var(--font-regular);
+    --button-border-color: var(--bar-border-color);
 
     border-start-start-radius: 0;
     border-end-start-radius: 0;
   }
 
   /* Field and button joined into one bar: typing in the field rings the whole bar, and the button keeps its own ring so Tab shows where it is. */
+  /* One border color round the bar: the site's line color is darker than the field in dark mode, so it gets a lighter mix there. */
   .entry-meta form .cluster {
+    --bar-border-color: light-dark(var(--color-line), color-mix(in oklab, var(--color-text) 40%, var(--color-bg)));
     --gutter: 0;
     --cluster-wrap: nowrap;
     --cluster-vertical-alignment: stretch;
@@ -109,7 +111,7 @@
     flex: 1 1 auto;
     min-inline-size: 0;
     padding: 0.5em 0.8em;
-    border: var(--stroke);
+    border: var(--border-thickness) solid var(--bar-border-color, var(--color-line));
     border-inline-end: none;
     border-radius: var(--border-radius-medium);
     border-start-end-radius: 0;
