@@ -62,7 +62,7 @@ For one day the width came from the dev grid instead: five columns wide, snapped
 Without the button the panel keeps its `<ul>` but becomes a row of wrapping pills in normal flow, on a separate line under the [[Breadcrumb|breadcrumb]] and left-aligned with it — two rows at 1280px, seven at 375px. Each count is in parentheses, Articles (2), drawn by `::before` and `::after` on `.megamenu-count`: without the leader dots a bare number runs into the next pill's label. Until 2026-11-13 the pills were right-aligned beside the breadcrumb on a wide screen, which left them starting at a different point on every row. The leader dots are dropped (an empty flexible spacer only reads as a leader when every row shares a width) and the padding tightens.
 
 <figure class="feature" data-wiki-mockup>
-  <img eleventy:formats="webp,png" src="/assets/images/wiki/main-menu-no-js.png" alt="Two browser windows side by side, both without JavaScript. In both, the post-type links sit under the breadcrumb, left-aligned with it: two lines of pills at 1280 pixels, seven at 375 pixels, each count in parentheses." width="1724" height="476">
+  <img eleventy:formats="webp,png" src="/assets/images/wiki/main-menu-no-js.png" alt="Two browser windows side by side, both without JavaScript. In both, the post-type links sit under the breadcrumb, left-aligned with it: two lines of pills at 1280 pixels, seven at 375 pixels, each count in parentheses." width="1724" height="480">
   <figcaption>Without JavaScript at 1280px (left, two rows) and 375px (right, seven): plain pills under the breadcrumb, with no leader dots.</figcaption>
 </figure>
 
@@ -89,7 +89,7 @@ The header row is a `.repel` holding the breadcrumb and a cluster with the nav a
 A basis of 100% sends the pill row to a separate line at every width, so it never competes with the trail for space. Until 13 November 2026 the basis was 22rem, which let the row grow into what the trail left on a wide screen and wrap onto a separate line only on a narrow one. The trail's truncation is the `-webkit-line-clamp` described in [[Text wrapping]].
 
 <figure class="popout" data-wiki-mockup>
-  <img eleventy:formats="webp,png" src="/assets/images/wiki/main-menu-breadcrumb-crush.png" alt="Two browser windows stacked, identical except for the header row's flex declarations. In the upper one the breadcrumb reads Photos then a single truncated letter; in the lower one it reads Photos then Pier 4, Ribersborg in full, with the pills on a separate line below it." width="1284" height="776">
+  <img eleventy:formats="webp,png" src="/assets/images/wiki/main-menu-breadcrumb-crush.png" alt="Two browser windows stacked, identical except for the header row's flex declarations. In the upper one the breadcrumb reads Photos then a single truncated letter; in the lower one it reads Photos then Pier 4, Ribersborg in full, with the pills on a separate line below it." width="1284" height="800">
   <figcaption>Both 1280px, no JavaScript. Above, the cluster relaxed to <code>flex: 1 1 auto</code> crushes the breadcrumb; below, as shipped.</figcaption>
 </figure>
 

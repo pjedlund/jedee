@@ -101,7 +101,7 @@ document.getAnimations()
 The start page — and only the start page — types its name. The header's logomark is followed by JOHAN EDLUND wiping in behind a caret, which blinks twice and then backspaces the name away, leaving the bare logomark that every other page shows. Everything above is from building it, 2026-08-28.
 
 <figure class="popout" data-wiki-mockup>
-  <img eleventy:formats="webp,png" src="/assets/images/wiki/reveal-filmstrip.png" alt="Six stacked frames of the site header. At 1.080s only the letters JO are visible with a caret bar beside them. At 1.325s the name has reached JOHAN EDL. At 1.650s the full name JOHAN EDLUND stands with the caret parked a small gap past the D. At 2.100s the name is complete and the caret has vanished. At 3.525s the name has shrunk back to JOHAN with the caret on its edge. At 3.700s only the orange logomark is left." width="720" height="884">
+  <img eleventy:formats="webp,png" src="/assets/images/wiki/reveal-filmstrip.png" alt="Six stacked frames of the site header. At 1.080s only the letters JO are visible with a caret bar beside them. At 1.325s the name has reached JOHAN EDL. At 1.650s the full name JOHAN EDLUND stands with the caret parked a small gap past the D. At 2.100s the name is complete and the caret has vanished. At 3.525s the name has shrunk back to JOHAN with the caret on its edge. At 3.700s only the orange logomark is left." width="720" height="512">
   <figcaption>The chain at 1.080, 1.325, 1.650, 2.100, 3.525 and 3.700 seconds. The caret is one bar riding the wipe edge, with the clip's duration and easing.</figcaption>
 </figure>
 

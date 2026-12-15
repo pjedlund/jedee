@@ -233,7 +233,7 @@ Table: Footer link rows in the web font and the fallback, by viewport width (202
 **The fonts disagree about the footer and nothing else.** The 2026-09-07 sweep also counted the `h1` and the intro paragraph at 360, 390, 412, 720, 1100 and 1280 px: neither changed line count anywhere, and document height was identical in both font states at every width.
 
 <figure class="popout" data-wiki-mockup>
-  <img eleventy:formats="webp,png" src="/assets/images/wiki/layout-shift-font-band.png" alt="The site footer rendered six times in a three-by-two grid: at 412, 443 and 460 pixels wide, each in the web font and in the metric-matched fallback. At 412 both states take three rows of links; at 460 both take two. Only at 443 do they disagree: two rows and 64 pixels in the web font, three rows and 99 in the fallback." width="2718" height="960">
+  <img eleventy:formats="webp,png" src="/assets/images/wiki/layout-shift-font-band.png" alt="The site footer rendered six times in a three-by-two grid: at 412, 443 and 460 pixels wide, each in the web font and in the metric-matched fallback. At 412 both states take three rows of links; at 460 both take two. Only at 443 do they disagree: two rows and 64 pixels in the web font, three rows and 99 in the fallback." width="2718" height="952">
   <figcaption>The real footer at 412, 443 and 460px, the web font above and the fallback below. Only at 443px do they disagree, two rows against three, and that 35px is how far the footer moves.</figcaption>
 </figure>
 
