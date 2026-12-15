@@ -55,19 +55,19 @@ The technique has a second way to go quietly wrong, and it is the opposite shape
 
 The outer tracks are sized `minmax(0, 2rem)` and `minmax(0, 6.25rem)`: a **zero** minimum and a fixed maximum. The content track, meanwhile, is `min(--wrapper-width, 100% - gap * 2)`, so below a certain width it grows with the container and takes all the space there is. Only once the container is wide enough for `--wrapper-width` to win that `min()` does any free space appear for the outer tracks to grow into. The threshold is exactly `--wrapper-width + 2 × --gap`, and **below it every breakout class renders at content width** — identical to no class at all.
 
-Past the threshold the free space is handed to the four growable inner tracks in step, so `.popout` reaches its full `2rem` a further `4 × 2rem = 128px` up, and `.feature` keeps growing after that. Measured against the stylesheet, at a viewport wide enough to pin `--gap` at its `3rem` maximum:
+Past the threshold the free space is handed to the four growable inner tracks in step, so `.popout` reaches its full `2rem` a further `4 × 2rem = 128px` up, and `.feature` keeps growing after that. Measured against the stylesheet. `--gap` is fluid, so the threshold is wherever the viewport minus two gaps reaches `--wrapper-width`:
 
 | `--wrapper-width` | container | content column | `.popout` − content |
 | --- | --- | --- | --- |
-| 97rem | 1600 | 1504 | 0 |
-| 97rem | 1648 | 1552 | 0 |
-| 97rem | 1700 | 1552 | 26 |
-| 97rem | 1776 | 1552 | 64 |
-| 64rem | 1120 | 1024 | 0 |
-| 64rem | 1160 | 1024 | 20 |
-| 64rem | 1249 | 1024 | 64 |
+| 97rem | 1650 | 1482 | 0 |
+| 97rem | 1720 | 1552 | 0 |
+| 97rem | 1760 | 1552 | 20 |
+| 97rem | 1848 | 1552 | 64 |
+| 64rem | 1150 | 1024 | 0 |
+| 64rem | 1240 | 1024 | 40 |
+| 64rem | 1293 | 1024 | 64 |
 
-The practical consequence: **the wider you set `--wrapper-width`, the further off-screen you push your breakouts.** At `64rem` the popout is live from 1120px, an ordinary laptop. At `97rem` it stays dead until 1648px and only reaches full width at 1776px — so on a 1440px laptop it is invisible, and on an external display it suddenly makes the element 4rem wider than the widest text on the page. A breakout in a wide container is therefore not a subtler version of a breakout in a narrow one; it is a class that does nothing most of the time and something unintended the rest.
+The practical consequence: **the wider you set `--wrapper-width`, the further off-screen you push your breakouts.** At `64rem` the popout is live from 1150px, an ordinary laptop. At `97rem` it stays dead until 1720px and only reaches full width at 1848px — so on a 1440px laptop it is invisible, and on an external display it suddenly makes the element 4rem wider than the widest text on the page. A breakout in a wide container is therefore not a subtler version of a breakout in a narrow one; it is a class that does nothing most of the time and something unintended the rest.
 
 Which says what the classes are actually for: stepping out of a **reading measure**. A container already sized for a wide layout has nothing to break out of, and the right answer there is the content column itself.
 
