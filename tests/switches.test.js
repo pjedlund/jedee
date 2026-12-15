@@ -186,13 +186,13 @@ test('webmentions: saved ones show on a note, and not when the switch is off', a
   t.after(() => on.cleanup())
   await on.build()
   assert.match(on.read('notes/a-small-note/index.html'), /A saved reply text/)
-  assert.match(on.read('notes/a-small-note/index.html'), /indieweb\.org\/Webmention/, 'the invitation to send one is missing')
+  assert.match(on.read('notes/a-small-note/index.html'), /action="https:\/\/webmention\.io\//, 'the invitation to send one is missing')
 
   const off = await makeTempSite({ settings: { switches: { webmentions: false } }, files })
   t.after(() => off.cleanup())
   await off.build()
   assert.doesNotMatch(off.read('notes/a-small-note/index.html'), /A saved reply text|class="webmentions/)
-  assert.doesNotMatch(off.read('notes/a-small-note/index.html'), /indieweb\.org\/Webmention/, 'the invitation to send one is still there')
+  assert.doesNotMatch(off.read('notes/a-small-note/index.html'), /action="https:\/\/webmention\.io\//, 'the invitation to send one is still there')
 })
 
 // The form: a yes/no field missing from settings.yaml is saved as false, which would turn that part of the site off.
