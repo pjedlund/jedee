@@ -62,7 +62,9 @@ main {
 h1,
 h2,
 h3,
-h4 {
+h4,
+h5,
+h6 {
   font-family: var(--font-display);
   font-weight: var(--font-bold);
   line-height: var(--leading-fine);
@@ -85,6 +87,11 @@ h3 {
 
 h4 {
   font-size: var(--size-step-1);
+}
+
+h5,
+h6 {
+  font-size: var(--size-step-0);
 }
 
 blockquote {
