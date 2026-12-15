@@ -159,6 +159,8 @@ const processImage = async options => {
       '@srcset': fallbackFormat.map(entry => entry.srcset).join(', '),
       ...(metadata.avif && {'@avif': metadata.avif.map(entry => entry.srcset).join(', ')}),
       ...(crop && {'@cropped': 'true'}),
+      // data-pswp-cropped: a thumbnail cut by object-fit (the 16:9 featured image) zooms open from its visible part; a matching shape is unaffected.
+      ...(!crop && {'@centercrop': 'true'}),
       ...(caption && {'@caption': caption})
     });
     // The <div> keeps markdown-it from escaping the @-props of <photo-lightbox>. containerClass goes on it, since breakout classes only work on direct children of .wrapper.
