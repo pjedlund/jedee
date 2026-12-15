@@ -34,7 +34,7 @@
   block-size: var(--activity-tile-icon-size);
 }
 
-/* The details card takes a faint tint of the type's hue, the way a jam's card takes its cover color (cover.css); a single color each, since relative color can't read a light-dark() value. */
+/* The details card takes a faint tint of the type's hue, the way a jam's card takes its cover color (cover.css): the bright map color's hue, slate for orienteering. */
 .cover-meta[data-activity] {
   --activity-tint: var(--color-base-darkest);
 }
