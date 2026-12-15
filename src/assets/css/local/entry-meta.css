@@ -51,37 +51,16 @@
     rotate: 90deg;
   }
 
-  /* The form slides open where the browser can animate to auto; elsewhere it opens at once. */
-  .entry-meta details {
-    interpolate-size: allow-keywords;
-  }
-
-  .entry-meta details::details-content {
-    block-size: 0;
-    overflow: clip;
-    transition: block-size 0.3s ease-out, content-visibility 0.3s allow-discrete;
-  }
-
-  .entry-meta details[open]::details-content {
-    block-size: auto;
-  }
-
-  /* The reset's reduced-motion clamp doesn't reach ::details-content. */
-  @media (prefers-reduced-motion: reduce) {
-    .entry-meta details::details-content {
-      transition: none;
-    }
-  }
-
   .entry-meta form {
     --flow-space: var(--space-xs);
 
     max-inline-size: 46ch;
-    padding-block-start: var(--space-s);
+    padding-block-start: var(--space-2xs);
   }
 
+  /* ⚠ The gutter must stay wider than the focus ring (3px + 0.3ch), or the field's ring runs under the button. */
   .entry-meta form .cluster {
-    --gutter: var(--space-2xs);
+    --gutter: var(--space-m);
     --cluster-wrap: nowrap;
     --cluster-vertical-alignment: stretch;
   }
