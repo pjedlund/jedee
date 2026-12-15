@@ -12,25 +12,18 @@
     margin-inline-start: 0.1em;
   }
 
-  /* The webmention box: the tint says it opens, and once open it covers the whole box; the ring goes round the box too. */
+  /* The webmention box: the keyboard ring goes round the whole box, open or closed. */
   .entry-meta details {
     --flow-space: var(--space-m);
-    --details-hover-bg: color-mix(in oklab, var(--color-text) 8%, var(--color-bg));
 
     inline-size: fit-content;
     padding: 0.2em 0.55em;
     margin-inline: -0.55em;
     border-radius: var(--border-radius-medium);
-    transition: background-color 0.2s ease-out;
   }
 
   .entry-meta details[open] {
     padding-block-end: var(--space-s);
-  }
-
-  .entry-meta details:has(> summary:hover),
-  .entry-meta details[open]:hover {
-    background: var(--details-hover-bg);
   }
 
   .entry-meta details:has(> summary:focus-visible) {
@@ -44,7 +37,7 @@
 
   .entry-meta summary {
     display: flex;
-    gap: 0.55em;
+    gap: 0.4em;
     align-items: baseline;
     list-style: none;
     transition: color 0.2s ease-out;
@@ -82,13 +75,28 @@
   .entry-meta .button[data-small-button] {
     --button-padding: var(--space-xs) var(--space-l);
     --button-font-weight: var(--font-regular);
+
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
   }
 
-  /* ⚠ The gutter must stay wider than the focus ring (3px + 0.3ch), or the field's ring runs under the button. */
+  /* Field and button joined into one bar; one ring goes round both. */
   .entry-meta form .cluster {
-    --gutter: var(--space-m);
+    --gutter: 0;
     --cluster-wrap: nowrap;
     --cluster-vertical-alignment: stretch;
+
+    border-radius: var(--border-radius-medium);
+    corner-shape: squircle;
+  }
+
+  .entry-meta form .cluster:focus-within {
+    outline: 3px solid var(--focus-color, currentColor);
+    outline-offset: var(--focus-offset, 0.3ch);
+  }
+
+  .entry-meta form .cluster :focus-visible {
+    outline: none;
   }
 
   /* The form's field styles. Not forms.css: that styles every label and fieldset on the page and breaks the footer's accent picker. */
@@ -102,7 +110,10 @@
     min-inline-size: 0;
     padding: 0.5em 0.8em;
     border: var(--stroke);
+    border-inline-end: none;
     border-radius: var(--border-radius-medium);
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
     corner-shape: squircle;
     background: var(--color-bg-higher);
     color: var(--color-text);
