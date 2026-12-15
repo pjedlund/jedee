@@ -81,9 +81,8 @@
   }
 
   /* Field and button joined into one bar: typing in the field rings the whole bar, and the button keeps its own ring so Tab shows where it is. */
-  /* One border color round the bar: the site's line color is darker than the field in dark mode, so it gets a lighter mix there. */
   .entry-meta form .cluster {
-    --bar-border-color: light-dark(var(--color-line), color-mix(in oklab, var(--color-text) 40%, var(--color-bg)));
+    --bar-border-color: light-dark(color-mix(in oklab, var(--color-text) 65%, var(--color-bg)), color-mix(in oklab, var(--color-text) 50%, var(--color-bg))); /* ⚠ the border is the field's only edge: these mixes are the lightest that keep 3:1 against the page */
     --gutter: 0;
     --cluster-wrap: nowrap;
     --cluster-vertical-alignment: stretch;
@@ -121,9 +120,9 @@
     color: var(--color-text);
   }
 
-  /* The browser's grey placeholder falls to about 2.4:1 on the dark field; the muted text clears 4.5:1 in both themes. */
+  /* As faint as the placeholder can go and still clear 4.5:1 against the page (4.6 light, 5.0 dark). */
   .entry-meta input[type='url']::placeholder {
-    color: var(--color-text-muted);
+    color: light-dark(color-mix(in oklab, var(--color-text-muted) 95%, var(--color-bg)), color-mix(in oklab, var(--color-text-muted) 80%, var(--color-bg)));
     opacity: 1;
   }
 }
