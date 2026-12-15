@@ -23,17 +23,17 @@
   }
 }
 
-/* Each row's dot and each route's line, in the type's muted tone (activity-colors.css); read by place-map.js. */
+/* Each row's dot and each route's line, in the type's color (activity-colors.css); read by place-map.js. */
 [data-activity] {
-  --place-color: var(--activity-tone);
-  --color-route-line: var(--activity-tone);
-}
-
-/* On a dark map surface the muted tones sink into the tiles, so the bright colors stay: Topographic is always light and Satellite always dark (data-map-surface, set by place-map.js). */
-[data-map-surface='dark'] [data-activity],
-[data-map-surface='dark'][data-activity] {
   --place-color: var(--activity-color);
   --color-route-line: var(--activity-color);
+}
+
+/* Orienteering's shade follows the map under it, not the page theme: Topographic is always light and Satellite always dark (data-map-surface, set by place-map.js). */
+[data-map-surface='light'] [data-activity='orienteering'],
+[data-map-surface='light'][data-activity='orienteering'] {
+  --place-color: var(--color-activity-orienteering-on-light);
+  --color-route-line: var(--color-activity-orienteering-on-light);
 }
 
 [data-map-surface='dark'] [data-activity='orienteering'],
@@ -101,7 +101,7 @@
 /* ACTIVITY TYPE ICON: the table's first column, one icon per activityType (src/assets/svg/activity/), the name beside it for screen readers. */
 .activity-type {
   --activity-icon-size: 1em; /* the design draws the icon at the body text size */
-  --activity-icon-color: light-dark(var(--activity-tone, var(--color-text-accent)), var(--activity-color, var(--color-text-accent))); /* the muted tone on a light page, the bright color on a dark one (activity-colors.css), else gray */
+  --activity-icon-color: var(--activity-color, var(--color-text-accent)); /* the type's color from activity-colors.css, else gray */
 
   color: var(--activity-icon-color);
 }
