@@ -7,6 +7,10 @@ Append-only. One entry per ingest / query-filed / lint, newest first. Entry form
 
 
 
+## [2026-12-15] enrich | Heading styles, h1 to h6
+
+[[Typographic conventions]]: a Headings section with the one shared style for all six levels, their size tokens and ranges, why `h5` and `h6` are styled though unused, the light- and dark-mode color, and what Eleventy Excellent leaves to the browser below `h3`. [[Vertical rhythm]]: the prose spacing snippet now includes `h5` and `h6` and the smaller `--space-xl` gap above `h4` to `h6`. [[Text wrapping]]: the reset balances all six. Written by Claude Code.
+
 ## [2026-12-15] query-filed | Silos
 
 [[Silos]]: a page for the IndieWeb term, which until now was one paragraph on [[Personal websites]] (now shortened to a pointer). It covers the three-part test (addresses, format, context), site deaths, POSSE, backfeed and PESOS, and in jedee the three outcomes: Flickr backfeed through Bridgy, This Is My Jam rebuilt from a dump and the Wayback Machine, and Strava, whose export carries only the reactions the account gave. [[Webmentions]] and [[The IndieWeb]] link their silo mentions to it. Written by Claude Code.

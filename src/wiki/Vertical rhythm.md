@@ -287,14 +287,20 @@ Prose takes its gaps from `--flow-space`, the published property of the flow com
   --flow-space: var(--space-xl);
 }
 
-.prose :is(h2, h3, h4) {
+.prose :is(h2, h3, h4, h5, h6) {
   --flow-space: var(--cluster-space);
 }
 
-.prose :is(h1, h2, h3, h4) + * {
+.prose :is(h4, h5, h6) {
+  --flow-space: var(--space-xl);
+}
+
+.prose :is(h1, h2, h3, h4, h5, h6) + * {
   --flow-space: var(--heading-space);
 }
 ```
+
+The minor headings, `h4` to `h6`, take `--space-xl` above them instead of the cluster gap, since a small heading with an `h2`'s gap above it looks cut off from the text before it. That was the gap above `h3` and `h4` before the cluster spacing. Their type is on [[Typographic conventions]].
 
 ### Cluster spacing
 

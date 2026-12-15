@@ -168,6 +168,32 @@ It is set in Source Sans italic at `--size-step-2`, in the headline color, balan
 
 Books have a Subtitle field in [[Sveltia CMS]]. Films don't, since Letterboxd has no subtitle for the Web Clipper to fill it from, but a film can still take `subtitle:` by hand.
 
+### Headings
+
+All six heading levels share one style in `global/base/global-styles.css`: the display font (Source Serif), bold, the heading line height of 1.2, the headings' tracking and the strong text color. Only the size steps down:
+
+| Level | Size token | Range, 320px to 1350px |
+|---|---|---|
+| `h1` | `--size-step-6` | 56–107px |
+| `h2` | `--size-step-4` | 40–68px |
+| `h3` | `--size-step-2` | 27–44px |
+| `h4` | `--size-step-1` | 23–35px |
+| `h5`, `h6` | `--size-step-0`, the body size | 19–28px |
+
+```css
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: var(--font-bold);
+  line-height: var(--leading-fine);
+  letter-spacing: var(--tracking);
+  color: var(--color-text-strong);
+}
+```
+
+At the body size, the serif is what marks an `h5` or `h6` as a heading. `h5` and `h6` look the same, since no page uses either; they are styled so that a post written in Obsidian with `#####` still gets a heading. In light mode the strong text color is the body text color (6.97:1 on the page), so font and size are what set a heading apart. In dark mode the headings are a little brighter than the text.
+
+Eleventy Excellent styles `h1` to `h3` only. Until 2026-12-15 an `h4` here fell through to the browser's bold body text, and an `h5` or `h6` to the browser's smaller sizes (0.83em and 0.67em, below the body text) with the browser's margins. The reset now clears the margins of all six and balances their lines ([[Text wrapping]]). The gaps around headings in prose are on [[Vertical rhythm]]. The design system page keeps its own small uppercase `h3` and `h4` labels (`local/design-system.css`).
+
 ### Fixes from the webtypography.net check
 
 Every webtypography.net rule was checked against the site on 2026-09-21. Four things changed:
