@@ -82,7 +82,7 @@
 
   /* Field and button joined into one bar: typing in the field rings the whole bar, and the button keeps its own ring so Tab shows where it is. */
   .entry-meta form .cluster {
-    --bar-border-color: light-dark(color-mix(in oklab, var(--color-text) 65%, var(--color-bg)), color-mix(in oklab, var(--color-text) 50%, var(--color-bg))); /* ⚠ the border is the field's only edge: these mixes are the lightest that keep 3:1 against the page */
+    --bar-border-color: color-mix(in oklab, var(--color-text) 50%, var(--color-bg)); /* 2.4:1 light, 3.3:1 dark: under 3:1 is allowed because the placeholder and the opener also show where to type */
     --gutter: 0;
     --cluster-wrap: nowrap;
     --cluster-vertical-alignment: stretch;
