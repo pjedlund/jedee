@@ -1,7 +1,7 @@
 ---
 description: "Spacing a page in fractions of its body text's line-height, how far CSS can hold headings, lists, figures, tables and small text to that beat, its musical side, Ariel Salminen's Scale.css, the quarter-line system jedee ran in late 2026 and then retired, and the cluster spacing that replaced it."
 date: 2026-09-30
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 **Vertical rhythm** is spacing a page in measured intervals of one unit, the line-height of its body text, so that the text resumes on the same beat after every interruption: a heading, a list, a figure, a table. Bringhurst puts it as a musical analogy: "Space in typography is like time in music. It is infinitely divisible, but a few proportional intervals can be much more useful than a limitless choice of arbitrary quantities." His rule for it is to [add and delete vertical space in measured intervals](http://webtypography.net/2.2.2).
@@ -301,12 +301,13 @@ Prose takes its gaps from `--flow-space`, the published property of the flow com
 Everything larger than a paragraph gap comes from one master token in `variables.css`, so one change moves the whole site:
 
 ```css
---cluster-space: var(--space-xl);
+--cluster-space: var(--space-xl-2xl);
 --section-space: calc(var(--cluster-space) * 1.5);
 --heading-space: calc(var(--cluster-space) / 2);
+--snug-space: calc(var(--cluster-space) / 8);
 ```
 
-`--cluster-space` is the gap above a heading, between content clusters and above the first content of a page. `--section-space` is the padding of a region, the utility that separates a page's sections, and regions in a row share one gap rather than adding their paddings. `--heading-space` sits between a heading and its content, half the space above it, so a heading reads as the start of what follows it. The tuner's "Cluster spacing" slider steps the master through the space tokens. The design system page uses the same three steps and has no spacing values of its own.
+`--cluster-space` is the gap above a heading, between content clusters and above the first content of a page. `--section-space` is the padding of a region, the utility that separates a page's sections, and regions in a row share one gap rather than adding their paddings. `--heading-space` sits between a heading and its content, half the space above it, so a heading reads as the start of what follows it. `--snug-space` is the small step in the page chrome: the top bar, the header's padding (three of it), the mega-menu's rows and its panel padding (two of it), and the gaps under an eyebrow and over a subtitle. Those were quarter lines in the old rhythm, and the nearest space tokens, `space-xs` and `space-2xs`, came out about a third smaller; an eighth of the master lands within a pixel of the old quarter line from a tablet up. The tuner's "Cluster spacing" slider steps the master through the space tokens, so the chrome moves with it. The design system page uses the same three steps and has no spacing values of its own.
 
 Line heights are the leading tokens as plain numbers: 1.45 for text, 1.2 for headings, 1.1 for the page title. A number is inherited as a number, so every element works out its line from its own font size, and small text, inline code and quotes need no rules of their own. The space tokens grow with the screen between 320px and 1350px, so the spacing stays in proportion to the text without being counted in lines.
 

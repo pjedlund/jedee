@@ -95,7 +95,7 @@
 
   inline-size: var(--megamenu-width);
   /* The wider inline padding sets the rows off the panel's edge. */
-  padding: var(--space-s) var(--space-m);
+  padding: calc(var(--snug-space) * 2) var(--space-m);
   background: var(--megamenu-bg);
   border-radius: var(--border-radius-medium);
   /* No resting border: the lighter surface and the shadow separate it; forced-colors gets an edge back below. */
@@ -146,7 +146,7 @@
 
 /* The icon 1.2× the text, like the logomark beside the breadcrumb. */
 .menu-toggle + .megamenu a {
-  padding-block: var(--space-2xs);
+  padding-block: var(--snug-space);
   line-height: var(--leading-standard);
 }
 
