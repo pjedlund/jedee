@@ -118,6 +118,12 @@
     background: var(--color-bg-higher);
     color: var(--color-text);
   }
+
+  /* The browser's grey placeholder falls to about 2.4:1 on the dark field; the muted text clears 4.5:1 in both themes. */
+  .entry-meta input[type='url']::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+  }
 }
 
 /* Outside the layer on purpose: prose.css's unlayered `details > summary + *` margin would beat anything inside it. */
