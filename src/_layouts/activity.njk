@@ -35,7 +35,7 @@ schema: BlogPosting
 
     {# The race map beside the recorded stats, laid out like a jam's cover and details; mf2 has no property for the stats, so they are a plain <dl>. #}
     {% set pace = activityType | paceOrSpeed(distanceKm, duration) %}
-    <div class="cover-meta | popout sidebar">
+    <div class="cover-meta | popout sidebar" data-activity="{{ activityType | slugify }}">
       {# Always a local scan, so {% imageKeys %} is safe here; `crop` shows a detail, moved by `coverFocus: "x% y%"`. #}
       {% if cover %}
         {%

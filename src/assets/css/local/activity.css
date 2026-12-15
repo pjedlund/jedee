@@ -10,10 +10,10 @@
   margin-block-start: var(--space-l-xl);
 }
 
-/* ACTIVITY TILE: the type's icon in light on its muted tone (activity-colors.css), in the map photo's place when there is none. */
+/* ACTIVITY TILE: the type's icon in the card's color on its muted tone (activity-colors.css), in the map photo's place when there is none. */
 .activity-tile {
   --activity-tile-bg: var(--activity-tone);
-  --activity-tile-icon-color: var(--color-base-lightest);
+  --activity-tile-icon-color: var(--cover-meta-bg, var(--color-bg));
   --activity-tile-icon-size: 45%;
 
   display: grid;
@@ -32,4 +32,22 @@
 .activity-tile-icon {
   inline-size: var(--activity-tile-icon-size);
   block-size: var(--activity-tile-icon-size);
+}
+
+/* The details card takes a faint tint of the type's hue, the way a jam's card takes its cover color (cover.css); a single color each, since relative color can't read a light-dark() value. */
+.cover-meta[data-activity] {
+  --activity-tint: var(--color-base-darkest);
+}
+
+.cover-meta[data-activity='hike'] { --activity-tint: var(--color-fixed-green-vivid); }
+.cover-meta[data-activity='run'] { --activity-tint: var(--color-fixed-blue-vivid); }
+.cover-meta[data-activity='weight-training'] { --activity-tint: var(--color-fixed-red-vivid); }
+
+@supports (color: oklch(from red l c h)) {
+  .cover-meta[data-activity] {
+    --cover-meta-bg: light-dark(
+      oklch(from var(--activity-tint) var(--card-l-light) min(c, var(--cover-meta-c-light)) h),
+      oklch(from var(--activity-tint) var(--card-l-dark) min(c, var(--cover-meta-c-dark)) h)
+    );
+  }
 }
