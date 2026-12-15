@@ -4,3 +4,8 @@
   --nums-spacing: tabular-nums;
   font-variant-numeric: var(--nums-figure,) var(--nums-spacing,) var(--nums-fraction,) var(--nums-zero,);
 }
+
+/* More room between the route map and the description; set here, not as --flow-space, which the .flow inside would inherit. */
+.h-entry > .feature + .e-content {
+  margin-block-start: var(--space-l-xl);
+}
