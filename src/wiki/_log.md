@@ -7,6 +7,10 @@ Append-only. One entry per ingest / query-filed / lint, newest first. Entry form
 
 
 
+## [2026-12-15] query-filed | Silos
+
+[[Silos]]: a page for the IndieWeb term, which until now was one paragraph on [[Personal websites]] (now shortened to a pointer). It covers the three-part test (addresses, format, context), site deaths, POSSE, backfeed and PESOS, and in jedee the three outcomes: Flickr backfeed through Bridgy, This Is My Jam rebuilt from a dump and the Wayback Machine, and Strava, whose export carries only the reactions the account gave. [[Webmentions]] and [[The IndieWeb]] link their silo mentions to it. Written by Claude Code.
+
 ## [2026-12-15] enrich | Webmentions: the send form
 
 [[Webmentions]]: a section on the footer's send form — the CSS triangle opener and its whole-box focus ring, field and button joined into one bar with separate focus rings, the hidden label and example placeholder, a transparent field with a 2.4:1 light and 3.3:1 dark border and why WCAG 1.4.11 allows under 3:1 here, the 4.5:1 placeholder, and the unlayered prose margin that beat the form's layered styles. Written by Claude Code.

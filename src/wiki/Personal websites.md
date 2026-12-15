@@ -7,7 +7,7 @@ The argument is old enough to have a vocabulary. It says the canonical copy of w
 
 ## The vocabulary
 
-**Silo** is the [IndieWeb](https://indieweb.org/silo) term for a platform that holds content it did not create and does not let it out in full fidelity. The test is not whether an export button exists but whether what comes out is usable: URLs that still resolve, formats readable without the original app, the comments and dates that were attached to the thing.
+**Silo** is the IndieWeb term for a platform that holds content it did not create and does not let it out in full fidelity. What makes one, and how they end, is on [[Silos]].
 
 **Digital sharecropping** is [Nicholas Carr's 2006 coinage](https://www.roughtype.com/?p=634) for the underlying economics: production distributed to the many, the returns concentrated in the few. The analogy is to post-Civil-War tenant farming — you work the land, the landholder takes the crop, and the arrangement ends when the landholder says so. [Elizabeth Tai](https://elizabethtai.com/2026/06/10/substack-writers-you-need-a-website/) reaches for it directly, and it is the word doing the work in every "you are a tenant, not a homeowner" formulation since.
 

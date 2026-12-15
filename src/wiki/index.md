@@ -73,6 +73,7 @@ Each entry below says what a page covers and why you would open it. The traps an
 ## The open web
 
 - [[Personal websites]] — the case for publishing at an address you control, its vocabulary, and the two separate arguments it usually runs together.
+- [[Silos]] — platforms that hold what people publish and won't let it back out in a usable form: the test for one, how they end, and how jedee deals with Flickr, This Is My Jam and Strava.
 
 ## Build & delivery
 
