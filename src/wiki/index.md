@@ -107,7 +107,7 @@ Each entry below says what a page covers and why you would open it. The traps an
 - [[The title-less post types]] — the note and the five response types: no title by construction, and one shared card between them.
 - [[Wikilinks]] — `[[bracket]]` links, how backlinks are computed rather than collected, and what a dead link renders as.
 - [[The interlinker's second render pass]] — the plugin re-renders every page mid-build. Read this before wrapping any include in a condition.
-- [[The activities archive]] — 180 workout posts built backward from a Strava export, and how the archive is topped up since.
+- [[The activities archive]] — 180 workout posts built backward from a Strava export, how the archive is topped up since, and the jam-style page they render on.
 - [[Rebuilding an archive from the Wayback Machine]] — reconstructing a dead service from its dump plus archived crawls, and presenting recovered reactions honestly.
 - [[Site search]] — a JSON index written at build time, fetched once and filtered in the browser, with no search library.
 

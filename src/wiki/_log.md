@@ -7,6 +7,10 @@ Append-only. One entry per ingest / query-filed / lint, newest first. Entry form
 
 
 
+## [2026-12-15] enrich | The activities archive: the page laid out like a jam
+
+[[The activities archive]]: a section on the jam-style activity page, with the GitHub-linked date, the type-and-place subtitle from the new `place` and `town` fields, the details card and its tint, the icon tile for activities without a race map, bright colors on maps and muted ones on tiles (a muted map was tried and reverted), and the single `activity/` icon set. Links [[Icons]] and [[The place map]]. Written by Claude Code.
+
 ## [2026-12-15] fix | Activity headers and icons after the jam-style layout
 
 [[Typographic conventions]]: activities link their date like every other post type, with the type and place in the subtitle; the unlinked long date and `dateEvent` are gone. [[Icons]]: the meta line no longer uses the `posts/` activity glyphs (removed), and the `activity/` icons also fill the tile that stands in for a missing race map. Written by Claude Code.

@@ -1,6 +1,7 @@
 ---
 description: "How the activities archive was built backward from Strava exports, and why its layout is activity.njk rather than workout.njk."
 date: 2026-07-31
+updated: 2026-12-15
 ---
 
 `/activities/` holds 180 workout posts (2026-09-06), 112 of them orienteering races from 2020–2026 — the count grows, the orienteering figure is the closed set the original import recovered. Almost none were written as posts — the archive was built backward: imported from Strava, enriched by matching scripts, and only then opened for new posts.
@@ -63,4 +64,34 @@ This is the one layout where the cover goes through `{% imageKeys %}` rather tha
 
 The overview map that consumes those coordinates is a separate piece: a server-rendered place list from frontmatter is both the data source and the no-JS path. Nunjucks `selectattr` can't reach `data.lat`, which is why a custom `located` filter exists.
 
-Raw source: `src/_raw/dev-notes/How the activities archive was built.md`
+## The page is laid out like a jam
+
+Since 2026-12-15 an activity page follows the jam page (`jam.njk`): the same header shape, the same details card, the same faint tint. Before, it had a type-and-date eyebrow of its own and the stats as large figures in a plain row.
+
+### The header
+
+The eyebrow is the GitHub-linked date that every post type shows (`partials/meta-dates.njk`). For an activity that date is the day of the race or run, since `date` comes from Strava and there is no separate posting date. The files' first commits would not do instead: all 180 arrived on four import days in July and August 2026.
+
+The subtitle names the type and the place, `Orienteering | Bokskogen, Torup`. It is built in `activity.njk` from two front-matter fields added for it, `place` (the forest, park or gym) and `town`:
+
+```njk
+{% set subtitleParts = [typeLabels[activityType], [place, town] | select | join(", ")] | select %}
+```
+
+`region` stays as Eventor gave it, the orienteering district ("Skåne" on most), which is too broad for a subtitle. 134 of the 180 posts have a place, filled from their titles and start coordinates; the rest show the type alone. Site search reads both fields.
+
+### The details card
+
+Under the route map come the caption, then the card jams use (`.cover-meta` in `cover.css`, `.media-meta` in `media-meta.css`): the race map on the left, the stats on the right as one flat `<dl>` with dot leaders, and the "View on" buttons under them. The `<dl>` holds bare `dt`/`dd` pairs, without wrapper elements, because the card's subgrid and leaders are drawn on those pairs. The card's background takes a faint tint of the type's hue with the jam card's lightness and chroma caps.
+
+An activity without a race map gets `.activity-tile` in the map's place: the type's icon from `src/assets/svg/activity/` on the type's muted tone, the icon in the card's own color. [[Icons]] lists the folder.
+
+### Bright on maps, muted on tiles
+
+Each type has two colors in `activity-colors.css`. `--activity-color` is the bright one, for map dots, route lines and the table's icons; `--activity-tone` is the muted one, for the tile: slate for orienteering and the jam duotone green, blue and red for hike, run and gym. The muted tones were tried on [[The place map]] the same day and taken back, because dark, low-chroma lines sank into the pale map tiles. The four tones lie between 0.43 and 0.49 in OKLCH lightness, so under red–green color blindness the icon, not the color, tells a tile's type.
+
+### One icon set
+
+Until 2026-12-15 the header drew its icon from copies in `posts/` (compass, footprints, mountain, dumbbell) while the table and map used `activity/`. Three copies were the same files; run was not, so a run showed footprints at the top of its page and a shoe in the table. The copies are gone and `activity/` is the only set.
+
+Raw source: `src/_raw/dev-notes/How the activities archive was built.md`, `src/_raw/dev-notes/How the activity page is laid out like a jam.md`
