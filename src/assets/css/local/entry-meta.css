@@ -12,20 +12,42 @@
     margin-inline-start: 0.1em;
   }
 
-  /* The webmention opener: a tint on hover says it opens, and the radius rounds its focus ring like the others. */
-  .entry-meta summary {
-    --summary-hover-bg: color-mix(in oklab, var(--color-text) 8%, var(--color-bg));
+  /* The webmention box: the tint says it opens, and once open it covers the whole box; the ring goes round the box too. */
+  .entry-meta details {
+    --flow-space: var(--space-m);
+    --details-hover-bg: color-mix(in oklab, var(--color-text) 8%, var(--color-bg));
 
-    display: flex;
-    gap: 0.55em;
-    align-items: baseline;
     inline-size: fit-content;
     padding: 0.2em 0.55em;
     margin-inline: -0.55em;
-    list-style: none;
     border-radius: var(--border-radius-medium);
-    cursor: pointer;
-    transition: background-color 0.2s ease-out, color 0.2s ease-out;
+    transition: background-color 0.2s ease-out;
+  }
+
+  .entry-meta details[open] {
+    padding-block-end: var(--space-s);
+  }
+
+  .entry-meta details:has(> summary:hover),
+  .entry-meta details[open]:hover {
+    background: var(--details-hover-bg);
+  }
+
+  .entry-meta details:has(> summary:focus-visible) {
+    outline: 3px solid var(--focus-color, currentColor);
+    outline-offset: var(--focus-offset, 0.3ch);
+  }
+
+  .entry-meta summary:focus-visible {
+    outline: none;
+  }
+
+  .entry-meta summary {
+    display: flex;
+    gap: 0.55em;
+    align-items: baseline;
+    list-style: none;
+    transition: color 0.2s ease-out;
   }
 
   .entry-meta summary::-webkit-details-marker {
@@ -43,7 +65,6 @@
   }
 
   .entry-meta summary:hover {
-    background: var(--summary-hover-bg);
     color: var(--color-text-strong);
   }
 
@@ -55,7 +76,12 @@
     --flow-space: var(--space-xs);
 
     max-inline-size: 46ch;
-    padding-block-start: var(--space-2xs);
+    padding-block-start: var(--space-xs);
+  }
+
+  .entry-meta .button[data-small-button] {
+    --button-padding: var(--space-xs) var(--space-l);
+    --button-font-weight: var(--font-regular);
   }
 
   /* ⚠ The gutter must stay wider than the focus ring (3px + 0.3ch), or the field's ring runs under the button. */
@@ -80,4 +106,9 @@
     background: var(--color-bg-higher);
     color: var(--color-text);
   }
+}
+
+/* Outside the layer on purpose: prose.css's unlayered `details > summary + *` margin would beat anything inside it. */
+.entry-meta details > summary + form {
+  margin-block-start: 0;
 }
