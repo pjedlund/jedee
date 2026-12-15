@@ -2,6 +2,7 @@
 title: "Höstrusket 2023"
 date: "2023-11-19T10:06:10+01:00"
 activityType: orienteering
+town: Örkelljunga
 eventType: race
 distanceKm: 5.17
 duration: 3147

@@ -2,6 +2,8 @@
 title: "Sprintorientering Alnarpsparken"
 date: "2023-05-18T09:19:59+02:00"
 activityType: orienteering
+place: Alnarpsparken
+town: Alnarp
 eventType: training
 distanceKm: 5.3
 duration: 2905

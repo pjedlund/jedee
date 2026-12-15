@@ -2,6 +2,8 @@
 title: "Kretsmästerskap och Natt-KM 2025"
 date: "2025-10-09T17:09:29+02:00"
 activityType: orienteering
+place: Gyabjär
+town: Eslöv
 eventType: race
 distanceKm: 5.67
 duration: 2643

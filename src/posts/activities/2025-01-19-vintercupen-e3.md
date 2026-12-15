@@ -2,6 +2,8 @@
 title: "Vintercupen 2025 E3"
 date: "2025-01-19T09:01:52+01:00"
 activityType: orienteering
+place: Söderåsen
+town: Röstånga
 eventType: race
 distanceKm: 11.05
 duration: 5515

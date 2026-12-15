@@ -2,6 +2,8 @@
 title: "Vintercupen 2026 E3 Gyabjär"
 date: "2026-01-18T09:00:06+01:00"
 activityType: orienteering
+place: Gyabjär
+town: Eslöv
 eventType: race
 distanceKm: 10.61
 duration: 5219

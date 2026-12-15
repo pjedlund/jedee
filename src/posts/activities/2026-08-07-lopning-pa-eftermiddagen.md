@@ -2,6 +2,7 @@
 title: "Löpning på eftermiddagen"
 date: "2026-08-07T16:20:12+02:00"
 activityType: run
+town: Malmö
 distanceKm: 3.51
 duration: 1493
 hrAvg: 142

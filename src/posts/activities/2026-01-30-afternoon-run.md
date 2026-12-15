@@ -2,6 +2,7 @@
 title: Afternoon Run
 date: '2026-01-30T11:39:10.000Z'
 activityType: run
+town: Malmö
 distanceKm: 8.49
 duration: 3238
 hrAvg: 155

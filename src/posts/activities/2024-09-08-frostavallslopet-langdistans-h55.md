@@ -2,6 +2,8 @@
 title: "Frostavallslöpet 2024 Långdistans"
 date: "2024-09-08T08:15:46+02:00"
 activityType: orienteering
+place: Frostavallen
+town: Höör
 eventType: race
 distanceKm: 7.36
 duration: 4433

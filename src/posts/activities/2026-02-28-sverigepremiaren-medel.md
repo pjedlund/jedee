@@ -2,6 +2,7 @@
 title: "Sverigepremiären 2026 Medel"
 date: "2026-02-28T11:09:52+01:00"
 activityType: orienteering
+town: Åhus
 eventType: race
 distanceKm: 4.88
 duration: 2926

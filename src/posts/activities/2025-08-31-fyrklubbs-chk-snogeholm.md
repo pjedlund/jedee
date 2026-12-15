@@ -2,6 +2,8 @@
 title: "Fyrklubbs 2025 CHK Snogeholm"
 date: "2025-08-31T08:51:52+02:00"
 activityType: orienteering
+place: Snogeholm
+town: Sjöbo
 eventType: race
 distanceKm: 3.57
 duration: 1727

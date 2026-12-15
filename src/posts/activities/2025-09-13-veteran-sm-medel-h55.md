@@ -2,6 +2,7 @@
 title: "Veteran-SM 2025 Medel"
 date: "2025-09-13T09:58:53+02:00"
 activityType: orienteering
+town: Böda, Öland
 eventType: race
 distanceKm: 5.11
 duration: 2676

@@ -2,6 +2,8 @@
 title: "MPOL 2022 E1 Kungsparken"
 date: "2022-06-28T16:05:03+02:00"
 activityType: orienteering
+place: Kungsparken
+town: Malmö
 eventType: race
 distanceKm: 3.55
 duration: 1828

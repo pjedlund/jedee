@@ -2,6 +2,8 @@
 title: "KM 2024 Ystad strandskog"
 date: "2024-10-13T11:30:51+02:00"
 activityType: orienteering
+place: Ystad sandskog
+town: Ystad
 eventType: race
 distanceKm: 7.57
 duration: 3269

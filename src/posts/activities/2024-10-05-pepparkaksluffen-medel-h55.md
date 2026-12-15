@@ -2,6 +2,7 @@
 title: "Pepparkaksluffen 2024 Medel"
 date: "2024-10-05T08:02:40+02:00"
 activityType: orienteering
+town: Kungälv
 eventType: race
 distanceKm: 4.33
 duration: 2418
