@@ -96,7 +96,6 @@ draft: draft
 readInSwedish: Läs på svenska
 readInEnglish: Read in English
 dateMeta: 'D MMM YYYY'
-dateEvent: 'Do [of] MMMM, YYYY'
 updated: updated
 onGitHub: "On GitHub:"
 activityOrienteering: Orienteering
