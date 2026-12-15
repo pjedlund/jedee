@@ -5,18 +5,11 @@ schema: BlogPosting
 
 <div class="region" style="--region-space-top: var(--cluster-space)">
   <article class="wrapper flow prose h-entry">
-    {# The subtitle: the type with its glyph, then where — `place` (the forest or park) and `town`, e.g. "Bokskogen, Torup"; "Gym" is the weight-training label. A front-matter subtitle wins. #}
+    {# The subtitle: the type, then where — `place` (the forest, park or gym) and `town`, e.g. "Bokskogen, Torup"; "Gym" is the weight-training label. A front-matter subtitle wins. #}
     {% if not subtitle %}
-      {% set activityMeta = {
-        "orienteering": {"icon": "compass", "label": words.activityOrienteering},
-        "weight training": {"icon": "dumbbell", "label": words.activityGym},
-        "run": {"icon": "footprints", "label": words.activityRun},
-        "hike": {"icon": "mountain", "label": words.activityHike}
-      } %}
-      {% set at = activityMeta[activityType] %}
-      {% set where = [place, town] | select | join(", ") %}
-      {% set subtitle %}{% if at %}<span data-activity="{{ activityType | slugify }}">{% svg 'posts/' + at.icon, '', 'meta-icon' %}{{ at.label }}</span>{% endif %}{% if at and where %} <span class="subtitle-separator">|</span> {% endif %}{{ where }}{% endset %}
-      {% set subtitle = subtitle | trim %}
+      {% set typeLabels = {"orienteering": words.activityOrienteering, "weight training": words.activityGym, "run": words.activityRun, "hike": words.activityHike} %}
+      {% set subtitleParts = [typeLabels[activityType], [place, town] | select | join(", ")] | select %}
+      {% set subtitle %}{% for part in subtitleParts %}{% if not loop.first %} <span class="subtitle-separator">|</span> {% endif %}{{ part }}{% endfor %}{% endset %}
     {% endif %}
     {% include 'partials/entry-header.njk' %}
 
