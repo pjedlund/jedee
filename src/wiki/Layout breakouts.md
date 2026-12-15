@@ -1,7 +1,7 @@
 ---
 description: "A named-column grid that lets an element step wider than the text column it sits in, and the direct-child constraint that makes it awkward in practice."
 date: 2026-08-23
-updated: 2026-12-12
+updated: 2026-12-15
 ---
 
 A reading page wants one narrow column for prose and the occasional element wider than it — a diagram, a code block, a full-bleed image. The old way was negative margins, which fight the page's padding and break at small widths.
@@ -10,7 +10,7 @@ The current technique is [Ryan Mulligan's layout breakouts](https://ryanmulligan
 
 ```css
 .wrapper {
-  --gap: clamp(1rem, 6vw, 3rem);
+  --gap: var(--space-l-2xl);
   --full: minmax(var(--gap), 1fr);
   --content: min(var(--wrapper-width, 97rem), 100% - var(--gap) * 2);
   --popout: minmax(0, 2rem);
@@ -127,6 +127,6 @@ It hadn't. The markdown renderer writes `<div class="table-wrapper | popout">` a
 
 The general lesson is about the comments rather than the CSS: a comment that explains one value by naming *another* value describes a pair, and a pair can be broken from either end while only one end is looking. The near-miss here was deleting an accurate comment because one of its several subjects had moved.
 
-Both figures are `src/wiki/_sources/layout-breakouts.html`, drawn with real `.wrapper` elements against the site's compiled `global.css` — the tracks, the gap clamp and the subgrid pass-through are the stylesheet's rather than a redrawing. `--gap` is `clamp(1rem, 6vw, 3rem)`, so the gutter in a shot is the *shooter's viewport's*, not the specimen's; at 1400px it sits at the `3rem` maximum, which is the gutter a desktop reader gets.
+Both figures are `src/wiki/_sources/layout-breakouts.html`, drawn with real `.wrapper` elements against the site's compiled `global.css` — the tracks, the gap clamp and the subgrid pass-through are the stylesheet's rather than a redrawing. `--gap` is the fluid `--space-l-2xl` token (19px to 84px between 320px and 1350px wide), so the gutter in a shot is the *shooter's viewport's*, not the specimen's; at 1400px it sits at the 84px maximum, which is the gutter a desktop reader gets. Eleventy Excellent ships `clamp(1rem, 6vw, 3rem)` here; jedee moved the gutter onto the space scale on 2026-12-15, so it follows the same tokens as the rest of the spacing. Under 800px the two give nearly the same gutter; above that the token keeps growing where the clamp stopped at 48px, until a 64rem text column is narrower than the space left and sets the margin itself (from about 1150px wide).
 
 Source: `src/assets/css/global/compositions/wrapper.css`, checked against live code 2026-08-23. Technique and the file's credit: Ryan Mulligan, "Layout Breakouts with CSS Grid". The track-sizing thresholds and the three misplaced breakouts: the session of 2026-09-19, measured in the browser against the compiled stylesheet. Raw source: `src/_raw/dev-notes/How the popout breakout was pulled back to prose width.md`.
