@@ -117,7 +117,7 @@
     border-start-end-radius: 0;
     border-end-end-radius: 0;
     corner-shape: squircle;
-    background: light-dark(var(--color-bg-higher), transparent);
+    background: transparent;
     color: var(--color-text);
   }
 
