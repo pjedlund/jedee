@@ -40,15 +40,15 @@
   --flow-space: var(--space-xl);
 }
 
-.prose :is(h2, h3, h4) {
+.prose :is(h2, h3, h4, h5, h6) {
   --flow-space: var(--cluster-space);
 }
 
-.prose h4 {
+.prose :is(h4, h5, h6) {
   --flow-space: var(--space-xl);
 }
 
-.prose :is(h1, h2, h3, h4) + * {
+.prose :is(h1, h2, h3, h4, h5, h6) + * {
   --flow-space: var(--heading-space);
 }
 
@@ -90,7 +90,7 @@
   inline-size: 100%;
 }
 
-.prose :is(h2, h3, h4) {
+.prose :is(h2, h3, h4, h5, h6) {
   overflow-wrap: anywhere;
   hyphens: auto;
 }
