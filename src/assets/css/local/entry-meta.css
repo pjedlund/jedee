@@ -80,7 +80,7 @@
     border-end-start-radius: 0;
   }
 
-  /* Field and button joined into one bar; one ring goes round both. */
+  /* Field and button joined into one bar: typing in the field rings the whole bar, and the button keeps its own ring so Tab shows where it is. */
   .entry-meta form .cluster {
     --gutter: 0;
     --cluster-wrap: nowrap;
@@ -90,12 +90,12 @@
     corner-shape: squircle;
   }
 
-  .entry-meta form .cluster:focus-within {
+  .entry-meta form .cluster:has(input:focus-visible) {
     outline: 3px solid var(--focus-color, currentColor);
     outline-offset: var(--focus-offset, 0.3ch);
   }
 
-  .entry-meta form .cluster :focus-visible {
+  .entry-meta form .cluster input:focus-visible {
     outline: none;
   }
 
