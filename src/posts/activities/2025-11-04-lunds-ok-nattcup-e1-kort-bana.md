@@ -2,6 +2,8 @@
 title: "Lunds OK nattcup 2025 E1, kort bana"
 date: "2025-11-04T17:25:46+01:00"
 activityType: orienteering
+place: Bokskogen
+town: Torup
 eventType: race
 distanceKm: 5.29
 duration: 2609

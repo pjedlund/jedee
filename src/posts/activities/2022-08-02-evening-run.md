@@ -2,6 +2,8 @@
 title: "Löpning i Oxie"
 date: "2022-08-02T18:24:59+02:00"
 activityType: run
+place: Oxie
+town: Malmö
 distanceKm: 3.97
 duration: 1505
 hrAvg: 155

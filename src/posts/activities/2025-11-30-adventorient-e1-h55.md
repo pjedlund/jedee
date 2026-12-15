@@ -2,6 +2,8 @@
 title: "AdventOrient 2025 E1"
 date: "2025-11-30T09:14:02+01:00"
 activityType: orienteering
+place: Järavallen
+town: Kävlinge
 eventType: race
 distanceKm: 5.98
 duration: 2858

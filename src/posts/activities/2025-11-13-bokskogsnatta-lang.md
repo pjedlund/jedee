@@ -2,6 +2,8 @@
 title: "Bokskogsnatta 2025"
 date: "2025-11-13T16:33:45+01:00"
 activityType: orienteering
+place: Bokskogen
+town: Torup
 eventType: race
 distanceKm: 5.91
 duration: 2953

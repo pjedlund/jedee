@@ -2,6 +2,8 @@
 title: "MPOL 2022 E5 Husie"
 date: "2022-07-26T15:44:40+02:00"
 activityType: orienteering
+place: Husie
+town: Malmö
 eventType: race
 distanceKm: 3.85
 duration: 1425

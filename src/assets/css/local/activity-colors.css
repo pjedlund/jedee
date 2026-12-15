@@ -12,9 +12,9 @@
   --color-activity-orienteering: light-dark(var(--color-activity-orienteering-on-light), var(--color-activity-orienteering-on-dark));
 }
 
-/* Activity type → its color, for anything carrying data-activity (a table row, the meta line). */
-[data-activity='orienteering'] { --activity-color: var(--color-activity-orienteering); }
-[data-activity='hike'] { --activity-color: var(--color-activity-hike); }
-[data-activity='run'] { --activity-color: var(--color-activity-run); }
-[data-activity='weight-training'] { --activity-color: var(--color-activity-weight-training); }
+/* Activity type → its color, for anything carrying data-activity (a table row, the meta line), and --activity-tone, the muted jam-duotone shade a large filled surface takes. */
+[data-activity='orienteering'] { --activity-color: var(--color-activity-orienteering); --activity-tone: var(--color-base-darkest); }
+[data-activity='hike'] { --activity-color: var(--color-activity-hike); --activity-tone: light-dark(var(--color-fixed-green), var(--color-fixed-green-subdued)); }
+[data-activity='run'] { --activity-color: var(--color-activity-run); --activity-tone: light-dark(var(--color-fixed-blue), var(--color-fixed-blue-subdued)); }
+[data-activity='weight-training'] { --activity-color: var(--color-activity-weight-training); --activity-tone: light-dark(var(--color-fixed-red), var(--color-fixed-red-subdued)); }
 }

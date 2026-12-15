@@ -2,6 +2,8 @@
 title: "MOK Thursday"
 date: "2025-10-02T15:30:36+02:00"
 activityType: orienteering
+place: Bokskogen
+town: Torup
 eventType: training
 distanceKm: 6.34
 duration: 3506

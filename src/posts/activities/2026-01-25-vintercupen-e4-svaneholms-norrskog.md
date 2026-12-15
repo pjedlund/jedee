@@ -2,6 +2,8 @@
 title: "Vintercupen 2026 E4 Svaneholms Norrskog"
 date: "2026-01-25T08:59:58+01:00"
 activityType: orienteering
+place: Svaneholms norrskog
+town: Skurup
 eventType: race
 distanceKm: 12.45
 duration: 6341

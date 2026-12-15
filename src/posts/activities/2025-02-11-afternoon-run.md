@@ -2,6 +2,7 @@
 title: "Löpning i Kungälv"
 date: "2025-02-11T15:36:41+01:00"
 activityType: run
+town: Kungälv
 distanceKm: 5.45
 duration: 2129
 hrAvg: 150

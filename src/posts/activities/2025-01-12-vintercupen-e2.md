@@ -2,6 +2,8 @@
 title: "Vintercupen 2025 E2"
 date: "2025-01-12T09:00:55+01:00"
 activityType: orienteering
+place: Gyabjär
+town: Eslöv
 eventType: race
 distanceKm: 7.46
 duration: 3856

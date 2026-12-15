@@ -2,6 +2,7 @@
 title: "Löpning i Trelleborg"
 date: "2022-08-30T17:48:30+02:00"
 activityType: run
+town: Trelleborg
 distanceKm: 4.28
 duration: 2332
 hrAvg: 122

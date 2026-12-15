@@ -2,6 +2,7 @@
 title: "Sverigepremiären 2025 Medel"
 date: "2025-03-01T10:32:54+01:00"
 activityType: orienteering
+town: Åhus
 eventType: race
 distanceKm: 5.32
 duration: 2809

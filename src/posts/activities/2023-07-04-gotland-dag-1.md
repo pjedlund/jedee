@@ -2,6 +2,7 @@
 title: "Gotland dag 1"
 date: "2023-07-04T17:28:39+02:00"
 activityType: hike
+town: Gotland
 distanceKm: 9.33
 duration: 7051
 hrAvg: 98

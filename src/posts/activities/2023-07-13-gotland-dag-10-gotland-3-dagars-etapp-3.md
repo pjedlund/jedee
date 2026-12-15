@@ -2,6 +2,7 @@
 title: "Gotlands 3-dagars 2023, E3"
 date: "2023-07-13T08:41:53+02:00"
 activityType: orienteering
+town: Fårösund, Gotland
 eventType: race
 distanceKm: 7.57
 duration: 4751

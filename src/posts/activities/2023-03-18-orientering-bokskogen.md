@@ -2,6 +2,8 @@
 title: "Bokskogen"
 date: "2023-03-18T09:04:34+01:00"
 activityType: orienteering
+place: Bokskogen
+town: Torup
 eventType: training
 distanceKm: 6.63
 duration: 3368

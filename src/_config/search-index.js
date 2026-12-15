@@ -34,7 +34,7 @@ export const fold = text => String(text).normalize('NFD').replace(/\p{Diacritic}
 
 // A body-less activity's line: where and how long, or for a club training with only numbers, "Training · 6.18 km".
 const activityLine = data => {
-  const place = [data.organiser, data.map, data.region, data.raceDistance].filter(Boolean);
+  const place = [data.organiser, data.place, data.town, data.map, data.region, data.raceDistance].filter(Boolean);
   const fallback = [data.eventType && data.eventType[0].toUpperCase() + data.eventType.slice(1), data.distanceKm && `${data.distanceKm} km`].filter(Boolean);
   return (place.length ? place : fallback).join(' · ');
 };

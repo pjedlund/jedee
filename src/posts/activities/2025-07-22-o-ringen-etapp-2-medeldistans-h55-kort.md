@@ -2,6 +2,7 @@
 title: "O-Ringen 2025 Jönköping, E2"
 date: "2025-07-22T08:01:52+02:00"
 activityType: orienteering
+town: Jönköping
 eventType: race
 distanceKm: 4.28
 duration: 2717

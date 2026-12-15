@@ -2,6 +2,7 @@
 title: "Sverigepremiären 2025 Natt"
 date: "2025-02-28T19:39:28+01:00"
 activityType: orienteering
+town: Åhus
 eventType: race
 distanceKm: 7.07
 duration: 3419

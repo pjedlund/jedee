@@ -1,21 +1,35 @@
-/* ACTIVITY STATS: the recorded-data block on an activity post (activity.njk). */
-.activity-stats {
-  row-gap: var(--space-m);
-}
-
-.activity-stats > div {
-  display: flex;
-  flex-direction: column;
-}
-
-.activity-stats dt {
-  font-size: var(--size-step-min-1);
-}
-
+/* ACTIVITY STATS: the recorded numbers in an activity's details card (activity.njk), on top of media-meta.css. */
 .activity-stats dd {
-  margin-inline-start: 0;
-  font-size: var(--size-step-1);
   /* Same slot list as utilities/numerals.css, so the prose's old-style figures stay. */
   --nums-spacing: tabular-nums;
   font-variant-numeric: var(--nums-figure,) var(--nums-spacing,) var(--nums-fraction,) var(--nums-zero,);
+}
+
+/* More room between the route map and the description; set here, not as --flow-space, which the .flow inside would inherit. */
+.h-entry > .feature + .e-content {
+  margin-block-start: var(--space-l-xl);
+}
+
+/* ACTIVITY TILE: the type's icon in light on its muted tone (activity-colors.css), in the map photo's place when there is none. */
+.activity-tile {
+  --activity-tile-bg: var(--activity-tone);
+  --activity-tile-icon-color: var(--color-base-lightest);
+  --activity-tile-icon-size: 45%;
+
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: var(--border-radius-medium);
+  background: var(--activity-tile-bg);
+  color: var(--activity-tile-icon-color);
+}
+
+.cover-meta > .activity-tile {
+  flex-grow: 0;
+  inline-size: var(--cover-span);
+}
+
+.activity-tile-icon {
+  inline-size: var(--activity-tile-icon-size);
+  block-size: var(--activity-tile-icon-size);
 }

@@ -2,6 +2,8 @@
 title: "MPOL 2022 E3 Lernacken"
 date: "2022-07-12T16:17:07+02:00"
 activityType: orienteering
+place: Lernacken
+town: Malmö
 eventType: race
 distanceKm: 0.53
 duration: 495

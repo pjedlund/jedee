@@ -2,6 +2,8 @@
 title: "Dalbyskogen by night"
 date: "2024-11-15T17:59:27+01:00"
 activityType: orienteering
+place: Dalby söderskog
+town: Dalby
 eventType: race
 distanceKm: 6.6
 duration: 3303

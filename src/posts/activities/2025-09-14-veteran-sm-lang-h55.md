@@ -2,6 +2,7 @@
 title: "Veteran-SM 2025 Lång"
 date: "2025-09-14T09:58:54+02:00"
 activityType: orienteering
+town: Böda, Öland
 eventType: race
 distanceKm: 7.66
 duration: 3542

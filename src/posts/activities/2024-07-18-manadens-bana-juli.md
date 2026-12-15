@@ -2,6 +2,8 @@
 title: "Månadens bana juli"
 date: "2024-07-18T11:52:51+02:00"
 activityType: orienteering
+place: Bokskogen
+town: Torup
 eventType: training
 distanceKm: 6.93
 duration: 3833

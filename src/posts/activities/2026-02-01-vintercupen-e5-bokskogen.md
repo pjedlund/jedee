@@ -2,6 +2,8 @@
 title: "Vintercupen 2026 E5 Bokskogen"
 date: "2026-02-01T08:58:53+01:00"
 activityType: orienteering
+place: Bokskogen
+town: Torup
 eventType: race
 distanceKm: 10.47
 duration: 5395

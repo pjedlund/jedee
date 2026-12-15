@@ -2,6 +2,7 @@
 title: MOK träningsläger
 date: "2023-04-22T15:55:08+02:00"
 activityType: orienteering
+town: Osby
 distanceKm: 3.84
 duration: 3390
 hrAvg: 133
