@@ -44,6 +44,10 @@
   --flow-space: var(--cluster-space);
 }
 
+.prose h4 {
+  --flow-space: var(--space-xl);
+}
+
 .prose :is(h1, h2, h3, h4) + * {
   --flow-space: var(--heading-space);
 }
