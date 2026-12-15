@@ -35,7 +35,7 @@ schema: BlogPosting
 
     {# The race map beside the recorded stats, laid out like a jam's cover and details; mf2 has no property for the stats, so they are a plain <dl>. #}
     {% set pace = activityType | paceOrSpeed(distanceKm, duration) %}
-    <div class="cover-meta | popout{% if cover %} sidebar{% endif %}">
+    <div class="cover-meta | popout sidebar">
       {# Always a local scan, so {% imageKeys %} is safe here; `crop` shows a detail, moved by `coverFocus: "x% y%"`. #}
       {% if cover %}
         {%
@@ -50,6 +50,9 @@ schema: BlogPosting
             "lightbox": true
           }
         %}
+      {% else %}
+        {# No race map: the type's icon in its color holds the map's place, as decoration. #}
+        <div class="activity-tile" data-activity="{{ activityType | slugify }}">{% svg "activity/" + (activityType | slugify), "", "activity-tile-icon" %}</div>
       {% endif %}
       <section class="media-meta activity-stats | flow" aria-label="{{ words.activityDetails }}">
         <dl>

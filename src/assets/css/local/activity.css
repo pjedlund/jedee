@@ -9,3 +9,26 @@
 .h-entry > .feature + .e-content {
   margin-block-start: var(--space-l-xl);
 }
+
+/* ACTIVITY TILE: the type's icon on a tint of its color, in the map photo's place when there is none (activity-colors.css gives --activity-color). */
+.activity-tile {
+  --activity-tile-tint: 16%;
+  --activity-tile-icon-size: 45%;
+
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: var(--border-radius-medium);
+  background: color-mix(in oklab, var(--activity-color) var(--activity-tile-tint), var(--cover-meta-bg, var(--color-bg)));
+  color: var(--activity-color);
+}
+
+.cover-meta > .activity-tile {
+  flex-grow: 0;
+  inline-size: var(--cover-span);
+}
+
+.activity-tile-icon {
+  inline-size: var(--activity-tile-icon-size);
+  block-size: var(--activity-tile-icon-size);
+}
