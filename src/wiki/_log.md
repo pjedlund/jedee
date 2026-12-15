@@ -7,6 +7,10 @@ Append-only. One entry per ingest / query-filed / lint, newest first. Entry form
 
 
 
+## [2026-12-15] enrich | Webmentions: the send form
+
+[[Webmentions]]: a section on the footer's send form — the CSS triangle opener and its whole-box focus ring, field and button joined into one bar with separate focus rings, the hidden label and example placeholder, a transparent field with a 2.4:1 light and 3.3:1 dark border and why WCAG 1.4.11 allows under 3:1 here, the 4.5:1 placeholder, and the unlayered prose margin that beat the form's layered styles. Written by Claude Code.
+
 ## [2026-12-15] enrich | The activities archive: the page laid out like a jam
 
 [[The activities archive]]: a section on the jam-style activity page, with the GitHub-linked date, the type-and-place subtitle from the new `place` and `town` fields, the details card and its tint, the icon tile for activities without a race map, bright colors on maps and muted ones on tiles (a muted map was tried and reverted), and the single `activity/` icon set. Links [[Icons]] and [[The place map]]. Written by Claude Code.

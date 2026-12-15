@@ -1,7 +1,7 @@
 ---
 description: "The W3C notification protocol behind open-web replies and likes, and how jedee receives them while staying entirely static."
 date: 2026-07-31
-updated: 2026-12-10
+updated: 2026-12-15
 ---
 
 A [webmention](https://indieweb.org/Webmention) is a small notification one site sends another: a page over here links to a page over there. It became a [W3C Recommendation](https://www.w3.org/TR/webmention/) in 2017, and it is the open web's answer to comments and likes living on someone else's platform — the response is published on the responder's site, and the webmention is only the notification that it exists.
@@ -56,6 +56,40 @@ The test matches only `brid.gy/post/…`. Bridgy's `/comment/`, `/like/`, and `/
 - **Reply cards are `h-cite`** wrapping the author's `h-card`, and deliberately carry **no `dt-published`** on the date: that property belongs to this site's posts, not someone else's response. See [[Microformats]].
 - **The name links to the author, the date to the comment.** The `h-card` link carries no explicit `u-url`: the author's profile is the h-card's implied url, taken from its `href`, which frees the h-cite's single `u-url` to be the mention's permalink — `webmention.url`, a Bridgy `/comment/…` URL for a silo reply. That permalink sits on a hidden `<data class="u-url">` and is promoted onto the visible date as a quiet link (`.no-indicator` keeps the outbound arrow on the name alone). Putting an explicit `u-url` on the `h-card` link instead makes a parser read the *author's profile* as the cited URL.
 - **Remote content is never trusted.** `content.text` renders auto-escaped (no `| safe`), and avatars are hotlinked `<img eleventy:ignore>` — webmention.io proxies them and the build never tries to fetch or optimize them.
+
+### The send form
+
+Most sites that might respond have nothing that sends webmentions by itself, so every post's footer (`partials/entry-footer.njk`) offers a manual way: a plain HTML form that POSTs `source` and `target` straight to the webmention.io endpoint. There is no script; webmention.io answers on its own page.
+
+```html
+<form method="post" action="https://webmention.io/johanedlund.se/webmention">
+  <input type="hidden" name="target" value="…this page…" />
+  <label class="visually-hidden" for="webmention-source">The address of your response</label>
+  <div class="cluster">
+    <input id="webmention-source" type="url" name="source" required placeholder="https://example.com/your-post" />
+    <button class="button" data-small-button type="submit">Send</button>
+  </div>
+</form>
+```
+
+#### The opener
+
+The form sits folded in a `<details>`. The browser's marker is replaced by a `summary::before` triangle in the accent color, cut with `clip-path` and turned 90° when the box opens (`list-style: none` plus a hidden `::-webkit-details-marker` remove the default). Hovering darkens the text only. The box carries the medium radius and a negative inline margin, so its keyboard ring is rounded and sits clear of the text, and the ring goes round the whole box through `details:has(> summary:focus-visible)`. A slide-open through `::details-content` and `interpolate-size` was tried and dropped: the `overflow: clip` it needs cut off the field's focus ring.
+
+#### The field and button as one bar
+
+The field and the button share an edge: a `.cluster` with `--gutter: 0`, the inner corners squared with logical radii, and both outer ends in the button's `corner-shape: squircle`. While the field has focus the whole bar gets the ring, through `.cluster:has(input:focus-visible)`. The button keeps its own ring. A first version ringed the bar on `:focus-within` and hid every inner ring, which made the second Tab land on the button with nothing changing on screen — a failure of WCAG 2.4.7, Focus Visible.
+
+#### Label, placeholder and colors
+
+- **The label is visually hidden.** The opener's question already says what to type; screen readers still get a real `<label>`, which a placeholder is not.
+- **The placeholder is a whole example address.** `type="url"` refuses an address without its scheme, and so does webmention.io, so the placeholder shows the shape instead of a bare `https://`.
+- **The field has no background**, so its border is its only edge. One `--bar-border-color`, an even mix of `--color-text` and `--color-bg`, borders field and button: 2.4:1 against the page in light, 3.3:1 in dark. The site's `--color-line` was darker than the old field fill in dark mode, which made the field read smaller than the button. WCAG 1.4.11 asks 3:1 of a component's edge only when the edge is the one cue that identifies it; here the placeholder and the opener's question do that too, so the light border is allowed to stay softer.
+- **The placeholder is as faint as 4.5:1 allows**: `--color-text-muted` mixed toward the page, 95% in light and 80% in dark. The browser's default grey measured 2.4:1 on the dark field.
+
+`prose.css` has an unlayered rule, `.prose details > summary + * { margin-block-start: var(--space-m) }`, and unlayered CSS beats anything in a layer, so the form's own spacing in `@layer blocks` lost to it. `entry-meta.css` answers with one unlayered rule of its own that sets the form's top margin to zero.
+
+The Webmention link under the form goes to this page when the wiki is public, and to the IndieWeb's page otherwise.
 
 ### Bridgy in practice
 
