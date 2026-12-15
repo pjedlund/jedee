@@ -79,10 +79,8 @@
   }
 }
 
-/* Activity pages: the type's icon in its map color (activity-colors.css), about 1.75 × the capital height, like the breadcrumb's logo mark. */
+/* Activity pages: the type's icon in its map color (activity-colors.css), the same size as the GitHub icon. */
 [data-activity] > .meta-icon {
-  --meta-icon-size: 1.43em;
-
   color: var(--activity-color);
 }
 
