@@ -1,7 +1,7 @@
 ---
 description: "What a lightbox has to get right — a no-JS fallback, trapped focus, a responsive zoom target — and jedee's PhotoSwipe shortcode built on the Eleventy Image pipeline."
 date: 2026-07-31
-updated: 2026-12-07
+updated: 2026-12-15
 ---
 
 A lightbox shows a larger version of an image in an overlay above the page. The pattern is old and easy to do badly, and the failures share one root: the overlay is a piece of application UI assembled out of elements that were never a dialog.
@@ -132,6 +132,8 @@ Skipping the shortcode lifts the local-only restriction, at the cost of assembli
 The zoom animation assumes the thumbnail shows the whole image. A jam cover is cut square from the center of a 16:9 video still (`src/_config/utils/cover-square.js`), so left as it was, the animation started from the wrong shape and stretched the square to 16:9 on the way.
 
 PhotoSwipe handles a cut thumbnail itself: a `data-pswp-cropped` attribute on the `<a>` makes it start from the whole image laid behind the thumbnail, the way `object-fit: cover` lays it, clipped to the thumbnail's box, and widen the clip as it grows. The component passes it through as `@centercrop="true"`. This works only for a cut from the **center**; a thumbnail showing some other part of the image, like an activity's map detail, fades in instead (`@cropped`).
+
+The `image` shortcode sets `@centercrop` on every lightbox it makes, except a detail crop. A cut can come from CSS alone: `post.css` shows every featured image at 16:9 with `object-fit: cover`, so a 2:1 audio poster opened from a 1069×601 box as an uncut 1069×535 one and jumped 66px on opening and closing. With the attribute PhotoSwipe reads the thumbnail's box at click time, so an image whose shape already matches opens exactly as before.
 
 ⚠ The stand-in during the animation is the thumbnail's own file unless told otherwise, and a square file drawn into the 16:9 box is visibly stretched. The layout passes the 448px uncut copy as `@placeholder`, and the script uses it as PhotoSwipe's `msrc`.
 

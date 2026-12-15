@@ -27,6 +27,10 @@ Append-only. One entry per ingest / query-filed / lint, newest first. Entry form
 
 [[Typographic conventions]]: activities link their date like every other post type, with the type and place in the subtitle; the unlinked long date and `dateEvent` are gone. [[Icons]]: the meta line no longer uses the `posts/` activity glyphs (removed), and the `activity/` icons also fill the tile that stands in for a missing race map. Written by Claude Code.
 
+## [2026-12-15] enrich | The PhotoSwipe lightbox: a thumbnail cut by CSS
+
+[[The PhotoSwipe lightbox]]: the `image` shortcode sets `@centercrop` on its lightboxes, since a featured image cut to 16:9 by `object-fit` made the zoom jump. Written by Claude Code.
+
 ## [2026-12-15] enrich | Layout breakouts: the side gutter on the space scale
 
 [[Layout breakouts]]: `.wrapper`'s `--gap` is `--space-l-2xl` instead of Eleventy Excellent's `clamp(1rem, 6vw, 3rem)`; [[Layout shift]] notes its 6vw figure was the gutter of the time. Written by Claude Code.
