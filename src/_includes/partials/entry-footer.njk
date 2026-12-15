@@ -34,10 +34,13 @@
       <summary>{{ words.webmentionPrompt }} {{ words.webmentionLink }}</summary>
       <form class="flow" method="post" action="https://webmention.io/{{ meta.siteDomain }}/webmention">
         <input type="hidden" name="target" value="{{ page.url | url | absoluteUrl(meta.url) }}" />
-        <label for="webmention-source">{{ words.webmentionSource }}</label>
-        <input id="webmention-source" type="url" name="source" required placeholder="https://" />
-        <p>{{ words.webmentionAbout }} <a href="https://indieweb.org/Webmention">Webmention</a>.</p>
-        <button class="button" data-small-button type="submit">{{ words.webmentionSend }}</button>
+        <label class="visually-hidden" for="webmention-source">{{ words.webmentionSource }}</label>
+        <div class="cluster">
+          <input id="webmention-source" type="url" name="source" required placeholder="{{ words.webmentionPlaceholder }}" />
+          <button class="button" data-small-button type="submit">{{ words.webmentionSend }}</button>
+        </div>
+        {# The wiki page when the wiki is published, else the IndieWeb's. #}
+        <p>{{ words.webmentionAbout }} <a href="{{ '/wiki/webmentions/' if settings.wiki.visibility == 'public' else 'https://indieweb.org/Webmention' }}">Webmention</a>.</p>
       </form>
     </details>
   {% endif %}

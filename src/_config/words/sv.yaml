@@ -91,6 +91,7 @@ metaTypoEmail: mejla det
 metaTypoSubject: Stavfel
 webmentionSource: Adressen till ditt svar
 webmentionSend: Skicka
+webmentionPlaceholder: https://example.com/ditt-svar
 webmentionAbout: 'Den skickas som en'
 draft: utkast
 readInSwedish: Läs på svenska
