@@ -45,7 +45,7 @@
 <script>
   window.__mockupReady = false;
 
-  // ⚠ The WHOLE footer, lifted verbatim (site-footer.js) rather than a hand-built link row. A first attempt used just the <nav>, and every column agreed: the real cluster sits inside .wrapper, whose gutter is 6vw a side, and shares a flex container with the platform-icon nav. That ~26px of gutter is the difference between wrapping at two rows and three, so a copy without it measures the wrong element.
+  // ⚠ The WHOLE footer, lifted verbatim (site-footer.js) rather than a hand-built link row. A first attempt used just the <nav>, and every column agreed: the real cluster sits inside .wrapper, whose gutter was 6vw a side, and shares a flex container with the platform-icon nav. That ~26px of gutter is the difference between wrapping at two rows and three, so a copy without it measures the wrong element.
 
   // ⚠ srcdoc, not src: a srcdoc frame inherits this document's origin, so its geometry can be read back. A separate file:// document is an opaque origin and contentDocument comes back null.
   // ⚠ The bundle's own @font-face points at an absolute /assets path, dead under file://, and its src starts with local('Source Sans') — so without this redeclaration the "web font" column would quietly render in whatever the system had, and the figure would be worthless.

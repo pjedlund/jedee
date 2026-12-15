@@ -11,7 +11,7 @@
   @font-face { font-family: 'Source Sans'; font-weight: 100 1000; src: url('../../_includes/themes/jedee/fonts/source-sans/source-sans.woff2') format('woff2'); }
   @font-face { font-family: 'Source Code Pro'; src: url('../../_includes/themes/jedee/fonts/source-code-pro/source-code-pro.woff2') format('woff2'); }
 
-  /* ⚠ --gap is clamp(1rem, 6vw, 3rem), so the gutter here is the VIEWPORT's, not the specimen's. At the shooter's 1400px it clamps to its 3rem maximum — the same gutter a desktop reader gets. A narrower viewport would draw a different picture. */
+  /* ⚠ --gap is the fluid --space-l-2xl token, so the gutter here is the viewport's, not the specimen's; the shooter's 1400px gives its 84px maximum. */
   body { margin: 0; padding: 24px; background: #ddd; font-family: 'Source Sans', system-ui, sans-serif; }
 
   /* A specimen carries its own paper the way a device frame carries its own bezel — so one shot reads deliberately on either theme of the wiki page. */

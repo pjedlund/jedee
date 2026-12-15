@@ -2,7 +2,7 @@
 description: "Cumulative Layout Shift: what it measures, why the element that moves is rarely the element at fault, and how a font-size-adjust fighting a size-adjust cost this site 0.18."
 searchTerms: "CLS"
 date: 2026-09-06
-updated: 2026-12-05
+updated: 2026-12-15
 ---
 
 A page that moves under the reader is a specific kind of broken. You go to click a link and an image finishes loading above it, so you click an ad instead. You start reading a paragraph and a font swaps in, reflowing the line you were on. Nothing failed and nothing is slow — the page simply arrived in pieces, and the later pieces pushed the earlier ones around.
@@ -347,7 +347,7 @@ The decision was to change nothing: the CSS is right for the platforms that have
 
 **An iframe, not a copy.** The wrapper gutter and every space and type token here are `vw`-based, so they read the *viewport*; a fixed-width `div` inside the 1400 px shooter page would wrap at the wrong width. `srcdoc` rather than `src`: a `srcdoc` frame inherits the parent's origin so its geometry can be read back, where a separate `file://` document is an opaque origin and `contentDocument` comes back `null`.
 
-**The first attempt built the link row by hand, and all six columns agreed.** The real cluster sits inside `.wrapper`, whose gutter is `6vw` a side, and shares a flex container with the platform-icon nav — about 26 px of width that is the whole difference between wrapping at two rows and three. A simplified copy measures a different element and quietly reports no problem. Lift the markup.
+**The first attempt built the link row by hand, and all six columns agreed.** The real cluster sits inside `.wrapper`, whose gutter was `6vw` a side at the time, and shares a flex container with the platform-icon nav — about 26 px of width that is the whole difference between wrapping at two rows and three. A simplified copy measures a different element and quietly reports no problem. Lift the markup.
 
 **The bundle's `@font-face` is unusable here**: it points at an absolute `/assets` path, dead under `file://`, and its `src` list starts with `local('Source Sans')`. Without redeclaring the face by relative path, the "web font" column renders in whatever the machine happens to have installed — which is the same class of mistake as the Netlify finding two sections up, in miniature.
 

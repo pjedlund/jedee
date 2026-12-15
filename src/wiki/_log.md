@@ -7,6 +7,10 @@ Append-only. One entry per ingest / query-filed / lint, newest first. Entry form
 
 
 
+## [2026-12-15] enrich | Layout breakouts: the side gutter on the space scale
+
+[[Layout breakouts]]: `.wrapper`'s `--gap` is `--space-l-2xl` instead of Eleventy Excellent's `clamp(1rem, 6vw, 3rem)`; [[Layout shift]] notes its 6vw figure was the gutter of the time. Written by Claude Code.
+
 ## [2026-12-15] enrich | Vertical rhythm: the master back to space-xl-2xl, and --snug-space
 
 [[Vertical rhythm]]: the cluster master is `space-xl-2xl` again, and a fourth derived step, `--snug-space` (an eighth of the master), takes the page chrome's small gaps that were quarter lines before the rhythm was retired. Written by Claude Code.
