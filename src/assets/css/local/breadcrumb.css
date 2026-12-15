@@ -26,7 +26,7 @@
 
   /* let the trail shrink inside the header's repel so the leaf can truncate */
   min-inline-size: 0;
-  padding-block: var(--space-m);
+  padding-block: calc(var(--snug-space) * 3);
   font-family: var(--font-base);
   font-size: var(--breadcrumb-size);
   font-weight: var(--font-bold);
