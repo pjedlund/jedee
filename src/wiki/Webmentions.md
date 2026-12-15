@@ -12,7 +12,7 @@ What the receiver *displays* is not part of the protocol. Parsing the source pag
 
 **Receiving requires something that answers a POST**, which a static site by definition doesn't have. The usual arrangement is to delegate the endpoint to a hosted service and pull the accumulated mentions in at build time, so the deployed site stays static and the only dynamic part lives somewhere else.
 
-**Silos don't send webmentions.** Likes and comments on a syndicated copy stay on the platform unless something bridges them back. [Bridgy](https://brid.gy) is that bridge — it watches a silo account, finds reactions on syndicated copies, and sends webmentions to the original on their behalf.
+**[[Personal websites|Silos]] don't send webmentions.** Likes and comments on a syndicated copy stay on the platform unless something bridges them back. [Bridgy](https://brid.gy) is that bridge — it watches a silo account, finds reactions on syndicated copies, and sends webmentions to the original on their behalf.
 
 ## In jedee
 
