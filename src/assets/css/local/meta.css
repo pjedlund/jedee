@@ -1,9 +1,6 @@
 /* META LINE: the dim date line above a post title or under a wiki title (partials/meta-dates.njk). */
 .meta {
-  --meta-fade-light: 5%;
-  --meta-fade-dark: 23%;
-  /* As faint as text may be: about 4.6:1 in each theme (AA is 4.5). */
-  --meta-color: light-dark(color-mix(in oklab, var(--color-text-muted), var(--color-bg) var(--meta-fade-light)), color-mix(in oklab, var(--color-text-muted), var(--color-bg) var(--meta-fade-dark)));
+  --meta-color: var(--color-text-dimmed);
   --meta-color-lit: var(--color-text-lit);
   --meta-glow-lit: var(--text-glow-lit);
   --meta-fade: 150ms;

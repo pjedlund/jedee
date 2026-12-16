@@ -48,7 +48,7 @@ const themeColors = (system, theme) => {
 };
 
 // Dark text is flat too: it is a role, not a ramp step.
-export const semanticFlat = (system, theme) => Object.fromEntries([...(theme === 'dark' ? ['text'] : []), 'bg-low', 'bg-high', 'text-muted', 'text-faint'].map(name => [name, roleColor(system, name, theme)]));
+export const semanticFlat = (system, theme) => Object.fromEntries([...(theme === 'dark' ? ['text'] : []), 'bg-low', 'bg-high', 'text-muted', 'text-dimmed', 'text-faint'].map(name => [name, roleColor(system, name, theme)]));
 
 export const buttonFlat = (system, theme) => {
   const {text, bg, accent, secondary, green, light, dark} = themeColors(system, theme);

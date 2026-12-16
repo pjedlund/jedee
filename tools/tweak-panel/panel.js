@@ -863,7 +863,7 @@ showScale();
 addEventListener('resize', showScale);
 
 // --- Base color: the starting values come from the theme's colorSystem.json; moving anything overrides the settings variables (--color-base, the angles, --tint, each role's --l-*) and the site's formulas in variables.css do the rest.
-const HINTS = {'bg-low': 'darkened', bg: 'the page', 'bg-high': 'raised', 'bg-higher': 'fields, cards', 'text-strong': 'headings', text: 'body', 'text-muted': 'meta, counts', 'text-faint': 'decoration', line: 'rules', 'line-strong': 'field borders'};
+const HINTS = {'bg-low': 'darkened', bg: 'the page', 'bg-high': 'raised', 'bg-higher': 'fields, cards', 'text-strong': 'headings', text: 'body', 'text-muted': 'header links, counts', 'text-dimmed': 'date line, placeholder', 'text-faint': 'decoration', line: 'rules', 'line-strong': 'field borders'};
 const ROLES = Object.entries(system.roles).map(([key, themes]) => ({key, hint: HINTS[key] ?? '', ...themes}));
 const role = key => ROLES.find(r => r.key === key);
 const BGS = ['bg-low', 'bg', 'bg-high', 'bg-higher'].map(role), TEXTS = ['text-strong', 'text', 'text-muted'].map(role);
@@ -996,7 +996,7 @@ const showBase = () => {
   }
   const cell = (r, need) => `<td class="${need === 0 ? 'deco' : r < need ? 'fail' : ''}">${r.toFixed(2)}${need && r < need ? ' ✗' : ''}</td>`;
   rp('.rp-matrix').innerHTML = `<tr><th>on →</th>${BGS.map(x => `<th>${x.key.replace('bg-', '') || 'bg'}</th>`).join('')}</tr>` +
-    [...TEXTS, role('text-faint')].map(tx => `<tr><td>${tx.key}</td>${BGS.map(bg => cell(ratioHex(shown(t, tx), shown(t, bg)), tx.key === 'text-faint' ? 0 : 4.5)).join('')}</tr>`).join('');
+    [...TEXTS, role('text-dimmed'), role('text-faint')].map(tx => `<tr><td>${tx.key}</td>${BGS.map(bg => cell(ratioHex(shown(t, tx), shown(t, bg)), tx.key === 'text-faint' || (tx.key === 'text-dimmed' && bg.key !== 'bg') ? 0 : 4.5)).join('')}</tr>`).join('');
   const any = baseMoved();
   rp('.rp-reset-all').hidden = !any;
   $('.rp-state').textContent = any ? '· changed' : '';

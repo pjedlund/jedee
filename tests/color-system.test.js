@@ -19,6 +19,15 @@ test('every lean grey role matches today in light and dark', () => {
   for (const theme of ['light', 'dark']) for (const [role, want] of Object.entries(TODAY[theme])) close(roleColor(system, role, theme), want, `${theme} ${role}`)
 })
 
+test('text-dimmed is the faintest readable text: 4.5:1 on the page, fainter than muted', () => {
+  for (const theme of ['light', 'dark']) {
+    const bg = roleColor(system, 'bg', theme), dimmed = roleColor(system, 'text-dimmed', theme)
+    const ratio = contrast(dimmed, bg)
+    assert.ok(ratio >= 4.5 && ratio < 4.8, `${theme} text-dimmed on bg: ${ratio.toFixed(2)}`)
+    assert.ok(ratio < contrast(roleColor(system, 'text-muted', theme), bg), `${theme} text-dimmed is fainter than text-muted`)
+  }
+})
+
 test('accent and family colors match today', () => {
   close(accentColor(system), '#d0621e', 'accent')
   const want = { red: ['#644b49', '#614d4b', '#d6403a'], green: ['#626449', '#62644e', '#2e9d4f'], blue: ['#245375', '#2f536e', '#3d8ecc'] }
