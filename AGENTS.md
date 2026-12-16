@@ -45,15 +45,16 @@ npm run design:md          # Rewrite the theme's DESIGN.md front matter from the
 npm run og:default         # Make the default share image; og:cards makes the per-post ones
 npm run genres:fetch       # Jam genres from MusicBrainz into a cache; genres:apply shows the changes, add -- --write to save
 npm run dev:mem            # The dev server with a memory log, for chasing its leak
+npm run tweaks             # The tweak panel on :8090, beside npm start: try values on the page by eye, saved as notes in _local/generated/Tweaks - <date>.md
 ```
 
 ## Directory Structure
 
-**What's tracked:** `src/`, `admin/`, `netlify/`, `tests/`, `docs/`, the root config files, `readme.md`, `LICENSE`, `LICENSE.cc0.txt`, and this `AGENTS.md`. That's the whole public repo — the site, its tests and the instructions for building it, nothing else. `AGENTS.md` is public, so keep anything personal out of it; that goes in the local `SITE.md`.
+**What's tracked:** `src/`, `admin/`, `netlify/`, `tests/`, `docs/`, `tools/` (helpers run beside the dev server, such as the tweak panel), the root config files, `readme.md`, `LICENSE`, `LICENSE.cc0.txt`, and this `AGENTS.md`. That's the whole public repo — the site, its tests and the instructions for building it, nothing else. `AGENTS.md` is public, so keep anything personal out of it; that goes in the local `SITE.md`.
 
 **The comparison:** `npm run compare` checks a build in `dist/` against a saved build in `_local/baseline/` (page addresses, markup, feeds and text files; with `-- --shots`, pictures of 20 sample pages too). `tests/compare-allowed.json` lists the differences that are meant, each with a reason; anything else fails. `_local/baseline/` is not in git, so a fresh clone has to build it first. `npm run rebuild` is the build to compare with: it clears `dist/` except the image folders and builds with drafts and hidden things on.
 
-**What's local only:** everything under `_local/` — `generated/` (plans, references, handoffs and drafts; `scripts/` for one-off scripts, `demos/` for test pages and previews, `_archive/` for finished notes), `project_docs/` (the HTML specs), `penpot/`, `claude-design-system/` and `token-panel/` (written or read by npm scripts), `baseline/` and `compare/` (the saved build and the difference pictures from `npm run compare`), `data/` (genre lists), `originals/` (source files only: photos, audio, video, map tiles, logo and icon masters, `.penpot` backups), `strava/` and `resources/` (imports, clips, notes), and `archive/` (retired tools and old material). One `.gitignore` rule, `/_local/`, covers all of it. A single leading underscore means local-only.
+**What's local only:** everything under `_local/` — `generated/` (plans, references, handoffs and drafts; `scripts/` for one-off scripts, `demos/` for test pages and previews, `_archive/` for finished notes), `project_docs/` (the HTML specs), `penpot/` and `claude-design-system/` (written or read by npm scripts), `baseline/` and `compare/` (the saved build and the difference pictures from `npm run compare`), `data/` (genre lists), `originals/` (source files only: photos, audio, video, map tiles, logo and icon masters, `.penpot` backups), `strava/` and `resources/` (imports, clips, notes), and `archive/` (retired tools and old material). One `.gitignore` rule, `/_local/`, covers all of it. A single leading underscore means local-only.
 
 Also local only, but kept at the root as everyday surface files: `SITE.md` (this site's facts), `TODO.md`, `LOG.md`, `IDEAS.md`, and the AI tool files `CLAUDE.md` and `.claude/`. Don't expect any of these in `git status`, and don't cite them from a tracked file.
 

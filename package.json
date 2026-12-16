@@ -40,6 +40,7 @@
     "bare": "node tests/bare-page.mjs",
     "mockups": "node src/wiki/_sources/shoot-mockups.js",
     "mockups:check": "node src/wiki/_sources/check-mockups.js",
+    "tweaks": "node tools/tweak-panel/server.js",
     "test:html": "java -jar node_modules/vnu-jar/build/dist/vnu.jar --skip-non-html --errors-only --filterfile tests/html-validate-filter.txt dist"
   },
   "keywords": [],
