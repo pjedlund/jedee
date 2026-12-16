@@ -1,7 +1,7 @@
 ---
 description: "The W3C notification protocol behind open-web replies and likes, and how jedee receives them while staying entirely static."
 date: 2026-07-31
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 A [webmention](https://indieweb.org/Webmention) is a small notification one site sends another: a page over here links to a page over there. It became a [W3C Recommendation](https://www.w3.org/TR/webmention/) in 2017, and it is the open web's answer to comments and likes living on someone else's platform — the response is published on the responder's site, and the webmention is only the notification that it exists.
@@ -85,7 +85,7 @@ The field and the button share an edge: a `.cluster` with `--gutter: 0`, the inn
 - **The label is visually hidden.** The opener's question already says what to type; screen readers still get a real `<label>`, which a placeholder is not.
 - **The placeholder is a whole example address.** `type="url"` refuses an address without its scheme, and so does webmention.io, so the placeholder shows the shape instead of a bare `https://`.
 - **The field has no background**, so its border is its only edge. One `--bar-border-color`, an even mix of `--color-text` and `--color-bg`, borders field and button: 2.4:1 against the page in light, 3.3:1 in dark. The site's `--color-line` was darker than the old field fill in dark mode, which made the field read smaller than the button. WCAG 1.4.11 asks 3:1 of a component's edge only when the edge is the one cue that identifies it; here the placeholder and the opener's question do that too, so the light border is allowed to stay softer.
-- **The placeholder is as faint as 4.5:1 allows**: `--color-text-muted` mixed toward the page, 95% in light and 80% in dark. The browser's default grey measured 2.4:1 on the dark field.
+- **The placeholder is as faint as 4.5:1 allows**: `--color-text-dimmed`, the faintest text color that holds 4.5:1 on the page, which the field shows through. The browser's default grey measured 2.4:1 on the dark field. See [[Base color system]].
 
 `prose.css` has an unlayered rule, `.prose details > summary + * { margin-block-start: var(--space-m) }`, and unlayered CSS beats anything in a layer, so the form's own spacing in `@layer blocks` lost to it. `entry-meta.css` answers with one unlayered rule of its own that sets the form's top margin to zero.
 

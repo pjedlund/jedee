@@ -120,9 +120,9 @@
     color: var(--color-text);
   }
 
-  /* As faint as the placeholder can go and still clear 4.5:1 against the page (4.6 light, 5.0 dark). */
+  /* The field has no background, so the page's --color-text-dimmed holds 4.5:1 here. */
   .entry-meta input[type='url']::placeholder {
-    color: light-dark(color-mix(in oklab, var(--color-text-muted) 95%, var(--color-bg)), color-mix(in oklab, var(--color-text-muted) 80%, var(--color-bg)));
+    color: var(--color-text-dimmed);
     opacity: 1;
   }
 }

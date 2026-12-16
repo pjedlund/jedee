@@ -7,6 +7,10 @@ Append-only. One entry per ingest / query-filed / lint, newest first. Entry form
 
 
 
+## [2026-12-16] enrich | Text dimmed; subtitles name who made it
+
+[[Base color system]] gains the `text-dimmed` role, the faintest text that holds 4.5:1 on the page, now used by the date line and the webmention placeholder; [[Webmentions]] names it in place of the hand mix. [[Typographic conventions]] corrected: on books, films, jams and activities the line under the title names who made the thing (a book's author, with its own subtitle moved to the details), and the `<hgroup>` example now shows a book's author.
+
 ## [2026-12-16] ingest | Tuning in the browser
 
 [[Tuning in the browser]]: from a clip of the Anime.js editor and the tweak panel, which moved into the repo at `tools/tweak-panel/` the same day. It covers the two ways a value tried in the browser gets back into the code (written straight into the source, as the Anime.js editor does, or saved as proposals and fitted to the tokens afterwards) and, in jedee, what the panel changes, the Tweaks file it writes and how to start it. Links [[Choreographing CSS animations]], [[Base color system]], [[Shadows]] and [[Vertical rhythm]]. Written by Claude Code.

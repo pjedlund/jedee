@@ -54,6 +54,7 @@
     "text-strong": {"light": {"l": 0.443, "k": 1, "hue": "ink"}, "dark": {"l": 0.967, "k": 0.087, "hue": "paper"}},
     "text": {"light": {"l": 0.443, "k": 1, "hue": "ink"}, "dark": {"l": 0.838, "k": 0.12, "hue": "ink"}},
     "text-muted": {"light": {"l": 0.517, "k": 0.85, "hue": "ink"}, "dark": {"l": 0.724, "k": 0.12, "hue": "ink"}},
+    "text-dimmed": {"light": {"l": 0.54, "k": 0.85, "hue": "ink"}, "dark": {"l": 0.601, "k": 0.12, "hue": "ink"}},
     "text-faint": {"light": {"l": 0.678, "k": 0.5, "hue": "ink"}, "dark": {"l": 0.551, "k": 0.17, "hue": "ink"}},
     "line": {"light": {"l": 0.873, "k": 0.36, "hue": "paper"}, "dark": {"l": 0.258, "k": 0.06, "hue": "ink"}},
     "line-strong": {"light": {"l": 0.75, "k": 0.16, "hue": "ink"}, "dark": {"l": 0.4, "k": 0.33, "hue": "ink"}}

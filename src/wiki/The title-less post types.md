@@ -16,7 +16,7 @@ Everything below follows from having no title.
 {% if title and subtitle %}
   <hgroup class="flow">
     <h1 class="p-name"{% if titleLang %} lang="{{ titleLang }}"{% endif %}>{{ title }}</h1>
-    <p>{{ subtitle }}</p>
+    <p>{{ subtitle | safe }}</p>
   </hgroup>
 {% elif title %}
   <h1 class="p-name"{% if titleLang %} lang="{{ titleLang }}"{% endif %}>{{ title }}</h1>

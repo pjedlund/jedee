@@ -97,12 +97,14 @@
     0 7.25px 7.25px color-mix(in srgb, var(--shadow-ink) 24%, transparent),
     0 14.5px 14.5px color-mix(in srgb, var(--shadow-ink) 24%, transparent);
 
-  /* The lean greys: four surfaces, four text tones, two lines; tune them in the :8090 panel's Theme colors section. */
+  /* The lean greys: four surfaces, five text tones, two lines; tune them in the :8090 panel's Theme colors section. */
   --color-bg-low: light-dark(color-mix(in oklab, var(--color-bg) 97%, var(--color-base-black)), color-mix(in oklab, var(--color-bg) 80%, var(--color-base-black)));
   --color-bg-high: light-dark(color-mix(in oklab, var(--color-base-white) 45%, var(--color-bg)), color-mix(in oklab, var(--color-base-white) 7%, var(--color-bg)));
   --color-bg-higher: light-dark(var(--color-base-white), var(--color-gray-700));
   /* The lowest mixes that keep 4.5:1 on all four surfaces. */
   --color-text-muted: light-dark(color-mix(in oklab, var(--color-base-darkest) 86%, var(--color-base-lightest)), color-mix(in oklab, var(--color-gray-200) 73%, var(--color-gray-900)));
+  /* The faintest readable text, 4.6:1 on --color-bg only: lighter surfaces drop it under 4.5. */
+  --color-text-dimmed: light-dark(color-mix(in oklab, var(--color-text-muted) 95%, var(--color-bg)), color-mix(in oklab, var(--color-text-muted) 77%, var(--color-bg)));
   --color-text-faint: color-mix(in oklab, var(--color-text) 55%, var(--color-bg));
   /* Hairline rules, warmer than the gray ramp so they sit on the warm page rather than cut across it. */
   --color-line: light-dark(var(--color-base-rule), var(--color-base-rule-dark));
@@ -122,6 +124,8 @@
     --color-text-strong: light-dark(oklch(from var(--color-base) var(--l-text-strong-light) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-text-strong-light)) calc(h + var(--hue-text-strong-light))), oklch(from var(--color-base) var(--l-text-strong-dark) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-text-strong-dark)) calc(h + var(--hue-text-strong-dark))));
     --color-text: light-dark(oklch(from var(--color-base) var(--l-text-light) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-text-light)) calc(h + var(--hue-text-light))), oklch(from var(--color-base) var(--l-text-dark) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-text-dark)) calc(h + var(--hue-text-dark))));
     --color-text-muted: light-dark(oklch(from var(--color-base) var(--l-text-muted-light) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-text-muted-light)) calc(h + var(--hue-text-muted-light))), oklch(from var(--color-base) var(--l-text-muted-dark) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-text-muted-dark)) calc(h + var(--hue-text-muted-dark))));
+    --color-text-dimmed: light-dark(oklch(from var(--color-base) var(--l-text-dimmed-light) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-text-dimmed-light)) calc(h + var(--hue-text-dimmed-light))), oklch(from var(--color-base) var(--l-text-dimmed-dark) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-text-dimmed-dark)) calc(h + var(--hue-text-dimmed-dark))));
+
     --color-text-faint: light-dark(oklch(from var(--color-base) var(--l-text-faint-light) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-text-faint-light)) calc(h + var(--hue-text-faint-light))), oklch(from var(--color-base) var(--l-text-faint-dark) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-text-faint-dark)) calc(h + var(--hue-text-faint-dark))));
     --color-line: light-dark(oklch(from var(--color-base) var(--l-line-light) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-line-light)) calc(h + var(--hue-line-light))), oklch(from var(--color-base) var(--l-line-dark) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-line-dark)) calc(h + var(--hue-line-dark))));
     --color-line-strong: light-dark(oklch(from var(--color-base) var(--l-line-strong-light) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-line-strong-light)) calc(h + var(--hue-line-strong-light))), oklch(from var(--color-base) var(--l-line-strong-dark) calc(min(c, var(--chroma-cap)) * var(--tint) * var(--k-line-strong-dark)) calc(h + var(--hue-line-strong-dark))));
