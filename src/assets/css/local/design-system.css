@@ -4,7 +4,7 @@
 }
 
 /* Token labels only: running-text code and code blocks keep the site's size, since the type samples show the site's setting. */
-.design-system :is(li, td, .type-sample-label) code:not(.prose-sample *) {
+.design-system :is(li, td, .type-sample-label) code {
   font-size: var(--size-step-min-2);
 }
 
@@ -46,14 +46,13 @@
   --region-space: var(--cluster-space);
 }
 
-/* :not(.prose-sample *) here and below: the prose sample is prose and must show the site's headings, code and tables. */
-.design-system :is(h3, h4):not(.prose-sample *, custom-card *) {
+.design-system :is(h3, h4):not(custom-card *) {
   font-size: var(--size-step-0);
   font-family: var(--font-base);
   text-transform: uppercase;
 }
 
-.design-system h3:not(.prose-sample *) {
+.design-system h3 {
   letter-spacing: var(--tracking-wide);
 }
 
@@ -166,7 +165,7 @@
 }
 
 /* The samples are taller than the text beside them, so baseline alignment sinks the token name to the sample's baseline. */
-.design-system .table-wrapper:not(.prose-sample *) {
+.design-system .table-wrapper {
   --table-cell-align: middle;
 }
 
@@ -265,13 +264,8 @@
   padding-block-end: var(--space-s);
 }
 
-/* PROSE SAMPLE: a prose block (partials/prose-sample.njk) showing the site's spacing. No gutters: the grid column is the sample's page. */
-.prose-sample {
-  --gap: 0px;
-}
-
 /* The page's running text takes prose's 54ch measure; keep the two in step. */
-.design-system p:not(.prose-sample *) {
+.design-system p {
   max-inline-size: 54ch;
 }
 
