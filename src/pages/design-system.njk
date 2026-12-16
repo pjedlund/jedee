@@ -294,11 +294,42 @@ colorGroups:
   </section>
   <section class="prose-spacing | flow">
     <h3 class="heading-line">Prose spacing</h3>
-    <p>Prose spaces its blocks with the space tokens: one flow gap between blocks, more above a heading than below it, more around figures (<code>src/assets/css/local/prose.css</code>).</p>
-    <div class="prose-sample | wrapper flow prose">
-      <div class="wrapper-pass | flow">
-        {% include "partials/prose-sample.njk" %}
-      </div>
+    <p>Prose spaces its blocks with the space tokens: one flow gap between blocks, more above a heading than below it, more around figures (<code>src/assets/css/local/prose.css</code>). The heading gaps come from one master, <code>--cluster-space</code>, so changing it moves them all.</p>
+    {#- token: the spacing token a gap is worked out from; times: its multiple, as in variables.css. #}
+    {%- set proseGaps = [
+      {gap: 'Between list items', cssVar: '--space-xs', token: 'xs', times: 1},
+      {gap: 'Extra under a list or code block', cssVar: '--space-m', token: 'm', times: 1},
+      {gap: 'Between paragraphs and blocks', cssVar: '--space-l', token: 'l', times: 1},
+      {gap: 'Under a heading', cssVar: '--heading-space', token: 'xl-2xl', times: 0.5},
+      {gap: 'Before and after a table', cssVar: '--space-l-xl', token: 'l-xl', times: 1},
+      {gap: 'Above an h4, h5 or h6', cssVar: '--space-xl', token: 'xl', times: 1},
+      {gap: 'Around a figure', cssVar: '--space-xl', token: 'xl', times: 1},
+      {gap: 'Above an h2 or h3, and around a rule', cssVar: '--cluster-space', token: 'xl-2xl', times: 1}
+    ] %}
+    <div class="table-wrapper" role="region" tabindex="0" aria-labelledby="table-prose-gaps" data-table-layout="fixed">
+    <table class="prose-gaps">
+      <caption id="table-prose-gaps">Gaps in prose, smallest to largest</caption>
+      <thead>
+        <tr><th scope="col">Gap</th><th scope="col">Range</th><th scope="col">Sample</th></tr>
+      </thead>
+      <tbody>
+      {%- for g in proseGaps %}
+        {%- set v = designTokens.spacing[g.token].$value %}
+        <tr>
+          <th scope="row">{{ g.gap }}</th>
+          <td>
+            <div class="flow">
+              <p>{{ (v.min * g.times) | round }}px to {{ (v.max * g.times) | round }}px</p>
+              <code>var({{ g.cssVar }})</code>
+            </div>
+          </td>
+          <td>
+            <div class="space" style="--space-sample: var({{ g.cssVar }})"></div>
+          </td>
+        </tr>
+      {%- endfor %}
+      </tbody>
+    </table>
     </div>
   </section>
   <header class="part | flow">
