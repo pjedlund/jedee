@@ -7,7 +7,7 @@
   --cluster-space: var(--space-xl-2xl);
   --section-space: calc(var(--cluster-space) * 1.5);
   --heading-space: calc(var(--cluster-space) / 2);
-  /* The small step in the page chrome (top bar, header, menu rows, eyebrow and subtitle), where a quarter line used to be. */
+  /* The small step in the page chrome (top bar, header, menu rows, eyebrow and subtitle). */
   --snug-space: calc(var(--cluster-space) / 8);
   --transition-duration: 250ms;
   --transition-timing: ease;
