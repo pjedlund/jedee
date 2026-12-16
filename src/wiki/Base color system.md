@@ -1,7 +1,7 @@
 ---
 description: "Working out every theme color from one base color in OKLCH: two hues for ink and paper, angles for the accent and family colors, a fixed lightness per role, a fallback for older browsers, and how jedee does it."
 date: 2026-12-04
-updated: 2026-12-05
+updated: 2026-12-16
 ---
 
 A base color system derives a site's colors from one color instead of keeping a list of hand-picked values. Change the base and the greys, the accent and the family colors (red, green, blue) all turn with it, the way a type scale is driven by a base size and a ratio.
@@ -53,11 +53,13 @@ Built 2026-12-04 in five steps (plan: `_local/generated/Plan - Base color system
 }
 ```
 
-The ten lean roles, the accent and its text color, the family colors, the gray and accent ramps, the slate greys and the light shadow ink ([[Shadows]]) are all written this way. A ramp step reads `--l-<ramp>-<step>` and `--k-<ramp>-<step>`, and the ramp's hue offset `--hue-ramp-<ramp>`. ⚠ Not `--hue-<ramp>`: when the orange ramp was renamed `accent` on 2026-12-05, its offset of 0 would have been written as `--hue-accent` and overwritten the accent's angle, turning every accent color to the base's hue. The `light-dark()` pairs work as described in [[Dark mode]].
+The eleven lean roles, the accent and its text color, the family colors, the gray and accent ramps, the slate greys and the light shadow ink ([[Shadows]]) are all written this way. A ramp step reads `--l-<ramp>-<step>` and `--k-<ramp>-<step>`, and the ramp's hue offset `--hue-ramp-<ramp>`. ⚠ Not `--hue-<ramp>`: when the orange ramp was renamed `accent` on 2026-12-05, its offset of 0 would have been written as `--hue-accent` and overwritten the accent's angle, turning every accent color to the base's hue. The `light-dark()` pairs work as described in [[Dark mode]].
 
 **Only the steps something uses.** Since 2026-12-05 the gray ramp is nine steps, 100–900, and the accent ramp three, 400–600. The page colors come from the roles, so in a browser with relative colors no accent step and neither gray-250 nor gray-600 reached a page; they fed only the fallback, which needs accent 400, 500 and 600. gray-250 was the dark theme's text role filed under gray, so it left the ramp: the design file's dark `text` is now a flat hex from the role (`semanticFlat()` in `color-tokens.js`), and the fallback's dark text is gray-200 (14.4:1 on gray-900, was 11.0:1).
 
 **The fallback.** Outside the `@supports` block the same names keep plain hex values, worked out at build time from the same file by `npm run colors` (`create-colors.js` → `colors.json`). A browser without relative colors gets today's colors, not the browser defaults. With the slate base the formulas give back the old hand-picked colors within one step of 255 per channel, which is how steps 1 to 3 were checked: a snapshot of every element's colors and shadows on five pages in both themes, before and after.
+
+**Five text tones.** `text-strong` and `text` carry headings and body; `text-muted` is the lightest text that clears 4.5:1 on all four surfaces; `text-dimmed`, added 2026-12-16, is the lightest that clears it on the page alone (4.61:1 light, 4.64:1 dark), for the date line and the webmention field's placeholder, both of which sit straight on `--color-bg`. On the raised panel in dark it falls to 4.03:1, so it never goes on a card or a panel. Both places had mixed the same grey by hand from `text-muted` before. `text-faint` is decoration only. `tests/color-system.test.js` checks that `text-dimmed` stays between 4.5 and 4.8 on the page.
 
 ### Fixed colors, copies and a new base
 

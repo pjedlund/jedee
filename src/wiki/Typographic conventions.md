@@ -1,7 +1,7 @@
 ---
 description: "The book-typography rules for figures, small caps, capitals, captions, line breaks, superscripts, ordinals, dates, list markers, subtitles, kerning, hyphenation and hard spaces, where they come from, and what each costs in accessibility."
 date: 2026-09-10
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 Typography carries a set of conventions older than the web, most of them written down in two books. Robert Bringhurst's *The Elements of Typographic Style* (1992; 4th edition 2012) is adapted rule by rule for CSS at [webtypography.net](http://webtypography.net/). Matthew Butterick's *Practical Typography* is a free online book. The two agree more than they differ, and where they differ Butterick is the milder. This page covers the part CSS can switch on, given fonts that carry the features; the switches themselves are on [[OpenType features]].
@@ -87,7 +87,7 @@ A subtitle belongs to the title but is not part of it. HTML marks this with `<hg
 ```html
 <hgroup>
   <h1>The Kingdom of God Is Within You</h1>
-  <p>Christianity Not as a Mystic Religion but as a New Theory of Life</p>
+  <p>Leo Tolstoy</p>
 </hgroup>
 ```
 
@@ -162,11 +162,11 @@ Paragraphs are separated by space, not indented, so Bringhurst's indent rule (2.
 
 ### Subtitles
 
-A `subtitle:` in a post's front matter renders under the title in an `<hgroup>`, from `partials/entry-header.njk`, on every post type. The `<p>` sits outside `p-name`, so the microformats title stays the title alone; see [[Microformats]]. Subtitles are written in title case with short words lowercase, like the title.
+The line under the title renders in an `<hgroup>`, from `partials/entry-header.njk`, on every post type. The `<p>` sits outside `p-name`, so the microformats title stays the title alone; see [[Microformats]]. On most types it is the front matter's `subtitle:`, written in title case with short words lowercase, like the title. Four layouts fill it with who made the thing instead: a book names its author (`reading.njk`), and the book's own subtitle moves to the Subtitle row in the details; a film names its director (`watching.njk`), a jam who plays (`jam.njk`), and an activity its type and place (`activity.njk`). On films, jams and activities a front-matter `subtitle:` still wins.
 
 It is set in Source Sans italic at `--size-step-2`, in the headline color, balanced (`local/post.css`). Three serif versions came first; the italic sans read as a second voice rather than a smaller title. Its `--flow-space` is set on the `<p>` itself: set on the `<hgroup>`, it lost to `.prose`'s larger space after a heading.
 
-Books have a Subtitle field in [[Sveltia CMS]]. Films don't, since Letterboxd has no subtitle for the Web Clipper to fill it from, but a film can still take `subtitle:` by hand.
+Books have a Subtitle field in [[Sveltia CMS]], which fills that details row. Films don't, since Letterboxd has no subtitle for the Web Clipper to fill it from, but a film can still take `subtitle:` by hand.
 
 ### Headings
 
