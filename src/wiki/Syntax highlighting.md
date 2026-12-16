@@ -150,7 +150,7 @@ Two things differ from the table version:
 - **The glow is twice as strong.** `--code-shadow` mixes 40% of `--color-text`, the table's `--table-shadow` 20%. At 20% the glow vanished on the near-black dark-theme code background. At 40% it reads in both themes, and in the light theme it looks about like the table's.
 - **The `<code>` inside the `<pre>` must have no background.** `code.css` gives `code` and `pre` the same background color, so the inner element painted a solid band over every line and hid the glow behind the text. `pre code { background: none; }` clears it.
 
-The cue only shows when there is some way to scroll. A block that overflows by less than the 4em cover still has the cover sitting over most of its glow: on [[Vertical rhythm]] one block overflows by 21px at a 375px window and shows almost nothing. The blocks on this page, [[The interlinker's second render pass]] and [[The accessibility test]] overflow by hundreds of pixels and show it clearly.
+The cue only shows when there is some way to scroll. A block that overflows by less than the 4em cover still has the cover sitting over most of its glow, so a block a few pixels too wide shows almost nothing. The blocks on this page, [[The interlinker's second render pass]] and [[The accessibility test]] overflow by hundreds of pixels and show it clearly.
 
 Related: [[The interlinker's second render pass]] — the other thing in this pipeline that rewrites content mid-build, and a reminder that markdown plugin order is load-bearing. [[Wikilinks]] — the interlinker deliberately ignores wikilinks inside code blocks, the other place fenced content gets special treatment.
 

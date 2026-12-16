@@ -43,6 +43,6 @@ The script (`src/assets/scripts/bundle/audio-session.js`) does three things:
 
 Without JavaScript, the player and the system control behave as the browser's defaults: play and pause work, and the title is the page title.
 
-Checked in the desktop browser: playing "Small waves" set the title, the author and the beach poster. The lock screen on a real phone, and how it crops a landscape poster against a square podcast one, had not been checked when this was written. The player itself is still the browser's; [[Vertical rhythm]] covers how its height is snapped to the line.
+Checked in the desktop browser: playing "Small waves" set the title, the author and the beach poster. The lock screen on a real phone, and how it crops a landscape poster against a square podcast one, had not been checked when this was written. The player itself is still the browser's.
 
 Raw source: `src/_raw/dev-notes/How lock-screen controls work.md`

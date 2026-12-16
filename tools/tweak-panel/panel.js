@@ -98,16 +98,6 @@ const nearColor = hex => closest(tokens.colors.filter(t => /^#[0-9a-f]{6}$/i.tes
 const nearPx = file => px => px <= 0 ? 'none' : closest(tokens[file].map(t => ({...t, px: resolvePx(t.cssVar)})), px, (t, v) => Math.abs(t.px - v), t => `${Math.round(t.px * 10) / 10}px`);
 const nearNumber = file => n => closest(tokens[file], n, (t, v) => Math.abs(t.value - v) * 100, t => t.value);
 
-// --- Quarter-line steps. ⚠ --line is fluid (27px on a phone, 36–39px on a laptop), so read it at the current width, never hard-code it.
-const quarterOf = el => (parseFloat(getComputedStyle(el).getPropertyValue('--line')) || parseFloat(getComputedStyle(document.body).getPropertyValue('--line')) || 24) / 4;
-const LINE_STEPS = {1: '--line-quarter', 2: '--line-half', 3: '--line-3q', 4: '--line', 6: '--line-1h', 8: '--line-2'};
-// ⚠ No spaces: apply() reads a saved value up to its first space.
-const quarterCss = q => (q === 0 ? '0' : LINE_STEPS[q] ? `var(${LINE_STEPS[q]})` : `calc(${q / 4}*var(--line))`);
-const quarterWords = q => `${q} quarter line${q === 1 ? '' : 's'}${q && q % 4 === 0 ? ` = ${q / 4} line${q === 4 ? '' : 's'}` : ''}`;
-const MODES_KEY = 'tweakSpacingModes';
-const modes = JSON.parse(sessionStorage.getItem(MODES_KEY) || '{}');
-const modeOf = prop => modes[prop] || 'lines';
-
 // The site's theme-aware shadow names (variables.css), weakest to strongest.
 const SHADOWS = ['--shadow-low', '--shadow', '--shadow-high'];
 
@@ -137,14 +127,12 @@ const controlsFor = el => {
   if (n(cs.borderTopWidth) > 0 || boxy) color('border-color', cs.borderTopColor);
 
   const length = (group, prop, value, near, max = Math.max(64, Math.ceil(value * 3))) => list.push({group, prop, kind: 'range', value, min: 0, max, step: 1, css: px, label: px, near});
-  // Up-and-down spacing is a rhythm value, so it moves in quarter lines (with a px switch); side spacing stays in px.
-  const rhythm = () => (list.at(-1).rhythm = true);
-  length('Spacing', 'padding-block', n(cs.paddingTop), nearPx('spacing')); rhythm();
+  length('Spacing', 'padding-block', n(cs.paddingTop), nearPx('spacing'));
   length('Spacing', 'padding-inline', n(cs.paddingLeft), nearPx('spacing'));
-  length('Spacing', 'margin-block-start', n(cs.marginTop), nearPx('spacing')); rhythm();
-  length('Spacing', 'margin-block-end', n(cs.marginBottom), nearPx('spacing')); rhythm();
+  length('Spacing', 'margin-block-start', n(cs.marginTop), nearPx('spacing'));
+  length('Spacing', 'margin-block-end', n(cs.marginBottom), nearPx('spacing'));
   // A grid's or a column flexbox's row gap is up-and-down; a row flexbox's gap is sideways.
-  if (/grid/.test(cs.display) || (/flex/.test(cs.display) && /column/.test(cs.flexDirection))) { length('Spacing', 'row-gap', n(cs.rowGap), nearPx('spacing')); rhythm(); }
+  if (/grid/.test(cs.display) || (/flex/.test(cs.display) && /column/.test(cs.flexDirection))) length('Spacing', 'row-gap', n(cs.rowGap), nearPx('spacing'));
   else if (/flex/.test(cs.display)) length('Spacing', 'gap', n(cs.rowGap), nearPx('spacing'));
 
   // Icons and images are sized by width and height, not font-size, so they get a size slider instead; type sliders mean nothing on an SVG shape.
@@ -264,9 +252,6 @@ shadow.innerHTML = `
   .ctl.changed .prop { color: var(--tp-accent); font-weight: 600; }
   .prop { font-family: ui-monospace, monospace; font-size: 12px; }
   .val { font-size: 12px; text-align: end; font-variant-numeric: tabular-nums; }
-  .ctl:has(.mode) { grid-template-columns: 1fr auto auto; }
-  .mode { font-size: 10.5px; padding: 0 6px; border-radius: 4px; align-self: center; }
-  .rhythm-toggle { display: block; font-size: 11.5px; margin-block-end: 2px; }
   .ctl input[type=range] { grid-column: 1 / -1; inline-size: 100%; margin: 3px 0 1px; }
   .near { grid-column: 1 / -1; font-size: 11px; color: var(--tp-muted); }
   .ctl:not(.changed) .prop .link { display: none; }
@@ -449,17 +434,6 @@ const renderEditor = () => {
   for (const c of controls) {
     if (c.group !== group) {
       editor.append(Object.assign(document.createElement('h3'), {textContent: (group = c.group)}));
-      if (group === 'Spacing') {
-        // Same switch as ⌥R on the page (dev-grid.js), so the two stay in step.
-        const root = document.documentElement;
-        const lbl = document.createElement('label');
-        lbl.className = 'stopper rhythm-toggle';
-        lbl.innerHTML = '<input type="checkbox"> Show rhythm lines (⌥R)';
-        const box = lbl.querySelector('input');
-        box.checked = 'devRhythm' in root.dataset;
-        box.onchange = () => { if (box.checked) { root.dataset.devRhythm = ''; sessionStorage.setItem('devRhythm', '1'); } else { delete root.dataset.devRhythm; sessionStorage.removeItem('devRhythm'); } };
-        editor.append(lbl);
-      }
     }
     const row = document.createElement('div');
     row.className = 'ctl';
@@ -501,29 +475,6 @@ const renderEditor = () => {
       reset.onclick = () => ((input.value = 0), (last = 0), input.oninput(), drawZones());
       // ⚠ Show the saved color, not the delta replayed on today's base: once the site's own value changes, a replay would stack the tweak twice.
       show(tweak ? tweak.to : c.base, tweak?.delta);
-    } else if (c.rhythm && modeOf(c.prop) === 'lines') {
-      const q = quarterOf(el);
-      const fromQ = Math.round((c.value / q) * 10) / 10;
-      const fromText = Number.isInteger(fromQ) ? `${px(c.value)} (${quarterWords(fromQ)})` : `${px(c.value)} (${fromQ} quarter lines, off the grid)`;
-      const startPx = tweak ? (tweak.px ?? parseFloat(tweak.to)) : c.value;
-      const start = tweak?.quarters ?? Math.round(startPx / q);
-      Object.assign(input, {min: 0, max: Math.max(16, Math.ceil(fromQ * 3), start), step: 1, value: start});
-      const show = (k, untouched) => {
-        val.textContent = untouched && !Number.isInteger(fromQ) ? px(c.value) : quarterWords(k);
-        near.textContent = untouched && !Number.isInteger(fromQ) ? `${fromQ} quarter lines, off the grid — move to snap` : `${quarterCss(k)} · ${px(k * q)} at this width`;
-      };
-      input.oninput = () => {
-        const k = +input.value;
-        if (Math.abs(k * q - c.value) < 0.5) { clearStyle(el, c.prop); delete entry.tweaks[c.prop]; }
-        else {
-          setStyle(el, c.prop, quarterCss(k));
-          entry.tweaks[c.prop] = {from: entry.tweaks[c.prop]?.from ?? fromText, to: `${quarterCss(k)} (${quarterWords(k)}, ${px(k * q)} at ${innerWidth}px wide)`, token: null, quarters: k, px: Math.round(k * q * 10) / 10};
-        }
-        show(k);
-        after(row);
-      };
-      reset.onclick = () => { clearStyle(el, c.prop); delete entry.tweaks[c.prop]; input.value = Math.round(c.value / q); show(+input.value, true); after(row); };
-      show(start, !tweak);
     } else {
       const start = tweak ? (c.fromLabel ? c.fromLabel(tweak.to) : (tweak.px ?? parseFloat(tweak.to))) : c.value;
       Object.assign(input, {min: c.min, max: Math.max(c.max, start), step: c.step, value: start});
@@ -544,14 +495,6 @@ const renderEditor = () => {
       show(start);
     }
     row.querySelector('.prop').append(reset);
-    if (c.rhythm) {
-      // The switch: quarter lines for rhythm, px for anything that isn't about the grid.
-      const lines = modeOf(c.prop) === 'lines';
-      const sw = Object.assign(document.createElement('button'), {className: 'mode', textContent: lines ? '¼ line' : 'px', title: lines ? 'Moves in quarter lines — switch to pixels' : 'Moves in pixels — switch to quarter lines'});
-      sw.setAttribute('aria-label', `${c.prop}: ${lines ? 'quarter lines' : 'pixels'}, switch`);
-      sw.onclick = () => { modes[c.prop] = lines ? 'px' : 'lines'; sessionStorage.setItem(MODES_KEY, JSON.stringify(modes)); renderEditor(); };
-      row.querySelector('.val').before(sw);
-    }
     row.classList.toggle('changed', !!entry.tweaks[c.prop]);
     editor.append(row);
   }
@@ -762,7 +705,6 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncTheme)
 new MutationObserver(() => (syncTheme(), rescan())).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
 // --- Type scale: the four Utopia numbers (body size and ratio at each end) behind every --size-step-*, moved live on the page root and saved for the whole site.
 const VP = tokens.viewports;
-const LINE_VP = 1350; // ⚠ global-styles.css anchors the fluid line height at 1350px, not at the scale's widest viewport.
 const stepOf = name => (name.startsWith('step-min-') ? -+name.slice(9) : +name.slice(5));
 const stepName = n => (n < 0 ? `step-min-${-n}` : `step-${n}`);
 const tok = n => tokens.textSizes.find(t => t.name === stepName(n));
@@ -785,15 +727,10 @@ const clampCss = (min, max) => {
   const slope = (max - min) / (VP.max - VP.min), at0 = min - VP.min * slope;
   return `clamp(${r3(min / 16)}rem, ${(at0 / 16).toFixed(2)}rem + ${(slope * 100).toFixed(2)}vw, ${r3(max / 16)}rem)`;
 };
-const lineCss = () => {
-  const lo = 1.4 * scale.phone.base, hi = 1.5 * scale.wide.base, slope = (hi - lo) / (LINE_VP - VP.min), at0 = lo - VP.min * slope;
-  return `round(clamp(1.4em, ${(at0 / 16).toFixed(4)}rem + ${(slope * 100).toFixed(4)}vw, 1.5em), 1px)`;
-};
 const applyScale = () => {
   const root = document.documentElement.style, today = isToday(), spaced = scale.spacing && baseChanged();
   for (const t of tokens.textSizes) today ? root.removeProperty(t.cssVar) : root.setProperty(t.cssVar, clampCss(r1(sizeOf('phone', t)), r1(sizeOf('wide', t))), 'important');
   for (const t of tokens.spacing) spaced ? root.setProperty(t.cssVar, clampCss(r1(spaceOf('phone', t)), r1(spaceOf('wide', t))), 'important') : root.removeProperty(t.cssVar);
-  baseChanged() ? document.body.style.setProperty('--line', lineCss(), 'important') : document.body.style.removeProperty('--line');
 };
 let scaleTimer;
 const saveScale = () => {
@@ -804,8 +741,7 @@ const saveScale = () => {
     const body = isToday() ? {scale: null} : {scale: {
       from: pair(TODAY), to: pair(scale), viewports: {min: VP.min, max: VP.max}, spacing: scale.spacing,
       steps: Object.fromEntries(tokens.textSizes.map(t => [t.name, {min: Math.round(sizeOf('phone', t)), max: Math.round(sizeOf('wide', t))}])),
-      space: scale.spacing && baseChanged() ? Object.fromEntries(tokens.spacing.map(t => [t.name, {min: Math.round(spaceOf('phone', t)), max: Math.round(spaceOf('wide', t))}])) : null,
-      line: baseChanged() ? lineCss() : null
+      space: scale.spacing && baseChanged() ? Object.fromEntries(tokens.spacing.map(t => [t.name, {min: Math.round(spaceOf('phone', t)), max: Math.round(spaceOf('wide', t))}])) : null
     }};
     const res = await fetch('/__tweaks/scale', {method: 'POST', body: JSON.stringify(body)});
     const out = await res.json();

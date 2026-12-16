@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-16] lint | The quarter-line rhythm taken out of the wiki
+
+The quarter-line system retired on 2026-12-13 is gone from the wiki, at Johan's request. [[Vertical rhythm]] keeps the general part (the two schools, the `lh` and `rlh` units, what a grid costs, optical gaps, pitch and time, the three sources, Scale.css) and its "In jedee" now covers only the spacing in use; the registered `--line` unit, the element-by-element prototype, the history section and its six pictures are removed. Passing mentions went from [[Tables]], [[Figures]], [[Keyboard shortcuts]], [[Media Session]], [[Configuring a layout composition]], [[Undefined custom properties]] and [[Syntax highlighting]], whose example block was one of those removed. Older entries below keep their words. Written by Claude Code.
+
 
 
 ## [2026-12-16] enrich | Text dimmed; subtitles name who made it

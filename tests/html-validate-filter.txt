@@ -3,5 +3,5 @@
 CSS: .*
 # pathLength on circle is SVG 2; the checker still reads SVG 1.1.
 Attribute “pathLength” not allowed on element “circle” at this point\.
-# @until rhythm rework — the YouTube and PeerTube WebC components put their <style> in the body; move it to a local CSS file in the head, then delete this line.
+# @until 1.0.0 — the YouTube and PeerTube WebC components put their <style> in the body; move it to a local CSS file in the head, then delete this line.
 Style rule “.*” not allowed outside an “@scope” rule in a “style” element in “body”\.

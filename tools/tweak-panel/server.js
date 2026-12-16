@@ -63,7 +63,6 @@ export const toMarkdown = (store, date) => {
     out.push('', '## Type scale (whole site)', '', `- **Phone end,** ${end('phone')}`, `- **Wide end,** ${end('wide')}`, `- **Spacing follows the body size:** ${s.spacing ? 'yes' : 'no'}`);
     out.push('', 'New `textSizes.json` values (px):', '', ...Object.entries(s.steps).map(([n, v]) => `- \`${n}\`: { "min": ${v.min}, "max": ${v.max} }`));
     if (s.space) out.push('', 'New `spacing.json` values (px):', '', ...Object.entries(s.space).map(([n, v]) => `- \`${n}\`: { "min": ${v.min}, "max": ${v.max} }`));
-    if (s.line) out.push('', `⚠ Body size changed: the fluid line height in \`global-styles.css\` becomes \`${s.line}\`.`);
   }
   const r = store.ramp;
   if (r?.state?.base) {
