@@ -7,6 +7,10 @@ Append-only. One entry per ingest / query-filed / lint, newest first. Entry form
 
 
 
+## [2026-12-16] ingest | Tuning in the browser
+
+[[Tuning in the browser]]: from a clip of the Anime.js editor and the tweak panel, which moved into the repo at `tools/tweak-panel/` the same day. It covers the two ways a value tried in the browser gets back into the code (written straight into the source, as the Anime.js editor does, or saved as proposals and fitted to the tokens afterwards) and, in jedee, what the panel changes, the Tweaks file it writes and how to start it. Links [[Choreographing CSS animations]], [[Base color system]], [[Shadows]] and [[Vertical rhythm]]. Written by Claude Code.
+
 ## [2026-12-15] enrich | Heading styles, h1 to h6
 
 [[Typographic conventions]]: a Headings section with the one shared style for all six levels, their size tokens and ranges, why `h5` and `h6` are styled though unused, the light- and dark-mode color, and what Eleventy Excellent leaves to the browser below `h3`. [[Vertical rhythm]]: the prose spacing snippet now includes `h5` and `h6` and the smaller `--space-xl` gap above `h4` to `h6`. [[Text wrapping]]: the reset balances all six. Written by Claude Code.
