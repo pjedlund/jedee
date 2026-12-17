@@ -64,7 +64,7 @@
 }
 
 /* REPLY CARDS */
-/* Cards sit close: the hanging avatar's room at the top of each card already parts them. */
+/* Cards sit close; the avatar starts at the card's top, level with the name's line. */
 .webmentions .webmention-list > * {
   --flow-space: var(--space-m);
 }
@@ -76,10 +76,9 @@
   --webmention-link-weight: var(--font-semibold);
   --webmention-link-lit: var(--color-text-lit);
   --webmention-link-glow: var(--text-glow-lit);
-  --webmention-reply-hang: calc((var(--webmention-reply-avatar) - 1lh) / 2);
+  --webmention-reply-overhang: calc(var(--webmention-reply-avatar) - 1lh);
 
   font-size: var(--size-step-min-1);
-  padding-block-start: var(--webmention-reply-hang); /* room for the avatar that hangs above the name, so the card starts where its picture does */
 }
 
 .webmention > .cluster {
@@ -96,7 +95,7 @@
   aspect-ratio: 1;
   inline-size: var(--webmention-reply-avatar);
   block-size: var(--webmention-reply-avatar);
-  margin-block: calc(var(--webmention-reply-hang) * -1); /* hangs past the name's line both ways, so the comment sits right under the name, not under the avatar */
+  margin-block-end: calc(var(--webmention-reply-overhang) * -1); /* its top level with the name's line, it hangs down beside the comment instead of pushing it below the avatar */
   overflow: clip;
   border-radius: 50%;
   corner-shape: round;
