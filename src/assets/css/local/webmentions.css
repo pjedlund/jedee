@@ -66,7 +66,7 @@
 /* REPLY CARDS */
 /* Cards sit close: the hanging avatar's room at the top of each card already parts them. */
 .webmentions .webmention-list > * {
-  --flow-space: var(--space-s);
+  --flow-space: var(--space-m);
 }
 
 .webmention {
@@ -141,4 +141,9 @@
 /* The comment starts under the name, not under the avatar. */
 .webmention .p-content {
   padding-inline-start: calc(var(--webmention-reply-avatar) + var(--webmention-reply-gap));
+}
+
+/* The comment follows the name line at one line height, like the next line of a paragraph; its own paragraphs keep the card's flow gap. */
+.webmention > .p-content {
+  margin-block-start: 0;
 }
