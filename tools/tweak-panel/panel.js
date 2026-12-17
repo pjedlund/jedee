@@ -95,6 +95,9 @@ const closest = (list, value, distance, show) => {
   return `${exact ? '= ' : ''}${best.name} (${show(best)})`;
 };
 const nearColor = hex => closest(tokens.colors.filter(t => /^#[0-9a-f]{6}$/i.test(t.value)), hex, (t, v) => Math.hypot(...rgb(t.value.toLowerCase()).map((c, i) => c - rgb(v)[i])), t => t.value.toLowerCase());
+// The site's text color roles, read from the page (any --color-text… or …-text property), lightest first, each with its color in the current theme.
+const textRoleHex = name => { probe.style.cssText = `position:absolute;visibility:hidden;color:var(${name})`; return toHex(getComputedStyle(probe).color); };
+const textRoles = () => [...getComputedStyle(document.documentElement)].filter(p => /^--color-(text(-|$)|.+-text$)/.test(p)).map(name => ({name, hex: textRoleHex(name)})).filter(r => r.hex).sort((a, b) => luminance(toRgba(b.hex)) - luminance(toRgba(a.hex)));
 const nearPx = file => px => px <= 0 ? 'none' : closest(tokens[file].map(t => ({...t, px: resolvePx(t.cssVar)})), px, (t, v) => Math.abs(t.px - v), t => `${Math.round(t.px * 10) / 10}px`);
 const nearNumber = file => n => closest(tokens[file], n, (t, v) => Math.abs(t.value - v) * 100, t => t.value);
 
@@ -253,6 +256,7 @@ shadow.innerHTML = `
   .prop { font-family: ui-monospace, monospace; font-size: 12px; }
   .val { font-size: 12px; text-align: end; font-variant-numeric: tabular-nums; }
   .ctl input[type=range] { grid-column: 1 / -1; inline-size: 100%; margin: 3px 0 1px; }
+  .ctl select.role { grid-column: 1 / -1; inline-size: 100%; margin-block-start: 3px; }
   .near { grid-column: 1 / -1; font-size: 11px; color: var(--tp-muted); }
   .ctl:not(.changed) .prop .link { display: none; }
   .scale { margin-block-start: 12px; padding: 8px 10px; border-radius: 6px; background: var(--tp-surface); }
@@ -446,9 +450,20 @@ const renderEditor = () => {
     if (c.kind === 'color') {
       // Lightness in OKLCH, so the hue stays put while it gets lighter or darker.
       Object.assign(input, {min: -0.4, max: 0.4, step: 0.01, value: tweak?.delta ?? 0, title: 'darker ← → lighter'});
+      // A text color can start from one of the site's roles instead of its own color; the slider then lightens or darkens the role.
+      let role = tweak?.role ?? '';
+      const roles = c.prop === 'color' && !(el instanceof SVGElement) ? textRoles() : [];
+      const roleMenu = roles.length ? document.createElement('select') : null;
+      if (roleMenu) {
+        roleMenu.className = 'role';
+        roleMenu.title = 'Text color role';
+        roleMenu.append(new Option(`as is (${c.base})`, ''), ...roles.map(r => new Option(`${r.name.replace(/^--color-/, '')} · ${r.hex}${r.hex === c.base ? ' (now)' : ''}`, r.name)));
+        roleMenu.value = role;
+        input.before(roleMenu);
+      }
       // Paints the color at lightness offset d on the page and returns it as hex.
       const paintAt = d => {
-        setStyle(el, c.prop, `oklch(from ${c.base} calc(l + ${d}) c h)`);
+        setStyle(el, c.prop, `oklch(from ${role ? `var(${role})` : c.base} calc(l + ${d}) c h)`);
         const [t, prop] = targetOf(el, c.prop);
         const hex = toHex(getComputedStyle(t).getPropertyValue(prop)) || c.base;
         setStyle(el, c.prop, hex);
@@ -456,7 +471,18 @@ const renderEditor = () => {
       };
       const show = (hex, d) => {
         val.innerHTML = `<span class="swatch" style="background:${hex}"></span>${hex}`;
-        near.textContent = `closest: ${nearColor(hex)}${d ? ` · ${d > 0 ? 'lighter' : 'darker'} by ${Math.abs(d)}` : ''}`;
+        const by = d ? ` · ${d > 0 ? 'lighter' : 'darker'} by ${Math.abs(d)}` : '';
+        near.textContent = role ? `role: ${role}${by}` : `closest: ${nearColor(hex)}${by}`;
+      };
+      // ⚠ A role with no slider move is kept as var(--role), not as hex, so it still follows the theme toggle.
+      const record = (d, hex) => {
+        if (role && !d) {
+          setStyle(el, c.prop, `var(${role})`);
+          changed(entry, c.prop, c.base, `var(${role})`, null, {role});
+        } else {
+          changed(entry, c.prop, c.base, d ? hex : c.base, role ? null : nearColor(hex), {delta: d, ...(role && {role})});
+          if (!d) clearStyle(el, c.prop);
+        }
       };
       let last = +input.value;
       input.oninput = () => {
@@ -466,15 +492,15 @@ const renderEditor = () => {
         last = d;
         const hex = paintAt(d);
         show(hex, d);
-        changed(entry, c.prop, c.base, d ? hex : c.base, nearColor(hex), {delta: d});
-        if (!d) clearStyle(el, c.prop);
+        record(d, hex);
         after(row);
       };
       input.onchange = drawZones;
+      if (roleMenu) roleMenu.onchange = () => ((role = roleMenu.value), (input.value = 0), (last = 0), input.oninput(), drawZones());
       row.zoneCtl = {paintAt, prop: c.prop};
-      reset.onclick = () => ((input.value = 0), (last = 0), input.oninput(), drawZones());
+      reset.onclick = () => ((role = ''), roleMenu && (roleMenu.value = ''), (input.value = 0), (last = 0), input.oninput(), drawZones());
       // ⚠ Show the saved color, not the delta replayed on today's base: once the site's own value changes, a replay would stack the tweak twice.
-      show(tweak ? tweak.to : c.base, tweak?.delta);
+      show(tweak ? (tweak.to.startsWith('var(') ? textRoleHex(tweak.role) : tweak.to) : c.base, tweak?.delta);
     } else {
       const start = tweak ? (c.fromLabel ? c.fromLabel(tweak.to) : (tweak.px ?? parseFloat(tweak.to))) : c.value;
       Object.assign(input, {min: c.min, max: Math.max(c.max, start), step: c.step, value: start});
