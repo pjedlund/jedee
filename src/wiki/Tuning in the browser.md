@@ -1,6 +1,7 @@
 ---
 description: "Changing values by eye on the running page instead of in the source, and the two ways those values get back into the code: written straight in, or saved as proposals to fit afterwards."
 date: 2026-12-16
+updated: 2026-12-17
 ---
 
 Some values are judged by eye: a gap, a color's lightness, a shadow's strength, an easing curve. Editing them in a source file means change, save, wait, look, and again. Tuning in the browser turns that around: the running page gets sliders or handles, and the value changes on screen while you drag. A browser's developer tools do this for any CSS property, one element at a time.
@@ -40,7 +41,7 @@ jedee uses the second route, through a tweak panel in `tools/tweak-panel/`. The 
 res.end(html.replace('</body>', '<script type="module" src="/__tweaks/panel.js"></script></body>'));
 ```
 
-The script builds a sidebar inside a shadow root, so the site's CSS and the panel's CSS never meet. Picking an element gives sliders for what that element has: color lightness in OKLCH (the hue stays put), padding and gaps, font size, border, radius and shadow. Each slider names the closest token at the current window width. A color slider stops before the element drops below its WCAG contrast minimum, and a page-wide check lists every text element that fails.
+The script builds a sidebar inside a shadow root, so the site's CSS and the panel's CSS never meet. Picking an element gives sliders for what that element has: color lightness in OKLCH (the hue stays put), padding and gaps, font size, border, radius and shadow. Each slider names the closest token at the current window width. A text color can also be switched to one of the site's text color roles from a menu above its slider; the role is kept as `var(--color-text-strong)` and so on, so it follows the theme toggle, and the slider then lightens or darkens it. A color slider stops before the element drops below its WCAG contrast minimum, and a page-wide check lists every text element that fails.
 
 Some sections change the whole site at once: the type scale (the four Utopia numbers behind every `--size-step-*`), the [[Base color system|base color]], the [[Shadows|shadow]] steps, the cover card and the cluster-spacing master token from [[Vertical rhythm]]. These set the CSS custom properties on the page root, so the site's formulas redraw everything from the new value.
 
