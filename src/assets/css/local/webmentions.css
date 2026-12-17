@@ -1,5 +1,8 @@
 /* WEBMENTIONS: a facepile for reactions, then reply cards (partials/webmentions.njk); included only on pages with webmentions. After Lene Saile's pattern. */
 .webmentions {
+  /* One step tighter than the page's cluster spacing: a section of small text. The heading gap is re-derived here, or it keeps the page's value. */
+  --cluster-space: var(--space-xl);
+  --heading-space: calc(var(--cluster-space) / 2);
   --webmention-avatar-size: var(--size-step-3);
   --webmentions-body-measure: 54ch; /* keep equal to prose.css's 54ch paragraph measure */
   --webmention-avatar-overlap: calc(var(--space-s) * -1);
@@ -61,10 +64,18 @@
 }
 
 /* REPLY CARDS */
+/* Cards sit close: the hanging avatar's room at the top of each card already parts them. */
+.webmentions .webmention-list > * {
+  --flow-space: var(--space-3xs);
+}
+
 .webmention {
   --flow-space: var(--space-2xs);
   --webmention-reply-avatar: var(--size-step-3);
-  --webmention-reply-gap: var(--space-xs);
+  --webmention-reply-gap: var(--space-s);
+  --webmention-link-weight: var(--font-semibold);
+  --webmention-link-lit: var(--color-text-lit);
+  --webmention-link-glow: var(--text-glow-lit);
   --webmention-reply-hang: calc((var(--webmention-reply-avatar) - 1lh) / 2);
 
   font-size: var(--size-step-min-1);
@@ -72,7 +83,7 @@
 }
 
 .webmention > .cluster {
-  --gutter: var(--space-2xs);
+  --gutter: var(--space-xs);
 }
 
 .webmention .author {
@@ -93,13 +104,38 @@
   background: var(--webmention-avatar-bg);
 }
 
-.webmention :is(time, .separator) {
+.webmention time {
   color: var(--color-text-muted);
+}
+
+.webmention .separator {
+  color: var(--color-separator);
+}
+
+/* Name and date links read like the date line over a post title: semibold, no underline, lit on hover. */
+.webmention .author,
+.webmention > .cluster a {
+  font-weight: var(--webmention-link-weight);
+}
+
+.webmention > .cluster a {
+  text-decoration: none;
+  transition: color 150ms ease-out, text-shadow 150ms ease-out;
+}
+
+.webmention > .cluster a:is(:hover, :focus-visible) {
+  color: var(--webmention-link-lit);
+  text-shadow: var(--webmention-link-glow);
+}
+
+.webmention > .cluster a:is(:hover, :focus-visible) time {
+  color: inherit;
 }
 
 /* The author link is a flex box, so its ↗ is a flex item and would sit a whole gap away from the name. */
 .webmention .author::after {
   margin-inline-start: calc(var(--webmention-reply-gap) * -1);
+  margin-inline-end: calc(var(--external-lift) * -1); /* the box ends where the arrow does, so the separator keeps the full gap; the default lets text run in under the arrow */
 }
 
 /* The comment starts under the name, not under the avatar. */
