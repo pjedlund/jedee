@@ -19,21 +19,17 @@
           height="48"
           loading="lazy"
         />
-        <strong class="p-name">{{ webmention.author.name }}</strong>
+        <span class="p-name">{{ webmention.author.name }}</span>
       </a>
     {% else %}
       <strong class="author">{{ words.anonymous }}</strong>
     {% endif %}
 
     {% if webmention['wm-received'] %}
-      <span class="separator" aria-hidden="true">·</span>
+      <span class="separator" aria-hidden="true">|</span>
       {% if webmention.url %}
-        {# The date is the permalink to the comment itself. `.no-indicator` keeps the outbound ↗ on the author name only, not both. #}
-        <a class="no-indicator" href="{{ webmention.url }}" rel="noreferrer">
-          <time datetime="{{ webmention['wm-received'] | toIsoString }}">
-            {{ webmention['wm-received'] | formatDate('D MMM YYYY') }}
-          </time>
-        </a>
+        {# The date is the permalink to the comment itself, outbound like the name, so both carry the ↗. On one line: a space before </a> would push the arrow off the date. #}
+        <a href="{{ webmention.url }}" rel="noreferrer"><time datetime="{{ webmention['wm-received'] | toIsoString }}">{{ webmention['wm-received'] | formatDate('D MMM YYYY') }}</time></a>
       {% else %}
         <time datetime="{{ webmention['wm-received'] | toIsoString }}">
           {{ webmention['wm-received'] | formatDate('D MMM YYYY') }}

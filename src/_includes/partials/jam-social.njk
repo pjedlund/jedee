@@ -44,7 +44,7 @@
               <article class="webmention h-cite | flow">
                 <div class="cluster">
                   <a
-                    class="author p-author h-card u-url no-indicator"
+                    class="author p-author h-card u-url"
                     href="{{ comment.url }}"
                     rel="noreferrer"
                   >
@@ -57,11 +57,11 @@
                       height="48"
                       loading="lazy"
                     />
-                    <strong class="p-name">{{ comment.name }}</strong>
+                    <span class="p-name">{{ comment.name }}</span>
                   </a>
 
                   {% if comment.date %}
-                    <span class="separator" aria-hidden="true">·</span>
+                    <span class="separator" aria-hidden="true">|</span>
                     <time datetime="{{ comment.date }}" title="{{ words.approximateDate }}">
                       {{ comment.date | formatDate('MMM YYYY') }}
                     </time>
