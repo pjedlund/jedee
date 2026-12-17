@@ -72,7 +72,7 @@
 .webmention {
   --flow-space: var(--space-2xs);
   --webmention-reply-avatar: var(--size-step-3);
-  --webmention-reply-gap: var(--space-s);
+  --webmention-reply-gap: var(--space-m);
   --webmention-link-weight: var(--font-semibold);
   --webmention-link-lit: var(--color-text-lit);
   --webmention-link-glow: var(--text-glow-lit);
