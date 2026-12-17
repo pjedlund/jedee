@@ -66,7 +66,7 @@
 /* REPLY CARDS */
 /* Cards sit close: the hanging avatar's room at the top of each card already parts them. */
 .webmentions .webmention-list > * {
-  --flow-space: var(--space-3xs);
+  --flow-space: var(--space-s);
 }
 
 .webmention {
