@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-18] enrich | Layout shift: an element selector that misses before is-land wakes
+
+[[Layout shift]] has a section on the activities archive's table, which moved when its islands woke because two rules named `place-map` and `sortable-table`, the names those elements only get on waking. Written by Claude Code.
+
 ## [2026-12-18] fix | Four pages corrected after the layout shift sweep
 
 [[Layout shift]] has a section on the sweep of 43 pages and the three causes it found. [[The activities archive]], [[Base color system]], [[The theme toggle]] and [[is-land]] now say how the cropped cover gets its height, that CSS shows the color dots, and that the header buttons keep their space with `visibility: hidden` before the island wakes. Written by Claude Code.

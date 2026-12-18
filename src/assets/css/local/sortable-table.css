@@ -1,5 +1,6 @@
 /* SORTABLE TABLE: the column-head buttons that sortable-table.js adds (webc/sortable-table.webc). */
-sortable-table {
+/* ⚠ The layout rules also name `is-land--sortable-table`, the element's name until is-land wakes, or the table moves when it does. */
+:is(sortable-table, is-land--sortable-table) {
   --sort-arrow-size: 0.32em;
   --sort-arrow-gap: var(--space-3xs);
   --sort-arrow-hint: 0.4;
@@ -9,7 +10,7 @@ sortable-table {
 }
 
 /* A head wrapping onto a second line (three, with its unit) leaves the head band ragged. */
-sortable-table thead th {
+:is(sortable-table, is-land--sortable-table) thead th {
   white-space: nowrap;
 }
 
