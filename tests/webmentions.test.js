@@ -5,6 +5,7 @@ import assert from 'node:assert/strict'
 
 import {
   webmentionGetForUrl,
+  webmentionIsBlocked,
   webmentionisOwn,
   webmentionSort
 } from '../src/_config/filters/webmentions.js'
@@ -111,4 +112,21 @@ test('webmentionSort: oldest published first', () => {
   const onA = webmentionGetForUrl(feed, A)
   const sorted = webmentionSort([...onA])
   assert.deepEqual(sorted.map(m => m['wm-id']), [2, 1])
+})
+
+test('webmentionIsBlocked: matches the source, url or author url on a blocked domain or its subdomains', () => {
+  const blocked = ['spam.example']
+  assert.equal(webmentionIsBlocked({ 'wm-source': 'https://spam.example/p/1' }, blocked), true)
+  assert.equal(webmentionIsBlocked({ 'wm-source': 'https://www.spam.example/p/1' }, blocked), true)
+  assert.equal(webmentionIsBlocked({ url: 'https://shop.spam.example/x' }, blocked), true)
+  assert.equal(webmentionIsBlocked({ 'wm-source': 'https://brid.gy/comment/1', author: { url: 'https://spam.example/@me' } }, blocked), true)
+  assert.equal(webmentionIsBlocked({ 'wm-source': 'https://notspam.example/p/1' }, blocked), false)
+  assert.equal(webmentionIsBlocked({ 'wm-source': 'not a url' }, blocked), false)
+  assert.equal(webmentionIsBlocked({ 'wm-source': 'https://spam.example/p/1' }, []), false)
+})
+
+test('webmentionGetForUrl: leaves out mentions from blocked domains', () => {
+  const ids = webmentionGetForUrl(feed, A, ['bob.example']).map(m => m['wm-id'])
+  assert.ok(!ids.includes(1))
+  assert.equal(webmentionGetForUrl(feed, A, []).length, webmentionGetForUrl(feed, A).length)
 })

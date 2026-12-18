@@ -187,6 +187,12 @@ test('webmentions: saved ones show on a note, and not when the switch is off', a
   await on.build()
   assert.match(on.read('notes/a-small-note/index.html'), /A saved reply text/)
   assert.match(on.read('notes/a-small-note/index.html'), /action="https:\/\/webmention\.io\//, 'the invitation to send one is missing')
+  assert.match(on.read('notes/a-small-note/index.html'), /href="https:\/\/friend\.example" rel="nofollow ugc noreferrer"|href="https:\/\/friend\.example"\s+rel="nofollow ugc noreferrer"/, 'a link from a mention passes ranking on')
+
+  const blocked = await makeTempSite({ settings: { webmentions: { blocked: ['friend.example'] } }, files })
+  t.after(() => blocked.cleanup())
+  await blocked.build()
+  assert.doesNotMatch(blocked.read('notes/a-small-note/index.html'), /A saved reply text/, 'a blocked domain still shows')
 
   const off = await makeTempSite({ settings: { switches: { webmentions: false } }, files })
   t.after(() => off.cleanup())

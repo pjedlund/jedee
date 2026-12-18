@@ -338,6 +338,11 @@ singletons:
           - { name: keepCaches, label: Caches to keep, widget: list, required: false, hint: 'Names of caches the worker must not delete when it updates, such as one that holds a log the visitor made. Empty = none' }
           - { name: precache, label: Extra files to save at install, widget: list, required: false, hint: 'Addresses starting with /, such as an app script, saved when the worker installs so the page works offline after one visit. Empty = only the start page and icons' }
           - { name: push, label: Push notification code, widget: string, required: false, hint: 'A path under src/_includes, such as pwa/push.js. Empty = no push code. A path with no file stops the build' }
+      - name: webmentions
+        label: Webmentions
+        widget: object
+        fields:
+          - { name: blocked, label: Blocked domains, widget: list, required: false, hint: 'Mentions from these domains, or a profile on them, are left out at the next build; a domain also blocks its subdomains. Write the domain only, such as spam.example' }
       - name: analytics
         label: Analytics
         widget: object
