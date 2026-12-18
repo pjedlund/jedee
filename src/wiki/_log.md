@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-18] fix | Four pages corrected after the layout shift sweep
+
+[[Layout shift]] has a section on the sweep of 43 pages and the three causes it found. [[The activities archive]], [[Base color system]], [[The theme toggle]] and [[is-land]] now say how the cropped cover gets its height, that CSS shows the color dots, and that the header buttons keep their space with `visibility: hidden` before the island wakes. Written by Claude Code.
+
 ## [2026-12-18] fix | Layout shift and The main menu: a no-JS rule that applied for one frame
 
 [[Layout shift]] has a new section on a 13px jump on every page load: the main menu's no-JS row rules keyed on the button's absence, which is also true for the first frame with JavaScript on. [[The main menu]] no longer says everything keys off the button's absence; its code block shows the two row rules inside `@media (scripting: none)`. Written by Claude Code.

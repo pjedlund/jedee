@@ -362,6 +362,16 @@ Nothing is lost by giving up the failed-script case here: with scripting on, the
 
 The general rule: a test for "the script has not run yet" is true during the first paint of every page that has the script, so a rule keyed on it must not change the size of anything.
 
+### The sweep that followed
+
+The same day, 43 pages (every archive, one post of each type, the wiki, and the pages with a map, audio or video) were measured at 1280px and 390px, with the processor slowed 4× so late scripts show. Desktop was already clean; at phone width three more causes turned up, all under 0.021, and each was fixed at its cause rather than by reserving a guessed number of pixels:
+
+- **Activity covers** jumped about 94px: the cropped race map is 3:4, but its `<img>` carried the source's landscape size. The height now comes from the crop ([[The activities archive]]).
+- **The footer's color dots** appeared on `DOMContentLoaded` and added a row to the footer. CSS now shows them, with their colors written into the markup ([[Base color system]]).
+- **The header's search and theme buttons** took no space until [[is-land]] woke, so the menu button slid sideways. They now keep their space with `visibility: hidden`.
+
+Afterwards every page measured 0 at both widths except the two audio posts, where Chrome's own player narrows once it knows the file's length (0.0027); a fixed player width would stop it, and that is a design choice left open.
+
 ### The figure
 
 `src/wiki/_sources/layout-shift.html` draws the band above. Six `srcdoc` iframes, one per width and font state, each loading the compiled `global.css` and the real footer lifted verbatim into `site-footer.js`; the row counts and heights are read out of each frame's geometry after its fonts settle and logged to the console, and the caption quotes them, so the figure states what it measured rather than repeating the table. Changing `widths` in the mockup to every pixel from 400 to 470 is how the band's edges were found.
@@ -380,4 +390,4 @@ Two ways to get a wrong number, both met on the day this page was written.
 
 **An automated browser pane can report a zero-height viewport,** in which an `IntersectionObserver` never fires — so every is-land `on:visible` island looks permanently un-hydrated while the `on:idle` ones look fine. That produced two confident and completely false findings before the viewport was checked. See the same warning on is-land.
 
-Raw source: four Lighthouse 12 JSON reports in `src/_raw/lighthouse-2026-09-06/`, run 2026-09-06 against `dist/` on `python3 -m http.server` and against the live site, plus `src/_raw/dev-notes/How the font fallback metrics were corrected.md` (2026-09-07) `src/_raw/dev-notes/How the Netlify Lighthouse CLS was traced to DejaVu.md` (2026-09-08) and `src/_raw/dev-notes/How the header shift on load was found.md` (2026-12-18).
+Raw source: four Lighthouse 12 JSON reports in `src/_raw/lighthouse-2026-09-06/`, run 2026-09-06 against `dist/` on `python3 -m http.server` and against the live site, plus `src/_raw/dev-notes/How the font fallback metrics were corrected.md` (2026-09-07) `src/_raw/dev-notes/How the Netlify Lighthouse CLS was traced to DejaVu.md` (2026-09-08) and `src/_raw/dev-notes/How the header shift on load was found.md` (2026-12-18), which also records the sweep.
