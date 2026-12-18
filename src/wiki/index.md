@@ -63,7 +63,7 @@ Each entry below says what a page covers and why you would open it. The traps an
 
 ## Publishing & the IndieWeb
 
-- [[Webmentions]] — receiving replies and likes on a static site: a hosted endpoint, a build-time fetch, backfeed from social platforms, and the send form in every post's footer.
+- [[Webmentions]] — receiving replies and likes on a static site: a hosted endpoint, a build-time fetch, backfeed from social platforms, the send form in every post's footer, and what keeps spam down.
 - [[Web Clipper templates]] — clipping a source page straight into a post with its front matter already filled in.
 - [[Music credits]] — who a recording is credited to across genres, what schema.org and Apple's two music sites carry, and the composer, work and conductor fields on jams.
 - [[The authoring tool decides the data model]] — flat front matter where a spec wanted nesting is usually the tool's limit, not unfinished work. Find out what writes a field before designing it.

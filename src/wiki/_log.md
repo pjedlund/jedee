@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-18] enrich | Webmentions: spam
+
+[[Webmentions]] has a new section, "Spam": why the source check keeps webmention spam rarer than comment spam, `rel="nofollow ugc noreferrer"` on every link that comes from a mention (Eleventy Excellent has `noreferrer` only), the `webmentions.blocked` list in the settings and the filter that applies it, the admin form dropping an empty list, and webmention.io's Atom feed as the notice for new mentions, since the site only shows them after a build.
+
 ## [2026-12-18] enrich | Vertical rhythm: the page top
 
 [[Vertical rhythm]] has a new section, "The page top", under In jedee: the `--page-space` token, derived from `--cluster-space`, and the rule in `region.css` that gives it to the first region in `<main>`, replacing 23 inline `--region-space-top` styles with three different values. It says which part is Eleventy Excellent stock (the region utility, the inline page-top style per layout), marks the silent fallback to the section space for a region that is not main's first child, and points to Optical gaps for why text and pictures still look as if they start at different heights. The Cluster spacing section no longer calls `--cluster-space` the gap above a page's first content.

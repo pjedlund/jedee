@@ -1,7 +1,7 @@
 ---
-description: "The W3C notification protocol behind open-web replies and likes, and how jedee receives them while staying entirely static."
+description: "The W3C notification protocol behind open-web replies and likes, and how jedee receives them while staying entirely static, and keeps spam down."
 date: 2026-07-31
-updated: 2026-12-16
+updated: 2026-12-18
 ---
 
 A [webmention](https://indieweb.org/Webmention) is a small notification one site sends another: a page over here links to a page over there. It became a [W3C Recommendation](https://www.w3.org/TR/webmention/) in 2017, and it is the open web's answer to comments and likes living on someone else's platform — the response is published on the responder's site, and the webmention is only the notification that it exists.
@@ -91,6 +91,30 @@ The field and the button share an edge: a `.cluster` with `--gutter: 0`, the inn
 
 The Webmention link under the form goes to this page when the wiki is public, and to the IndieWeb's page otherwise.
 
+### Spam
+
+Webmention spam is harder to send than comment spam, because the receiver checks that `source` really links to `target`: a spammer has to publish a page for every post they target. It still happens, and what webmention.io accepts shows on the next build with no step in between. Three things limit it.
+
+#### No ranking for the sender
+
+Every link that comes from a mention carries `rel="nofollow ugc noreferrer"`: the author's name and avatar in `partials/webmention.njk`, the comment's date, and the facepile avatars in `partials/webmentions.njk`. `ugc` marks user-generated content and `nofollow` asks search engines not to pass ranking on ([Google's rel values](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)), which takes away what SEO spam is for. Eleventy Excellent's templates have `rel="noreferrer"` only. The recovered reactions on jam pages (`partials/jam-social.njk`) keep their old links, since nobody can add to them.
+
+#### A blocklist in the settings
+
+`webmentions.blocked` in `settings.yaml`, also a list field in the admin form, names domains whose mentions the build leaves out:
+
+```yaml
+webmentions:
+  blocked:
+    - spam.example
+```
+
+`webmentionIsBlocked` in `src/_config/filters/webmentions.js` compares the host of the mention's `wm-source`, its `url` and its author's `url` with each domain, subdomains included and a leading `www.` ignored, and `webmentionGetForUrl` drops a match before anything is counted. The author's url is what catches a spammer behind Bridgy, whose source is a `brid.gy` address. The list is normalized in `meta.js`; no list blocks nothing. A save from the admin form drops an empty list, so `settings.yaml` has no `webmentions:` block until the first domain is added. webmention.io's dashboard can block a domain as well, which stops it being stored at all ([Aaron Parecki, 2018](https://aaronparecki.com/2018/12/17/7/blocking-domains)); the list in the settings keeps the decision in the repository and also hides mentions already saved in the build cache.
+
+#### Hearing about new mentions
+
+The site only shows a mention after a build, and jedee builds when it is pushed, so nothing tells the site author that one arrived. webmention.io publishes every site's received mentions as an Atom feed, `https://webmention.io/api/mentions.atom?token=…`, which a feed reader can follow; a mention appears there as soon as webmention.io accepts it. The token is the API key, the same value as `WEBMENTION_IO_TOKEN`, so the feed belongs in a private reader. webmention.io can also POST each new mention as JSON to a web hook ([its README](https://github.com/aaronpk/webmention.io)); jedee does not use one.
+
 ### Bridgy in practice
 
 Bridgy watching the Flickr account is how nine Flickr likes and one comment on a two-year-old photo arrived here. Two operational notes from that backfeed:
@@ -100,4 +124,4 @@ Bridgy watching the Flickr account is how nine Flickr likes and one comment on a
 
 See also [[Rebuilding an archive from the Wayback Machine]], which reuses this rendering for recovered reactions that are deliberately *not* presented as webmentions.
 
-Raw source: `src/_raw/dev-notes/How webmentions work on this site.md`
+Raw source: `src/_raw/dev-notes/How webmentions work on this site.md`. Spam: `src/_raw/dev-notes/How webmention spam is kept down.md`.
