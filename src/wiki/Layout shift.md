@@ -372,6 +372,14 @@ The same day, 43 pages (every archive, one post of each type, the wiki, and the 
 
 Afterwards every page measured 0 at both widths except the two audio posts, where Chrome's own player narrows once it knows the file's length (0.0027); a fixed player width would stop it, and that is a design choice left open.
 
+### A selector that names the element before it has its name
+
+The activities archive measured 0 in that sweep, yet the table under its map visibly jumped in an ordinary browser. Until [[is-land]] wakes an island, a custom element inside it carries a placeholder name: `<place-map>` is `is-land--place-map` and `<sortable-table>` is `is-land--sortable-table`. So the rule `place-map > .place-map-live + *`, which puts the gap under the map, and `sortable-table thead th { white-space: nowrap }` both did nothing at first paint. When the islands woke, the gap appeared and the table moved down 20–29px, while its head row shrank from two lines to one.
+
+The sweep missed it because headless Chrome woke the islands at about 100ms, before it painted anything, and a shift before the first paint does not count. Recording the table's position on every animation frame showed the move where the layout-shift observer showed nothing.
+
+The fix keeps the rules working under either name: the gap rule starts at `.place-map-live` with no element in front of it, and the table rules name both, as `:is(sortable-table, is-land--sortable-table)`. Any rule that sizes or spaces something inside an island needs the same care.
+
 ### The figure
 
 `src/wiki/_sources/layout-shift.html` draws the band above. Six `srcdoc` iframes, one per width and font state, each loading the compiled `global.css` and the real footer lifted verbatim into `site-footer.js`; the row counts and heights are read out of each frame's geometry after its fonts settle and logged to the console, and the caption quotes them, so the figure states what it measured rather than repeating the table. Changing `widths` in the mockup to every pixel from 400 to 470 is how the band's edges were found.
