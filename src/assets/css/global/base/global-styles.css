@@ -94,26 +94,58 @@ h6 {
   font-size: var(--size-step-0);
 }
 
+/* A quote sits at body size with one large opening mark hung in its start padding; a pull quote opts in with data-quote="pull" (in markdown, a last line `> {data-quote="pull"}`). */
 blockquote {
-  padding: var(--space-m-l);
-  border-inline-start: 0.5rem solid var(--color-accent);
-  font-size: var(--size-step-2);
+  --quote-indent: var(--space-xl);
+  position: relative;
+  padding-inline-start: var(--quote-indent);
 }
 
-/* Quotes are short blocks of big text: even out their lines (Chrome stops balancing above six). */
-blockquote,
-blockquote p {
-  text-wrap: balance;
+/* The mark is decoration: the empty alt text after the slash keeps screen readers from reading it. */
+blockquote::before {
+  content: '\201C' / '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-bold);
+  font-size: var(--size-step-5);
+  line-height: 1;
+  color: var(--color-accent);
 }
 
 blockquote > * + * {
-  margin-block-start: var(--space-m-l);
+  margin-block-start: var(--space-s-m);
 }
 
 /* The source line. `>` keeps it off the line's last child, which unset a closing *Title*'s italic; `:not(:only-child)` keeps a quote without one at quote size. */
 blockquote > :last-child:not(:only-child) {
   font-family: var(--font-base);
   font-style: normal;
+  font-size: var(--size-step-min-1);
+}
+
+/* Pull quotes are short blocks of big text: even out their lines (Chrome stops balancing above six). */
+blockquote[data-quote='pull'] {
+  padding: var(--space-m-l);
+  border-inline-start: 0.5rem solid var(--color-accent);
+  font-size: var(--size-step-2);
+}
+
+blockquote[data-quote='pull']::before {
+  content: none;
+}
+
+blockquote[data-quote='pull'],
+blockquote[data-quote='pull'] p {
+  text-wrap: balance;
+}
+
+blockquote[data-quote='pull'] > * + * {
+  margin-block-start: var(--space-m-l);
+}
+
+blockquote[data-quote='pull'] > :last-child:not(:only-child) {
   font-size: var(--size-step-0);
 }
 
