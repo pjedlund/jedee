@@ -109,7 +109,7 @@ blockquote::before {
   inset-inline-start: 0;
   font-family: var(--font-display);
   font-weight: var(--font-bold);
-  font-size: var(--size-step-5);
+  font-size: var(--size-step-4);
   line-height: 1;
   color: var(--color-accent);
 }
