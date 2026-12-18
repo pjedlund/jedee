@@ -378,7 +378,9 @@ The activities archive measured 0 in that sweep, yet the table under its map vis
 
 The sweep missed it because headless Chrome woke the islands at about 100ms, before it painted anything, and a shift before the first paint does not count. Recording the table's position on every animation frame showed the move where the layout-shift observer showed nothing.
 
-The fix keeps the rules working under either name: the gap rule starts at `.place-map-live` with no element in front of it, and the table rules name both, as `:is(sortable-table, is-land--sortable-table)`. Any rule that sizes or spaces something inside an island needs the same care.
+The audio and photo posts had the same problem in a different form. Their map stands beside the details and stretches to the details' height, through a rule on `.cover-meta-map :is(is-land, place-map)`. Before the map woke it was its square size, so on desktop it grew by up to 184px when it woke.
+
+The fix keeps the rules working under either name. The table rules and the stretch rule name both, as in `:is(sortable-table, is-land--sortable-table)`. The gap rule starts at `.place-map-live` with no element in front of it, and leaves out `template` as well as `script` and `link`: the island's unwoken `<template>` sits right after the map box, and a top margin on it moved everything below by 20–28px. Any rule that sizes or spaces something inside an island needs the same care.
 
 ### The figure
 

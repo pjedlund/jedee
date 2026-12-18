@@ -143,7 +143,8 @@
   flex-direction: column;
 }
 
-.cover-meta-map :is(is-land, place-map) {
+/* ⚠ `is-land--place-map` is the element's name until is-land wakes it; without it the map grows when it wakes. */
+.cover-meta-map :is(is-land, place-map, is-land--place-map) {
   display: flex;
   flex-direction: column;
   flex-grow: 1;

@@ -7,7 +7,7 @@ Append-only. One entry per ingest / query-filed / lint, newest first. Entry form
 
 ## [2026-12-18] enrich | Layout shift: an element selector that misses before is-land wakes
 
-[[Layout shift]] has a section on the activities archive's table, which moved when its islands woke because two rules named `place-map` and `sortable-table`, the names those elements only get on waking. Written by Claude Code.
+[[Layout shift]] has a section on the activities archive's table, which moved when its islands woke because two rules named `place-map` and `sortable-table`, the names those elements only get on waking. The same section now covers the audio and photo posts, whose map grew to the details' height on waking. Written by Claude Code.
 
 ## [2026-12-18] fix | Four pages corrected after the layout shift sweep
 
