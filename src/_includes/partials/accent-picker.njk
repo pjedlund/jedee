@@ -1,6 +1,6 @@
-{# The visitor's accent color, a row of dots in the footer; accent-picker.js unhides it only where relative colors work. #}
+{# The visitor's accent color, a row of dots in the footer; accent-picker.css shows it only where relative colors work and scripts run, so it is in place at the first paint. #}
 {%- if meta.switches.accentPicker and accentPicker.hues | length -%}
-<fieldset id="accent-picker" class="accent-picker" hidden>
+<fieldset id="accent-picker" class="accent-picker">
   <legend class="visually-hidden">{{ words.accentPicker }}</legend>
   <label data-tooltip="{{ words.accentColors.default }}" data-tooltip-position="top">
     <input type="radio" name="accent" value="" checked>
@@ -8,7 +8,7 @@
   </label>
   {%- for hue in accentPicker.hues %}
   <label data-tooltip="{{ words.accentColors[hue.name] }}" data-tooltip-position="top">
-    <input type="radio" name="accent" value="{{ hue.hue }}"{% if hue.l %} data-l="{{ hue.l }}"{% endif %}>
+    <input type="radio" name="accent" value="{{ hue.hue }}" style="--swatch-h: {{ hue.hue }}{% if hue.l %}; --swatch-l: {{ hue.l }}{% endif %}">
     <span class="visually-hidden">{{ words.accentColors[hue.name] }}</span>
   </label>
   {%- endfor %}

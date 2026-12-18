@@ -1,7 +1,7 @@
 ---
 description: "Partial hydration as a custom element: markup that works by itself, with the JavaScript that upgrades it held back until a condition is met."
 date: 2026-09-06
-updated: 2026-11-02
+updated: 2026-12-18
 ---
 
 Most JavaScript on a page is not needed when the page arrives. A lightbox matters when someone clicks a photo, a map when it scrolls into view, a search field when the browser has nothing better to do. Loading all of it up front is the arrangement that produces a page which looks finished and does nothing for another second and a half.
@@ -63,9 +63,9 @@ Anything inside `<template data-island>` does not exist until hydration — whic
 
 ### Two ways to hide a control that cannot work yet, and they are not equivalent
 
-`is-land:not(:defined)` is the natural hook and it is what The theme toggle and Site search use — the element is undefined until the runtime defines it, so the control never flashes up dead. Both are pure enhancement with no no-JS story, so hiding them is the whole design.
+`is-land:not(:defined)` is the natural hook and it is what The theme toggle and Site search use — the element is undefined until the runtime defines it, so the control never flashes up dead. Both are pure enhancement with no no-JS story, so hiding them is the whole design. But how they hide matters: with `display: none` the controls took no space until the island woke, just after the first paint, and the header row's buttons slid sideways when they arrived. Since 2026-12-18 the hide is `visibility: hidden`, which keeps each button's own size, and `display: none` only under `@media (scripting: none)`.
 
-The YouTube embed tried the same rule and had to move it to `<noscript>` instead. The difference is that the embed *is* reserving space: `is-land:not(:defined)` matches during exactly the window the reservation exists to cover, so the rule hid the box for the moment it was most needed. `<noscript>` applies only when scripting is genuinely off, which is the condition that was actually meant. Worth knowing which of the two you want, because the selectors read as interchangeable and are not.
+The YouTube embed tried the same rule and had to move it to `<noscript>` instead. The difference is that the embed *is* reserving space: `is-land:not(:defined)` matches during exactly the window the reservation exists to cover, so the rule hid the box for the moment it was most needed. `<noscript>` applies only when scripting is genuinely off, which is the condition that was actually meant. The PeerTube embed followed on 2026-12-18. Worth knowing which of the two you want, because the selectors read as interchangeable and are not.
 
 ### The breakout has to go on the `<is-land>`, not the component
 

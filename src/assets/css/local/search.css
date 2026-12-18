@@ -8,9 +8,15 @@
   align-items: center;
 }
 
-/* no JS / before hydration: hide the control entirely */
+/* Before is-land wakes, hide the control but keep its space, so the header row doesn't move when it appears; without JS it takes no space. */
 is-land:not(:defined) .site-search {
-  display: none;
+  visibility: hidden;
+}
+
+@media (scripting: none) {
+  is-land:not(:defined) .site-search {
+    display: none;
+  }
 }
 
 /* The header is-land inherits the body's tall line-height; flex-centre it so the magnifier sits level with the MENU trigger and the moon. */

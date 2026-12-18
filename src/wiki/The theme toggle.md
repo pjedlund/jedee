@@ -1,7 +1,7 @@
 ---
 description: "The three states a theme control has to represent, the blocking script that prevents a flash of the wrong one, jedee's single SVG masked from sun to moon, and the circle the new theme grows from."
 date: 2026-07-31
-updated: 2026-12-05
+updated: 2026-12-18
 ---
 
 Dark mode reaches a page two ways. [`prefers-color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme) reports the operating system's setting and handles most visitors with no interface at all. A toggle exists for everyone else — someone whose system is dark but who wants this one site light — and the moment a site has one it has three states to represent rather than two: light, dark, and *follow the system*, which is not the same as either of the others.
@@ -93,7 +93,7 @@ The choice lives in `localStorage` under `theme-preference` and is applied as `d
 ### Accessibility details worth copying
 
 - **The accessible name is a visually-hidden label**; the SVG is `aria-hidden`. State rides on `aria-pressed`, where pressed = dark mode active.
-- **The button is wrapped in an [[is-land]] island, `on:idle`** and hidden by CSS until the island upgrades (`is-land:not(:defined) .theme-toggle { display: none; }`) — a toggle that can't run shouldn't show. The theme itself doesn't depend on the button; the inline script sets it.
+- **The button is wrapped in an [[is-land]] island, `on:idle`** and hidden by CSS until the island upgrades — a toggle that can't run shouldn't show. With scripting on, the hide is `visibility: hidden`, so the button keeps its space and the header row doesn't move when it wakes; only under `@media (scripting: none)` is it `display: none` (see [[is-land]]). The theme itself doesn't depend on the button; the inline script sets it.
 - **The hit area stays at the WCAG 2.5.8 minimum of 24×24px on purpose.** A bigger target would be empty space pushing the icon away from the nav. The glyph takes the header's shared icon size, `--theme-toggle-size: var(--site-header-icon-size, var(--size-step-min-2))`, the same as the logomark and the search magnifier.
 
 ### Why the icon can't be yellow

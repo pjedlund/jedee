@@ -1,7 +1,7 @@
 ---
 description: "How the activities archive was built backward from Strava exports, and why its layout is activity.njk rather than workout.njk."
 date: 2026-07-31
-updated: 2026-12-15
+updated: 2026-12-18
 ---
 
 `/activities/` holds 180 workout posts (2026-09-06), 112 of them orienteering races from 2020–2026 — the count grows, the orienteering figure is the closed set the original import recovered. Almost none were written as posts — the archive was built backward: imported from Strava, enriched by matching scripts, and only then opened for new posts.
@@ -57,6 +57,8 @@ Four posts is below the threshold where a script pays for itself: the 2026 O-Rin
 ## The race map is a lightbox
 
 22 posts carry a photographed race map as `cover`, and every one of them opens in [[The PhotoSwipe lightbox]]. Beside the stats, at 14 rem, the whole map shrank to colored mush, so since 2026-11-29 the page shows a detail instead: a 3:4 piece of the map at half size, where the control circles, numbers and lines can be read. The shortcode's `crop` option cuts it at build time from the center, or from wherever `coverFocus: "x% y%"` in the front matter puts it. The lightbox still gets the whole map. It fades in rather than growing out of the thumbnail, because a detail can't grow into the whole without the picture jumping.
+
+The detail's `<img>` takes its `height` from the crop itself (`heightFor` in `image.js`), not from Eleventy Image, which reports a transformed file at the source's shape. Until 2026-12-18 every activity page said 448×336 for a 448×598 file, so the browser saved a landscape box and the stats under it jumped when the picture arrived; see [[Layout shift]].
 
 The detail files are named `…-detail-<width>w`, or `…-detail-35-65-<width>w` when `coverFocus` moves the spot, apart from the whole map's `…-<width>w`. That matters because `dist/assets/images` is cached between Netlify builds and a file whose name already exists is never redone. For the same reason, the two maps that were photographed sideways were turned upright under new names (`…-north-up.jpg`) rather than in place.
 

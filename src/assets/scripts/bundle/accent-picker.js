@@ -39,16 +39,11 @@ function reflectHue(picker, hue) {
 function setUpPicker() {
   const picker = document.getElementById('accent-picker');
   if (!picker) return;
-  for (const input of picker.querySelectorAll('input[value]:not([value=""])')) {
-    input.style.setProperty('--swatch-h', input.value);
-    if (input.dataset.l) input.style.setProperty('--swatch-l', input.dataset.l);
-  }
   reflectHue(picker, storedHue());
   picker.addEventListener('change', ({target}) => {
     applyHue(target.value);
     saveHue(target.value);
   });
-  picker.hidden = false;
 }
 
 if (supported) {
