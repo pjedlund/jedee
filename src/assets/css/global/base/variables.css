@@ -176,6 +176,7 @@
   :root {
     --border-radius-small: 0.28125rem;
     --border-radius-medium: 0.45rem;
+    --border-radius-large: 1.5rem;
   }
 }
 
