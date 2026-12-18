@@ -5,3 +5,5 @@ CSS: .*
 Attribute “pathLength” not allowed on element “circle” at this point\.
 # @until 1.0.0 — the YouTube and PeerTube WebC components put their <style> in the body; move it to a local CSS file in the head, then delete this line.
 Style rule “.*” not allowed outside an “@scope” rule in a “style” element in “body”\.
+# The PeerTube embed's sandbox is PeerTube's own share code; scripts plus same-origin only lets a frame escape when it shares our origin, and the player is on another site.
+Bad value “allow-same-origin allow-scripts allow-popups allow-forms” for attribute “sandbox” on element “iframe”.*
