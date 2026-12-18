@@ -13,5 +13,6 @@ mapOfActivities: Map of my activities
 webmentionLink: Let me know the URL.
 metaPrivate: Want to tell me something privately?
 metaEmail: Send me an email
-metaEmailPrivate: '; it stays between us and is never published.'
+metaEmailPrivate: ', it stays between us and is never published.'
+metaGithubAccount: ''
 metaTypoEmail: email it to me
