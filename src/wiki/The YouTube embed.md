@@ -1,7 +1,7 @@
 ---
 description: "The facade pattern that keeps a YouTube iframe off the page until someone clicks, and the two details jedee finishes — a self-hosted poster and a visible focus ring."
 date: 2026-07-31
-updated: 2026-12-14
+updated: 2026-12-18
 ---
 
 A standard YouTube embed is an `<iframe>` that pulls in several hundred kilobytes of JavaScript and contacts a number of Google domains before anyone presses play. On a page where the video is not the main point, that cost is paid by every visitor, most of whom will never watch it — and a third party gets to observe everyone who loads the page.
@@ -15,7 +15,7 @@ Two details are commonly left half-finished:
 
 ## In jedee
 
-`custom-youtube` is a thin wrapper around lite-youtube-embed. It renders on jam pages (under the heading, before the text), on the video post type, and inside a post's text. A jam's `youtubeSlug` takes either one slug or a list, and the layout renders one player per slug. The player takes the popout width ([[Layout breakouts]]), the same as the PeerTube player and the cover card, with the same shadow and corner radius as an image in a post, and its YouTube link stays in the text column, laid out like an image caption with a red icon in front ([[Figures]]). In a post's text, `{% youtube "AgwJEvasJlM" %}` writes the player, its poster and its caption (the video's YouTube title, or a second argument: `{% youtube "AgwJEvasJlM", "Sol Niger Within" %}`); the shortcode is in `src/_config/shortcodes/youtube.js`. Older posts write the `<custom-youtube>` tag by hand. Either way the player sits in a `<div>`, which keeps markdown from wrapping it in a `<p>` and passes the grid's columns through too. One video can be widened with `@width="feature"` or narrowed with `@width="prose"` (the text column), which the component writes out as a `data-width` attribute.
+`custom-youtube` is a thin wrapper around lite-youtube-embed. It renders on jam pages, on the video post type, and inside a post's text. A jam's `youtubeSlug` takes either one slug or a list: the first player goes under the heading at the feature width, like every picture or video a post sets in its front matter, and any further ones go last in the text at the in-text width. The player in a post's text takes the popout width ([[Layout breakouts]]), the same as the PeerTube player and the cover card, with the same shadow and corner radius as an image in a post, and its YouTube link stays in the text column, laid out like an image caption with a red icon in front ([[Figures]]). In a post's text, `{% youtube "AgwJEvasJlM" %}` writes the player, its poster and its caption (the video's YouTube title, or a second argument: `{% youtube "AgwJEvasJlM", "Sol Niger Within" %}`); the shortcode is in `src/_config/shortcodes/youtube.js`. Older posts write the `<custom-youtube>` tag by hand. Either way the player sits in a `<div>`, which keeps markdown from wrapping it in a `<p>` and passes the grid's columns through too. One video can be widened with `data-width="feature"` or narrowed with `data-width="prose"` (the text column), written as a plain attribute on the tag. ⚠ A `@width` prop does nothing: the component once turned it into the attribute with `:data-width` on its `webc:root` element, and WebC drops a computed attribute there without a word, while a plain attribute on the tag is carried onto the root.
 
 **Eleventy Excellent ships `custom-youtube`**; what follows is jedee's divergence — where the poster comes from, what you see before it arrives, and a focus bug that surfaced along the way.
 

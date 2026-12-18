@@ -27,7 +27,7 @@
     width: 100%;
     border-radius: 0.2em;
   }
-  /* In the page grid the player takes the popout width and the caption link stays in the text column. A markdown body wraps the embed in a <div>, which passes the columns through too. */
+  /* In the page grid the player takes the popout width (a data-width="feature" on the tag widens it) and the caption link stays in the text column. A markdown body wraps the embed in a <div>, which passes the columns through too. */
   @supports (grid-template-columns: subgrid) {
     :is(.wrapper, .wrapper-pass) > div:has(> custom-peertube),
     custom-peertube:is(:is(.wrapper, .wrapper-pass) > *, :is(.wrapper, .wrapper-pass) > div > *) {
@@ -37,6 +37,9 @@
     }
     custom-peertube:is(:is(.wrapper, .wrapper-pass) > *, :is(.wrapper, .wrapper-pass) > div > *) > is-land {
       grid-column: popout;
+    }
+    custom-peertube[data-width='feature']:is(:is(.wrapper, .wrapper-pass) > *, :is(.wrapper, .wrapper-pass) > div > *) > is-land {
+      grid-column: feature;
     }
     custom-peertube:is(:is(.wrapper, .wrapper-pass) > *, :is(.wrapper, .wrapper-pass) > div > *) > custom-peertube-link {
       grid-column: content;

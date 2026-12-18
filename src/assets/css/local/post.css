@@ -35,14 +35,24 @@ article h3 {
   font-size: var(--size-step-2);
 }
 
-/* Featured image always 16/9; the second selector covers the lightbox's div.feature wrapper after the h1. A photo post's photo (.u-photo) also follows the h1 and keeps its shape. */
+/* Featured image always 16/9; the second selector covers the lightbox's div.feature wrapper after the h1. A photo post's photo (.u-photo) and an audio post's poster also follow the h1 and keep their shape. */
 :is(h1, hgroup) + :is(picture, figure) img:not(.u-photo),
 :is(h1, hgroup) + .feature picture img:not(.u-photo) {
   max-inline-size: var(--max-img-width, 100%);
   block-size: auto;
+}
+
+:is(h1, hgroup) + :is(picture, figure) img:not(.u-photo, .audio img),
+:is(h1, hgroup) + .feature picture img:not(.u-photo, .audio img) {
   aspect-ratio: 16/9;
   object-fit: cover;
   object-position: center;
+}
+
+/* A video file fills its breakout column; the reset caps images, not video. */
+.u-video {
+  inline-size: 100%;
+  block-size: auto;
 }
 
 .credit {
