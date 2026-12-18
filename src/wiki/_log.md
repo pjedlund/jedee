@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-18] enrich | Squircle corners: a large radius token
+
+[[Squircle corners]] now lists `--border-radius-large` (1rem round, 1.5rem as a squircle) beside small and medium, added for bigger surfaces because the small radius is too tight to read as a squircle. Written by Claude Code.
+
 ## [2026-12-17] enrich | Tuning in the browser: a text color role menu
 
 [[Tuning in the browser]] now says that a picked element's text color can be switched to one of the site's text color roles from a menu above the color slider, kept as `var()` so it follows the theme toggle, with the slider lightening or darkening the role. Written by Claude Code.

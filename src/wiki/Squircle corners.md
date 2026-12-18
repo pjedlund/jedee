@@ -2,6 +2,7 @@
 description: "A squircle is a rounded corner whose curve eases in gradually instead of following a circle; CSS draws one with corner-shape, and it needs a larger radius to look as round."
 searchTerms: "corner-shape superellipse"
 date: 2026-11-29
+updated: 2026-12-18
 ---
 
 A **squircle** is a rounded rectangle whose corners follow a superellipse rather than a quarter circle. A circular corner joins the straight edge abruptly: the edge is flat right up to the point where the arc starts, and then it curves at full strength. A superellipse eases into the bend: the curve starts gently where it leaves the edge and tightens towards the middle of the corner, so there is no visible seam. Apple's app icons and macOS windows use this kind of corner, and design tools offer it as "smooth corners" (Sketch, Figma's corner smoothing).
@@ -27,9 +28,9 @@ The keywords are shorthands for `superellipse(n)`, where the exponent sets how s
 
 ## In jedee
 
-Every rounded corner has been a squircle since 2026-11-29, at 1.5× the round radius. The site's radii are small on purpose (3px and 4.8px), and at those sizes the shape alone changed less than a pixel per corner; Johan picked 1.5× from a side-by-side preview with a radius slider. In Chrome that makes the small radius 4.5px and the medium 7.2px. Other browsers get the round corners at the old sizes, unchanged.
+Every rounded corner has been a squircle since 2026-11-29, at 1.5× the round radius. The site's radii are small on purpose (3px and 4.8px), and at those sizes the shape alone changed less than a pixel per corner; Johan picked 1.5× from a side-by-side preview with a radius slider. In Chrome that makes the small radius 4.5px and the medium 7.2px. A large token (1rem round, 1.5rem squircle) joined them on 2026-12-18 for bigger surfaces, since the small one is too tight to read as a squircle. Other browsers get the round corners at the old sizes, unchanged.
 
-Two rules do it. `global-styles.css` sets the shape on everything, and `variables.css` raises the two radius tokens where the shape can be drawn:
+Two rules do it. `global-styles.css` sets the shape on everything, and `variables.css` raises the radius tokens where the shape can be drawn:
 
 ```css
 *,
@@ -42,6 +43,7 @@ Two rules do it. `global-styles.css` sets the shape on everything, and `variable
   :root {
     --border-radius-small: 0.28125rem;
     --border-radius-medium: 0.45rem;
+    --border-radius-large: 1.5rem;
   }
 }
 ```
@@ -50,7 +52,7 @@ Two rules do it. `global-styles.css` sets the shape on everything, and `variable
 
 The round exceptions restate `corner-shape: round`: round icon buttons and pill buttons through a `--button-corner` custom property on `.button` (since 2026-12-04 every button has squircle medium corners, and `data-button-radius="pill"` or `data-icon` set it back to `round`), the [[Webmentions]] avatars, and the Android pull-to-refresh disc. The two radii written as plain values rather than tokens, the pamphlet's 7px and one `0.2em`, became squircles without the extra size, so they read a little tighter than before.
 
-The token file keeps the round values, so the design file does not know about squircles: [[Design token sync]] carries the radius tokens to FigCraft and Penpot as 3px and 4.8px with plain round corners.
+The token file keeps the round values, so the design file does not know about squircles: [[Design token sync]] carries the radius tokens to FigCraft and Penpot as 3px, 4.8px and 16px with plain round corners.
 
 **EE stock vs jedee:** Eleventy Excellent has no corner shapes; the radius tokens are EE's structure, the squircle and the 1.5× override are jedee's.
 
