@@ -2,7 +2,7 @@
 description: "Cumulative Layout Shift: what it measures, why the element that moves is rarely the element at fault, and how a font-size-adjust fighting a size-adjust cost this site 0.18."
 searchTerms: "CLS"
 date: 2026-09-06
-updated: 2026-12-15
+updated: 2026-12-18
 ---
 
 A page that moves under the reader is a specific kind of broken. You go to click a link and an image finishes loading above it, so you click an ad instead. You start reading a paragraph and a font swaps in, reflowing the line you were on. Nothing failed and nothing is slow — the page simply arrived in pieces, and the later pieces pushed the earlier ones around.
@@ -341,6 +341,27 @@ Two things worth knowing if the layer is ever extended:
 
 The decision was to change nothing: the CSS is right for the platforms that have the fonts, harmless on the one that does not, and the only "bad" number comes from a machine with neither. What changed is how the audit is read.
 
+### A no-JS fallback that showed for one frame
+
+Until 2026-12-18 every page jumped 13px up on load, around 0.01 CLS: small, but on every page, and most visible on the jam archive and pages with a video, where a lot of content sits under the header. The shift was `main` moving up, and the cause was the header above it.
+
+The header has a layout for visitors without JavaScript: the post-type menu becomes a row of pills on a separate line under the breadcrumb (see [[The main menu]]). Its two row rules were written as `:not(:has(.menu-toggle))`, "the menu button is not there", so that they would also catch a script that failed. But with JavaScript on, the button is also not there for the first frame: the script that adds it runs just after the first paint. For that frame the fallback rules applied to a menu that `nav-menu-cls.css` already hides, so the separate line had nothing on it, yet the row gap above it still added 13px to the header. When the button arrived the line went away and the page moved up.
+
+Recorded with a `PerformanceObserver` in headless Chrome, the one source was `main`, `y` 97.95 → 84.91 at 1280px, 33–74 ms after navigation. It showed on some loads and not others, depending on whether the first paint came before the script.
+
+The fix wraps the two row rules in `@media (scripting: none)`, which is settled before the first paint:
+
+```css
+@media (scripting: none) {
+  .site-header .repel:has(.mainnav):not(:has(.menu-toggle)) { --repel-wrap: wrap; }
+  .site-header .repel > .cluster:has(.mainnav):not(:has(.menu-toggle)) { flex: 1 1 100%; }
+}
+```
+
+Nothing is lost by giving up the failed-script case here: with scripting on, the pills are hidden by `nav-menu-cls.css` anyway, so a separate line for them would hold nothing. Afterwards `/jams/` and two video pages measured 0 at 1280px and 390px; what remains on some loads is 0.0003, the button itself widening the controls beside the breadcrumb, with nothing under it moving.
+
+The general rule: a test for "the script has not run yet" is true during the first paint of every page that has the script, so a rule keyed on it must not change the size of anything.
+
 ### The figure
 
 `src/wiki/_sources/layout-shift.html` draws the band above. Six `srcdoc` iframes, one per width and font state, each loading the compiled `global.css` and the real footer lifted verbatim into `site-footer.js`; the row counts and heights are read out of each frame's geometry after its fonts settle and logged to the console, and the caption quotes them, so the figure states what it measured rather than repeating the table. Changing `widths` in the mockup to every pixel from 400 to 470 is how the band's edges were found.
@@ -359,4 +380,4 @@ Two ways to get a wrong number, both met on the day this page was written.
 
 **An automated browser pane can report a zero-height viewport,** in which an `IntersectionObserver` never fires — so every is-land `on:visible` island looks permanently un-hydrated while the `on:idle` ones look fine. That produced two confident and completely false findings before the viewport was checked. See the same warning on is-land.
 
-Raw source: four Lighthouse 12 JSON reports in `src/_raw/lighthouse-2026-09-06/`, run 2026-09-06 against `dist/` on `python3 -m http.server` and against the live site, plus `src/_raw/dev-notes/How the font fallback metrics were corrected.md` (2026-09-07) and `src/_raw/dev-notes/How the Netlify Lighthouse CLS was traced to DejaVu.md` (2026-09-08).
+Raw source: four Lighthouse 12 JSON reports in `src/_raw/lighthouse-2026-09-06/`, run 2026-09-06 against `dist/` on `python3 -m http.server` and against the live site, plus `src/_raw/dev-notes/How the font fallback metrics were corrected.md` (2026-09-07) `src/_raw/dev-notes/How the Netlify Lighthouse CLS was traced to DejaVu.md` (2026-09-08) and `src/_raw/dev-notes/How the header shift on load was found.md` (2026-12-18).

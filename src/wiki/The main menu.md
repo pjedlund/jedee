@@ -1,7 +1,7 @@
 ---
 description: "A disclosure menu built so the fallback is the base layer: the button is injected from a template, and the CSS detects its absence structurally rather than asking whether scripts can run."
 date: 2026-08-03
-updated: 2026-12-05
+updated: 2026-12-18
 ---
 
 A site menu that collapses behind a button is one of the few interface patterns that genuinely needs JavaScript, which makes it a standing test of whether a site's enhancement layers are real. The robust arrangement, set out in [Manuel Matuzović's *Building the main navigation for a website*](https://web.dev/articles/website-navigation), is to build the list first and add the button last: plain `<a>` elements, wrapped in `<ul role="list">`, inside a labeled `<nav>` landmark, with the toggle **injected by script from a `<template>`**. Nothing hides the list except a button that, by construction, only exists when the script that operates it has run.
@@ -31,7 +31,7 @@ One disclosure: a `MENU ⌄` button drops a two-column, table-of-contents-style 
 
 **Diverges from Eleventy Excellent**, whose nav is a horizontal link list with an optional drawer.
 
-The critical-path file `css/local/nav-menu-cls.css` is the one place `scripting` is used, and it is used inverted:
+The critical-path file `css/local/nav-menu-cls.css` uses `scripting` inverted:
 
 ```css
 @media (scripting: enabled) {
@@ -39,7 +39,7 @@ The critical-path file `css/local/nav-menu-cls.css` is the one place `scripting`
 }
 ```
 
-Everything else keys off the button's absence, so it also holds if the script fails.
+The rest keys off the button's absence, so it also holds if the script fails, except the two rules that change the header row's size (below): those are also inside `@media (scripting: none)`, because the button is absent for the first frame of every page as well, and there they moved the page 13px. That is written up on [[Layout shift]].
 
 ### The panel's width
 
@@ -75,14 +75,16 @@ The header row is a `.repel` holding the breadcrumb and a cluster with the nav a
 **Flexbox distributes shrinkage in proportion to base size.** With `flex-basis: auto` the pill row's base is its max-content — roughly 2000px — against the trail's ~200px, so the deficit was split in that ratio and the breadcrumb surrendered nearly half its width despite having none to spare.
 
 ```css
-.site-header .repel:has(.mainnav):not(:has(.menu-toggle)) {
-  --repel-wrap: wrap;
-}
+@media (scripting: none) {
+  .site-header .repel:has(.mainnav):not(:has(.menu-toggle)) {
+    --repel-wrap: wrap;
+  }
 
-.site-header .repel > .cluster:has(.mainnav):not(:has(.menu-toggle)) {
-  --cluster-wrap: nowrap;
-  flex: 1 1 100%;
-  min-inline-size: 0;
+  .site-header .repel > .cluster:has(.mainnav):not(:has(.menu-toggle)) {
+    --cluster-wrap: nowrap;
+    flex: 1 1 100%;
+    min-inline-size: 0;
+  }
 }
 ```
 
