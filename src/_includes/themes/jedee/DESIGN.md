@@ -313,7 +313,7 @@ Inline anchors are styled at 0.2 ex underline thickness, offset 0.3 ch from the 
 A quotation at body size, with one large orange opening mark hung in the start padding. The mark is decoration (empty alt text); the text carries no quote marks.
 
 - Padding-inline-start: `spacing.xl`, which holds the mark
-- Mark: the display font, bold, at `font.size.step-5`, `colors.accent`
+- Mark: the display font, bold, at `font.size.step-4`, `colors.accent`
 - Type: body size, `text-wrap: pretty`; the last child (the source) one step smaller
 - Stack rhythm: paragraph children separated by `spacing.s-m`
 
