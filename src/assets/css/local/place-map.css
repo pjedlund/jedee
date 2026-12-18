@@ -15,8 +15,8 @@ place-map {
   display: block;
 }
 
-/* Space between the map and whatever follows inside <place-map>. :not(script, link): the next sibling can be the route GeoJSON or the island's injected stylesheet. */
-place-map > .place-map-live + :not(script, link) {
+/* Space between the map and whatever follows inside <place-map>. :not(script, link): the next sibling can be the route GeoJSON or the island's injected stylesheet. ⚠ No `place-map >` here: until is-land wakes the element is `is-land--place-map`, and the gap appearing late shifts the page. */
+.place-map-live + :not(script, link) {
   display: block;
   margin-block-start: var(--space-l);
 }
