@@ -7,6 +7,8 @@
   --cluster-space: var(--space-xl-2xl);
   --section-space: calc(var(--cluster-space) * 1.5);
   --heading-space: calc(var(--cluster-space) / 2);
+  /* The space between the header and the first content on every page; region.css applies it to main's first region. */
+  --page-space: var(--cluster-space);
   /* The small step in the page chrome (top bar, header, menu rows, eyebrow and subtitle). */
   --snug-space: calc(var(--cluster-space) / 8);
   --transition-duration: 250ms;

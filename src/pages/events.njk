@@ -16,10 +16,10 @@ pagination:
 {%- set past = collections.event | filterPast | sortByStartDesc -%}
 {%- set headingLevel = "h3" -%}
 
-<div class="wrapper">
+<div class="[ wrapper ] [ region ]">
   <h1 class="visually-hidden">{{ words.eventsHeading }}</h1>
 
-  <div class="region flow" style="--region-space-top: var(--space-m); --flow-space: var(--section-space)">
+  <div class="flow" style="--flow-space: var(--section-space)">
     <section class="flow" aria-labelledby="events-upcoming">
       <h2 id="events-upcoming">{{ words.eventUpcoming }}</h2>
       {%- if upcoming.length -%}

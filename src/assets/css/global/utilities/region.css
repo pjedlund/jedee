@@ -10,6 +10,11 @@
   padding-block-end: var(--region-space-bottom, var(--region-space-fallback));
 }
 
+/* The page's first region starts at the one page-top distance, whatever the layout. */
+main > .region:first-child {
+  --region-space-top: var(--page-space);
+}
+
 /* Regions in a row share one gap, and a region last inside another leaves the bottom gap to it. */
 .region + .region {
   margin-block-start: 0;
