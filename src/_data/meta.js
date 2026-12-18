@@ -138,7 +138,9 @@ export const indieweb = {
 };
 // Received webmentions (_data/webmentions.js); the section stays empty until WEBMENTION_IO_TOKEN is set.
 export const webmentions = {
-  fallbackAvatar: '/assets/images/template/webmention-avatar.svg'
+  fallbackAvatar: '/assets/images/template/webmention-avatar.svg',
+  // Domains whose mentions the build leaves out; a domain also blocks its subdomains.
+  blocked: (settings.webmentions?.blocked ?? []).map(domain => String(domain).trim().toLowerCase().replace(/^www\./, '')).filter(Boolean)
 };
 export const greenweb = {
   // https://carbontxt.org/

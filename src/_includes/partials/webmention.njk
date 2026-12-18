@@ -8,7 +8,7 @@
       <a
         class="author p-author h-card"
         href="{{ webmention.author.url or webmention.url }}"
-        rel="noreferrer"
+        rel="nofollow ugc noreferrer"
       >
         <img
           eleventy:ignore
@@ -29,7 +29,7 @@
       <span class="separator" aria-hidden="true">|</span>
       {% if webmention.url %}
         {# The date is the permalink to the comment itself, outbound like the name, so both carry the ↗. On one line: a space before </a> would push the arrow off the date. #}
-        <a href="{{ webmention.url }}" rel="noreferrer"><time datetime="{{ webmention['wm-received'] | toIsoString }}">{{ webmention['wm-received'] | formatDate('D MMM YYYY') }}</time></a>
+        <a href="{{ webmention.url }}" rel="nofollow ugc noreferrer"><time datetime="{{ webmention['wm-received'] | toIsoString }}">{{ webmention['wm-received'] | formatDate('D MMM YYYY') }}</time></a>
       {% else %}
         <time datetime="{{ webmention['wm-received'] | toIsoString }}">
           {{ webmention['wm-received'] | formatDate('D MMM YYYY') }}
