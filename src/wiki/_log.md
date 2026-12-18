@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-18] enrich | Text wrapping: long quotes and pull quotes
+
+A blockquote is now a long quote at body size with a hung opening mark, wrapping with `pretty`; the old big, balanced style became the pull quote, opted into with `data-quote="pull"`. [[Text wrapping]] updated.
+
 ## [2026-12-18] fix | Front-matter videos at feature width
 
 A jam's first `youtubeSlug` player and the video post type's player now take the feature width, the same as the featured image, the photo, the audio poster and the activity map; a jam's further slugs go last in the text. The page claimed `@width="feature"` widened a player: it never did, since WebC drops a computed attribute on a `webc:root` element. The width is now a plain `data-width` attribute on the tag. [[The YouTube embed]] updated.
