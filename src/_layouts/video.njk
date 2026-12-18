@@ -11,15 +11,15 @@ schema: BlogPosting
       {{ content | safe }}
     </div>
 
-    {# Three paths by video.provider: the custom-youtube or custom-peertube WebC component (working in .njk through useTransform:true), or a self-hosted file, which alone carries u-video. #}
+    {# Three paths by video.provider, all at .feature width like every front-matter picture: the custom-youtube or custom-peertube WebC component (working in .njk through useTransform:true), or a self-hosted file, which alone carries u-video. #}
     {% if video.provider == "file" and video.src %}
-      <video class="u-video | popout" controls preload="metadata"{% if video.poster %} poster="{{ video.poster | replace('./src', '') }}"{% endif %} src="{{ video.src | replace('./src', '') }}"></video>
+      <video class="u-video | feature" controls preload="metadata"{% if video.poster %} poster="{{ video.poster | replace('./src', '') }}"{% endif %} src="{{ video.src | replace('./src', '') }}"></video>
 
     {% elif video.provider == "youtube" %}
-      <custom-youtube @slug="{{ video.slug }}" @poster="{{ video.slug | youtubePoster }}" @label="{{ title }}"></custom-youtube>
+      <custom-youtube data-width="feature" @slug="{{ video.slug }}" @poster="{{ video.slug | youtubePoster }}" @label="{{ title }}"></custom-youtube>
 
     {% elif video.provider == "peertube" %}
-      <custom-peertube @instance="{{ video.instance }}" @embed-slug="{{ video.embedSlug }}" @slug="{{ video.slug }}" @label="{{ title }}"></custom-peertube>
+      <custom-peertube data-width="feature" @instance="{{ video.instance }}" @embed-slug="{{ video.embedSlug }}" @slug="{{ video.slug }}" @label="{{ title }}"></custom-peertube>
     {% endif %}
 
     {% include 'partials/backlinks.njk' %}

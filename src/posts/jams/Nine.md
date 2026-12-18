@@ -19,8 +19,8 @@ favoriteTrack: Eluvial
 favoriteTrackUrl: https://russiancircles.bandcamp.com/track/eluvial
 odesliUrl:
 youtubeSlug:
-  - mlqjZnVxew8
   - qrb64_QFetU
+  - mlqjZnVxew8
   - pnpZswkdI94
 ---
 Russian Circles hits it out of the park for the ninth time. Despite deceptively simple compositions in line with earlier themes and structures, every track manages to feel brand new in the best possible way: like a discovery.

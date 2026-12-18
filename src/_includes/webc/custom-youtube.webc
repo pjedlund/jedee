@@ -61,7 +61,7 @@
       animation: none;
     }
   }
-  /* In the page grid the player takes the popout width (data-width="feature" widens it, "prose" narrows it) and the caption link stays in the text column. A markdown body wraps the embed in a <div>, which passes the columns through too. */
+  /* In the page grid the player takes the popout width (a data-width="feature" on the tag widens it, "prose" narrows it) and the caption link stays in the text column. A markdown body wraps the embed in a <div>, which passes the columns through too. */
   @supports (grid-template-columns: subgrid) {
     :is(.wrapper, .wrapper-pass) > div:has(> custom-youtube),
     custom-youtube:is(:is(.wrapper, .wrapper-pass) > *, :is(.wrapper, .wrapper-pass) > div > *) {
@@ -85,7 +85,7 @@
 </style>
 <!-- Hide without JS; the YouTube link below the player is the no-JS path. -->
 <noscript><style>is-land.video-wrapper{display:none}</style></noscript>
-<custom-youtube webc:root class="flow" :data-width="width || false">
+<custom-youtube webc:root class="flow">
   <is-land on:visible class="video-wrapper">
     <lite-youtube
       :videoid="slug"
