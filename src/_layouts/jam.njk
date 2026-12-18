@@ -3,7 +3,7 @@ layout: base
 schema: BlogPosting
 ---
 
-<div class="region" style="--region-space-top: var(--cluster-space)">
+<div class="region">
   <article class="wrapper flow prose h-entry">
     {# The subtitle names who plays, artist first: "Andrew Lardner"; a live show or DJ set adds its kind, town and day ("Four Tet | DJ set in Gothenburg | 14 Aug 2026"), a broadcast its station; a classical jam adds the conductor. A front-matter subtitle wins. #}
     {% set kindLabels = {"live": words.kindLive, "dj-set": words.kindDjSet, "radio": words.kindRadio} %}

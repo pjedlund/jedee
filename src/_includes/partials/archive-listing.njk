@@ -5,7 +5,7 @@
      - archiveBody       (html, optional) shown INSTEAD of the card grid, as a direct .wrapper child so breakout classes work; needs no `pagination:`
    One page per archive: the wrapper's `pagination:` stays only so an empty collection builds no page. #}
 
-<div class="wrapper region" style="--region-space-top: var(--space-m)">
+<div class="wrapper region">
   {# The title and its tagline (settings.yaml → taglines) show in the breadcrumb, so the h1 is for assistive tech only. #}
   <h1 class="visually-hidden">{{ archiveTitle or title }}</h1>
 
