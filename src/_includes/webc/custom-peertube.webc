@@ -9,11 +9,6 @@
 </script>
 
 <style>
-  /* Hide without JS */
-  is-land:not(:defined).video-wrapper {
-    display: none;
-  }
-
   is-land.video-wrapper {
     display: block;
   }
@@ -49,6 +44,8 @@
   }
 </style>
 
+<!-- Hide without JS, as custom-youtube.webc does; the link below the player is the no-JS path. -->
+<noscript><style>is-land.video-wrapper{display:none}</style></noscript>
 <custom-peertube webc:root class="flow">
   <is-land on:visible class="video-wrapper relative">
     <iframe

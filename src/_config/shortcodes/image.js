@@ -46,10 +46,12 @@ const detailCrop = async (src, {focus = '50% 50%', scale = 0.5, aspect = 3 / 4, 
   const clamp = (v, max) => Math.min(Math.max(v, 0), max);
   const left = clamp(Math.round(fx * width - w / 2), width - w);
   const top = clamp(Math.round(fy * height - h / 2), height - h);
-  // The explicit resize makes eleventy-img read the cropped size for width/height and the srcset.
-  return function cropToDetail(image, {width: target}) {
-    image.extract({left, top, width: w, height: h}).resize(target, Math.round((target * h) / w));
+  const heightFor = target => Math.round((target * h) / w);
+  // ⚠ eleventy-img reports the source's shape for a transformed file, so the shortcode takes the height from heightFor, not from its metadata.
+  const transform = function cropToDetail(image, {width: target}) {
+    image.extract({left, top, width: w, height: h}).resize(target, heightFor(target));
   };
+  return {transform, heightFor};
 };
 
 const errorSrcRequired = shortcodeName => {
@@ -111,11 +113,12 @@ const processImage = async options => {
   // With `crop` the page shows a detail and the lightbox the whole image. ⚠ A same-named output file is never redone, so the name carries the spot ("-detail-35-65"): change it too if you change detailCrop's scale or aspect.
   const cropWidths = crop?.widths ?? [224, 448];
   const cropSpot = crop && crop.focus && crop.focus !== '50% 50%' ? `-${String(crop.focus).replace(/%/g, '').trim().split(/\s+/).join('-')}` : '';
+  const detail = crop && (await detailCrop(src, {...crop, widths: cropWidths}));
   const pictureMetadata = crop
     ? await Image(src, {
         ...imageOptions(`-detail${cropSpot}`),
         widths: cropWidths,
-        transform: await detailCrop(src, {...crop, widths: cropWidths})
+        transform: detail.transform
       })
     : metadata;
 
@@ -136,7 +139,7 @@ const processImage = async options => {
   const imageAttributes = stringifyAttributes({
     'src': pictureSrc.url,
     'width': pictureSrc.width,
-    'height': pictureSrc.height,
+    'height': detail ? detail.heightFor(pictureSrc.width) : pictureSrc.height,
     alt,
     loading,
     'decoding': loading === 'eager' ? 'sync' : 'async',

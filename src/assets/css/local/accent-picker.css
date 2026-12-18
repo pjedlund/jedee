@@ -5,7 +5,7 @@
     --accent-picker-gap: var(--space-3xs);
     --accent-picker-ring: var(--color-text);
 
-    display: flex;
+    display: none;
     flex-wrap: wrap;
     justify-content: center;
     gap: var(--accent-picker-gap);
@@ -13,6 +13,15 @@
     padding: 0;
     border: 0;
     min-inline-size: 0;
+  }
+
+  /* Shown by CSS rather than by the script, so the footer has its final height at the first paint; the test matches `supported` in accent-picker.js. */
+  @media (scripting: enabled) {
+    @supports (color: oklch(from red l c h)) {
+      .accent-picker {
+        display: flex;
+      }
+    }
   }
 
   /* The label is the hit area: dot plus padding reaches the 24px target size (WCAG 2.5.8). */
