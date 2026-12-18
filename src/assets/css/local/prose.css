@@ -109,8 +109,8 @@
   text-wrap: pretty;
 }
 
-/* Quotes balance, as in global-styles; this outranks the pretty rule above. */
-.prose :is(blockquote, blockquote p) {
+/* Pull quotes balance, as in global-styles; this outranks the pretty rule above. */
+.prose :is(blockquote[data-quote='pull'], blockquote[data-quote='pull'] p) {
   text-wrap: balance;
 }
 

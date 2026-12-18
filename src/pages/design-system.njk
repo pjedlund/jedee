@@ -274,7 +274,7 @@ colorGroups:
   </section>
   <section class="blockquotes | flow">
     <h3 class="heading-line">Blockquotes</h3>
-    <p>A quotation set off from the text: a rule on the start edge, a larger size, balanced lines, and no quote marks. The source goes inside the quote as its last paragraph, which the site sets two steps smaller.</p>
+    <p>A quotation set off from the text at body size, with one large orange opening mark hung in the start padding; the mark is decoration that screen readers skip, and the text itself carries no quote marks. The source goes inside the quote as its last paragraph, a step smaller. A pull quote, for the one short line worth stopping on, opts in with <code>data-quote="pull"</code>: a rule on the start edge, a larger size and balanced lines.</p>
 
     <div class="grid" data-layout="50-50">
       <div class="prose | flow">
@@ -283,12 +283,19 @@ colorGroups:
           <p>Typography exists to honor content.</p>
           <p>— <span class="small-caps">Robert Bringhurst</span>, <cite>The Elements of Typographic Style</cite></p>
         </blockquote>
+        <p class="type-sample-label">Pull quote</p>
+        <blockquote data-quote="pull">
+          <p>Typography exists to honor content.</p>
+        </blockquote>
       </div>
       <div class="flow">
         <p class="type-sample-label">Written in markdown</p>
         <pre><code>&gt; Typography exists to honor content.
 &gt;
 &gt; — &lt;span class="small-caps"&gt;Robert Bringhurst&lt;/span&gt;, *The Elements of Typographic Style*</code></pre>
+        <p class="type-sample-label">A pull quote in markdown</p>
+        <pre><code>&gt; Typography exists to honor content.
+&gt; {data-quote="pull"}</code></pre>
       </div>
     </div>
   </section>

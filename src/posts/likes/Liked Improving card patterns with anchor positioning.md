@@ -12,3 +12,4 @@ tags:
 Even though Emil is a _very_ skilled web developer he has a hard time understanding the spec.
 
 > There’s a bit going on there, but I’ll try to explain it using my _current_ understanding of anchor positioning.
+> {data-quote="pull"}
