@@ -3,7 +3,6 @@ title: Subversive
 description: A short reflection on the Indieweb's failure to create an IndieWeb-site.
 date: 2026-11-29
 tags:
-  - notes
   - indieweb
   - personal-website
   - recuperation
