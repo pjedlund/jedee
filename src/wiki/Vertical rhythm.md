@@ -1,7 +1,7 @@
 ---
-description: "Spacing a page in fractions of its body text's line-height: the baseline-grid and spacing-system schools, what a grid costs for images, tables and small text, why equal gaps can look unequal, its musical side, Ariel Salminen's Scale.css, and the cluster spacing jedee uses."
+description: "Spacing a page in fractions of its body text's line-height: the baseline-grid and spacing-system schools, what a grid costs for images, tables and small text, why equal gaps can look unequal, its musical side, Ariel Salminen's Scale.css, and the cluster spacing and page-top space jedee uses."
 date: 2026-09-30
-updated: 2026-12-16
+updated: 2026-12-18
 ---
 
 **Vertical rhythm** is spacing a page in measured intervals of one unit, the line-height of its body text, so that the text resumes on the same beat after every interruption: a heading, a list, a figure, a table. Bringhurst puts it as a musical analogy: "Space in typography is like time in music. It is infinitely divisible, but a few proportional intervals can be much more useful than a limitless choice of arbitrary quantities." His rule for it is to [add and delete vertical space in measured intervals](http://webtypography.net/2.2.2).
@@ -177,10 +177,32 @@ Everything larger than a paragraph gap comes from one master token in `variables
 --snug-space: calc(var(--cluster-space) / 8);
 ```
 
-`--cluster-space` is the gap above a heading, between content clusters and above the first content of a page. `--section-space` is the padding of a region, the utility that separates a page's sections, and regions in a row share one gap rather than adding their paddings. `--heading-space` sits between a heading and its content, half the space above it, so a heading reads as the start of what follows it. `--snug-space` is the small step in the page chrome: the top bar, the header's padding (three of it), the mega-menu's rows and its panel padding (two of it), and the gaps under an eyebrow and over a subtitle. The nearest space tokens, `space-xs` and `space-2xs`, came out about a third too small for them, and an eighth of the master fits. The tuner's "Cluster spacing" slider steps the master through the space tokens, so the chrome moves with it. The design system page uses the same three steps and has no spacing values of its own.
+`--cluster-space` is the gap above a heading and between content clusters, and the value of `--page-space` below. `--section-space` is the padding of a region, the utility that separates a page's sections, and regions in a row share one gap rather than adding their paddings. `--heading-space` sits between a heading and its content, half the space above it, so a heading reads as the start of what follows it. `--snug-space` is the small step in the page chrome: the top bar, the header's padding (three of it), the mega-menu's rows and its panel padding (two of it), and the gaps under an eyebrow and over a subtitle. The nearest space tokens, `space-xs` and `space-2xs`, came out about a third too small for them, and an eighth of the master fits. The tuner's "Cluster spacing" slider steps the master through the space tokens, so the chrome moves with it. The design system page uses the same three steps and has no spacing values of its own.
+
+### The page top
+
+Every page starts its content at one distance below the header, `--page-space`, set in `variables.css` from the master:
+
+```css
+--page-space: var(--cluster-space);
+```
+
+The region utility applies it to the first region in `<main>`, in `src/assets/css/global/utilities/region.css`:
+
+```css
+main > .region:first-child {
+  --region-space-top: var(--page-space);
+}
+```
+
+Eleventy Excellent sets the page top in each layout instead, as an inline `style="--region-space-top: var(--space-xl-2xl)"` on the layout's first region; the region utility and its `--region-space-top` hook are EE stock. jedee had grown that inline style on 23 layouts and partials, with three different values: single posts and pages had the cluster space, the archives and /events/ had `--space-m`, and /activities/ had none and fell back to the section space, one and a half times the gap. One rule replaced them all on 2026-12-18, and the archives now start where a single post does.
+
+⚠ The rule only reaches a region that is the first child of `<main>`. A page whose first region sits inside another element, as /events/ did inside a bare `.wrapper`, gets the section space with no error; the region class goes on the outermost element, as in `<div class="[ wrapper ] [ region ]">`.
+
+The same box gap does not make a photo and a heading look as if they start at the same height: a picture's edge is its box edge, while a heading's letters sit below the space its line height adds above them. [Optical gaps](#optical-gaps) above covers why and how to measure it. `text-box: trim-both cap alphabetic` on a page's first heading would trim that space where browsers support it; jedee trims button labels this way (`local/button.css`) but not headings.
 
 Line heights are the leading tokens as plain numbers: 1.45 for text, 1.2 for headings, 1.1 for the page title. A number is inherited as a number, so every element works out its line from its own font size, and small text, inline code and quotes need no rules of their own. The space tokens grow with the screen between 320px and 1350px, so the spacing stays in proportion to the text without being counted in lines.
 
-Source: research session 2026-09-30. jedee's CSS was audited in the repository, and Eleventy Excellent's read from [its repository](https://github.com/madrilene/eleventy-excellent). Bernat's article and Roberts' post were read from their sources on GitHub, and the browser support dates are from the web-features data. The Every Layout and Piccalilli pages could not be fetched from the session; they are paraphrased, not quoted.
+Source: research session 2026-09-30. jedee's CSS was audited in the repository, and Eleventy Excellent's read from [its repository](https://github.com/madrilene/eleventy-excellent). Bernat's article and Roberts' post were read from their sources on GitHub, and the browser support dates are from the web-features data. The Every Layout and Piccalilli pages could not be fetched from the session; they are paraphrased, not quoted. The page-top section is from a work session on 2026-12-18, measured in the dev server.
 
-Raw source: `src/_raw/On Typography.md` (Ariel Salminen, 2012, clipped 2026-09-30).
+Raw source: `src/_raw/On Typography.md` (Ariel Salminen, 2012, clipped 2026-09-30). Page top: `src/_raw/dev-notes/How the page-top space works.md`.

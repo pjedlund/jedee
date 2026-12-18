@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-18] enrich | Vertical rhythm: the page top
+
+[[Vertical rhythm]] has a new section, "The page top", under In jedee: the `--page-space` token, derived from `--cluster-space`, and the rule in `region.css` that gives it to the first region in `<main>`, replacing 23 inline `--region-space-top` styles with three different values. It says which part is Eleventy Excellent stock (the region utility, the inline page-top style per layout), marks the silent fallback to the section space for a region that is not main's first child, and points to Optical gaps for why text and pictures still look as if they start at different heights. The Cluster spacing section no longer calls `--cluster-space` the gap above a page's first content.
+
 ## [2026-12-18] enrich | Layout shift: an element selector that misses before is-land wakes
 
 [[Layout shift]] has a section on the activities archive's table, which moved when its islands woke because two rules named `place-map` and `sortable-table`, the names those elements only get on waking. The same section now covers the audio and photo posts, whose map grew to the details' height on waking, and a check of every other island, which found the breakout lightbox caption rules. Written by Claude Code.
