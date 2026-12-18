@@ -163,27 +163,27 @@ figure:has(> picture, > img, > a > picture) > figcaption {
   contain: inline-size;
 }
 
-/* A breakout figure keeps its caption in the text column: the figure, and a lightbox's wrappers around it, pass the page grid's columns through. */
+/* A breakout figure keeps its caption in the text column: the figure, and a lightbox's wrappers around it, pass the page grid's columns through. ⚠ `is-land--photo-lightbox` is the element's name until is-land wakes it, or the caption moves when it does. */
 @supports (grid-template-columns: subgrid) {
   :is(.wrapper, .wrapper-pass) > figure:is(.popout, .feature, .full),
-  :is(.wrapper, .wrapper-pass) > :is(.popout, .feature, .full):has(> is-land > photo-lightbox > figure),
-  :is(.wrapper, .wrapper-pass) > :is(.popout, .feature, .full) > is-land:has(> photo-lightbox > figure),
-  :is(.wrapper, .wrapper-pass) > :is(.popout, .feature, .full) > is-land > photo-lightbox:has(> figure),
-  :is(.wrapper, .wrapper-pass) > :is(.popout, .feature, .full) > is-land > photo-lightbox > figure {
+  :is(.wrapper, .wrapper-pass) > :is(.popout, .feature, .full):has(> is-land > :is(photo-lightbox, is-land--photo-lightbox) > figure),
+  :is(.wrapper, .wrapper-pass) > :is(.popout, .feature, .full) > is-land:has(> :is(photo-lightbox, is-land--photo-lightbox) > figure),
+  :is(.wrapper, .wrapper-pass) > :is(.popout, .feature, .full) > is-land > :is(photo-lightbox, is-land--photo-lightbox):has(> figure),
+  :is(.wrapper, .wrapper-pass) > :is(.popout, .feature, .full) > is-land > :is(photo-lightbox, is-land--photo-lightbox) > figure {
     display: grid;
     grid-template-columns: subgrid;
   }
 
   :is(.wrapper, .wrapper-pass) > :is(.popout, .feature, .full) > is-land,
-  :is(.wrapper, .wrapper-pass) > :is(.popout, .feature, .full) > is-land > photo-lightbox,
-  :is(.wrapper, .wrapper-pass) > :is(.popout, .feature, .full) > is-land > photo-lightbox > figure,
+  :is(.wrapper, .wrapper-pass) > :is(.popout, .feature, .full) > is-land > :is(photo-lightbox, is-land--photo-lightbox),
+  :is(.wrapper, .wrapper-pass) > :is(.popout, .feature, .full) > is-land > :is(photo-lightbox, is-land--photo-lightbox) > figure,
   :is(.wrapper, .wrapper-pass) > figure:is(.popout, .feature, .full) > :not(figcaption),
-  :is(.wrapper, .wrapper-pass) > :is(.popout, .feature, .full) > is-land > photo-lightbox > figure > :not(figcaption) {
+  :is(.wrapper, .wrapper-pass) > :is(.popout, .feature, .full) > is-land > :is(photo-lightbox, is-land--photo-lightbox) > figure > :not(figcaption) {
     grid-column: 1 / -1;
   }
 
   :is(.wrapper, .wrapper-pass) > figure:is(.popout, .feature, .full) > figcaption,
-  :is(.wrapper, .wrapper-pass) > :is(.popout, .feature, .full) > is-land > photo-lightbox > figure > figcaption {
+  :is(.wrapper, .wrapper-pass) > :is(.popout, .feature, .full) > is-land > :is(photo-lightbox, is-land--photo-lightbox) > figure > figcaption {
     grid-column: content;
   }
 }

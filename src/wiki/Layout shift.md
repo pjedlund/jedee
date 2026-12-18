@@ -382,6 +382,8 @@ The audio and photo posts had the same problem in a different form. Their map st
 
 The fix keeps the rules working under either name. The table rules and the stretch rule name both, as in `:is(sortable-table, is-land--sortable-table)`. The gap rule starts at `.place-map-live` with no element in front of it, and leaves out `template` as well as `script` and `link`: the island's unwoken `<template>` sits right after the map box, and a top margin on it moved everything below by 20–28px. Any rule that sizes or spaces something inside an island needs the same care.
 
+A check of the other islands found one more such rule and no further shifts. The grid rules in `global-styles.css` that keep a breakout lightbox photo's caption in the text column named `photo-lightbox`, so a caption would have started full width and narrowed when the island woke. No lightbox on the site has a caption yet, so nothing moved. The rules now name `is-land--photo-lightbox` too. The YouTube player's rules miss before it wakes as well, but its box already holds the 16:9 space. The search, theme-toggle and PeerTube islands hold only plain HTML, which is-land never renames.
+
 ### The figure
 
 `src/wiki/_sources/layout-shift.html` draws the band above. Six `srcdoc` iframes, one per width and font state, each loading the compiled `global.css` and the real footer lifted verbatim into `site-footer.js`; the row counts and heights are read out of each frame's geometry after its fonts settle and logged to the console, and the caption quotes them, so the figure states what it measured rather than repeating the table. Changing `widths` in the mockup to every pixel from 400 to 470 is how the band's edges were found.
