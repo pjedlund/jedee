@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-19] enrich | Tuning in the browser: the HTML excerpt
+
+The Pick tab shows the HTML around a picked element, one line per element, and a line picks its element. [[Tuning in the browser]] updated.
+
 ## [2026-12-19] fix | The primary button's contrast
 
 The primary button failed 4.5:1 in both themes (3.44:1, 2.98:1 on hover). It now follows `--color-accent-text` with light or dark text by theme. [[The accessibility test]] records the fix; [[Base color system]] no longer quotes the old teal-accent figure.

@@ -298,6 +298,10 @@ shadow.innerHTML = `
   .rail button:disabled { opacity: .35; cursor: not-allowed; text-decoration: line-through; }
   .sw { inline-size: 10px; block-size: 10px; border-radius: 2px; flex: none; box-shadow: 0 0 0 1px rgb(128 128 128 / .6); }
   .other li { cursor: default; }
+  .excerpt { margin-block-start: 8px; padding-block: 4px; border-radius: 6px; background: var(--tp-well); font: 11px/1.5 ui-monospace, monospace; }
+  .ex-line { display: block; inline-size: 100%; box-sizing: border-box; padding: 0 6px; border: 0; border-radius: 0; background: none; color: var(--tp-muted); font: inherit; text-align: start; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  button.ex-line:hover { color: var(--tp-text); text-decoration: underline; }
+  .ex-line.picked { color: var(--tp-text); font-weight: 700; background: var(--tp-raised); box-shadow: inset 2px 0 var(--tp-accent); }
   .bt-table { display: grid; grid-template-columns: auto 1fr 1fr; gap: 3px 8px; font-size: 11px; color: var(--tp-muted); }
   .bt-table .on { color: var(--tp-text); font-weight: 600; }
   .bt-table .ratio { margin-inline-start: 2px; }
@@ -560,6 +564,50 @@ const choose = (c, o) => {
   renderEditor();
 };
 
+// --- HTML excerpt: the picked element with its parent, grandparent, nearest siblings and first children, one line each; a line picks its element.
+const VOID = /^(img|br|hr|input|meta|link|source|wbr|area|col|embed|track)$/;
+const NOT_SHOWN = 'script, style, template, #tweak-panel-host, [data-tp-probe]';
+const shorten = (v, n) => (v.length > n ? v.slice(0, n - 1) + '…' : v);
+// The panel's own tweaks live in style="", so that attribute is left out.
+const openTag = el => `<${el.localName}${[...el.attributes].filter(a => a.name !== 'style').map(a => ` ${a.name}${a.value ? `="${shorten(a.value, 28)}"` : ''}`).join('')}>`;
+const oneLine = el => (VOID.test(el.localName) ? openTag(el) : `${openTag(el)}${el.children.length ? '…' : shorten(el.textContent.trim().replace(/\s+/g, ' '), 24)}</${el.localName}>`);
+const kids = el => [...el.children].filter(c => !c.matches(NOT_SHOWN));
+const excerptFor = el => {
+  const lines = [], add = (depth, text, target, picked) => lines.push({depth, text, target, picked});
+  const parent = el.parentElement, grand = parent && parent !== document.body ? parent.parentElement : null;
+  let d = 0;
+  if (grand) add(d++, openTag(grand), grand);
+  if (parent) add(d++, openTag(parent), parent);
+  const sibs = parent ? kids(parent) : [el], i = sibs.indexOf(el);
+  if (i > 1) add(d, '…');
+  if (i > 0) add(d, oneLine(sibs[i - 1]), sibs[i - 1]);
+  const inside = kids(el);
+  if (!inside.length) add(d, oneLine(el), el, true);
+  else {
+    add(d, openTag(el), el, true);
+    inside.slice(0, 3).forEach(c => add(d + 1, oneLine(c), c));
+    if (inside.length > 3) add(d + 1, `… ${inside.length - 3} more`);
+    add(d, `</${el.localName}>`, el, true);
+  }
+  if (i < sibs.length - 1) add(d, oneLine(sibs[i + 1]), sibs[i + 1]);
+  if (i < sibs.length - 2) add(d, '…');
+  if (parent) add(--d, `</${parent.localName}>`, parent);
+  if (grand) add(--d, `</${grand.localName}>`, grand);
+  const box = Object.assign(document.createElement('div'), {className: 'excerpt'});
+  for (const l of lines) {
+    const row = Object.assign(document.createElement(l.target && !l.picked ? 'button' : 'div'), {className: `ex-line${l.picked ? ' picked' : ''}`, textContent: l.text, title: l.text});
+    row.style.paddingInlineStart = `${6 + l.depth * 12}px`;
+    if (l.target && !l.picked) {
+      row.title = `Pick ${ownLabel(l.target)}`;
+      row.onclick = () => select(l.target);
+      row.onmouseenter = () => place(hoverBox, l.target);
+      row.onmouseleave = () => (hoverBox.hidden = true);
+    }
+    box.append(row);
+  }
+  return box;
+};
+
 const renderEditor = () => {
   const {entry, el} = current;
   // Read the site's values with this entry's tweaks taken off, so "from" is always the original.
@@ -579,11 +627,13 @@ const renderEditor = () => {
   editor.querySelector('.el-label').textContent = entry.label;
   editor.querySelector('.el-text').textContent = entry.text && `“${entry.text}”`;
   editor.querySelector('.deselect').onclick = deselect;
+  editor.append(excerptFor(el));
   if (!controls.length) editor.append(Object.assign(document.createElement('p'), {className: 'el-text', textContent: 'Nothing here takes a token. Write a note instead, or pick the element around it.'}));
   // A tweak here changes this one button; the Buttons section changes every button of its kind.
   if (el.classList.contains('button')) {
     const kind = BT_VARIANTS.findLast(v => el.matches(v.sel));
-    const p = Object.assign(document.createElement('p'), {className: 'el-text', textContent: `A ${kind.label.toLowerCase()} button. Rows here change this one only. `});
+    const shape = el.hasAttribute('data-icon') ? ' icon' : el.hasAttribute('data-small-button') ? ' small' : '';
+    const p = Object.assign(document.createElement('p'), {className: 'el-text', textContent: `A ${kind.label.toLowerCase()}${shape} button. Rows here change this one only. `});
     const go = Object.assign(document.createElement('button'), {className: 'link', textContent: `Change every ${kind.label.toLowerCase()} button`});
     go.onclick = () => { btVariant = kind.key; setTab('adjust'); btBox.open = true; showButtons(); btBox.scrollIntoView({block: 'start'}); };
     p.append(go);
@@ -1280,6 +1330,7 @@ const BT_MIX = {hover: {label: 'hover: background kept (%)', start: 90, css: n =
 // Hidden sample buttons, one set per theme: light-dark() follows the color-scheme around them, so both themes can be read at once.
 const btProbes = Object.fromEntries(['light', 'dark'].map(t => {
   const wrap = Object.assign(document.createElement('div'), {ariaHidden: 'true'});
+  wrap.dataset.tpProbe = '';
   wrap.style.cssText = `position:absolute;inset-block-start:0;inset-inline-start:-9999px;visibility:hidden;pointer-events:none;color-scheme:${t};background:var(--color-bg)`;
   const map = {};
   for (const v of BT_VARIANTS) for (const state of ['rest', 'hover']) {
