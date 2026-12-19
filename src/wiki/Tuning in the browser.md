@@ -55,6 +55,8 @@ The button for the site's own value has a dashed edge, and a value that matches 
 
 ⌘Z and ⇧⌘Z undo and redo every change in either tab. A snapshot of everything the panel can change is taken before each change, and a slider drag counts as one step. Inside a note's text field the keys keep the field's own undo. Esc stops picking, then deselects.
 
+The panel has its own size, set with A− and A+ and kept between visits. It also undoes the browser's page zoom, so ⌘+ grows the site and leaves the panel alone. Chrome reports page zoom as a change in `devicePixelRatio`, which the panel divides out with CSS `zoom`; Safari doesn't, so there the panel zooms with the page.
+
 ### Where the values go
 
 Saving writes `_local/generated/Tweaks - <date>.md`, with a JSON twin the panel reads back on reload. The file never leaves the laptop. One entry reads like this:

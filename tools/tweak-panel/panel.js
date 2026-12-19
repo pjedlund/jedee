@@ -257,6 +257,7 @@ shadow.innerHTML = `
   header { display: grid; gap: 8px; padding: 10px 12px; border-block-end: 1px solid var(--tp-line); }
   .top { display: flex; align-items: center; gap: 6px; }
   .top strong { margin-inline-end: auto; font-size: 14px; }
+  .size-up { margin-inline-end: 8px; }
   .icon { inline-size: 30px; block-size: 30px; padding: 0; display: grid; place-items: center; }
   .icon:disabled { opacity: .4; cursor: default; }
   .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; border-radius: 8px; background: var(--tp-well); }
@@ -351,6 +352,8 @@ shadow.innerHTML = `
   <header>
     <div class="top">
       <strong>Tweaks</strong>
+      <button class="icon size-down" aria-label="Smaller panel" title="Smaller panel"><span aria-hidden="true" style="font-size:11px;font-weight:600">A−</span></button>
+      <button class="icon size-up" aria-label="Larger panel" title="Larger panel"><span aria-hidden="true" style="font-size:14px;font-weight:600">A+</span></button>
       <button class="icon undo" aria-label="Undo (⌘Z)" title="Undo ⌘Z" disabled>${icon('<path d="M5 3 2 6l3 3"/><path d="M2 6h7.5a4 4 0 0 1 0 8H7"/>')}</button>
       <button class="icon redo" aria-label="Redo (⇧⌘Z)" title="Redo ⇧⌘Z" disabled>${icon('<path d="m11 3 3 3-3 3"/><path d="M14 6H6.5a4 4 0 0 0 0 8H9"/>')}</button>
     </div>
@@ -1256,5 +1259,28 @@ const setOpen = open => {
   try { sessionStorage.setItem('tweak-panel-open', open ? '1' : ''); } catch {}
 };
 toggle.onclick = () => setOpen(panel.hidden);
+
+// Panel size: its own steps (A− / A+), and it undoes the browser's page zoom, so ⌘+ grows only the site. ⚠ Chrome reports page zoom in devicePixelRatio; Safari doesn't, so there the panel zooms with the page.
+const SIZES = [1, 1.1, 1.25, 1.5, 1.75];
+const NATIVE = devicePixelRatio < 1.6 ? 1 : 2;
+let uiSize = 1.25;
+try { uiSize = +localStorage.getItem('tweak-panel-size') || 1.25; } catch {}
+const fitSize = () => {
+  const z = uiSize / (devicePixelRatio / NATIVE);
+  panel.style.zoom = z;
+  toggle.style.zoom = z;
+  $('.size-down').disabled = uiSize <= SIZES[0];
+  $('.size-up').disabled = uiSize >= SIZES.at(-1);
+};
+const stepSize = dir => {
+  const i = SIZES.findIndex(s => s >= uiSize - 1e-9);
+  uiSize = SIZES[Math.min(SIZES.length - 1, Math.max(0, i + dir))];
+  try { localStorage.setItem('tweak-panel-size', uiSize); } catch {}
+  fitSize();
+};
+$('.size-down').onclick = () => stepSize(-1);
+$('.size-up').onclick = () => stepSize(1);
+addEventListener('resize', fitSize);
+fitSize();
 setTab(tab);
 try { setOpen(!!sessionStorage.getItem('tweak-panel-open')); } catch { setOpen(false); }
