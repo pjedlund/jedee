@@ -18,6 +18,7 @@ hgroup > p {
 /* The mark between a subtitle's parts ("Four Tet | Slottsskogen"), fainter than the breadcrumb chevron. */
 .subtitle-separator {
   color: var(--color-separator);
+  margin-inline: var(--space-xs); /* on top of the word spaces around it in the template */
 }
 
 /* Lede: a slightly larger, gently de-emphasised summary under the title. */
