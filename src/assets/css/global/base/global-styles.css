@@ -97,6 +97,9 @@ h6 {
 /* A quote sits at body size with one large opening mark hung in its start padding; a pull quote opts in with data-quote="pull" (in markdown, a last line `> {data-quote="pull"}`). */
 blockquote {
   --quote-indent: var(--space-xl);
+  /* More air above a quote inside .flow, and some added below; ⚠ the added space below only shows where margins don't collapse (a grid or flex parent, as in posts). */
+  --flow-space: var(--space-xl);
+  margin-block-end: var(--space-m);
   position: relative;
   padding-inline-start: var(--quote-indent);
 }
