@@ -51,7 +51,17 @@ const opts = [ZERO, ...tokenOpts('spacing', n => !n.includes('-')), ...(rhythm ?
 
 The button for the site's own value has a dashed edge, and a value that matches no token reads "not a token". Colors are the site's roles (`text-strong`, `bg-low`, `line`…), matched against the element's color in the current theme, so a code block reads as `bg-low` rather than the nearest palette grey. A color that matches no role in its row is looked up among all the `--color-*` variables, which is how a subtitle separator shows `separator`. A color the element would fail WCAG contrast with is greyed out; there is no switch to turn this off.
 
+<figure class="feature">
+  <img eleventy:formats="webp,png" src="/assets/images/wiki/tweak-panel-pick.png" alt="A wiki page with the tweak panel open on the right. The heading Where the values go is picked: small orange corner marks sit at its corners and a tag above it reads h3. The panel's Pick tab lists the heading's own properties as rows of buttons, with the current token filled in orange: font-size step 2, weight bold, line height fine, color text-strong, and cluster as the space above. In the light theme the faintest text color, text-faint, is crossed out." width="2560" height="1800">
+  <figcaption>The Pick tab with a heading picked. Each row is the heading's own property, each button a token. A color that would fail contrast is crossed out, as text-faint is in the light theme.</figcaption>
+</figure>
+
 **Adjust** changes what the tokens are worth across the site: the type scale (the four Utopia numbers behind every `--size-step-*`), the [[Base color system|colors]], the cluster-spacing master token from [[Vertical rhythm]], the [[Shadows|shadow]] steps and the cover card. These set CSS custom properties on the page root, so the site's formulas redraw everything from the new value. The tokens the last picked element uses sit at the top as buttons that open the section setting each one.
+
+<figure class="feature">
+  <img eleventy:formats="webp,png" src="/assets/images/wiki/tweak-panel-adjust.png" alt="The same page with the panel's Adjust tab open. Under Used by h3 sit the tokens the heading uses: step-2, bold, fine, text-strong and cluster-space. Below, the Colors section is open, with the base color #495464, a tint slider, a paper hue slider and the family color sliders." width="2560" height="1800">
+  <figcaption>The Adjust tab. The tokens the picked heading uses open the section that sets them; here Colors is open.</figcaption>
+</figure>
 
 ⌘Z and ⇧⌘Z undo and redo every change in either tab. A snapshot of everything the panel can change is taken before each change, and a slider drag counts as one step. Inside a note's text field the keys keep the field's own undo. Esc stops picking, then deselects.
 
@@ -77,6 +87,6 @@ Claude reads the file and fits each tweak into the tokens, checked in light and 
 
 ### Running it
 
-Start `npm start` first, then `npm run tweaks`, and open a page on `localhost:8090`. `tests/tweak-panel.test.js` checks that the notes file reads as described above. The panel moved into the repo on 2026-12-16; before that it lived in the local-only `_local/` folder. The place map does not load on 8090, because its map tiles are only allowed on 8080.
+Start `npm start` first, then `npm run tweaks`, and open a page on `localhost:8090`. `tests/tweak-panel.test.js` checks that the notes file reads as described above. The pictures on this page are the real panel, shot with `node tools/tweak-panel/shoot-wiki.js` while both servers run; they don't follow the panel by themselves, so re-shoot them after a change to its look. The panel moved into the repo on 2026-12-16; before that it lived in the local-only `_local/` folder. The place map does not load on 8090, because its map tiles are only allowed on 8080.
 
 Raw sources: `src/_raw/Anime.js  JavaScript Animation Engine.md`, `tools/tweak-panel/`
