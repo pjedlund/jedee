@@ -1,7 +1,7 @@
 ---
 description: "Working out every theme color from one base color in OKLCH: two hues for ink and paper, angles for the accent and family colors, a fixed lightness per role, a fallback for older browsers, and how jedee does it."
 date: 2026-12-04
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 A base color system derives a site's colors from one color instead of keeping a list of hand-picked values. Change the base and the greys, the accent and the family colors (red, green, blue) all turn with it, the way a type scale is driven by a base size and a ratio.
@@ -67,7 +67,7 @@ The eleven lean roles, the accent and its text color, the family colors, the gra
 
 **The copies.** The design file can't run CSS formulas, so `src/_config/utils/color-tokens.js` works the colors out with colorjs: `npm run colors`, `penpot:tokens`, `figcraft:tokens` and `design:md` all call it, so the design file and `DESIGN.md` match the site ([[Design token sync]]). A unit test fails when the token files on disk no longer match `colorSystem.json`. `npm run design:system` reads the compiled CSS instead, and the four roles whose old-browser value is a `color-mix()` (`bg-low`, `bg-high`, `text-muted`, `text-faint`) would drop out of the design system's color list, since its format can't read a mix; since 2026-12-04 it takes those four from `colorSystem.json` through `roleColor()`. After an edit to `colorSystem.json`, `npm run colors` has to run before the build: the fallback hexes come from `colors.json`, and a stale file still builds without a word, leaving older browsers on the old colors.
 
-**Changing the base.** Try it first in the tuner on `:8090` (the Base color section), which starts from `colorSystem.json`, overrides only the settings variables so the site's formulas do the work, stops a move that would push a text pair under 4.5:1, and saves a round as new values for the file. Then set them in `colorSystem.json`, run `npm run colors`, and restart the dev server (it keeps the old settings in memory). Check the contrast scan in both themes: at a teal accent the primary button's light text falls to 2.83:1.
+**Changing the base.** Try it first in the tuner on `:8090` (the Base color section), which starts from `colorSystem.json`, overrides only the settings variables so the site's formulas do the work, stops a move that would push a text pair under 4.5:1, and saves a round as new values for the file. Then set them in `colorSystem.json`, run `npm run colors`, and restart the dev server (it keeps the old settings in memory). Check the contrast scan in both themes, and the tweak panel's Buttons section, which shows every kind of button in both at once.
 
 ### The visitor's accent
 
