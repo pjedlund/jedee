@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-19] enrich | Tuning in the browser: buttons
+
+Picking a button picked the list item around it, because the climb from an anchor link to its heading took any inline display; it now takes only `display: inline`. The Adjust tab gained a Buttons section that lays `--button-*` values over `button.css` inside the `blocks` layer and shows contrast for every kind in both themes. [[Tuning in the browser]] updated.
+
 ## [2026-12-19] enrich | Figures: a window around a real screenshot
 
 The tweak-panel pictures cut through lines of text at their top and bottom edges. A figure marked `data-wiki-window` now sits in a plain browser window drawn by `wiki.css`, so the edges read as the window's. [[Figures]] updated.

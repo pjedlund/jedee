@@ -43,7 +43,7 @@ res.end(html.replace('</body>', '<script type="module" src="/__tweaks/panel.js">
 
 The script builds a sidebar inside a shadow root, so the site's CSS and the panel's CSS never meet. The sidebar has two tabs.
 
-**Pick** works on one element. Clicking Pick element clears any earlier selection, so the page can be seen as it is, and then the next click picks; a click on a heading's anchor link climbs to the heading. The picked element gets four small corner marks, and the panel shows only the properties it has: type for text, the background and border colors for a box, margins for a block, one "space around" row (`margin-inline`, both sides at once) for an inline element such as a separator, a gap for a flex or grid container and its parent's gap for an item inside one, radius, border and shadow for anything boxy. Each property is a row of buttons, one per token, so a choice always lands on a token:
+**Pick** works on one element. Clicking Pick element clears any earlier selection, so the page can be seen as it is, and then the next click picks; a click on a heading's anchor link climbs to the heading. Only a plain `display: inline` element climbs: a button is `inline-flex`, and climbing past it picked the list item around it until 2026-12-19. The picked element gets four small corner marks, and the panel shows only the properties it has: type for text, the background and border colors for a box, margins for a block, one "space around" row (`margin-inline`, both sides at once) for an inline element such as a separator, a gap for a flex or grid container and its parent's gap for an item inside one, radius, border and shadow for anything boxy. Each property is a row of buttons, one per token, so a choice always lands on a token:
 
 ```javascript
 const opts = [ZERO, ...tokenOpts('spacing', n => !n.includes('-')), ...(rhythm ? RHYTHM.map(o => ({...o, v: resolvePx(o.cssVar)})) : [])];
@@ -56,12 +56,20 @@ The button for the site's own value has a dashed edge, and a value that matches 
   <figcaption>The Pick tab with a heading picked. Each row is the heading's own property, each button a token. A color that would fail contrast is crossed out, as text-faint is in the light theme.</figcaption>
 </figure>
 
-**Adjust** changes what the tokens are worth across the site: the type scale (the four Utopia numbers behind every `--size-step-*`), the [[Base color system|colors]], the cluster-spacing master token from [[Vertical rhythm]], the [[Shadows|shadow]] steps and the cover card. These set CSS custom properties on the page root, so the site's formulas redraw everything from the new value. The tokens the last picked element uses sit at the top as buttons that open the section setting each one.
+**Adjust** changes what the tokens are worth across the site: the type scale (the four Utopia numbers behind every `--size-step-*`), the [[Base color system|colors]], the cluster-spacing master token from [[Vertical rhythm]], the [[Shadows|shadow]] steps, the buttons and the cover card. These set CSS custom properties on the page root, so the site's formulas redraw everything from the new value. The tokens the last picked element uses sit at the top as buttons that open the section setting each one.
 
 <figure class="feature" data-wiki-window>
   <img eleventy:formats="webp,png" src="/assets/images/wiki/tweak-panel-adjust.png" alt="The same page with the panel's Adjust tab open. Under Used by h3 sit the tokens the heading uses: step-2, bold, fine, text-strong and cluster-space. Below, the Colors section is open, with the base color #495464, a tint slider, a paper hue slider and the family color sliders." width="2560" height="1800">
   <figcaption>The Adjust tab. The tokens the picked heading uses open the section that sets them; here Colors is open.</figcaption>
 </figure>
+
+**Buttons** changes every button of a kind rather than the one picked; a picked button links to it. Its values are the `--button-*` variables of `button.css`, and the panel lays them over that file inside the same cascade layer:
+
+```javascript
+btStyle.textContent = `@layer blocks {\n${btCss()}\n}`;
+```
+
+A rule there comes later in the `blocks` layer than `button.css`, so it wins at the same specificity and loses to a more specific one. A shared padding on `.button` therefore leaves the small and icon buttons with the padding they set for themselves, as an edit to `button.css` would. The section shows text contrast for every kind, at rest and on hover, in both themes at once: hidden sample buttons sit in two wrappers set to `color-scheme: light` and `dark`, and `light-dark()` resolves inside each. It counts 4.5:1 as the pass mark, because a button's `step-0` text is under 24px on narrow screens. A checkbox shows every button on the page as hovered, since the panel otherwise reads and shows elements at rest.
 
 ⌘Z and ⇧⌘Z undo and redo every change in either tab. A snapshot of everything the panel can change is taken before each change, and a slider drag counts as one step. Inside a note's text field the keys keep the field's own undo. Esc stops picking, then deselects.
 
