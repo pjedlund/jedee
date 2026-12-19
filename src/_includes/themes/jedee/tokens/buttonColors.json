@@ -1,9 +1,8 @@
 {
   "$type": "color",
   "$penpotCoreSet": "core/button",
-  "$description": "Button colors for the design file's ten Button variants, synced by npm run figcraft:tokens. They live here, not only in the design file, so the repo stays the source. Two tiers: `core` holds the six plain references, the same in both modes — NOT under the color.* prefix, because the design file's bindings name them button.* ($penpotCoreSet only matters to the frozen Penpot export). `themes` holds the ten per-theme colors (the default button's background swaps between themes, the rest are color-mix() results) from src/assets/css/local/button.css, flattened per theme by `npm run colors` from colorSystem.json; don't edit them by hand. All still clear AA.",
+  "$description": "Button colors for the design file's ten Button variants, synced by npm run figcraft:tokens. They live here, not only in the design file, so the repo stays the source. Two tiers: `core` holds the five plain references, the same in both modes — NOT under the color.* prefix, because the design file's bindings name them button.* ($penpotCoreSet only matters to the frozen Penpot export). `themes` holds the eleven per-theme colors (the default and primary buttons' backgrounds swap between themes, the rest are color-mix() results) from src/assets/css/local/button.css, flattened per theme by `npm run colors` from colorSystem.json; don't edit them by hand. All still clear AA.",
   "core": {
-    "button.primary.bg": "{color.accent.500}",
     "button.secondary.bg": "{color.semantic.blue}",
     "button.tertiary.text": "{color.text}",
     "button.ghost.bg": "{color.bg}",
@@ -14,26 +13,28 @@
     "light": {
       "button.default.text": "#495464",
       "button.default.bg-hover": "#D1D4D6",
-      "button.primary.text": "#F6F1F1",
-      "button.primary.bg-hover": "#D5723B",
+      "button.primary.text": "#F7F8FB",
+      "button.primary.bg-hover": "#B15028",
       "button.secondary.text": "#ECEFF4",
       "button.secondary.bg-hover": "#396281",
       "button.tertiary.bg": "#D5D6CE",
       "button.tertiary.bg-hover": "#D8D9D2",
       "button.ghost.bg-hover": "#E7E7E6",
-      "button.default.bg": "#E1E3E3"
+      "button.default.bg": "#E1E3E3",
+      "button.primary.bg": "#A73C00"
     },
     "dark": {
       "button.default.text": "#E1E3E3",
       "button.default.bg-hover": "#576170",
-      "button.primary.text": "#F6F1F1",
-      "button.primary.bg-hover": "#BB5A22",
+      "button.primary.text": "#141619",
+      "button.primary.bg-hover": "#DC8254",
       "button.secondary.text": "#ECEFF4",
       "button.secondary.bg-hover": "#2C4C65",
       "button.tertiary.bg": "#222423",
       "button.tertiary.bg-hover": "#212322",
       "button.ghost.bg-hover": "#141619",
-      "button.default.bg": "#495464"
+      "button.default.bg": "#495464",
+      "button.primary.bg": "#F68F5A"
     }
   }
 }

@@ -51,17 +51,20 @@ const themeColors = (system, theme) => {
 export const semanticFlat = (system, theme) => Object.fromEntries([...(theme === 'dark' ? ['text'] : []), 'bg-low', 'bg-high', 'text-muted', 'text-dimmed', 'text-faint'].map(name => [name, roleColor(system, name, theme)]));
 
 export const buttonFlat = (system, theme) => {
-  const {text, bg, accent, secondary, green, light, dark} = themeColors(system, theme);
+  const {text, bg, secondary, green, light, dark} = themeColors(system, theme);
   const tertiary = mixHex(green, 20, bg);
   // The default button swaps between themes: pale with slate text in light, slate with pale text in dark.
   const defaultBg = theme === 'light' ? mixHex(text, 10, bg) : system.base;
   const defaultText = theme === 'light' ? text : mixHex(system.base, 10, roleColor(system, 'text-strong', 'dark'));
+  // The primary button follows --color-accent-text: accent 600 in light, 400 in dark.
+  const primaryBg = rampColor(system, 'accent', theme === 'light' ? '600' : '400');
   return {
     'button.default.bg': upper(defaultBg),
     'button.default.text': upper(defaultText),
     'button.default.bg-hover': upper(mixHex(defaultBg, 90, defaultText)),
-    'button.primary.text': upper(mixHex(accent, 5, light)),
-    'button.primary.bg-hover': upper(mixHex(accent, 90, bg)),
+    'button.primary.bg': upper(primaryBg),
+    'button.primary.text': upper(theme === 'light' ? light : dark),
+    'button.primary.bg-hover': upper(mixHex(primaryBg, 90, bg)),
     'button.secondary.text': upper(mixHex(secondary, 5, light)),
     'button.secondary.bg-hover': upper(mixHex(secondary, 90, bg)),
     'button.tertiary.bg': upper(tertiary),
