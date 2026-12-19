@@ -1,7 +1,7 @@
 // Tweak panel UI, injected into every page by server.js. Lives in a shadow root so site CSS and panel CSS never meet.
 // Two tabs: Pick sets which token a picked element uses; Adjust changes what the site-wide tokens are worth. ⌘Z / ⇧⌘Z undo and redo both.
 const PAGE = location.pathname;
-const [tokens, saved, savedScale, savedRamp, savedShadows, system, savedCoverCard, savedCluster] = await Promise.all([fetch('/__tweaks/tokens').then(r => r.json()), fetch(`/__tweaks/list?page=${encodeURIComponent(PAGE)}`).then(r => r.json()), fetch('/__tweaks/scale').then(r => r.json()), fetch('/__tweaks/ramp').then(r => r.json()), fetch('/__tweaks/shadows').then(r => r.json()), fetch('/__tweaks/system').then(r => r.json()), fetch('/__tweaks/cover-card').then(r => (r.ok ? r.json() : null)).catch(() => null), fetch('/__tweaks/cluster-space').then(r => (r.ok ? r.json() : null)).catch(() => null)]);
+const [tokens, saved, savedScale, savedRamp, savedShadows, system, savedCoverCard, savedCluster, savedButtons] = await Promise.all([fetch('/__tweaks/tokens').then(r => r.json()), fetch(`/__tweaks/list?page=${encodeURIComponent(PAGE)}`).then(r => r.json()), fetch('/__tweaks/scale').then(r => r.json()), fetch('/__tweaks/ramp').then(r => r.json()), fetch('/__tweaks/shadows').then(r => r.json()), fetch('/__tweaks/system').then(r => r.json()), fetch('/__tweaks/cover-card').then(r => (r.ok ? r.json() : null)).catch(() => null), fetch('/__tweaks/cluster-space').then(r => (r.ok ? r.json() : null)).catch(() => null), fetch('/__tweaks/buttons').then(r => (r.ok ? r.json() : null)).catch(() => null)]);
 let entries = saved; // [{selector, label, text, width, tweaks: {prop: {from, to, token, exact?}}, note}]
 let current = null; // {entry, el, base, used}
 
@@ -298,10 +298,13 @@ shadow.innerHTML = `
   .rail button:disabled { opacity: .35; cursor: not-allowed; text-decoration: line-through; }
   .sw { inline-size: 10px; block-size: 10px; border-radius: 2px; flex: none; box-shadow: 0 0 0 1px rgb(128 128 128 / .6); }
   .other li { cursor: default; }
+  .bt-table { display: grid; grid-template-columns: auto 1fr 1fr; gap: 3px 8px; font-size: 11px; color: var(--tp-muted); }
+  .bt-table .on { color: var(--tp-text); font-weight: 600; }
+  .bt-table .ratio { margin-inline-start: 2px; }
   .actions { display: flex; gap: 12px; margin-block-start: 6px; }
   .scale { margin-block-start: 10px; padding: 8px 10px; border-radius: 6px; background: var(--tp-surface); }
   .scale summary { cursor: pointer; font-weight: 600; }
-  .sc-state, .rp-state, .sh-state, .cs-state, .cm-state { font-weight: 400; color: var(--tp-accent); font-size: 11px; }
+  .sc-state, .rp-state, .sh-state, .cs-state, .cm-state, .bt-state { font-weight: 400; color: var(--tp-accent); font-size: 11px; }
   .scale-body, .ramp-body { display: grid; gap: 8px; margin-block-start: 8px; }
   .ctl { display: grid; grid-template-columns: 1fr auto; gap: 0 6px; padding-block: 3px; }
   .ctl.changed .prop { color: var(--tp-accent); font-weight: 600; }
@@ -390,6 +393,7 @@ shadow.innerHTML = `
       <details class="scale ramp"><summary>Colors <span class="rp-state"></span></summary><div class="ramp-body"></div></details>
       <details class="scale cluster-space"><summary>Cluster spacing <span class="cs-state"></span></summary><div class="scale-body cs-body"></div></details>
       <details class="scale shadows"><summary>Shadows <span class="sh-state"></span></summary><div class="scale-body sh-body"></div></details>
+      <details class="scale buttons"><summary>Buttons <span class="bt-state"></span></summary><div class="scale-body bt-body"></div></details>
       <details class="scale cover-card"><summary>Cover card <span class="cm-state"></span></summary><div class="scale-body cm-body"></div></details>
     </section>
   </div>
@@ -452,7 +456,7 @@ const save = () => {
 // --- Undo: a snapshot of everything the panel can change, taken before each change; a slider drag counts as one step.
 const past = [], future = [];
 let lastKey = '', lastAt = 0;
-const snap = () => JSON.stringify({entries, scale, bc, sh, cm, cs});
+const snap = () => JSON.stringify({entries, scale, bc, sh, cm, cs, bt});
 const refreshUndo = () => { $('.undo').disabled = !past.length; $('.redo').disabled = !future.length; };
 const remember = key => {
   const now = Date.now();
@@ -477,6 +481,7 @@ const restore = json => {
   if (differs(sh, s.sh)) { sh = s.sh; applyShadows(); showShadows(); saveShadows(); }
   if (differs(cm, s.cm)) { cm = s.cm; applyCoverCard(); showCoverCard(); saveCoverCard(); }
   if (differs(cs, s.cs)) { cs = s.cs; applyCluster(); showCluster(); saveCluster(); }
+  if (differs(bt, s.bt)) { bt = s.bt; applyButtons(); showButtons(); saveButtons(); }
   if (current) {
     const {selector} = current.entry;
     current.entry = entries.find(e => e.selector === selector) || {...current.entry, tweaks: {}, note: ''};
@@ -575,6 +580,15 @@ const renderEditor = () => {
   editor.querySelector('.el-text').textContent = entry.text && `“${entry.text}”`;
   editor.querySelector('.deselect').onclick = deselect;
   if (!controls.length) editor.append(Object.assign(document.createElement('p'), {className: 'el-text', textContent: 'Nothing here takes a token. Write a note instead, or pick the element around it.'}));
+  // A tweak here changes this one button; the Buttons section changes every button of its kind.
+  if (el.classList.contains('button')) {
+    const kind = BT_VARIANTS.findLast(v => el.matches(v.sel));
+    const p = Object.assign(document.createElement('p'), {className: 'el-text', textContent: `A ${kind.label.toLowerCase()} button. Rows here change this one only. `});
+    const go = Object.assign(document.createElement('button'), {className: 'link', textContent: `Change every ${kind.label.toLowerCase()} button`});
+    go.onclick = () => { btVariant = kind.key; setTab('adjust'); btBox.open = true; showButtons(); btBox.scrollIntoView({block: 'start'}); };
+    p.append(go);
+    editor.append(p);
+  }
 
   let group;
   controls.forEach((c, i) => {
@@ -667,11 +681,11 @@ function renderUsed() {
   }
 }
 
-// --- Reset all: every value in the panel (type scale, colors, shadows, spacing, cover card and each element on this page); notes stay.
+// --- Reset all: every value in the panel (type scale, colors, shadows, spacing, buttons, cover card and each element on this page); notes stay.
 let panelReady = false;
 function refreshResetAll() {
   if (!panelReady) return;
-  const any = !isToday() || baseMoved() || shOn() || cmMoved() || csMoved() || entries.some(e => Object.keys(e.tweaks).length);
+  const any = !isToday() || baseMoved() || shOn() || cmMoved() || csMoved() || btMoved() || entries.some(e => Object.keys(e.tweaks).length);
   $('.reset-everything').hidden = !any;
 }
 function resetEverything() {
@@ -681,6 +695,7 @@ function resetEverything() {
   sh = freshShadows(); applyShadows(); buildShadows(); saveShadows();
   cm = {...CM_START}; applyCoverCard(); buildCoverCard(); saveCoverCard();
   cs = CS_START; applyCluster(); showCluster(); saveCluster();
+  bt = freshButtons(); applyButtons(); showButtons(); saveButtons();
   for (const e of entries) { const el = find(e); if (el) unapply(el, e); e.tweaks = {}; }
   entries = entries.filter(e => e.note.trim());
   save();
@@ -711,9 +726,9 @@ function deselect() {
 
 // --- Picking: Pick element clears the selection first, so the page can be seen as it is before the next pick.
 const inPanel = e => e.composedPath().includes(host);
-// A click on a heading's words lands on its anchor link; climb from an inline element to the block that holds the same text.
+// A click on a heading's words lands on its anchor link; climb from a plain inline element to the block that holds the same text. ⚠ Only plain inline: a button is inline-flex and is a box worth picking.
 const pickTarget = el => {
-  while (el.parentElement && el.parentElement !== document.body && !(el instanceof SVGElement) && /^inline/.test(getComputedStyle(el).display) && el.parentElement.textContent.trim() === el.textContent.trim()) el = el.parentElement;
+  while (el.parentElement && el.parentElement !== document.body && !(el instanceof SVGElement) && getComputedStyle(el).display === 'inline' && el.parentElement.textContent.trim() === el.textContent.trim()) el = el.parentElement;
   return el;
 };
 const onMove = e => !inPanel(e) && place(hoverBox, pickTarget(e.target));
@@ -1256,6 +1271,152 @@ const csBox = $('.cluster-space');
 keepOpen(csBox, 'tweak-panel-cluster-space-open');
 applyCluster();
 showCluster();
+
+// --- Buttons: the --button-* values in button.css, laid over it inside the blocks layer, so small, icon and pill buttons keep the values they set.
+const BT_VARIANTS = [['default', 'Default', '.button', {}], ['primary', 'Primary', ".button[data-button-variant='primary']", {buttonVariant: 'primary'}], ['secondary', 'Secondary', ".button[data-button-variant='secondary']", {buttonVariant: 'secondary'}], ['tertiary', 'Tertiary', ".button[data-button-variant='tertiary']", {buttonVariant: 'tertiary'}], ['ghost', 'Ghost', '.button[data-ghost-button]', {ghostButton: ''}]].map(([key, label, sel, data]) => ({key, label, sel, data}));
+const BT_COLORS = {bg: ['background', '--button-bg'], text: ['text', '--button-color'], border: ['border', '--button-border-color']};
+// The two mixes in button.css, as percentages of the button's background; ⚠ keep in step with button.css by hand.
+const BT_MIX = {hover: {label: 'hover: background kept (%)', start: 90, css: n => `color-mix(in oklab, var(--button-bg) ${n}%, var(--button-hover-mix))`, prop: '--button-hover-bg'}, borderMix: {label: 'border: background kept (%)', start: 80, css: n => `color-mix(in oklab, var(--button-bg) ${n}%, var(--color-text))`, prop: '--button-border-color'}};
+// Hidden sample buttons, one set per theme: light-dark() follows the color-scheme around them, so both themes can be read at once.
+const btProbes = Object.fromEntries(['light', 'dark'].map(t => {
+  const wrap = Object.assign(document.createElement('div'), {ariaHidden: 'true'});
+  wrap.style.cssText = `position:absolute;inset-block-start:0;inset-inline-start:-9999px;visibility:hidden;pointer-events:none;color-scheme:${t};background:var(--color-bg)`;
+  const map = {};
+  for (const v of BT_VARIANTS) for (const state of ['rest', 'hover']) {
+    const b = Object.assign(document.createElement('a'), {className: 'button', textContent: 'Aa'});
+    Object.assign(b.dataset, v.data, {tpProbe: ''});
+    // Hover read from the same variables the :hover rules use; inline styles beat the layered CSS.
+    if (state === 'hover') b.style.cssText = v.key === 'ghost' ? 'background:var(--_ghost-hover-bg);color:var(--button-color)' : 'background:var(--button-hover-bg);color:var(--button-hover-color)';
+    map[`${v.key}:${state}`] = b;
+    wrap.append(b);
+  }
+  document.body.append(wrap);
+  return [t, {wrap, map}];
+}));
+const btLoaded = () => !!getComputedStyle(btProbes.light.map['default:rest']).getPropertyValue('--button-bg').trim();
+const BT_SHARED = {
+  padY: {label: 'padding-block', opts: () => [ZERO, ...tokenOpts('spacing', n => !n.includes('-'))], read: c => parseFloat(c.paddingTop)},
+  padX: {label: 'padding-inline', opts: () => [ZERO, ...tokenOpts('spacing', n => !n.includes('-'))], read: c => parseFloat(c.paddingLeft)},
+  radius: {label: 'border-radius', opts: () => [ZERO, ...tokenOpts('borderRadius')], read: c => parseFloat(c.borderTopLeftRadius), prop: '--button-radius'},
+  border: {label: 'border-width', opts: () => [ZERO, ...tokenOpts('borderWidth')], read: c => parseFloat(c.borderTopWidth), prop: '--button-border-width'},
+  size: {label: 'font-size', opts: sizeOpts, read: c => parseFloat(c.fontSize), prop: '--button-font-size'},
+  weight: {label: 'font-weight', opts: () => numberOpts('textWeights'), read: c => parseFloat(c.fontWeight), prop: '--button-font-weight', num: true}
+};
+const btEq = (k, a, b) => Math.abs(a - b) < (BT_SHARED[k].num ? 0.01 : 0.5);
+// What button.css gives today, read off the default sample at this window width.
+const btSite = () => {
+  const laid = btStyle.textContent;
+  btStyle.textContent = '';
+  const c = getComputedStyle(btProbes.light.map['default:rest']);
+  const out = Object.fromEntries(Object.entries(BT_SHARED).map(([k, s]) => { const v = s.read(c); return [k, {v, opt: s.opts().find(o => btEq(k, o.v, v))}]; }));
+  btStyle.textContent = laid;
+  return out;
+};
+const freshButtons = () => ({shared: {}, mix: {}, colors: {}});
+let bt = {...freshButtons(), ...(savedButtons?.state || {})};
+let btVariant = 'default', btHover = false;
+const btMoved = () => Object.keys(bt.shared).length > 0 || Object.keys(bt.mix).length > 0 || Object.values(bt.colors).some(c => Object.keys(c).length);
+const btColorOpts = () => [...getComputedStyle(document.documentElement)].filter(p => p.startsWith('--color-')).sort((a, b) => /\d$/.test(a) - /\d$/.test(b) || a.localeCompare(b));
+const btRules = () => {
+  const site = btSite(), rules = [], shared = [];
+  const css = k => (bt.shared[k] ? BT_SHARED[k].opts().find(o => o.name === bt.shared[k])?.css : site[k].opt?.css || `${round1(site[k].v)}px`);
+  if (bt.shared.padY || bt.shared.padX) shared.push(`--button-padding: ${css('padY')} ${css('padX')};`);
+  for (const k of ['radius', 'border', 'size', 'weight']) if (bt.shared[k]) shared.push(`${BT_SHARED[k].prop}: ${css(k)};`);
+  for (const [k, m] of Object.entries(BT_MIX)) if (bt.mix[k] != null) shared.push(`${m.prop}: ${m.css(bt.mix[k])};`);
+  if (shared.length) rules.push({sel: '.button', decls: shared});
+  for (const v of BT_VARIANTS) {
+    const c = bt.colors[v.key] || {}, decls = Object.entries(c).map(([k, name]) => `${BT_COLORS[k][1]}: var(${name});`);
+    if (decls.length) rules.push(v.key === 'default' && shared.length ? (rules[0].decls.push(...decls), null) : {sel: v.sel, decls});
+  }
+  return rules.filter(Boolean);
+};
+const btCss = () => btRules().map(r => `${r.sel} {\n${r.decls.map(d => `  ${d}`).join('\n')}\n}`).join('\n');
+// Appended at the end of body, so in the blocks layer it comes after button.css and wins at the same specificity.
+const btStyle = Object.assign(document.createElement('style'), {id: 'tweak-panel-buttons'});
+const btHoverStyle = Object.assign(document.createElement('style'), {id: 'tweak-panel-buttons-hover'});
+document.body.append(btStyle, btHoverStyle);
+function applyButtons() { btStyle.textContent = btMoved() ? `@layer blocks {\n${btCss()}\n}` : ''; }
+const btHoverCss = `.button:not([data-tp-probe]) { background: var(--button-hover-bg) !important; color: var(--button-hover-color) !important; } .button[data-ghost-button]:not([data-tp-probe]) { background: var(--_ghost-hover-bg) !important; color: var(--button-color) !important; }`;
+// Text contrast in both themes, at rest and on hover; the button's background is laid over the page's when it lets the page through.
+const btContrast = () => Object.fromEntries(BT_VARIANTS.map(v => [v.key, Object.fromEntries(['light', 'dark'].map(t => [t, Object.fromEntries(['rest', 'hover'].map(s => {
+  const b = btProbes[t].map[`${v.key}:${s}`], c = getComputedStyle(b);
+  const bg = over(toRgba(c.backgroundColor), over(toRgba(getComputedStyle(btProbes[t].wrap).backgroundColor), [255, 255, 255, 1]));
+  const [l1, l2] = [luminance(over(toRgba(c.color), bg)), luminance(bg)].sort((a, b) => b - a);
+  return [s, Math.round(((l1 + 0.05) / (l2 + 0.05)) * 100) / 100];
+}))]))]));
+const BT_NEEDS = 4.5;
+const btRatio = r => `<span class="ratio${r < BT_NEEDS ? ' fail' : ''}">${r}:1${r < BT_NEEDS ? ' fails' : ''}</span>`;
+const btBody = $('.bt-body');
+function showButtons() {
+  if (!btLoaded()) { btBody.innerHTML = '<div class="el-text"><strong>No buttons on this page,</strong> so button.css isn’t loaded here. Open /design-system/ to see every kind.</div>'; $('.bt-state').textContent = btMoved() ? '· moved' : ''; return; }
+  const site = btSite(), con = btContrast(), v = BT_VARIANTS.find(x => x.key === btVariant), c = bt.colors[v.key] || {};
+  const rail = (k, s) => { const opts = s.opts(), pick = bt.shared[k] || site[k].opt?.name; return `<div class="row${bt.shared[k] ? ' changed' : ''}"><div class="row-head"><span class="prop">${s.label}${bt.shared[k] ? ' <button class="link bt-undo" data-key="' + k + '">reset</button>' : ''}</span><span class="readout">${site[k].opt ? '' : `not a token · ${round1(site[k].v)}px`}</span></div><div class="rail">${opts.map(o => `<button data-shared="${k}" data-name="${o.name}" aria-pressed="${o.name === pick}" class="${o.name === site[k].opt?.name ? 'site' : ''}" title="${o.name} · ${s.num ? o.v : round1(o.v) + 'px'}${o.name === site[k].opt?.name ? ' (the site’s value)' : ''}">${o.label}</button>`).join('')}</div></div>`; };
+  const mix = (k, m) => { const n = bt.mix[k] ?? m.start; return `<div class="ctl${bt.mix[k] != null ? ' changed' : ''}"><span class="prop">${m.label} <button class="link bt-undo" data-mix="${k}">reset</button></span><span class="val">${n}%</span><input type="range" data-mix="${k}" min="50" max="100" step="1" value="${n}"></div>`; };
+  const colors = btColorOpts();
+  const sel = k => `<div class="ctl${c[k] ? ' changed' : ''}"><span class="prop">${BT_COLORS[k][0]}${c[k] ? ` <button class="link bt-undo" data-color="${k}">reset</button>` : ''}</span><select data-color="${k}"><option value="">as in button.css</option>${colors.map(n => `<option value="${n}"${c[k] === n ? ' selected' : ''}>${n.replace(/^--color-/, '')} ${roleHex(n) || ''}</option>`).join('')}</select></div>`;
+  btBody.innerHTML = `
+    <div class="el-text">Every button on the site. The shared values cover all kinds; small, icon and pill buttons keep the ones they set for themselves.</div>
+    <label class="stopper"><input type="checkbox" class="bt-hover"${btHover ? ' checked' : ''}> Show every button as hovered</label>
+    <h3>All buttons</h3>
+    ${Object.entries(BT_SHARED).map(([k, s]) => rail(k, s)).join('')}
+    ${Object.entries(BT_MIX).map(([k, m]) => mix(k, m)).join('')}
+    <h3>Colors of one kind</h3>
+    <div class="seg">${BT_VARIANTS.map(x => `<button class="bt-variant" data-variant="${x.key}" aria-pressed="${x.key === btVariant}">${x.label}${Object.keys(bt.colors[x.key] || {}).length ? ' •' : ''}</button>`).join('')}</div>
+    ${Object.keys(BT_COLORS).map(sel).join('')}
+    <h3>Text contrast, needs ${BT_NEEDS}</h3>
+    <div class="bt-table">${BT_VARIANTS.map(x => `<span class="${x.key === btVariant ? 'on' : ''}">${x.label}</span>${['light', 'dark'].map(t => `<span>${t} ${btRatio(con[x.key][t].rest)} hover ${btRatio(con[x.key][t].hover)}</span>`).join('')}`).join('')}</div>
+    <button class="link bt-reset">Back to button.css</button>`;
+  $('.bt-state').textContent = btMoved() ? '· moved' : '';
+  refreshResetAll();
+}
+// What changed, in words, for the notes file.
+const btChanges = () => {
+  const site = btSite(), out = [];
+  for (const [k, name] of Object.entries(bt.shared)) out.push(`**${BT_SHARED[k].label}** (all buttons): ${site[k].opt?.name || `${round1(site[k].v)}px`} → ${name}`);
+  for (const [k, n] of Object.entries(bt.mix)) out.push(`**${BT_MIX[k].label}** (all buttons): ${BT_MIX[k].start} → ${n}`);
+  for (const v of BT_VARIANTS) for (const [k, name] of Object.entries(bt.colors[v.key] || {})) out.push(`**${v.label} ${BT_COLORS[k][0]}:** as in button.css → ${name.replace(/^--color-/, '')}`);
+  return out;
+};
+let btTimer;
+function saveButtons() {
+  clearTimeout(btTimer);
+  $('.saved').textContent = 'Saving…';
+  btTimer = setTimeout(async () => {
+    const con = btContrast();
+    const body = {buttons: btMoved() ? {state: bt, width: innerWidth, changes: btChanges(), css: btCss(), contrast: Object.fromEntries(BT_VARIANTS.map(v => [v.label, con[v.key]])), needs: BT_NEEDS} : null};
+    const res = await fetch('/__tweaks/buttons', {method: 'POST', body: JSON.stringify(body)});
+    const out = await res.json().catch(() => ({error: 'restart the tweak panel (npm run tweaks) to save the buttons'}));
+    $('.saved').textContent = res.ok && out.file ? `Saved · ${out.file}` : `Not saved: ${out.error}`;
+  }, 400);
+}
+const btChange = () => { applyButtons(); showButtons(); saveButtons(); };
+btBody.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.classList.contains('bt-variant')) { btVariant = b.dataset.variant; return showButtons(); }
+  remember();
+  if (b.dataset.shared) { const k = b.dataset.shared, site = btSite()[k].opt?.name; b.dataset.name === site ? delete bt.shared[k] : (bt.shared[k] = b.dataset.name); }
+  else if (b.classList.contains('bt-undo')) { if (b.dataset.key) delete bt.shared[b.dataset.key]; if (b.dataset.mix) delete bt.mix[b.dataset.mix]; if (b.dataset.color) delete (bt.colors[btVariant] || {})[b.dataset.color]; }
+  else if (b.classList.contains('bt-reset')) bt = freshButtons();
+  else return;
+  btChange();
+});
+btBody.addEventListener('input', e => {
+  const el = e.target;
+  if (el.classList.contains('bt-hover')) { btHover = el.checked; btHoverStyle.textContent = btHover ? btHoverCss : ''; return; }
+  if (el.dataset.mix) { remember(`bt:${el.dataset.mix}`); const k = el.dataset.mix; +el.value === BT_MIX[k].start ? delete bt.mix[k] : (bt.mix[k] = +el.value); }
+  else if (el.dataset.color) { remember(); const c = (bt.colors[btVariant] ??= {}); el.value ? (c[el.dataset.color] = el.value) : delete c[el.dataset.color]; }
+  else return;
+  btChange();
+});
+const btBox = $('.buttons');
+keepOpen(btBox, 'tweak-panel-buttons-open');
+btBox.addEventListener('toggle', () => btBox.open && showButtons());
+// A theme flip changes the swatches in the menus; the contrast table already shows both themes.
+new MutationObserver(() => setTimeout(showButtons, 700)).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+addEventListener('resize', () => btBox.open && showButtons());
+applyButtons();
+showButtons();
 
 $('.reset-everything').onclick = resetEverything;
 panelReady = true;

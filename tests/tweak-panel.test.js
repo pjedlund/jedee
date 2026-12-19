@@ -38,3 +38,13 @@ const rampMd = toMarkdown({pages: {}, ramp: {state: {base: '#5d4a63', tint: 1, p
 assert.match(rampMd, /New values for `colorSystem\.json`/);
 assert.match(rampMd, /- `accent\.c`: 0\.158 → 0\.17/);
 });
+
+test('a buttons round lists the changes, both themes and the CSS', () => {
+
+const md = toMarkdown({pages: {}, buttons: {width: 1440, needs: 4.5, changes: ['**padding-inline** (all buttons): m → l', '**Primary background:** as in button.css → accent-text'], contrast: {Default: {light: {rest: 7.1, hover: 6.4}, dark: {rest: 6.8, hover: 6}}, Primary: {light: {rest: 4.1, hover: 4.6}, dark: {rest: 5, hover: 5.2}}}, css: '.button {\n  --button-padding: var(--space-xs) var(--space-l);\n}'}}, '2026-12-19');
+assert.match(md, /## Buttons \(whole site\)\n\nTried at 1440px wide\./);
+assert.match(md, /- \*\*padding-inline\*\* \(all buttons\): m → l/);
+assert.match(md, /- \*\*Default:\*\* light 7\.1:1, hover 6\.4:1 · dark 6\.8:1, hover 6:1\n/);
+assert.match(md, /- \*\*Primary:\*\* .* — \*\*fails\*\*/);
+assert.match(md, /```css\n\.button \{\n  --button-padding/);
+});
