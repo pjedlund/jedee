@@ -93,7 +93,7 @@ export const toMarkdown = (store, date) => {
       const c = e.contrast;
       if (c) out.push('', `Contrast: ${c.from && c.from !== c.to ? `${c.from}:1 → ` : ''}${c.to}:1, needs ${c.needs} for ${c.kind} — ${c.pass ? 'passes' : '**fails**'} AA`);
       const tweaks = Object.entries(e.tweaks || {});
-      if (tweaks.length) out.push('', ...tweaks.map(([prop, t]) => `- **${prop}:** ${t.from} → ${t.to}${t.role && t.delta ? ` (${t.role})` : ''}${t.delta ? `, ${t.delta > 0 ? 'lighter' : 'darker'} by ${Math.abs(t.delta)} OKLCH lightness` : ''}${t.token ? ` (closest: ${t.token})` : ''}`));
+      if (tweaks.length) out.push('', ...tweaks.map(([prop, t]) => (t.exact ? `- **${prop}:** ${t.from} → ${t.token}` : `- **${prop}:** ${t.from} → ${t.to}${t.role && t.delta ? ` (${t.role})` : ''}${t.delta ? `, ${t.delta > 0 ? 'lighter' : 'darker'} by ${Math.abs(t.delta)} OKLCH lightness` : ''}${t.token ? ` (closest: ${t.token})` : ''}`)));
       if (e.note?.trim()) out.push('', `Note: ${e.note.trim().replace(/\s*\n+\s*/g, ' / ')}`);
     });
   }
