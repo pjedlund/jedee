@@ -66,10 +66,10 @@
 
 /* Variants */
 .button[data-button-variant='primary'] {
+  /* Follows the theme like orange text: deep orange with light text in light, pale orange with dark text in dark, so both clear 4.5:1 at rest and on hover. */
   --button-hover-mix: var(--color-bg);
-  --button-bg: var(--color-accent);
-  --button-color: var(--color-light);
-  --button-color: color-mix(in oklab, var(--color-accent) 5%, var(--color-light));
+  --button-bg: var(--color-accent-text);
+  --button-color: light-dark(var(--color-light), var(--color-dark));
 }
 
 .button[data-button-variant='secondary'] {
