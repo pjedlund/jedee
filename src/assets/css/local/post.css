@@ -15,7 +15,7 @@ hgroup > p {
   text-wrap: balance;
 }
 
-/* The mark between a subtitle's parts ("Four Tet | Slottsskogen"), fainter than the breadcrumb chevron. */
+/* The mark between a subtitle's parts ("Four Tet | Slottsskogen"), fainter than the breadcrumb chevron; decoration, aria-hidden with a hidden comma for screen readers, so it has no contrast minimum. */
 .subtitle-separator {
   color: var(--color-separator);
   margin-inline: var(--space-xs); /* on top of the word spaces around it in the template */
