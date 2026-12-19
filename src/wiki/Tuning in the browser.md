@@ -43,13 +43,13 @@ res.end(html.replace('</body>', '<script type="module" src="/__tweaks/panel.js">
 
 The script builds a sidebar inside a shadow root, so the site's CSS and the panel's CSS never meet. The sidebar has two tabs.
 
-**Pick** works on one element. Clicking Pick element clears any earlier selection, so the page can be seen as it is, and then the next click picks; a click on a heading's anchor link climbs to the heading. The picked element gets four small corner marks, and the panel shows only the properties it has: type for text, the background and border colors for a box, margins for a block, a gap for a flex or grid container, radius, border and shadow for anything boxy. Each property is a row of buttons, one per token, so a choice always lands on a token:
+**Pick** works on one element. Clicking Pick element clears any earlier selection, so the page can be seen as it is, and then the next click picks; a click on a heading's anchor link climbs to the heading. The picked element gets four small corner marks, and the panel shows only the properties it has: type for text, the background and border colors for a box, margins for a block, one "space around" row (`margin-inline`, both sides at once) for an inline element such as a separator, a gap for a flex or grid container and its parent's gap for an item inside one, radius, border and shadow for anything boxy. Each property is a row of buttons, one per token, so a choice always lands on a token:
 
 ```javascript
 const opts = [ZERO, ...tokenOpts('spacing', n => !n.includes('-')), ...(rhythm ? RHYTHM.map(o => ({...o, v: resolvePx(o.cssVar)})) : [])];
 ```
 
-The button for the site's own value has a dashed edge, and a value that matches no token reads "not a token". Colors are the site's roles (`text-strong`, `bg-low`, `line`…), matched against the element's color in the current theme, so a code block reads as `bg-low` rather than the nearest palette grey. A color the element would fail WCAG contrast with is greyed out; there is no switch to turn this off.
+The button for the site's own value has a dashed edge, and a value that matches no token reads "not a token". Colors are the site's roles (`text-strong`, `bg-low`, `line`…), matched against the element's color in the current theme, so a code block reads as `bg-low` rather than the nearest palette grey. A color that matches no role in its row is looked up among all the `--color-*` variables, which is how a subtitle separator shows `separator`. A color the element would fail WCAG contrast with is greyed out; there is no switch to turn this off.
 
 **Adjust** changes what the tokens are worth across the site: the type scale (the four Utopia numbers behind every `--size-step-*`), the [[Base color system|colors]], the cluster-spacing master token from [[Vertical rhythm]], the [[Shadows|shadow]] steps and the cover card. These set CSS custom properties on the page root, so the site's formulas redraw everything from the new value. The tokens the last picked element uses sit at the top as buttons that open the section setting each one.
 

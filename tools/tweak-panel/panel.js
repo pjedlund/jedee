@@ -112,13 +112,18 @@ const roleOpts = (set, none) => {
   const list = [...getComputedStyle(document.documentElement)].filter(p => re.test(p)).map(name => ({name: name.replace(/^--color-/, ''), label: name.replace(/^--color-/, ''), css: `var(${name})`, v: roleHex(name), swatch: true})).filter(o => o.v).sort((a, b) => dir * (luminance(toRgba(a.v)) - luminance(toRgba(b.v))));
   return none ? [{name: 'none', label: 'none', css: 'transparent', v: null, swatch: true}, ...list] : list;
 };
+// Every color variable, roles before palette steps, for a color that matches nothing in its own row (a separator's --color-separator, say).
+const anyRole = hex => [...getComputedStyle(document.documentElement)].filter(p => p.startsWith('--color-')).sort((a, b) => /\d$/.test(a) - /\d$/.test(b)).map(name => ({name: name.replace(/^--color-/, ''), label: name.replace(/^--color-/, ''), css: `var(${name})`, v: roleHex(name), swatch: true})).find(o => o.v === hex);
 const shadowOpts = () => [{name: 'none', css: 'none'}, ...SHADOWS.map(s => ({name: s.slice(2), css: `var(${s})`}))].map(o => { probe.style.cssText = `box-shadow:${o.css}`; return {...o, label: o.name, v: getComputedStyle(probe).boxShadow}; });
 
 // --- Which properties an element gets: only those it has, each a row of token buttons.
 const round1 = v => Math.round(v * 10) / 10;
 const pxCtl = (group, prop, read, opts) => ({group, prop, opts, read, eq: (a, b) => a != null && b != null && Math.abs(a - b) < 0.5, show: v => `${round1(v)}px`});
 const numCtl = (group, prop, read, opts) => ({group, prop, opts, read, eq: (a, b) => Math.abs(a - b) < 0.01, show: v => String(Math.round(v * 100) / 100)});
-const colorCtl = (prop, read, opts) => ({group: 'Color', prop, opts, read, eq: (a, b) => a === b, show: v => v || 'transparent', color: true});
+const colorCtl = (prop, read, opts) => {
+  const site = read(), extra = site && !opts.some(o => o.v === site) && anyRole(site);
+  return {group: 'Color', prop, opts: extra ? [...opts, extra] : opts, read, eq: (a, b) => a === b, show: v => v || 'transparent', color: true};
+};
 const sizeTargetOf = el => (el instanceof SVGElement ? el.closest('svg') : /^(img|video|canvas)$/.test(el.localName) ? el : el.querySelector('svg')) || el;
 const controlsFor = el => {
   const cs = getComputedStyle(el);
@@ -155,6 +160,11 @@ const controlsFor = el => {
       list.push(pxCtl('Space', 'padding-block', () => n(now().paddingTop), spaceOpts(n(cs.paddingTop))));
       list.push(pxCtl('Space', 'padding-inline', () => n(now().paddingLeft), spaceOpts(n(cs.paddingLeft))));
     }
+    // An inline element (a separator, an icon in a line) carries its own air: one row for both sides, so it stays even.
+    if (/^inline/.test(cs.display)) list.push(pxCtl('Space', 'margin-inline', () => n(now().marginLeft), spaceOpts(n(cs.marginLeft))));
+    // An item in a flex or grid row is spaced by its parent's gap, not by margins of its own.
+    const pcs = el.parentElement && getComputedStyle(el.parentElement);
+    if (pcs && /flex|grid/.test(pcs.display)) list.push(pxCtl('Space', 'parent gap', () => { const c = getComputedStyle(el.parentElement); return n(c.columnGap) || n(c.rowGap); }, spaceOpts(n(pcs.columnGap) || n(pcs.rowGap))));
     if (!/^(inline|contents)/.test(cs.display)) {
       list.push(pxCtl('Space', 'margin-block-start', () => n(now().marginTop), spaceOpts(n(cs.marginTop), true)));
       list.push(pxCtl('Space', 'margin-block-end', () => n(now().marginBottom), spaceOpts(n(cs.marginBottom), true)));
@@ -185,8 +195,8 @@ const controlsFor = el => {
 };
 
 // --- Applying tweaks to the page.
-// A key like "svg fill" is the fill of the svg inside the picked element (the logo's link, say).
-const targetOf = (el, key) => (key.startsWith('svg ') ? [el.querySelector('svg') || el, key.slice(4)] : [el, key]);
+// A key like "svg fill" is the fill of the svg inside the picked element (the logo's link, say); "parent gap" is the gap of the element around it.
+const targetOf = (el, key) => (key.startsWith('svg ') ? [el.querySelector('svg') || el, key.slice(4)] : key.startsWith('parent ') ? [el.parentElement || el, key.slice(7)] : [el, key]);
 const setStyle = (el, key, value) => {
   if (key === 'size') {
     // Width only, height from the shape's own proportions; ⚠ block-size must be overridden too, as the site's CSS sets it alongside the width.
