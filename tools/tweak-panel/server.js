@@ -86,6 +86,13 @@ export const toMarkdown = (store, date) => {
   }
   const cl = store.clusterSpace;
   if (cl) out.push('', '## Cluster spacing (whole site)', '', `- **Master:** ${cl.from} → ${cl.state.step} (tried at ${cl.width}px wide)`, '', 'New value in `variables.css`:', '', '```css', `--cluster-space: var(${cl.state.step});`, '```');
+  const bt = store.buttons;
+  if (bt) {
+    const pair = r => `${r.rest}:1, hover ${r.hover}:1`;
+    out.push('', '## Buttons (whole site)', '', `Tried at ${bt.width}px wide.`, '', ...bt.changes.map(c => `- ${c}`));
+    out.push('', `Text contrast after the change, needs ${bt.needs}:`, '', ...Object.entries(bt.contrast).map(([kind, t]) => `- **${kind}:** light ${pair(t.light)} · dark ${pair(t.dark)}${[t.light.rest, t.light.hover, t.dark.rest, t.dark.hover].some(r => r < bt.needs) ? ' — **fails**' : ''}`));
+    out.push('', 'New values for `button.css` (inside its `@layer blocks`):', '', '```css', bt.css, '```');
+  }
   for (const [page, entries] of Object.entries(store.pages)) {
     out.push('', `## \`${page}\``);
     entries.forEach((e, i) => {
@@ -133,7 +140,7 @@ const server = http.createServer((req, res) => {
   if (url.pathname === '/__tweaks/tokens') return send(res, 200, listTokens());
   if (url.pathname === '/__tweaks/system') return send(res, 200, readJson('colorSystem'));
   if (url.pathname === '/__tweaks/list') return send(res, 200, readStore(today()).pages[url.searchParams.get('page')] || []);
-  const siteWide = {'/__tweaks/scale': 'scale', '/__tweaks/ramp': 'ramp', '/__tweaks/shadows': 'shadows', '/__tweaks/cover-card': 'coverCard', '/__tweaks/cluster-space': 'clusterSpace'}[url.pathname];
+  const siteWide = {'/__tweaks/scale': 'scale', '/__tweaks/ramp': 'ramp', '/__tweaks/shadows': 'shadows', '/__tweaks/cover-card': 'coverCard', '/__tweaks/cluster-space': 'clusterSpace', '/__tweaks/buttons': 'buttons'}[url.pathname];
   if (siteWide && req.method === 'GET') return send(res, 200, readStore(today())[siteWide] || null);
   if ((url.pathname === '/__tweaks/save' || siteWide) && req.method === 'POST') {
     let body = '';
