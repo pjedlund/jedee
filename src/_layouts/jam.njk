@@ -18,7 +18,7 @@ schema: BlogPosting
       {# ⚠ `| safe` turns even an empty string into a truthy object, so test the trimmed text before marking it safe. #}
       {% set performedText = performedLine | trim %}
       {% set subtitleParts = [performers, conductors, (station if (station and station != title) else ""), ((performedText | safe) if performedText else ""), ((eventDate | formatDate(words.dateMeta)) if eventDate else "")] | select %}
-      {% set subtitle %}{% for part in subtitleParts %}{% if not loop.first %} <span class="subtitle-separator">|</span> {% endif %}{{ part }}{% endfor %}{% endset %}
+      {% set subtitle %}{% for part in subtitleParts %}{% if not loop.first %} <span class="subtitle-separator" aria-hidden="true">|</span><span class="visually-hidden">,</span> {% endif %}{{ part }}{% endfor %}{% endset %}
     {% endif %}
     {% include 'partials/entry-header.njk' %}
 

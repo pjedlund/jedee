@@ -9,7 +9,7 @@ schema: BlogPosting
     {% if not subtitle %}
       {% set typeLabels = {"orienteering": words.activityOrienteering, "weight training": words.activityGym, "run": words.activityRun, "hike": words.activityHike} %}
       {% set subtitleParts = [typeLabels[activityType], [place, town] | select | join(", ")] | select %}
-      {% set subtitle %}{% for part in subtitleParts %}{% if not loop.first %} <span class="subtitle-separator">|</span> {% endif %}{{ part }}{% endfor %}{% endset %}
+      {% set subtitle %}{% for part in subtitleParts %}{% if not loop.first %} <span class="subtitle-separator" aria-hidden="true">|</span><span class="visually-hidden">,</span> {% endif %}{{ part }}{% endfor %}{% endset %}
     {% endif %}
     {% include 'partials/entry-header.njk' %}
 
