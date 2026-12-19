@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-19] enrich | Tuning in the browser: the simpler tweak panel
+
+The panel now has two tabs, Pick (which token an element uses, as rows of token buttons showing only the element's own properties) and Adjust (the site-wide token sections), with ⌘Z undo, corner marks in place of the dashed box, and color roles matched in the current theme. The contrast check button, the accent section and the free sliders on picked elements are gone. [[Tuning in the browser]] updated.
+
 ## [2026-12-18] enrich | Text wrapping: long quotes and pull quotes
 
 A blockquote is now a long quote at body size with a hung opening mark, wrapping with `pretty`; the old big, balanced style became the pull quote, opted into with `data-quote="pull"`. [[Text wrapping]] updated.

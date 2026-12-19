@@ -1,7 +1,7 @@
 ---
 description: "Changing values by eye on the running page instead of in the source, and the two ways those values get back into the code: written straight in, or saved as proposals to fit afterwards."
 date: 2026-12-16
-updated: 2026-12-17
+updated: 2026-12-19
 ---
 
 Some values are judged by eye: a gap, a color's lightness, a shadow's strength, an easing curve. Editing them in a source file means change, save, wait, look, and again. Tuning in the browser turns that around: the running page gets sliders or handles, and the value changes on screen while you drag. A browser's developer tools do this for any CSS property, one element at a time.
@@ -41,9 +41,19 @@ jedee uses the second route, through a tweak panel in `tools/tweak-panel/`. The 
 res.end(html.replace('</body>', '<script type="module" src="/__tweaks/panel.js"></script></body>'));
 ```
 
-The script builds a sidebar inside a shadow root, so the site's CSS and the panel's CSS never meet. Picking an element gives sliders for what that element has: color lightness in OKLCH (the hue stays put), padding and gaps, font size, border, radius and shadow. Each slider names the closest token at the current window width. A text color can also be switched to one of the site's text color roles from a menu above its slider; the role is kept as `var(--color-text-strong)` and so on, so it follows the theme toggle, and the slider then lightens or darkens it. A color slider stops before the element drops below its WCAG contrast minimum, and a page-wide check lists every text element that fails.
+The script builds a sidebar inside a shadow root, so the site's CSS and the panel's CSS never meet. The sidebar has two tabs.
 
-Some sections change the whole site at once: the type scale (the four Utopia numbers behind every `--size-step-*`), the [[Base color system|base color]], the [[Shadows|shadow]] steps, the cover card and the cluster-spacing master token from [[Vertical rhythm]]. These set the CSS custom properties on the page root, so the site's formulas redraw everything from the new value.
+**Pick** works on one element. Clicking Pick element clears any earlier selection, so the page can be seen as it is, and then the next click picks; a click on a heading's anchor link climbs to the heading. The picked element gets four small corner marks, and the panel shows only the properties it has: type for text, the background and border colors for a box, margins for a block, a gap for a flex or grid container, radius, border and shadow for anything boxy. Each property is a row of buttons, one per token, so a choice always lands on a token:
+
+```javascript
+const opts = [ZERO, ...tokenOpts('spacing', n => !n.includes('-')), ...(rhythm ? RHYTHM.map(o => ({...o, v: resolvePx(o.cssVar)})) : [])];
+```
+
+The button for the site's own value has a dashed edge, and a value that matches no token reads "not a token". Colors are the site's roles (`text-strong`, `bg-low`, `line`…), matched against the element's color in the current theme, so a code block reads as `bg-low` rather than the nearest palette grey. A color the element would fail WCAG contrast with is greyed out; there is no switch to turn this off.
+
+**Adjust** changes what the tokens are worth across the site: the type scale (the four Utopia numbers behind every `--size-step-*`), the [[Base color system|colors]], the cluster-spacing master token from [[Vertical rhythm]], the [[Shadows|shadow]] steps and the cover card. These set CSS custom properties on the page root, so the site's formulas redraw everything from the new value. The tokens the last picked element uses sit at the top as buttons that open the section setting each one.
+
+⌘Z and ⇧⌘Z undo and redo every change in either tab. A snapshot of everything the panel can change is taken before each change, and a slider drag counts as one step. Inside a note's text field the keys keep the field's own undo. Esc stops picking, then deselects.
 
 ### Where the values go
 
@@ -56,12 +66,12 @@ Saving writes `_local/generated/Tweaks - <date>.md`, with a JSON twin the panel 
 
 Contrast: 3.9:1 → 4.8:1, needs 4.5 for text — passes AA
 
-- **padding-block:** 21px → 28px (closest: space-l (27px))
+- **padding-block:** l (25.8px) → xl (48.2px)
 
 Note: Remove the border / and move it up
 ```
 
-Claude reads the file and fits each tweak into the tokens: the nearest token or a mix of two, checked in light and dark, with a note where it had to differ from what was tried. The notes often carry the real request ("remove the border"), which no slider could express. A first version of the panel saved straight into the token JSON and was dropped: values picked by eye went into the system without that check.
+Claude reads the file and fits each tweak into the tokens, checked in light and dark. Picked tweaks are already tokens; whole-site changes come as new token values, with a note where they had to differ from what was tried. The notes often carry the real request ("remove the border"), which no slider could express. A first version of the panel saved straight into the token JSON and was dropped: values picked by eye went into the system without that check.
 
 ### Running it
 
