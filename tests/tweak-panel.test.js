@@ -10,7 +10,8 @@ const md = toMarkdown(
     pages: {
       '/': [
         {label: 'p.intro', text: 'Hej hej!', selector: 'main > p', width: 1280, theme: 'dark', contrast: {from: 3.9, to: 4.8, needs: 4.5, kind: 'text', pass: true}, tweaks: {'padding-block': {from: '21px', to: '28px', token: 'space-l (27px)'}}, note: 'Remove the border\nand move it up'},
-        {label: 'h2', text: '', selector: 'main > h2', width: 1280, tweaks: {}, note: ''}
+        {label: 'h2', text: '', selector: 'main > h2', width: 1280, tweaks: {}, note: ''},
+        {label: 'pre', text: '', selector: 'main > pre', width: 1280, tweaks: {'background-color': {from: 'bg-low (#0b0d10)', to: 'var(--color-bg)', token: 'bg (#141619)', exact: true}}, note: ''}
       ]
     }
   },
@@ -25,6 +26,7 @@ assert.match(md, /Note: Remove the border \/ and move it up/);
 assert.match(md, /· dark theme\n\nContrast: 3\.9:1 → 4\.8:1, needs 4\.5 for text — passes AA/);
 assert.match(md, /### 2\. h2\n/);
 assert.doesNotMatch(md, /Note: \n/);
+assert.match(md, /- \*\*background-color:\*\* bg-low \(#0b0d10\) → bg \(#141619\)\n/);
 });
 
 test('a base color round lists the colorSystem.json changes', () => {

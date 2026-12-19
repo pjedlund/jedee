@@ -1,8 +1,9 @@
 // Tweak panel UI, injected into every page by server.js. Lives in a shadow root so site CSS and panel CSS never meet.
+// Two tabs: Pick sets which token a picked element uses; Adjust changes what the site-wide tokens are worth. ⌘Z / ⇧⌘Z undo and redo both.
 const PAGE = location.pathname;
 const [tokens, saved, savedScale, savedRamp, savedShadows, system, savedCoverCard, savedCluster] = await Promise.all([fetch('/__tweaks/tokens').then(r => r.json()), fetch(`/__tweaks/list?page=${encodeURIComponent(PAGE)}`).then(r => r.json()), fetch('/__tweaks/scale').then(r => r.json()), fetch('/__tweaks/ramp').then(r => r.json()), fetch('/__tweaks/shadows').then(r => r.json()), fetch('/__tweaks/system').then(r => r.json()), fetch('/__tweaks/cover-card').then(r => (r.ok ? r.json() : null)).catch(() => null), fetch('/__tweaks/cluster-space').then(r => (r.ok ? r.json() : null)).catch(() => null)]);
-let entries = saved; // [{selector, label, text, width, tweaks: {prop: {from, to, token, delta?}}, note}]
-let current = null; // {entry, el}
+let entries = saved; // [{selector, label, text, width, tweaks: {prop: {from, to, token, exact?}}, note}]
+let current = null; // {entry, el, base, used}
 
 // --- Helpers: resolve tokens to what they are at this window width, turn any CSS color into hex.
 const probe = document.createElement('div');
@@ -47,16 +48,18 @@ const backdrop = el => {
   return layers.reverse().reduce((acc, c) => over(c, acc), [255, 255, 255, 1]);
 };
 const hasText = el => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+// Text held in inline children counts too, so a heading whose words sit in its anchor link still gets type rows.
+const textish = el => hasText(el) || (!!el.textContent.trim() && el.children.length > 0 && [...el.children].every(c => /^inline/.test(getComputedStyle(c).display)));
 const contrastFor = el => {
-  if (!(el instanceof SVGElement) && !hasText(el) && el.querySelector('svg')) el = el.querySelector('svg');
+  if (!(el instanceof SVGElement) && !textish(el) && el.querySelector('svg')) el = el.querySelector('svg');
   const cs = getComputedStyle(el);
   const graphic = el instanceof SVGElement;
-  if (!graphic && !hasText(el)) return null;
+  if (!graphic && !textish(el)) return null;
   // Lines have no fill area, so a fill color on them means nothing; their stroke is what you see.
   const paint = graphic ? (isColor(cs.fill) && !/^(line|polyline)$/.test(el.localName) ? cs.fill : cs.stroke) : cs.color;
   if (!isColor(paint)) return null;
   const bg = backdrop(graphic ? el.closest('svg').parentElement : el);
-  if (!bg) return {ratio: null, needs: null, kind: 'text', note: 'background is an image or gradient — check by eye'};
+  if (!bg) return {ratio: null, needs: null, kind: 'text'};
   const size = parseFloat(cs.fontSize);
   const large = size >= 24 || (size >= 18.66 && +cs.fontWeight >= 700);
   const [l1, l2] = [luminance(over(toRgba(paint), bg)), luminance(bg)].sort((a, b) => b - a);
@@ -87,98 +90,103 @@ const atRest = fn => {
   }
 };
 const theme = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-const describe = c => (!c ? '' : c.ratio === null ? c.note : `${c.ratio}:1, needs ${c.needs} for ${c.kind} — ${c.pass ? 'passes' : 'FAILS'} AA`);
 
-const closest = (list, value, distance, show) => {
-  const best = list.reduce((a, t) => (distance(t, value) < distance(a, value) ? t : a), list[0]);
-  const exact = distance(best, value) < 0.5;
-  return `${exact ? '= ' : ''}${best.name} (${show(best)})`;
-};
-const nearColor = hex => closest(tokens.colors.filter(t => /^#[0-9a-f]{6}$/i.test(t.value)), hex, (t, v) => Math.hypot(...rgb(t.value.toLowerCase()).map((c, i) => c - rgb(v)[i])), t => t.value.toLowerCase());
-// The site's text color roles, read from the page (any --color-text… or …-text property), lightest first, each with its color in the current theme.
-const textRoleHex = name => { probe.style.cssText = `position:absolute;visibility:hidden;color:var(${name})`; return toHex(getComputedStyle(probe).color); };
-const textRoles = () => [...getComputedStyle(document.documentElement)].filter(p => /^--color-(text(-|$)|.+-text$)/.test(p)).map(name => ({name, hex: textRoleHex(name)})).filter(r => r.hex).sort((a, b) => luminance(toRgba(b.hex)) - luminance(toRgba(a.hex)));
-const nearPx = file => px => px <= 0 ? 'none' : closest(tokens[file].map(t => ({...t, px: resolvePx(t.cssVar)})), px, (t, v) => Math.abs(t.px - v), t => `${Math.round(t.px * 10) / 10}px`);
-const nearNumber = file => n => closest(tokens[file], n, (t, v) => Math.abs(t.value - v) * 100, t => t.value);
-
-// The site's theme-aware shadow names (variables.css), weakest to strongest.
+// --- The tokens an element can pick from, resolved at this window width and theme.
 const SHADOWS = ['--shadow-low', '--shadow', '--shadow-high'];
+const ZERO = {name: '0', label: '0', css: '0', v: 0};
+const tokenOpts = (file, keep = () => true, label = n => n) => tokens[file].filter(t => keep(t.name)).map(t => ({name: t.name, label: label(t.name), css: `var(${t.cssVar})`, v: resolvePx(t.cssVar)}));
+const numberOpts = file => tokens[file].map(t => ({name: t.name, label: t.name, css: `var(${t.cssVar})`, v: t.value}));
+const sizeOpts = () => tokenOpts('textSizes', () => true, n => n.replace('step-min-', '−').replace('step-', ''));
+// Single space steps, plus the rhythm spaces from variables.css on margins; an in-between pair (s-m, l-xl…) joins when the element already uses one.
+const RHYTHM = ['snug', 'heading', 'cluster', 'section'].map(n => ({name: `${n}-space`, label: n, css: `var(--${n}-space)`, cssVar: `--${n}-space`}));
+const spaceOpts = (site, rhythm) => {
+  const opts = [ZERO, ...tokenOpts('spacing', n => !n.includes('-')), ...(rhythm ? RHYTHM.map(o => ({...o, v: resolvePx(o.cssVar)})) : [])];
+  const pair = !opts.some(o => Math.abs(o.v - site) < 0.5) && tokenOpts('spacing', n => n.includes('-')).find(o => Math.abs(o.v - site) < 0.5);
+  return pair ? [...opts, pair] : opts;
+};
+const roleHex = name => { probe.style.cssText = `position:absolute;visibility:hidden;color:var(${name})`; return toHex(getComputedStyle(probe).color); };
+// The site's color roles, read from the page: text roles lightest first, backgrounds and lines darkest first.
+const ROLE_SETS = {text: [/^--color-(text(-|$)|.+-text$)/, -1], bg: [/^--color-bg(-|$)/, 1], line: [/^--color-(line|separator)/, 1]};
+const roleOpts = (set, none) => {
+  const [re, dir] = ROLE_SETS[set];
+  const list = [...getComputedStyle(document.documentElement)].filter(p => re.test(p)).map(name => ({name: name.replace(/^--color-/, ''), label: name.replace(/^--color-/, ''), css: `var(${name})`, v: roleHex(name), swatch: true})).filter(o => o.v).sort((a, b) => dir * (luminance(toRgba(a.v)) - luminance(toRgba(b.v))));
+  return none ? [{name: 'none', label: 'none', css: 'transparent', v: null, swatch: true}, ...list] : list;
+};
+const shadowOpts = () => [{name: 'none', css: 'none'}, ...SHADOWS.map(s => ({name: s.slice(2), css: `var(${s})`}))].map(o => { probe.style.cssText = `box-shadow:${o.css}`; return {...o, label: o.name, v: getComputedStyle(probe).boxShadow}; });
 
-// --- Which controls an element gets. `read` gives today's value as a number; `css` turns a slider number into CSS.
-const px = v => `${Math.round(v * 10) / 10}px`;
+// --- Which properties an element gets: only those it has, each a row of token buttons.
+const round1 = v => Math.round(v * 10) / 10;
+const pxCtl = (group, prop, read, opts) => ({group, prop, opts, read, eq: (a, b) => a != null && b != null && Math.abs(a - b) < 0.5, show: v => `${round1(v)}px`});
+const numCtl = (group, prop, read, opts) => ({group, prop, opts, read, eq: (a, b) => Math.abs(a - b) < 0.01, show: v => String(Math.round(v * 100) / 100)});
+const colorCtl = (prop, read, opts) => ({group: 'Color', prop, opts, read, eq: (a, b) => a === b, show: v => v || 'transparent', color: true});
+const sizeTargetOf = el => (el instanceof SVGElement ? el.closest('svg') : /^(img|video|canvas)$/.test(el.localName) ? el : el.querySelector('svg')) || el;
 const controlsFor = el => {
   const cs = getComputedStyle(el);
   const n = v => parseFloat(v) || 0;
+  const now = () => getComputedStyle(el);
+  const svg = el instanceof SVGElement;
+  const text = !svg && textish(el);
   const list = [];
-  const color = (prop, read) => {
-    const hex = isColor(read) && toHex(read);
-    if (hex) list.push({group: 'Color', prop, kind: 'color', base: hex});
-  };
+  const colorOf = prop => () => { const [t, p] = targetOf(el, prop); return toHex(getComputedStyle(t).getPropertyValue(p)); };
+  // Boxy things (images, panels, cards) get edge rows even with no border today, so a border or shadow can be tried.
+  const boxy = !svg && (/^(img|picture|video|canvas|iframe|figure|pre)$/.test(el.localName) || toHex(cs.backgroundColor) || cs.boxShadow !== 'none' || n(cs.borderTopLeftRadius) > 0 || n(cs.borderTopWidth) > 0);
+
+  if (text) {
+    list.push(pxCtl('Type', 'font-size', () => n(now().fontSize), sizeOpts()));
+    list.push(numCtl('Type', 'font-weight', () => n(now().fontWeight), numberOpts('textWeights')));
+    list.push(numCtl('Type', 'line-height', () => { const c = now(); return c.lineHeight === 'normal' ? 1.2 : n(c.lineHeight) / n(c.fontSize); }, numberOpts('textLeading')));
+  }
+
   // ⚠ SVG shapes are painted by fill/stroke, not color, so the logo mark needs these.
-  if (el instanceof SVGElement) {
-    color('fill', cs.fill);
-    color('stroke', cs.stroke);
-  } else if (el.querySelector('svg')) {
-    const svg = getComputedStyle(el.querySelector('svg'));
-    // currentColor icons already follow the color slider; only a hard-coded fill needs its own.
-    if (toHex(svg.fill) !== toHex(cs.color)) color('svg fill', svg.fill);
-  }
-  // Boxy things (images, panels, cards) get edge controls even with no border today, so a border or shadow can be tried.
-  const boxy = /^(img|picture|video|svg|canvas|iframe|figure)$/.test(el.localName) || toHex(cs.backgroundColor) || cs.boxShadow !== 'none' || n(cs.borderTopLeftRadius) > 0;
-  color('color', cs.color);
-  color('background-color', cs.backgroundColor);
-  if (n(cs.borderTopWidth) > 0 || boxy) color('border-color', cs.borderTopColor);
-
-  const length = (group, prop, value, near, max = Math.max(64, Math.ceil(value * 3))) => list.push({group, prop, kind: 'range', value, min: 0, max, step: 1, css: px, label: px, near});
-  length('Spacing', 'padding-block', n(cs.paddingTop), nearPx('spacing'));
-  length('Spacing', 'padding-inline', n(cs.paddingLeft), nearPx('spacing'));
-  length('Spacing', 'margin-block-start', n(cs.marginTop), nearPx('spacing'));
-  length('Spacing', 'margin-block-end', n(cs.marginBottom), nearPx('spacing'));
-  // A grid's or a column flexbox's row gap is up-and-down; a row flexbox's gap is sideways.
-  if (/grid/.test(cs.display) || (/flex/.test(cs.display) && /column/.test(cs.flexDirection))) length('Spacing', 'row-gap', n(cs.rowGap), nearPx('spacing'));
-  else if (/flex/.test(cs.display)) length('Spacing', 'gap', n(cs.rowGap), nearPx('spacing'));
-
-  // Icons and images are sized by width and height, not font-size, so they get a size slider instead; type sliders mean nothing on an SVG shape.
-  const sizeTarget = el instanceof SVGElement || /^(img|video|canvas)$/.test(el.localName) || (!hasText(el) && el.querySelector('svg')) ? sizeTargetOf(el) : null;
-  if (sizeTarget) {
-    const w = Math.round(sizeTarget.getBoundingClientRect().width * 10) / 10;
-    length('Size', 'size', w, sizeTarget instanceof SVGElement ? nearPx('textSizes') : null, Math.max(64, Math.ceil(w * 3)));
-  }
-  if (!(el instanceof SVGElement)) {
-    const size = n(cs.fontSize);
-    length('Type', 'font-size', size, nearPx('textSizes'), Math.max(120, size * 2));
-    const ratio = cs.lineHeight === 'normal' ? 1.2 : Math.round((n(cs.lineHeight) / size) * 100) / 100;
-    list.push({group: 'Type', prop: 'line-height', kind: 'range', value: ratio, min: 0.8, max: 2.4, step: 0.01, css: String, label: String, near: nearNumber('textLeading')});
-    list.push({group: 'Type', prop: 'font-weight', kind: 'range', value: n(cs.fontWeight), min: 100, max: 900, step: 100, css: String, label: String, near: nearNumber('textWeights')});
+  if (svg) {
+    if (isColor(cs.fill)) list.push(colorCtl('fill', colorOf('fill'), roleOpts('text')));
+    if (isColor(cs.stroke)) list.push(colorCtl('stroke', colorOf('stroke'), roleOpts('text')));
+  } else {
+    if (text) list.push(colorCtl('color', colorOf('color'), roleOpts('text')));
+    const inner = el.querySelector('svg');
+    // currentColor icons already follow color; only a hard-coded fill needs its own row.
+    if (!text && inner && toHex(getComputedStyle(inner).fill) && toHex(getComputedStyle(inner).fill) !== toHex(cs.color)) list.push(colorCtl('svg fill', colorOf('svg fill'), roleOpts('text')));
+    if (boxy) list.push(colorCtl('background-color', colorOf('background-color'), roleOpts('bg', true)));
+    if (n(cs.borderTopWidth) > 0) list.push(colorCtl('border-color', () => toHex(now().borderTopColor), roleOpts('line')));
   }
 
-  length('Shape', 'border-radius', n(cs.borderTopLeftRadius), nearPx('borderRadius'), 48);
-  if (n(cs.borderTopWidth) > 0 || boxy) {
-    length('Shape', 'border-width', n(cs.borderTopWidth), nearPx('borderWidth'), 12);
-    // ⚠ A width does nothing while border-style is none, so a border added from nothing also gets style solid, recorded as its own tweak.
-    if (cs.borderTopStyle === 'none') list.at(-1).also = (v, entry) => {
-      if (v > 0) { el.style.setProperty('border-style', 'solid', 'important'); changed(entry, 'border-style', 'none', 'solid'); }
-      else { el.style.removeProperty('border-style'); delete entry.tweaks['border-style']; }
-    };
+  if (!svg) {
+    if (boxy || n(cs.paddingTop) || n(cs.paddingLeft)) {
+      list.push(pxCtl('Space', 'padding-block', () => n(now().paddingTop), spaceOpts(n(cs.paddingTop))));
+      list.push(pxCtl('Space', 'padding-inline', () => n(now().paddingLeft), spaceOpts(n(cs.paddingLeft))));
+    }
+    if (!/^(inline|contents)/.test(cs.display)) {
+      list.push(pxCtl('Space', 'margin-block-start', () => n(now().marginTop), spaceOpts(n(cs.marginTop), true)));
+      list.push(pxCtl('Space', 'margin-block-end', () => n(now().marginBottom), spaceOpts(n(cs.marginBottom), true)));
+    }
+    // A grid's or a column flexbox's gap is up-and-down; a row flexbox's gap is sideways.
+    if (/grid/.test(cs.display) || (/flex/.test(cs.display) && /column/.test(cs.flexDirection))) list.push(pxCtl('Space', 'row-gap', () => n(now().rowGap), spaceOpts(n(cs.rowGap))));
+    else if (/flex/.test(cs.display)) list.push(pxCtl('Space', 'gap', () => n(now().columnGap), spaceOpts(n(cs.columnGap))));
   }
+
   if (boxy) {
-    // Shadow steps through the site's shadow tokens, weakest to strongest; "as is" keeps a shadow that matches none of them.
-    const opts = ['none', ...SHADOWS.map(s => `var(${s})`)];
-    const resolved = opts.map(o => { probe.style.cssText = `box-shadow:${o}`; return getComputedStyle(probe).boxShadow; });
-    let idx = resolved.indexOf(cs.boxShadow);
-    if (idx < 0) { opts.splice(1, 0, 'as is'); idx = 1; }
-    const css = i => (opts[i] === 'as is' ? cs.boxShadow : opts[i]);
-    list.push({group: 'Shape', prop: 'box-shadow', kind: 'range', value: idx, min: 0, max: opts.length - 1, step: 1, css, label: i => opts[i], fromLabel: l => Math.max(0, opts.indexOf(l)), near: null});
+    list.push(pxCtl('Shape', 'border-radius', () => n(now().borderTopLeftRadius), [ZERO, ...tokenOpts('borderRadius')]));
+    const bw = pxCtl('Shape', 'border-width', () => n(now().borderTopWidth), [ZERO, ...tokenOpts('borderWidth')]);
+    // ⚠ A width does nothing while border-style is none, so a border added from nothing also gets style solid, recorded as its own tweak.
+    if (cs.borderTopStyle === 'none') bw.also = (v, entry) => {
+      if (v > 0) { setStyle(el, 'border-style', 'solid'); entry.tweaks['border-style'] = {from: 'none', to: 'solid'}; }
+      else { clearStyle(el, 'border-style'); delete entry.tweaks['border-style']; }
+    };
+    list.push(bw);
+    list.push({group: 'Shape', prop: 'box-shadow', opts: shadowOpts(), read: () => now().boxShadow, eq: (a, b) => a === b, show: () => 'its own shadow', plain: true});
   }
-  if (cs.maxWidth !== 'none') length('Shape', 'max-inline-size', n(cs.maxWidth), null, Math.max(2000, n(cs.maxWidth) * 2));
+
+  // Icons and images are sized by width, not font-size.
+  if (svg || /^(img|video|canvas)$/.test(el.localName) || (!text && el.querySelector('svg'))) {
+    const t = sizeTargetOf(el);
+    list.push(pxCtl('Size', 'size', () => t.getBoundingClientRect().width, sizeOpts()));
+  }
   return list;
 };
 
 // --- Applying tweaks to the page.
 // A key like "svg fill" is the fill of the svg inside the picked element (the logo's link, say).
 const targetOf = (el, key) => (key.startsWith('svg ') ? [el.querySelector('svg') || el, key.slice(4)] : [el, key]);
-// "size" is the whole icon or image: the svg a picked shape sits in, or the svg inside a picked icon button.
-const sizeTargetOf = el => (el instanceof SVGElement ? el.closest('svg') : /^(img|video|canvas)$/.test(el.localName) ? el : el.querySelector('svg')) || el;
 const setStyle = (el, key, value) => {
   if (key === 'size') {
     // Width only, height from the shape's own proportions; ⚠ block-size must be overridden too, as the site's CSS sets it alongside the width.
@@ -196,9 +204,10 @@ const clearStyle = (el, key) => {
   t.style.removeProperty(prop);
 };
 const apply = (el, entry) => {
-  for (const [key, t] of Object.entries(entry.tweaks)) setStyle(el, key, t.to.replace(/ .*/, ''));
+  for (const [key, t] of Object.entries(entry.tweaks)) setStyle(el, key, t.exact ? t.to : t.to.replace(/ .*/, ''));
 };
 const unapply = (el, entry) => Object.keys(entry.tweaks).forEach(key => clearStyle(el, key));
+const restoreProp = (el, entry, key) => (entry.tweaks[key] ? setStyle(el, key, entry.tweaks[key].exact ? entry.tweaks[key].to : entry.tweaks[key].to.replace(/ .*/, '')) : clearStyle(el, key));
 const find = entry => { try { return document.querySelector(entry.selector); } catch { return null; } };
 
 // --- Describing an element so both the page and the notes file can find it again.
@@ -224,125 +233,154 @@ const host = document.createElement('div');
 host.id = 'tweak-panel-host';
 document.body.append(host);
 const shadow = host.attachShadow({mode: 'open'});
+const icon = d => `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 shadow.innerHTML = `
 <style>
   :host {
     all: initial;
-    --tp-bg: #fbfbfa; --tp-surface: #f0f0ee; --tp-text: #1d1f22; --tp-muted: #62666c; --tp-line: #dcdcd8;
-    --tp-accent: var(--color-accent-text, #b84e0f); --tp-on-accent: #fff; --tp-ok: #e6f2e7; --tp-ok-text: #1f5a28; --tp-fail: #fbe5e3; --tp-fail-text: #a3221a;
+    --tp-bg: #fbfbfa; --tp-surface: #f0f0ee; --tp-well: #e6e6e3; --tp-raised: #fff; --tp-text: #1d1f22; --tp-muted: #5d6167; --tp-line: #dcdcd8;
+    --tp-accent: #b84e0f; --tp-on-accent: #fff; --tp-fail-text: #a3221a;
     --tp-shadow: 0 0 0 1px rgb(0 0 0 / .06), -8px 0 24px rgb(0 0 0 / .1);
-    --tp-mark: #c45500; --tp-mark-fail: #d0261d;
+    --tp-mark: #c45500;
     --tp-zone-ok: #3a9a52; --tp-zone-fail: #d0261d;
   }
   :host([data-dark]) {
-    --tp-bg: #1b1d21; --tp-surface: #26292e; --tp-text: #e3e5e8; --tp-muted: #9a9ea5; --tp-line: #33363c;
-    --tp-accent: var(--color-accent-text, #f08a4b); --tp-on-accent: #1b1d21; --tp-ok: #1d3322; --tp-ok-text: #9fd6a8; --tp-fail: #3d1e1c; --tp-fail-text: #ffaaa3;
+    --tp-bg: #1f2125; --tp-surface: #2a2d32; --tp-well: #17191d; --tp-raised: #3a3d43; --tp-text: #e3e5e8; --tp-muted: #9a9ea5; --tp-line: #33363c;
+    --tp-accent: #f08a4b; --tp-on-accent: #17191d; --tp-fail-text: #ffaaa3;
     --tp-shadow: 0 0 0 1px rgb(255 255 255 / .06), -8px 0 24px rgb(0 0 0 / .5);
-    --tp-mark: #f08a4b; --tp-mark-fail: #ff5a4f;
+    --tp-mark: #f08a4b;
     --tp-zone-ok: #5cc272; --tp-zone-fail: #ff5a4f;
   }
-  .panel { position: fixed; inset-block: 0; inset-inline-end: 0; z-index: 2147483647; inline-size: 340px; display: flex; flex-direction: column; background: var(--tp-bg); color: var(--tp-text); font: 13px/1.45 system-ui, sans-serif; box-shadow: var(--tp-shadow); color-scheme: light; accent-color: var(--color-accent, var(--tp-accent)); }
+  .panel { position: fixed; inset-block: 0; inset-inline-end: 0; z-index: 2147483647; inline-size: 320px; display: flex; flex-direction: column; background: var(--tp-bg); color: var(--tp-text); font: 13px/1.45 system-ui, sans-serif; box-shadow: var(--tp-shadow); color-scheme: light; accent-color: var(--tp-accent); }
   :host([data-dark]) .panel { color-scheme: dark; }
-  .panel[hidden], [hidden] { display: none !important; }
-  header { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding: 10px 12px; border-block-end: 1px solid var(--tp-line); }
-  header strong { margin-inline-end: auto; font-size: 14px; }
-  footer { padding: 8px 12px; border-block-start: 1px solid var(--tp-line); font-size: 11px; color: var(--tp-muted); overflow-wrap: anywhere; }
+  [hidden] { display: none !important; }
+  header { display: grid; gap: 8px; padding: 10px 12px; border-block-end: 1px solid var(--tp-line); }
+  .top { display: flex; align-items: center; gap: 6px; }
+  .top strong { margin-inline-end: auto; font-size: 14px; }
+  .icon { inline-size: 30px; block-size: 30px; padding: 0; display: grid; place-items: center; }
+  .icon:disabled { opacity: .4; cursor: default; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; border-radius: 8px; background: var(--tp-well); }
+  .tabs button { block-size: 28px; border: 0; background: none; color: var(--tp-muted); }
+  .tabs button[aria-selected=true] { background: var(--tp-raised); color: var(--tp-text); font-weight: 600; box-shadow: 0 1px 2px rgb(0 0 0 / .15); }
+  button.pick { display: flex; align-items: center; justify-content: center; gap: 6px; block-size: 32px; font-weight: 600; }
+  .hint, .status { margin: 0; font-size: 12px; color: var(--tp-muted); }
+  .status:empty { display: none; }
+  footer { display: flex; gap: 8px; align-items: center; padding: 7px 12px; border-block-start: 1px solid var(--tp-line); font-size: 11px; color: var(--tp-muted); }
+  footer .saved { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
   .body { overflow-y: auto; flex: 1; padding: 0 12px 12px; scrollbar-width: thin; }
-  h3 { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: var(--tp-muted); margin: 16px 0 4px; }
-  .el-label { font-family: ui-monospace, monospace; font-size: 12px; overflow-wrap: anywhere; margin-block-start: 12px; }
+  h3 { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: var(--tp-muted); margin: 14px 0 2px; }
+  .el-label { font-family: ui-monospace, monospace; font-size: 12px; overflow-wrap: anywhere; }
   .el-text { color: var(--tp-muted); font-size: 12px; }
-  .ctl { display: grid; grid-template-columns: 1fr auto; gap: 0 6px; padding-block: 5px; }
-  .ctl.changed .prop { color: var(--tp-accent); font-weight: 600; }
+  .picked { display: flex; gap: 8px; align-items: baseline; padding-block: 10px 0; }
+  .picked .el-text { flex: 1; min-inline-size: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row { padding-block: 5px 3px; }
+  .row-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
   .prop { font-family: ui-monospace, monospace; font-size: 12px; }
+  .row.changed .prop { color: var(--tp-accent); font-weight: 600; }
+  .readout { font-size: 11.5px; color: var(--tp-muted); text-align: end; font-variant-numeric: tabular-nums; }
+  .readout.off { color: var(--tp-accent); }
+  .ratio { font-size: 11px; padding: 0 4px; border-radius: 3px; background: var(--tp-surface); margin-inline-start: 6px; }
+  .ratio.fail { color: var(--tp-fail-text); font-weight: 600; }
+  .rail { display: flex; flex-wrap: wrap; gap: 3px; margin-block-start: 5px; }
+  .rail button { flex: 1 1 auto; min-inline-size: 0; block-size: 28px; padding: 0 5px; font-size: 11px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; }
+  .rail button.site { border-style: dashed; border-color: var(--tp-muted); }
+  .rail button:disabled { opacity: .35; cursor: not-allowed; text-decoration: line-through; }
+  .sw { inline-size: 10px; block-size: 10px; border-radius: 2px; flex: none; box-shadow: 0 0 0 1px rgb(128 128 128 / .6); }
+  .other li { cursor: default; }
+  .actions { display: flex; gap: 12px; margin-block-start: 6px; }
+  .scale { margin-block-start: 10px; padding: 8px 10px; border-radius: 6px; background: var(--tp-surface); }
+  .scale summary { cursor: pointer; font-weight: 600; }
+  .sc-state, .rp-state, .sh-state, .cs-state, .cm-state { font-weight: 400; color: var(--tp-accent); font-size: 11px; }
+  .scale-body, .ramp-body { display: grid; gap: 8px; margin-block-start: 8px; }
+  .ctl { display: grid; grid-template-columns: 1fr auto; gap: 0 6px; padding-block: 3px; }
+  .ctl.changed .prop { color: var(--tp-accent); font-weight: 600; }
   .val { font-size: 12px; text-align: end; font-variant-numeric: tabular-nums; }
   .ctl input[type=range] { grid-column: 1 / -1; inline-size: 100%; margin: 3px 0 1px; }
-  .ctl select.role { grid-column: 1 / -1; inline-size: 100%; margin-block-start: 3px; }
-  .near { grid-column: 1 / -1; font-size: 11px; color: var(--tp-muted); }
   .ctl:not(.changed) .prop .link { display: none; }
-  .scale { margin-block-start: 12px; padding: 8px 10px; border-radius: 6px; background: var(--tp-surface); }
-  .scale summary { cursor: pointer; font-weight: 600; }
-  .sc-state { font-weight: 400; color: var(--tp-accent); font-size: 11px; }
-  .scale-body { display: grid; gap: 8px; margin-block-start: 8px; }
+  .near { grid-column: 1 / -1; font-size: 11px; color: var(--tp-muted); }
   .seg { display: flex; flex-wrap: wrap; gap: 4px; }
   select { font: inherit; font-size: 12px; color: var(--tp-text); background: var(--tp-bg); border: 1px solid var(--tp-line); border-radius: 6px; padding: 2px 4px; }
-  .reset-all { display: block; margin-block-start: 4px; }
-  .rp-row { display: grid; grid-template-columns: 16px 1fr auto; gap: 2px 6px; align-items: center; padding-block: 4px; }
+  .rp-row { display: grid; grid-template-columns: 16px 1fr auto; gap: 2px 6px; align-items: center; padding-block: 4px; border-radius: 4px; }
+  .rp-row.flash { outline: 2px solid var(--tp-accent); outline-offset: 2px; }
   .rp-row .cs { inline-size: 16px; block-size: 16px; border-radius: 3px; box-shadow: 0 0 0 1px var(--tp-line); }
-  .rp-row .prop small { color: var(--tp-muted); font-family: system-ui, sans-serif; font-size: 11px; margin-inline-start: 4px; }
+  .rp-row .prop { white-space: nowrap; }
   .rp-row .val { font-family: ui-monospace, monospace; font-size: 11px; }
   .rp-row label { grid-column: 1 / -1; display: grid; grid-template-columns: 12px 1fr; gap: 0 4px; align-items: center; font-size: 10.5px; color: var(--tp-muted); }
   .rp-row .trk { display: grid; gap: 1px; }
   .rp-row label input { inline-size: 100%; margin: 2px 0 0; }
-  .rp-row .zone { margin: 0; }
   .rp-row:not(.changed) .prop .link { display: none; }
+  .zone { block-size: 3px; border-radius: 2px; opacity: .7; }
   .bc-base { display: flex; gap: 6px; align-items: center; margin-block: 6px; }
   .bc-base input[type=color] { inline-size: 40px; block-size: 28px; padding: 0; border: 1px solid var(--tp-line); border-radius: 4px; background: none; }
   .bc-base input[type=text] { inline-size: 74px; font: 12px ui-monospace, monospace; padding: 4px; }
   .bc-info { font-size: 11px; color: var(--tp-muted); }
-  .bc-dots { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-block: 4px 8px; }
-  .bc-dots .bc-dot { inline-size: 20px; block-size: 20px; border-radius: 50%; padding: 0; border: 0; }
-  .bc-dots .bc-dot[aria-pressed=true] { outline: 2px solid var(--tp-text); outline-offset: 2px; background-clip: padding-box; }
-  .bc-dots .bc-follow { font-size: 11px; padding: 2px 8px; border-radius: 10px; }
-  .rp-matrix { inline-size: 100%; border-collapse: collapse; font-size: 11px; font-variant-numeric: tabular-nums; }
-  .rp-matrix th, .rp-matrix td { padding: 2px 3px; text-align: end; white-space: nowrap; }
-  .rp-matrix th:first-child, .rp-matrix td:first-child { text-align: start; }
-  .rp-matrix .fail { color: var(--tp-fail-text); font-weight: 700; }
-  .rp-matrix .deco { color: var(--tp-muted); }
-  .zone { grid-column: 1 / -1; block-size: 3px; border-radius: 2px; opacity: .7; margin-block-end: 2px; }
   .stopper { display: inline-flex; gap: 5px; align-items: center; font-size: 12px; cursor: pointer; }
   .stopper input { margin: 0; }
-  .swatch { display: inline-block; inline-size: 12px; block-size: 12px; border-radius: 2px; box-shadow: 0 0 0 1px var(--tp-line); vertical-align: -2px; margin-inline-end: 5px; }
-  textarea { inline-size: 100%; box-sizing: border-box; min-block-size: 80px; font: inherit; padding: 6px 8px; color: var(--tp-text); background: var(--tp-surface); border: 1px solid var(--tp-line); border-radius: 6px; resize: vertical; }
-  textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--tp-accent); outline-offset: 2px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chips > * { font-size: 11.5px; padding: 2px 8px; border-radius: 12px; border: 1px solid var(--tp-line); background: var(--tp-surface); color: var(--tp-text); }
+  .chips button { border-color: var(--tp-accent); }
+  textarea { inline-size: 100%; box-sizing: border-box; min-block-size: 64px; font: inherit; padding: 6px 8px; color: var(--tp-text); background: var(--tp-surface); border: 1px solid var(--tp-line); border-radius: 6px; resize: vertical; margin-block-start: 4px; }
+  textarea:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--tp-accent); outline-offset: 2px; }
   button { font: inherit; font-size: 12px; padding: 4px 10px; cursor: pointer; color: var(--tp-text); background: var(--tp-surface); border: 1px solid var(--tp-line); border-radius: 6px; }
-  button:hover { border-color: var(--tp-muted); }
-  button[aria-pressed=true] { background: var(--tp-accent); border-color: var(--tp-accent); color: var(--tp-on-accent); }
-  button.link { border: 0; background: none; padding: 0; color: var(--tp-accent); font-size: 11px; border-radius: 2px; }
+  button:hover:not(:disabled) { border-color: var(--tp-muted); }
+  button[aria-pressed=true] { background: var(--tp-accent); border-color: var(--tp-accent); color: var(--tp-on-accent); font-weight: 600; }
+  button.link { border: 0; background: none; padding: 0; color: var(--tp-accent); font-size: 11.5px; border-radius: 2px; }
   .prop .link { margin-inline-start: 8px; font-family: system-ui, sans-serif; font-weight: 400; }
-  .editor > .link { margin-block-start: 6px; }
-  .status { flex-basis: 100%; font-size: 12px; color: var(--tp-muted); }
   ol { padding-inline-start: 22px; margin: 4px 0; }
   li { padding-block: 4px; cursor: pointer; }
   li::marker { color: var(--tp-muted); font-size: 12px; }
-  li:hover .el-label, li[aria-current=true] .el-label { color: var(--tp-accent); }
-  li .el-label { margin: 0; }
+  li:hover .el-label { color: var(--tp-accent); }
   .missing { color: var(--tp-fail-text) !important; }
   .toggle { position: fixed; inset-block-end: 12px; inset-inline-end: 12px; z-index: 2147483647; font: 600 12px/1 system-ui, sans-serif; padding: 8px 12px; color: var(--tp-text); background: var(--tp-bg); border: 1px solid var(--tp-line); border-radius: 999px; box-shadow: var(--tp-shadow); }
-  .panel:not([hidden]) ~ .toggle { inset-inline-end: 352px; }
-  /* Drawn 6px outside the element so its own edge (border, radius, shadow start) stays visible; fades while a slider is dragged. */
-  .box { position: absolute; z-index: 2147483646; pointer-events: none; outline: 1.5px dashed var(--tp-mark); outline-offset: 6px; transition: opacity .15s; }
+  .panel:not([hidden]) ~ .toggle { inset-inline-end: 332px; }
+  /* The picked element gets four corner marks, outside its edge so borders and radii stay visible; they fade while you drag. */
+  .box { position: absolute; z-index: 2147483646; pointer-events: none; transition: opacity .15s; }
+  .box i { position: absolute; inline-size: 10px; block-size: 10px; border: 0 solid color-mix(in srgb, var(--tp-mark) 85%, transparent); }
+  .box i:nth-of-type(1) { inset-block-start: -7px; inset-inline-start: -7px; border-block-start-width: 1.5px; border-inline-start-width: 1.5px; }
+  .box i:nth-of-type(2) { inset-block-start: -7px; inset-inline-end: -7px; border-block-start-width: 1.5px; border-inline-end-width: 1.5px; }
+  .box i:nth-of-type(3) { inset-block-end: -7px; inset-inline-start: -7px; border-block-end-width: 1.5px; border-inline-start-width: 1.5px; }
+  .box i:nth-of-type(4) { inset-block-end: -7px; inset-inline-end: -7px; border-block-end-width: 1.5px; border-inline-end-width: 1.5px; }
+  .box b { position: absolute; inset-block-start: -30px; inset-inline-start: -7px; font: 600 11px/18px system-ui, sans-serif; padding: 0 6px; border-radius: 4px; background: var(--tp-bg); color: var(--tp-text); box-shadow: 0 0 0 1px var(--tp-line); white-space: nowrap; }
   .box.quiet { opacity: .15; }
-  .box.hover { outline-style: solid; outline-color: color-mix(in srgb, var(--tp-mark) 55%, transparent); }
-  .contrast { margin-block-start: 10px; padding: 7px 10px; border-radius: 6px; background: var(--tp-ok); color: var(--tp-ok-text); font-size: 12px; }
-  .contrast.fail { background: var(--tp-fail); color: var(--tp-fail-text); }
-  .contrast:empty { display: none; }
-  .fails li .el-text { color: var(--tp-fail-text); }
-  .fail-box { position: absolute; z-index: 2147483645; pointer-events: none; outline: 2px solid var(--tp-mark-fail); }
-  .fail-box span { position: absolute; inset-block-start: -18px; inset-inline-start: 0; background: var(--tp-mark-fail); color: #fff; font: 600 10px/16px system-ui, sans-serif; padding: 0 4px; border-radius: 3px; white-space: nowrap; }
-  .marker { position: absolute; z-index: 2147483646; min-inline-size: 22px; block-size: 22px; box-sizing: border-box; padding-inline: 6px; border-radius: 11px; background: var(--tp-mark); color: #fff; font: 700 11px/22px system-ui, sans-serif; text-align: center; cursor: pointer; box-shadow: 0 0 0 2px var(--tp-bg), 0 2px 6px rgb(0 0 0 / .35); }
+  .box.hover { outline: 1px solid color-mix(in srgb, var(--tp-mark) 55%, transparent); outline-offset: 2px; }
+  .box.hover i, .box.hover b { display: none; }
+  .marker { position: absolute; z-index: 2147483646; min-inline-size: 18px; block-size: 18px; box-sizing: border-box; padding-inline: 5px; border-radius: 9px; background: var(--tp-mark); color: #fff; font: 700 10px/18px system-ui, sans-serif; text-align: center; cursor: pointer; opacity: .85; box-shadow: 0 0 0 2px var(--tp-bg); }
 </style>
 <div class="layer"></div>
 <div class="panel" hidden>
   <header>
-    <strong>Tweaks</strong>
-    <button class="pick" aria-pressed="false">Pick element</button>
-    <button class="scan" aria-pressed="false">Check contrast</button>
-    <label class="stopper"><input type="checkbox" class="stop"> Stop at contrast limit</label>
-    <button class="reset-everything" hidden>Reset all</button>
-    <span class="status" role="status">Pick an element to tweak it or leave a note.</span>
+    <div class="top">
+      <strong>Tweaks</strong>
+      <button class="icon undo" aria-label="Undo (⌘Z)" title="Undo ⌘Z" disabled>${icon('<path d="M5 3 2 6l3 3"/><path d="M2 6h7.5a4 4 0 0 1 0 8H7"/>')}</button>
+      <button class="icon redo" aria-label="Redo (⇧⌘Z)" title="Redo ⇧⌘Z" disabled>${icon('<path d="m11 3 3 3-3 3"/><path d="M14 6H6.5a4 4 0 0 0 0 8H9"/>')}</button>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Mode">
+      <button role="tab" data-tab="pick" aria-selected="true">Pick</button>
+      <button role="tab" data-tab="adjust" aria-selected="false">Adjust</button>
+    </div>
+    <button class="pick" aria-pressed="false">${icon('<circle cx="8" cy="8" r="5"/><path d="M8 1v3M8 12v3M1 8h3M12 8h3"/>')}<span>Pick element</span></button>
+    <p class="hint" hidden>Changes here move every page that uses the token.</p>
+    <p class="status" role="status"></p>
   </header>
   <div class="body">
-    <details class="scale"><summary>Type scale <span class="sc-state"></span></summary><div class="scale-body"></div></details>
-    <details class="scale ramp"><summary>Base color <span class="rp-state"></span></summary><div class="ramp-body"></div></details>
-    <details class="scale shadows"><summary>Shadows <span class="sh-state"></span></summary><div class="scale-body sh-body"></div></details>
-    <details class="scale cluster-space"><summary>Cluster spacing <span class="cs-state"></span></summary><div class="scale-body cs-body"></div></details>
-    <details class="scale cover-card"><summary>Cover card <span class="cm-state"></span></summary><div class="scale-body cm-body"></div></details>
-    <section class="editor" hidden></section>
-    <section class="scan-results" hidden><h3 class="scan-title"></h3><ol class="fails"></ol></section>
-    <h3>On this page</h3>
-    <ol class="entries"></ol>
+    <section class="pane pick-pane">
+      <section class="editor" hidden></section>
+      <div class="nothing">
+        <p class="el-text nothing-text">Nothing picked: the page shows as a visitor sees it, tweaks and all.</p>
+        <h3>On this page</h3>
+        <ol class="entries"></ol>
+      </div>
+    </section>
+    <section class="pane adjust-pane" hidden>
+      <div class="used" hidden><h3 class="used-title"></h3><div class="chips"></div></div>
+      <details class="scale type-scale"><summary>Type scale <span class="sc-state"></span></summary><div class="scale-body sc-body"></div></details>
+      <details class="scale ramp"><summary>Colors <span class="rp-state"></span></summary><div class="ramp-body"></div></details>
+      <details class="scale cluster-space"><summary>Cluster spacing <span class="cs-state"></span></summary><div class="scale-body cs-body"></div></details>
+      <details class="scale shadows"><summary>Shadows <span class="sh-state"></span></summary><div class="scale-body sh-body"></div></details>
+      <details class="scale cover-card"><summary>Cover card <span class="cm-state"></span></summary><div class="scale-body cm-body"></div></details>
+    </section>
   </div>
-  <footer><span class="saved">Saves to _local/generated/Tweaks - ${new Date().toLocaleDateString('sv-SE')}.md</span></footer>
+  <footer><span class="saved" title="In _local/generated/">Saves to Tweaks - ${new Date().toLocaleDateString('sv-SE')}.md</span><button class="link reset-everything" hidden>Reset all</button><span>⌘Z ⇧⌘Z Esc</span></footer>
 </div>
 <button class="toggle">Tweaks</button>`;
 
@@ -351,19 +389,40 @@ const panel = $('.panel');
 const layer = $('.layer');
 const status = $('.status');
 const editor = $('.editor');
-const hoverBox = Object.assign(document.createElement('div'), {className: 'box hover', hidden: true});
-const selBox = Object.assign(document.createElement('div'), {className: 'box', hidden: true});
+const nothing = $('.nothing');
+const pickBtn = $('.pick');
+const box = cls => { const b = Object.assign(document.createElement('div'), {className: cls, hidden: true}); b.innerHTML = '<i></i><i></i><i></i><i></i><b></b>'; return b; };
+const hoverBox = box('box hover');
+const selBox = box('box');
 layer.append(hoverBox, selBox);
 
-const place = (box, el) => {
+const place = (b, el) => {
   const r = el.getBoundingClientRect();
-  Object.assign(box.style, {top: `${r.top + scrollY}px`, left: `${r.left + scrollX}px`, width: `${r.width}px`, height: `${r.height}px`});
-  box.hidden = false;
+  Object.assign(b.style, {top: `${r.top + scrollY}px`, left: `${r.left + scrollX}px`, width: `${r.width}px`, height: `${r.height}px`});
+  b.hidden = false;
 };
 
-// While a slider is held, the selection box fades so the edge being tweaked is unobstructed.
-editor.addEventListener('pointerdown', e => e.target.type === 'range' && selBox.classList.add('quiet'));
+// While a slider is held, the corner marks fade so the edge being tweaked is unobstructed.
+panel.addEventListener('pointerdown', e => e.target.type === 'range' && selBox.classList.add('quiet'));
 addEventListener('pointerup', () => selBox.classList.remove('quiet'));
+
+// --- Tabs: Pick works on one element, Adjust on the site-wide tokens; the page's marks only show while picking.
+let tab = 'pick';
+try { tab = sessionStorage.getItem('tweak-panel-tab') || 'pick'; } catch {}
+const showLayer = () => (layer.hidden = panel.hidden || tab !== 'pick');
+const setTab = t => {
+  tab = t;
+  shadow.querySelectorAll('[role=tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t));
+  $('.pick-pane').hidden = t !== 'pick';
+  $('.adjust-pane').hidden = t !== 'adjust';
+  pickBtn.hidden = t !== 'pick';
+  $('.hint').hidden = t !== 'adjust';
+  if (t !== 'pick') setPicking(false);
+  if (t === 'adjust') renderUsed();
+  showLayer();
+  try { sessionStorage.setItem('tweak-panel-tab', t); } catch {}
+};
+shadow.querySelectorAll('[role=tab]').forEach(b => (b.onclick = () => setTab(b.dataset.tab)));
 
 // --- Saving: debounced, the whole page's entries each time.
 let timer;
@@ -373,9 +432,52 @@ const save = () => {
   timer = setTimeout(async () => {
     const res = await fetch('/__tweaks/save', {method: 'POST', body: JSON.stringify({page: PAGE, entries})});
     const out = await res.json();
-    $('.saved').textContent = res.ok ? `Saved to _local/generated/${out.file}` : `Not saved: ${out.error}`;
+    $('.saved').textContent = res.ok ? `Saved · ${out.file}` : `Not saved: ${out.error}`;
   }, 400);
 };
+
+// --- Undo: a snapshot of everything the panel can change, taken before each change; a slider drag counts as one step.
+const past = [], future = [];
+let lastKey = '', lastAt = 0;
+const snap = () => JSON.stringify({entries, scale, bc, sh, cm, cs});
+const refreshUndo = () => { $('.undo').disabled = !past.length; $('.redo').disabled = !future.length; };
+const remember = key => {
+  const now = Date.now();
+  if (key && key === lastKey && now - lastAt < 1000) return void (lastAt = now);
+  lastKey = key || '';
+  lastAt = now;
+  past.push(snap());
+  if (past.length > 200) past.shift();
+  future.length = 0;
+  refreshUndo();
+};
+shadow.addEventListener('change', () => (lastKey = ''), true);
+const restore = json => {
+  const s = JSON.parse(json);
+  for (const e of entries) { const el = find(e); if (el) unapply(el, e); }
+  entries = s.entries;
+  for (const e of entries) { const el = find(e); if (el) apply(el, e); }
+  save();
+  const differs = (a, b) => JSON.stringify(a) !== JSON.stringify(b);
+  if (differs(scale, s.scale)) { scale = s.scale; applyScale(); showScale(); saveScale(); }
+  if (differs(bc, s.bc)) { bc = s.bc; applyBase(); showBase(); saveBase(); }
+  if (differs(sh, s.sh)) { sh = s.sh; applyShadows(); showShadows(); saveShadows(); }
+  if (differs(cm, s.cm)) { cm = s.cm; applyCoverCard(); showCoverCard(); saveCoverCard(); }
+  if (differs(cs, s.cs)) { cs = s.cs; applyCluster(); showCluster(); saveCluster(); }
+  if (current) {
+    const {selector} = current.entry;
+    current.entry = entries.find(e => e.selector === selector) || {...current.entry, tweaks: {}, note: ''};
+    renderEditor();
+  }
+  renderList();
+  if (tab === 'adjust') renderUsed();
+  refreshResetAll();
+  refreshUndo();
+};
+const undo = () => { if (!past.length) return; future.push(snap()); restore(past.pop()); lastKey = ''; status.textContent = ''; };
+const redo = () => { if (!future.length) return; past.push(snap()); restore(future.pop()); lastKey = ''; status.textContent = ''; };
+$('.undo').onclick = undo;
+$('.redo').onclick = redo;
 
 // --- Rendering.
 const renderList = () => {
@@ -384,7 +486,6 @@ const renderList = () => {
   entries.forEach((entry, i) => {
     const el = find(entry);
     const li = document.createElement('li');
-    li.setAttribute('aria-current', current?.entry === entry);
     const count = Object.keys(entry.tweaks).length;
     li.innerHTML = `<div class="el-label"></div><div class="el-text"></div>`;
     li.querySelector('.el-label').textContent = entry.label;
@@ -396,7 +497,7 @@ const renderList = () => {
       const r = el.getBoundingClientRect();
       const m = Object.assign(document.createElement('div'), {className: 'marker', textContent: i + 1, title: entry.label});
       // Outside the element's top-left corner, so it never covers what you tweaked; clamped so it stays whole at the page edge.
-      Object.assign(m.style, {top: `${Math.max(4, r.top + scrollY - 28)}px`, left: `${Math.max(4, r.left + scrollX - 28)}px`});
+      Object.assign(m.style, {top: `${Math.max(4, r.top + scrollY - 24)}px`, left: `${Math.max(4, r.left + scrollX - 24)}px`});
       m.onclick = () => select(el);
       layer.append(m);
     }
@@ -404,196 +505,6 @@ const renderList = () => {
   if (current) place(selBox, current.el);
   refreshResetAll();
 };
-
-const changed = (entry, prop, from, to, token, extra = {}) => {
-  if (to === from) delete entry.tweaks[prop];
-  else entry.tweaks[prop] = {from: entry.tweaks[prop]?.from ?? from, to, token, ...extra};
-};
-
-const renderEditor = () => {
-  const {entry, el} = current;
-  editor.hidden = false;
-  editor.innerHTML = `<div class="el-label"></div><div class="el-text"></div><button class="link reset-all" hidden>Reset all sliders on this element</button><div class="contrast" role="status"></div>`;
-  editor.querySelector('.el-label').textContent = entry.label;
-  editor.querySelector('.el-text').textContent = entry.text;
-  const resetAll = editor.querySelector('.reset-all');
-  resetAll.hidden = !Object.keys(entry.tweaks).length;
-  // Puts every slider back but keeps the note.
-  resetAll.onclick = () => {
-    unapply(el, entry);
-    entry.tweaks = {};
-    persist();
-    renderEditor();
-    status.textContent = 'All sliders on this element are back to the site’s values.';
-  };
-
-  // Read today's values with this entry's tweaks taken off, so "from" is always the original.
-  unapply(el, entry);
-  const controls = atRest(() => controlsFor(el));
-  current.base = atRest(() => contrastFor(el));
-  apply(el, entry);
-  showContrast();
-
-  let group;
-  for (const c of controls) {
-    if (c.group !== group) {
-      editor.append(Object.assign(document.createElement('h3'), {textContent: (group = c.group)}));
-    }
-    const row = document.createElement('div');
-    row.className = 'ctl';
-    row.innerHTML = `<span class="prop"></span><span class="val"></span><input type="range"><span class="zone" hidden></span><span class="near"></span>`;
-    row.querySelector('.prop').textContent = c.prop;
-    const [val, input, near] = ['.val', 'input', '.near'].map(s => row.querySelector(s));
-    const reset = Object.assign(document.createElement('button'), {className: 'link', textContent: ' reset'});
-    const tweak = entry.tweaks[c.prop];
-
-    if (c.kind === 'color') {
-      // Lightness in OKLCH, so the hue stays put while it gets lighter or darker.
-      Object.assign(input, {min: -0.4, max: 0.4, step: 0.01, value: tweak?.delta ?? 0, title: 'darker ← → lighter'});
-      // A text color can start from one of the site's roles instead of its own color; the slider then lightens or darkens the role.
-      let role = tweak?.role ?? '';
-      const roles = c.prop === 'color' && !(el instanceof SVGElement) ? textRoles() : [];
-      const roleMenu = roles.length ? document.createElement('select') : null;
-      if (roleMenu) {
-        roleMenu.className = 'role';
-        roleMenu.title = 'Text color role';
-        roleMenu.append(new Option(`as is (${c.base})`, ''), ...roles.map(r => new Option(`${r.name.replace(/^--color-/, '')} · ${r.hex}${r.hex === c.base ? ' (now)' : ''}`, r.name)));
-        roleMenu.value = role;
-        input.before(roleMenu);
-      }
-      // Paints the color at lightness offset d on the page and returns it as hex.
-      const paintAt = d => {
-        setStyle(el, c.prop, `oklch(from ${role ? `var(${role})` : c.base} calc(l + ${d}) c h)`);
-        const [t, prop] = targetOf(el, c.prop);
-        const hex = toHex(getComputedStyle(t).getPropertyValue(prop)) || c.base;
-        setStyle(el, c.prop, hex);
-        return hex;
-      };
-      const show = (hex, d) => {
-        val.innerHTML = `<span class="swatch" style="background:${hex}"></span>${hex}`;
-        const by = d ? ` · ${d > 0 ? 'lighter' : 'darker'} by ${Math.abs(d)}` : '';
-        near.textContent = role ? `role: ${role}${by}` : `closest: ${nearColor(hex)}${by}`;
-      };
-      // ⚠ A role with no slider move is kept as var(--role), not as hex, so it still follows the theme toggle.
-      const record = (d, hex) => {
-        if (role && !d) {
-          setStyle(el, c.prop, `var(${role})`);
-          changed(entry, c.prop, c.base, `var(${role})`, null, {role});
-        } else {
-          changed(entry, c.prop, c.base, d ? hex : c.base, role ? null : nearColor(hex), {delta: d, ...(role && {role})});
-          if (!d) clearStyle(el, c.prop);
-        }
-      };
-      let last = +input.value;
-      input.oninput = () => {
-        const want = +input.value;
-        const d = stopAt(paintAt, last, want);
-        if (d !== want) input.value = d;
-        last = d;
-        const hex = paintAt(d);
-        show(hex, d);
-        record(d, hex);
-        after(row);
-      };
-      input.onchange = drawZones;
-      if (roleMenu) roleMenu.onchange = () => ((role = roleMenu.value), (input.value = 0), (last = 0), input.oninput(), drawZones());
-      row.zoneCtl = {paintAt, prop: c.prop};
-      reset.onclick = () => ((role = ''), roleMenu && (roleMenu.value = ''), (input.value = 0), (last = 0), input.oninput(), drawZones());
-      // ⚠ Show the saved color, not the delta replayed on today's base: once the site's own value changes, a replay would stack the tweak twice.
-      show(tweak ? (tweak.to.startsWith('var(') ? textRoleHex(tweak.role) : tweak.to) : c.base, tweak?.delta);
-    } else {
-      const start = tweak ? (c.fromLabel ? c.fromLabel(tweak.to) : (tweak.px ?? parseFloat(tweak.to))) : c.value;
-      Object.assign(input, {min: c.min, max: Math.max(c.max, start), step: c.step, value: start});
-      const show = v => {
-        val.textContent = c.label(v);
-        near.textContent = c.near ? `closest: ${c.near(v)}` : '';
-      };
-      input.oninput = () => {
-        const v = +input.value;
-        setStyle(el, c.prop, c.css(v));
-        if (v === c.value) clearStyle(el, c.prop);
-        c.also?.(v, entry);
-        changed(entry, c.prop, c.label(c.value), c.label(v), c.near?.(v));
-        show(v);
-        after(row);
-      };
-      reset.onclick = () => ((input.value = c.value), input.oninput());
-      show(start);
-    }
-    row.querySelector('.prop').append(reset);
-    row.classList.toggle('changed', !!entry.tweaks[c.prop]);
-    editor.append(row);
-  }
-
-  editor.append(Object.assign(document.createElement('h3'), {textContent: 'Note'}));
-  const note = Object.assign(document.createElement('textarea'), {value: entry.note, placeholder: 'Anything easier said than slid — “remove the border”, “move this section to the top”'});
-  note.oninput = () => ((entry.note = note.value), persist());
-  const remove = Object.assign(document.createElement('button'), {className: 'link', textContent: 'Remove this entry'});
-  remove.onclick = () => {
-    unapply(el, entry);
-    entries = entries.filter(e => e !== entry);
-    current = null;
-    editor.hidden = true;
-    selBox.hidden = true;
-    save();
-    renderList();
-  };
-  editor.append(note, remove);
-  drawZones();
-};
-
-// --- Contrast stopper: a color slider may not take the picked element below its WCAG minimum, unless it was already below and the move doesn't make it worse.
-const stopBox = () => $('.stop');
-const stopOn = () => stopBox().checked;
-const worseThan = before => c => c?.ratio != null && before?.ratio != null && c.ratio < c.needs && c.ratio < before.ratio - 1e-9;
-const stopAt = (paintAt, from, to) => atRest(() => stopAtRest(paintAt, from, to));
-const stopAtRest = (paintAt, from, to) => {
-  if (!stopOn() || from === to) return to;
-  paintAt(from);
-  const worse = worseThan(contrastFor(current.el));
-  paintAt(to);
-  let hit = contrastFor(current.el);
-  if (!worse(hit)) return to;
-  // Step from where the slider was toward where it was dragged; keep the last position that still passes.
-  const [a, b] = [Math.round(from * 100), Math.round(to * 100)], dir = Math.sign(b - a);
-  let ok = from;
-  for (let i = a + dir; dir > 0 ? i <= b : i >= b; i += dir) {
-    paintAt(i / 100);
-    const c = contrastFor(current.el);
-    if (worse(c)) { hit = c; break; }
-    ok = i / 100;
-  }
-  status.textContent = `Stopped at the contrast limit: ${hit.needs}:1 for ${hit.kind}. Untick “Stop at contrast limit” to go further.`;
-  return ok;
-};
-// Pass/fail bar under each color slider: green where the element keeps its contrast minimum, red where it fails. Hidden when the slider can't change contrast.
-function drawZones() {
-  if (current) atRest(drawZonesAtRest);
-}
-function drawZonesAtRest() {
-  const {el} = current;
-  for (const row of editor.querySelectorAll('.ctl')) {
-    const z = row.zoneCtl, bar = row.querySelector('.zone');
-    if (!z || !bar) continue;
-    const [t, prop] = targetOf(el, z.prop);
-    const inline = t.style.getPropertyValue(prop);
-    const res = [];
-    for (let i = -40; i <= 40; i++) { z.paintAt(i / 100); res.push(contrastFor(el)); }
-    inline ? setStyle(el, z.prop, inline) : clearStyle(el, z.prop);
-    const ratios = res.map(c => c?.ratio ?? null);
-    if (ratios.every(r => r === null) || ratios.every(r => r === ratios[0])) { bar.hidden = true; continue; }
-    const stops = [];
-    let prev = null;
-    res.forEach((c, i) => {
-      const col = c?.ratio == null ? 'transparent' : c.ratio >= c.needs ? 'var(--tp-zone-ok)' : 'var(--tp-zone-fail)';
-      const pos = `${((i / 80) * 100).toFixed(2)}%`;
-      if (col !== prev) { if (prev) stops.push(`${prev} ${pos}`); stops.push(`${col} ${pos}`); prev = col; }
-    });
-    stops.push(`${prev} 100%`);
-    bar.style.background = `linear-gradient(to right, ${stops.join(', ')})`;
-    bar.hidden = false;
-  }
-}
 
 // Keep only entries that hold something; an untouched pick leaves no trace in the file.
 const persist = () => {
@@ -604,27 +515,146 @@ const persist = () => {
   save();
   renderList();
 };
-// Live contrast for the picked element, recorded on the entry so the notes file says whether a tweak helps or hurts.
-const showContrast = () => {
+// Recorded on the entry so the notes file says whether a tweak helps or hurts contrast.
+const recordContrast = () => {
   const {entry, el, base} = current;
   const now = atRest(() => contrastFor(el));
-  const box = editor.querySelector('.contrast');
-  box.textContent = now ? `Contrast ${describe(now)}${base?.ratio && base.ratio !== now.ratio ? ` (was ${base.ratio}:1)` : ''}` : '';
-  box.classList.toggle('fail', now?.pass === false);
   entry.theme = theme();
   if (now?.ratio) entry.contrast = {from: base?.ratio, to: now.ratio, needs: now.needs, kind: now.kind, pass: now.pass};
   else delete entry.contrast;
+  return now;
 };
-const after = row => {
-  showContrast();
-  rescan();
-  row.classList.toggle('changed', !!current.entry.tweaks[row.querySelector('.prop').firstChild.textContent]);
-  editor.querySelector('.reset-all').hidden = !Object.keys(current.entry.tweaks).length;
+// The contrast stop: a color the element would fail with, and that is worse than today, can't be picked.
+const blocked = (r, now) => r?.ratio != null && now?.ratio != null && r.ratio < r.needs && r.ratio < now.ratio - 1e-9;
+
+const choose = (c, o) => {
+  const {entry, el} = current;
+  remember();
+  const site = c.opts.find(x => c.eq(x.v, c.site));
+  const named = (x, v) => (c.plain ? x.name : `${x.name} (${c.show(v)})`);
+  if (c.eq(o.v, c.site)) { clearStyle(el, c.prop); delete entry.tweaks[c.prop]; }
+  else {
+    setStyle(el, c.prop, o.css);
+    entry.tweaks[c.prop] = {from: site ? named(site, c.site) : c.show(c.site), to: o.css, token: named(o, o.v), exact: true};
+  }
+  c.also?.(o.v, entry);
   persist();
-  refreshResetAll();
+  renderEditor();
 };
 
-// --- Reset all: every slider in the panel (type scale, theme colors, and each element's tweaks on this page); notes stay.
+const renderEditor = () => {
+  const {entry, el} = current;
+  // Read the site's values with this entry's tweaks taken off, so "from" is always the original.
+  unapply(el, entry);
+  const controls = atRest(() => controlsFor(el).map(c => ({...c, site: c.read()})));
+  current.base = atRest(() => contrastFor(el));
+  apply(el, entry);
+  const values = atRest(() => controls.map(c => c.read()));
+  const nowC = recordContrast();
+  // Each color button is tried on the element once, so a failing one can be greyed out before it's clicked.
+  const ratios = atRest(() => controls.map(c => (c.color && /^(color|background-color)$/.test(c.prop) && nowC?.ratio != null ? c.opts.map(o => { setStyle(el, c.prop, o.css); const r = contrastFor(el); restoreProp(el, entry, c.prop); return r; }) : null)));
+  current.used = [];
+
+  editor.hidden = false;
+  nothing.hidden = true;
+  editor.innerHTML = `<div class="picked"><span class="el-label"></span><span class="el-text"></span><button class="link deselect">Deselect</button></div>`;
+  editor.querySelector('.el-label').textContent = entry.label;
+  editor.querySelector('.el-text').textContent = entry.text && `“${entry.text}”`;
+  editor.querySelector('.deselect').onclick = deselect;
+  if (!controls.length) editor.append(Object.assign(document.createElement('p'), {className: 'el-text', textContent: 'Nothing here takes a token. Write a note instead, or pick the element around it.'}));
+
+  let group;
+  controls.forEach((c, i) => {
+    if (c.group !== group) editor.append(Object.assign(document.createElement('h3'), {textContent: (group = c.group)}));
+    const v = values[i];
+    const match = c.opts.find(o => c.eq(o.v, v));
+    const site = c.opts.find(o => c.eq(o.v, c.site));
+    if (match && match.name !== '0' && match.name !== 'none') current.used.push({name: match.name, prop: c.prop, color: !!c.color});
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.classList.toggle('changed', !!entry.tweaks[c.prop]);
+    row.innerHTML = `<div class="row-head"><span class="prop"></span><span class="readout"></span></div><div class="rail"></div>`;
+    row.querySelector('.prop').textContent = c.prop;
+    const readout = row.querySelector('.readout');
+    readout.textContent = match ? (c.plain ? match.name : `${match.name} · ${c.show(v)}`) : `not a token · ${c.show(v)}`;
+    readout.classList.toggle('off', !match);
+    if (ratios[i] && nowC) readout.append(Object.assign(document.createElement('span'), {className: `ratio${nowC.pass ? '' : ' fail'}`, textContent: `${nowC.ratio}:1`, title: `Contrast, needs ${nowC.needs} for ${nowC.kind}`}));
+    const rail = row.querySelector('.rail');
+    c.opts.forEach((o, k) => {
+      const b = document.createElement('button');
+      b.textContent = o.label;
+      if (o.swatch) b.prepend(Object.assign(document.createElement('span'), {className: 'sw', style: `background:${o.v || 'transparent'}`}));
+      b.title = c.plain || c.color ? o.name : `${o.name} · ${c.show(o.v)}`;
+      b.setAttribute('aria-pressed', o === match);
+      if (o === site) { b.classList.add('site'); b.title += ' (the site’s value)'; }
+      const r = ratios[i]?.[k];
+      if (o !== match && blocked(r, nowC)) { b.disabled = true; b.title += ` — contrast would drop to ${r.ratio}:1, needs ${r.needs}`; }
+      b.onclick = () => choose(c, o);
+      rail.append(b);
+    });
+    editor.append(row);
+  });
+
+  // Tweaks from an older panel, or on a property this element no longer offers, still apply and can be removed.
+  const shown = new Set([...controls.map(c => c.prop), 'border-style']);
+  const other = Object.entries(entry.tweaks).filter(([k]) => !shown.has(k));
+  if (other.length) {
+    editor.append(Object.assign(document.createElement('h3'), {textContent: 'Other tweaks'}));
+    const ol = Object.assign(document.createElement('ol'), {className: 'other'});
+    for (const [k, t] of other) {
+      const li = document.createElement('li');
+      li.textContent = `${k}: ${t.from} → ${t.to} `;
+      const rm = Object.assign(document.createElement('button'), {className: 'link', textContent: 'remove'});
+      rm.onclick = () => { remember(); clearStyle(el, k); delete entry.tweaks[k]; persist(); renderEditor(); };
+      li.append(rm);
+      ol.append(li);
+    }
+    editor.append(ol);
+  }
+
+  editor.append(Object.assign(document.createElement('h3'), {textContent: 'Note'}));
+  const note = Object.assign(document.createElement('textarea'), {value: entry.note, placeholder: 'Anything easier said than picked — “remove the border”, “move this section to the top”'});
+  note.oninput = () => { remember(`note:${entry.selector}`); entry.note = note.value; persist(); };
+  const actions = Object.assign(document.createElement('div'), {className: 'actions'});
+  const resetEl = Object.assign(document.createElement('button'), {className: 'link', textContent: 'Reset this element', hidden: !Object.keys(entry.tweaks).length});
+  resetEl.onclick = () => { remember(); unapply(el, entry); entry.tweaks = {}; persist(); renderEditor(); status.textContent = 'This element is back to the site’s values.'; };
+  const remove = Object.assign(document.createElement('button'), {className: 'link', textContent: 'Remove this entry', hidden: !entries.includes(entry)});
+  remove.onclick = () => { remember(); unapply(el, entry); entries = entries.filter(e => e !== entry); save(); deselect(); };
+  actions.append(resetEl, remove);
+  editor.append(note, actions);
+  selBox.querySelector('b').textContent = ownLabel(el);
+  place(selBox, el);
+};
+
+// --- Adjust tab: the tokens the last picked element uses, each a way into the section that sets it.
+function renderUsed() {
+  const used = current?.used || [];
+  $('.used').hidden = !used.length;
+  if (!used.length) return;
+  $('.used-title').textContent = `Used by ${current.entry.label}`;
+  const chips = $('.used .chips');
+  chips.innerHTML = '';
+  const seen = new Set();
+  for (const u of used) {
+    if (seen.has(u.name)) continue;
+    seen.add(u.name);
+    const roleRow = u.color && rpBody.querySelector(`.rp-row[data-key="${u.name}"]`);
+    const step = u.prop === 'font-size' && sc(`.sc-step option[value="${stepOf(u.name)}"]`);
+    const space = /^(padding|margin|gap|row-gap)/.test(u.prop);
+    const rhythm = /-space$/.test(u.name);
+    const open = rhythm ? () => { csBox.open = true; csBox.scrollIntoView({block: 'start'}); }
+      : roleRow ? () => { rampBox.open = true; roleRow.scrollIntoView({block: 'center'}); roleRow.classList.add('flash'); setTimeout(() => roleRow.classList.remove('flash'), 1200); }
+      : step ? () => { scaleBox.open = true; sc('.sc-step').value = stepOf(u.name); showScale(); scaleBox.scrollIntoView({block: 'start'}); }
+      : space ? () => { scaleBox.open = true; scaleBox.scrollIntoView({block: 'start'}); status.textContent = 'Space tokens follow the body size: tick “Spacing follows the body size” in Type scale.'; }
+      : null;
+    const chip = document.createElement(open ? 'button' : 'span');
+    chip.textContent = u.name;
+    if (open) { chip.onclick = open; chip.title = 'Open the section that sets it'; } else chip.title = 'No site-wide control for this token here';
+    chips.append(chip);
+  }
+}
+
+// --- Reset all: every value in the panel (type scale, colors, shadows, spacing, cover card and each element on this page); notes stay.
 let panelReady = false;
 function refreshResetAll() {
   if (!panelReady) return;
@@ -632,6 +662,7 @@ function refreshResetAll() {
   $('.reset-everything').hidden = !any;
 }
 function resetEverything() {
+  remember();
   scale = fresh(); applyScale(); showScale(); saveScale();
   bc = freshBase(); applyBase(); buildBase(); saveBase();
   sh = freshShadows(); applyShadows(); buildShadows(); saveShadows();
@@ -643,92 +674,83 @@ function resetEverything() {
   renderList();
   if (current) renderEditor();
   refreshResetAll();
-  status.textContent = 'Every slider is back to the site’s values. Notes are kept.';
+  status.textContent = 'Everything is back to the site’s values. Notes are kept; ⌘Z brings it back.';
 }
 
 const select = el => {
+  setTab('pick');
   const selector = selectorFor(el);
   const entry = entries.find(e => e.selector === selector) || {selector, label: labelFor(el), text: textFor(el), width: innerWidth, tweaks: {}, note: ''};
   current = {entry, el};
+  status.textContent = '';
   renderEditor();
   renderList();
   el.scrollIntoView({block: 'nearest', behavior: 'smooth'});
-  status.textContent = 'Drag a slider, or write a note.';
 };
+function deselect() {
+  current = null;
+  editor.hidden = true;
+  editor.innerHTML = '';
+  nothing.hidden = false;
+  selBox.hidden = true;
+  renderList();
+}
 
-// --- Page-wide contrast check: every visible text element and SVG shape, skipping aria-hidden decoration.
-const scanBtn = $('.scan');
-const scanOn = () => scanBtn.getAttribute('aria-pressed') === 'true';
-const candidates = () =>
-  [...document.body.querySelectorAll('*')].filter(el => {
-    if (host.contains(el) || el.closest('script, style, noscript, template')) return false;
-    // ⚠ aria-hidden decoration needs no contrast, but an icon inside a link or button is checked anyway: it may be the only thing you see (the logo).
-    if (el instanceof SVGGeometryElement ? !el.closest('a, button') && el.closest('[aria-hidden=true]') : !hasText(el) || el.closest('[aria-hidden=true]')) return false;
-    const r = el.getBoundingClientRect();
-    return r.width > 1 && r.height > 1 && getComputedStyle(el).visibility === 'visible';
-  });
-const scan = () => {
-  layer.querySelectorAll('.fail-box').forEach(b => b.remove());
-  $('.fails').innerHTML = '';
-  if (!scanOn()) return ($('.scan-results').hidden = true);
-  const checked = atRest(() => candidates().map(el => ({el, c: contrastFor(el)})).filter(x => x.c));
-  const fails = checked.filter(x => x.c.pass === false);
-  const unknown = checked.filter(x => x.c.ratio === null).length;
-  $('.scan-results').hidden = false;
-  $('.scan-title').textContent = `Contrast (${theme()} theme): ${fails.length} of ${checked.length} fail${unknown ? `, ${unknown} on images to check by eye` : ''}`;
-  for (const {el, c} of fails) {
-    const box = Object.assign(document.createElement('div'), {className: 'fail-box'});
-    box.append(Object.assign(document.createElement('span'), {textContent: `${c.ratio}:1`}));
-    place(box, el);
-    layer.append(box);
-    const li = document.createElement('li');
-    li.innerHTML = `<div class="el-label"></div><div class="el-text"></div>`;
-    li.querySelector('.el-label').textContent = labelFor(el);
-    li.querySelector('.el-text').textContent = `${c.ratio}:1, needs ${c.needs} (${c.kind})${textFor(el) ? ` — “${textFor(el)}”` : ''}`;
-    li.onclick = () => select(el);
-    $('.fails').append(li);
-  }
-};
-let scanTimer;
-const rescan = () => scanOn() && (clearTimeout(scanTimer), (scanTimer = setTimeout(scan, 300)));
-scanBtn.onclick = () => {
-  scanBtn.setAttribute('aria-pressed', !scanOn());
-  scan();
-};
-
-// --- Picking.
-const pickBtn = $('.pick');
+// --- Picking: Pick element clears the selection first, so the page can be seen as it is before the next pick.
 const inPanel = e => e.composedPath().includes(host);
-const onMove = e => !inPanel(e) && place(hoverBox, e.target);
+// A click on a heading's words lands on its anchor link; climb from an inline element to the block that holds the same text.
+const pickTarget = el => {
+  while (el.parentElement && el.parentElement !== document.body && !(el instanceof SVGElement) && /^inline/.test(getComputedStyle(el).display) && el.parentElement.textContent.trim() === el.textContent.trim()) el = el.parentElement;
+  return el;
+};
+const onMove = e => !inPanel(e) && place(hoverBox, pickTarget(e.target));
 const onPick = e => {
   if (inPanel(e)) return;
   e.preventDefault();
   e.stopPropagation();
   setPicking(false);
-  select(e.target);
+  select(pickTarget(e.target));
 };
-const onKey = e => e.key === 'Escape' && setPicking(false);
-const setPicking = on => {
+function setPicking(on) {
   pickBtn.setAttribute('aria-pressed', on);
-  for (const [type, fn] of [['click', onPick], ['mousemove', onMove], ['keydown', onKey]]) document[on ? 'addEventListener' : 'removeEventListener'](type, fn, true);
+  pickBtn.querySelector('span').textContent = on ? 'Click something on the page…' : 'Pick element';
+  for (const [type, fn] of [['click', onPick], ['mousemove', onMove]]) document[on ? 'addEventListener' : 'removeEventListener'](type, fn, true);
   hoverBox.hidden = true;
-  status.textContent = on ? 'Click any element on the page (Esc to cancel).' : status.textContent;
+}
+pickBtn.onclick = () => {
+  const on = pickBtn.getAttribute('aria-pressed') !== 'true';
+  deselect();
+  setPicking(on);
 };
-pickBtn.onclick = () => setPicking(pickBtn.getAttribute('aria-pressed') !== 'true');
+
+// --- Keys: ⌘Z and ⇧⌘Z undo and redo, except while typing, where the field keeps its own undo; Esc stops picking, then deselects.
+addEventListener('keydown', e => {
+  if (panel.hidden) return;
+  const t = e.composedPath()[0];
+  const typing = t?.isContentEditable || /^(textarea|select)$/.test(t?.localName) || (t?.localName === 'input' && !/^(range|checkbox|radio|button|color)$/.test(t.type));
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && !typing) {
+    e.preventDefault();
+    e.stopPropagation();
+    e.shiftKey ? redo() : undo();
+  } else if (e.key === 'Escape') {
+    if (pickBtn.getAttribute('aria-pressed') === 'true') setPicking(false);
+    else if (current) deselect();
+  }
+}, true);
 
 // --- Start: put saved tweaks back, show the list, keep the panel open across reloads.
 entries.forEach(e => { const el = find(e); if (el) apply(el, e); });
 renderList();
-addEventListener('resize', () => (renderList(), rescan()));
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', rescan);
-// A theme flip changes every color, so the open element's sliders and contrast are rebuilt too.
+addEventListener('resize', renderList);
+// A theme flip changes every color, so the open element's rows are rebuilt too.
 const syncTheme = () => {
   host.toggleAttribute('data-dark', theme() === 'dark');
   if (current) renderEditor();
 };
 syncTheme();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncTheme);
-new MutationObserver(() => (syncTheme(), rescan())).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+new MutationObserver(syncTheme).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+
 // --- Type scale: the four Utopia numbers (body size and ratio at each end) behind every --size-step-*, moved live on the page root and saved for the whole site.
 const VP = tokens.viewports;
 const stepOf = name => (name.startsWith('step-min-') ? -+name.slice(9) : +name.slice(5));
@@ -771,14 +793,14 @@ const saveScale = () => {
     }};
     const res = await fetch('/__tweaks/scale', {method: 'POST', body: JSON.stringify(body)});
     const out = await res.json();
-    $('.saved').textContent = res.ok ? `Saved to _local/generated/${out.file}` : `Not saved: ${out.error}`;
+    $('.saved').textContent = res.ok ? `Saved · ${out.file}` : `Not saved: ${out.error}`;
   }, 400);
 };
 
-const STEPS = [[6, 'H1'], [4, 'H2'], [2, 'H3'], [0, 'Body'], [-1, 'Small']];
-const scBody = $('.scale-body');
+const STEPS = [[6, 'H1'], [5, ''], [4, 'H2'], [3, ''], [2, 'H3'], [1, ''], [0, 'Body'], [-1, 'Small'], [-2, '']];
+const scBody = $('.sc-body');
 scBody.innerHTML = `
-  <div class="ctl"><span class="prop">size to change</span><select class="sc-step">${STEPS.map(([n, l]) => `<option value="${n}"${n === 4 ? ' selected' : ''}>${l} · step ${n}</option>`).join('')}</select></div>
+  <div class="ctl"><span class="prop">size to change</span><select class="sc-step">${STEPS.map(([n, l]) => `<option value="${n}"${n === 4 ? ' selected' : ''}>${l ? `${l} · ` : ''}${stepName(n)}</option>`).join('')}</select></div>
   <div class="seg"><button class="sc-end" data-end="phone" aria-pressed="false">Phone · ${VP.min}px</button><button class="sc-end" data-end="wide" aria-pressed="true">Wide · ${VP.max}px</button></div>
   <div class="ctl sc-row"><span class="prop">its size<button class="link sc-reset">reset</button></span><span class="val sc-val"></span><input type="range" class="sc-size" min="8" max="220" step="0.5"><span class="near sc-near"></span></div>
   <div class="seg"><button class="sc-mode" data-mode="all" aria-pressed="true">Whole scale follows</button><button class="sc-mode" data-mode="stretch" aria-pressed="false">Body stays, the rest stretch</button></div>
@@ -786,13 +808,13 @@ scBody.innerHTML = `
   <div class="el-text sc-numbers"></div>`;
 const sc = s => scBody.querySelector(s);
 const scStep = () => +sc('.sc-step').value;
-const showScale = () => {
+function showScale() {
   const n = scStep(), here = (probe.style.cssText = `position:absolute;visibility:hidden;font-size:var(--size-${stepName(n)})`, r1(parseFloat(getComputedStyle(probe).fontSize)));
   sc('.sc-size').value = r1(sizeOf(scEnd, tok(n)));
   sc('.sc-val').textContent = `${r1(sizeOf(scEnd, tok(n)))}px`;
   sc('.sc-near').textContent = `at this window (${innerWidth}px): ${here}px`;
   sc('.sc-numbers').textContent = `${VP.min}px: body ${r1(scale.phone.base)}px × ${r3(scale.phone.ratio)} · ${VP.max}px: body ${r1(scale.wide.base)}px × ${r3(scale.wide.ratio)}${isToday() ? ' (today’s scale)' : ` — today ${r1(TODAY.phone.base)} × ${r3(TODAY.phone.ratio)} · ${r1(TODAY.wide.base)} × ${r3(TODAY.wide.ratio)}`}`;
-  // The slider's reset only shows when the end being edited differs from today; the panel's Reset all covers both ends.
+  // The slider's reset only shows when the end being edited differs from today; Reset all covers both ends.
   sc('.sc-row').classList.toggle('changed', !same(scale[scEnd].base, TODAY[scEnd].base) || !same(scale[scEnd].ratio, TODAY[scEnd].ratio));
   refreshResetAll();
   $('.sc-state').textContent = isToday() ? '' : '· changed';
@@ -800,9 +822,10 @@ const showScale = () => {
   const stretchOff = n === 0;
   sc('[data-mode=stretch]').disabled = stretchOff;
   if (stretchOff && scMode === 'stretch') setMode('all');
-};
+}
 const setMode = m => { scMode = m; scBody.querySelectorAll('.sc-mode').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); };
 sc('.sc-size').oninput = e => {
+  remember('sc-size');
   const n = scStep(), v = +e.target.value, t = tok(n).value[edge(scEnd)], s = scale[scEnd], T = TODAY[scEnd];
   if (scMode === 'all' || n === 0) s.base = (T.base * v) / (t * (s.ratio / T.ratio) ** n);
   else s.ratio = Math.min(2, Math.max(1, T.ratio * (v / (t * (s.base / T.base))) ** (1 / n)));
@@ -810,28 +833,30 @@ sc('.sc-size').oninput = e => {
   showScale();
   saveScale();
 };
-// An open element's font-size slider reads the page, so it's rebuilt once the drag ends.
+// An open element's rows read the page, so they're rebuilt once the drag ends.
 sc('.sc-size').onchange = () => current && renderEditor();
 sc('.sc-step').onchange = showScale;
 scBody.querySelectorAll('.sc-end').forEach(b => (b.onclick = () => { scEnd = b.dataset.end; scBody.querySelectorAll('.sc-end').forEach(x => x.setAttribute('aria-pressed', x === b)); showScale(); }));
 scBody.querySelectorAll('.sc-mode').forEach(b => (b.onclick = () => setMode(b.dataset.mode)));
-sc('.sc-space').onchange = e => { scale.spacing = e.target.checked; applyScale(); showScale(); saveScale(); };
-sc('.sc-reset').onclick = () => { scale[scEnd] = {...TODAY[scEnd]}; applyScale(); showScale(); saveScale(); current && renderEditor(); };
-const scaleBox = $('.scale');
-try { scaleBox.open = sessionStorage.getItem('tweak-panel-scale-open') === '1'; } catch {}
-scaleBox.ontoggle = () => { try { sessionStorage.setItem('tweak-panel-scale-open', scaleBox.open ? '1' : ''); } catch {} };
+sc('.sc-space').onchange = e => { remember(); scale.spacing = e.target.checked; applyScale(); showScale(); saveScale(); };
+sc('.sc-reset').onclick = () => { remember(); scale[scEnd] = {...TODAY[scEnd]}; applyScale(); showScale(); saveScale(); current && renderEditor(); };
+const keepOpen = (el, key) => {
+  try { el.open = sessionStorage.getItem(key) === '1'; } catch {}
+  el.addEventListener('toggle', () => { try { sessionStorage.setItem(key, el.open ? '1' : ''); } catch {} });
+};
+const scaleBox = $('.type-scale');
+keepOpen(scaleBox, 'tweak-panel-scale-open');
 applyScale();
 showScale();
 addEventListener('resize', showScale);
 
-// --- Base color: the starting values come from the theme's colorSystem.json; moving anything overrides the settings variables (--color-base, the angles, --tint, each role's --l-*) and the site's formulas in variables.css do the rest.
+// --- Colors: the starting values come from the theme's colorSystem.json; moving anything overrides the settings variables (--color-base, the angles, --tint, each role's --l-*) and the site's formulas in variables.css do the rest.
 const HINTS = {'bg-low': 'darkened', bg: 'the page', 'bg-high': 'raised', 'bg-higher': 'fields, cards', 'text-strong': 'headings', text: 'body', 'text-muted': 'header links, counts', 'text-dimmed': 'date line, placeholder', 'text-faint': 'decoration', line: 'rules', 'line-strong': 'field borders'};
 const ROLES = Object.entries(system.roles).map(([key, themes]) => ({key, hint: HINTS[key] ?? '', ...themes}));
 const role = key => ROLES.find(r => r.key === key);
 const BGS = ['bg-low', 'bg', 'bg-high', 'bg-higher'].map(role), TEXTS = ['text-strong', 'text', 'text-muted'].map(role);
 // Family colors: each shade keeps its distance from the family's angle (the vivid twins sit a few degrees off); the -subdued twins are dark theme's.
 const FAMILY = Object.fromEntries(Object.entries(system.family).map(([fam, shades]) => [fam, Object.entries(shades).map(([shade, v]) => ({name: shade === 'color' ? fam : `${fam}-${shade}`, extra: v.hue - shades.color.hue}))]));
-const ACCENT_DOTS = [30, 60, 100, 150, 200, 250, 300, 340];
 // OKLCH ↔ sRGB, plain maths so the contrast bars can test hundreds of colors per slider move.
 const lin = v => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
 const toOklch = hex => {
@@ -848,6 +873,7 @@ const oklchHex = (L, C, H) => {
 };
 const SYS_H = toOklch(system.base).h;
 const FROZEN = Object.fromEntries(Object.keys(system.family).map(fam => [fam, SYS_H + system.family[fam].color.hue])); // the family hues at the file's base, kept when they stop following
+// The accent keys stay in the state, unmoved, so a saved round still lists a complete colorSystem.json.
 const freshBase = () => ({base: system.base, tint: system.tint, paper: system.paperHue, acc: system.accent.hue, accC: system.accent.c, accH: null, famFollow: true, ...Object.fromEntries(Object.keys(system.family).map(fam => [fam, system.family[fam].color.hue])), l: Object.fromEntries(['light', 'dark'].map(t => [t, Object.fromEntries(ROLES.map(r => [r.key, r[t].l]))]))});
 const sameState = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 let bc = savedRamp?.state?.base ? {...freshBase(), ...savedRamp.state} : freshBase();
@@ -855,7 +881,7 @@ const baseMoved = () => !sameState(bc, freshBase());
 const roleMoved = key => ['light', 'dark'].some(t => Math.abs(bc.l[t][key] - freshBase().l[t][key]) > 1e-9);
 const B = () => toOklch(bc.base);
 const hueOf = (which, b = B()) => (which === 'paper' ? b.h + bc.paper : b.h);
-const roleHex = (t, r, L = bc.l[t][r.key]) => { const b = B(), sp = r[t]; return oklchHex(L, Math.min(b.c, system.chromaCap) * sp.k * bc.tint, hueOf(sp.hue, b)); };
+const roleHexOf = (t, r, L = bc.l[t][r.key]) => { const b = B(), sp = r[t]; return oklchHex(L, Math.min(b.c, system.chromaCap) * sp.k * bc.tint, hueOf(sp.hue, b)); };
 // Angles as the file writes them: counted from the base's hue, also when a hue is held fixed.
 const accentAngle = () => (bc.accH == null ? bc.acc : bc.accH - B().h);
 const familyAngle = fam => (bc.famFollow ? bc[fam] : FROZEN[fam] - B().h);
@@ -873,23 +899,23 @@ const nextSystem = () => {
 };
 const bcStyle = Object.assign(document.createElement('style'), {id: 'tweak-panel-ramp'});
 document.head.append(bcStyle);
-const applyBase = () => {
+function applyBase() {
   if (!baseMoved()) return (bcStyle.textContent = '');
   const n = nextSystem();
   const d = [`--color-base: ${n.base}`, `--tint: ${n.tint}`, `--hue-paper: ${n.paperHue}`, `--hue-accent: ${n.accent.hue}`, `--c-accent: ${n.accent.c}`, `--hue-accent-text: ${n.accent.text.hue}`];
   for (const [fam, shades] of Object.entries(n.family)) for (const [shade, v] of Object.entries(shades)) d.push(`--hue-${shade === 'color' ? fam : `${fam}-${shade}`}: ${v.hue}`);
   for (const [key, themes] of Object.entries(n.roles)) for (const t of ['light', 'dark']) d.push(`--l-${key}-${t}: ${themes[t].l}`);
   bcStyle.textContent = `:root { ${d.map(x => `${x} !important;`).join(' ')} }`;
-};
-const shown = (t, r) => roleHex(t, r);
+}
+const shown = (t, r) => roleHexOf(t, r);
 const ratioHex = (a, b) => { const [l1, l2] = [luminance([...rgb(a), 1]), luminance([...rgb(b), 1])].sort((x, y) => y - x); return (l1 + 0.05) / (l2 + 0.05); };
 // Required pairs: strong, body and muted text on every background, at 4.5:1.
 const pairsFor = t => TEXTS.flatMap(tx => BGS.map(bg => ({tx: tx.key, bg: bg.key, r: ratioHex(shown(t, tx), shown(t, bg))})));
 const blocker = (before, after) => after.find((p, k) => p.r < 4.5 && p.r < before[k].r - 1e-9);
-// The stopper: a move that would push a required pair under 4.5:1 stops at the last value that kept it.
+// The stop, always on: a move that would push a required pair under 4.5:1 stops at the last value that kept it.
 const guardedMove = (set, from, to, step, themes) => {
   set(to);
-  if (!stopOn() || from === to) return {value: to};
+  if (from === to) return {value: to};
   set(from); const before = themes.map(pairsFor);
   set(to); let hit = themes.map((t, i) => blocker(before[i], pairsFor(t))).find(Boolean);
   if (!hit) return {value: to};
@@ -902,7 +928,7 @@ const zoneFor = (t, r) => {
   const isText = TEXTS.includes(r), isBg = BGS.includes(r);
   if (!isText && !isBg && r.key !== 'line-strong') return '';
   const test = L => {
-    const hex = roleHex(t, r, L);
+    const hex = roleHexOf(t, r, L);
     if (isText) return BGS.every(bg => ratioHex(hex, shown(t, bg)) >= 4.5);
     if (isBg) return TEXTS.every(tx => ratioHex(shown(t, tx), hex) >= 4.5);
     return ratioHex(hex, shown(t, role('bg'))) >= 3;
@@ -919,99 +945,92 @@ const zoneFor = (t, r) => {
 const rpBody = $('.ramp-body');
 const rp = s => rpBody.querySelector(s);
 const bcSlider = (key, label, min, max, step) => `<div class="ctl"><span class="prop">${label}</span><span class="val" data-out="${key}"></span><input type="range" data-bc="${key}" min="${min}" max="${max}" step="${step}"></div>`;
-const buildBase = () => {
+function buildBase() {
   const t = theme();
   rpBody.innerHTML = `
-    <div class="el-text">Every theme color is worked out from the base: its hue and colorfulness, never its lightness. Both themes follow. Starts from <code>colorSystem.json</code>; a saved round lists new values for it.</div>
-    <div class="bc-base"><input type="color" class="bc-pick"><input type="text" class="bc-hex" spellcheck="false"><span class="bc-info"></span></div>
+    <div class="el-text">Every theme color comes from the base's hue and colorfulness. Both themes follow; a slider stops by itself where text would drop under 4.5:1.</div>
+    <div class="bc-base"><input type="color" class="bc-pick" aria-label="Base color"><input type="text" class="bc-hex" spellcheck="false" aria-label="Base color hex"><span class="bc-info"></span></div>
     ${bcSlider('tint', 'tint in the greys', 0, 3, 0.05)}
     ${bcSlider('paper', 'paper hue <small>from base</small>', -180, 180, 1)}
-    <h3>Accent</h3>
-    <div class="bc-dots"><button class="bc-follow" data-h="follow">follows base</button>${ACCENT_DOTS.map(h => `<button class="bc-dot" data-h="${h}" title="Hue ${h}°" style="background:${oklchHex(system.accent.l, system.accent.c, h)}"></button>`).join('')}</div>
-    ${bcSlider('acc', 'accent hue <small>from base</small>', -180, 180, 1)}
-    ${bcSlider('accC', 'accent strength', 0.04, 0.24, 0.002)}
     <h3>Family colors</h3>
     <label class="stopper"><input type="checkbox" class="bc-fam"> Red, green and blue follow the base</label>
     ${bcSlider('red', 'red <small>from base</small>', -180, 180, 1)}${bcSlider('green', 'green <small>from base</small>', -180, 180, 1)}${bcSlider('blue', 'blue <small>from base</small>', -180, 180, 1)}
     <h3>Lightness, ${t} theme <small>switch the site's theme to edit the other</small></h3>
-    ${ROLES.map(r => `<div class="rp-row" data-key="${r.key}"><span class="cs"></span><span class="prop">${r.key}<small>${r.hint}</small><button class="link rp-reset">reset</button></span><span class="val"></span>
-      <label>L<span class="trk"><input type="range" data-l min="0" max="1" step="0.001"><span class="zone"></span></span></label></div>`).join('')}
-    <h3>Contrast, ${t} theme</h3><table class="rp-matrix"></table>
+    ${ROLES.map(r => `<div class="rp-row" data-key="${r.key}"><span class="cs"></span><span class="prop" title="${r.hint}">${r.key}<button class="link rp-reset">reset</button></span><span class="val"></span>
+      <label>L<span class="trk"><input type="range" data-l min="0" max="1" step="0.001" aria-label="${r.key} lightness"><span class="zone"></span></span></label></div>`).join('')}
     <button class="link rp-reset-all">Back to the site's colors</button>`;
   showBase();
-};
-const showBase = () => {
+}
+function showBase() {
   const t = theme(), b = B();
   rp('.bc-pick').value = bc.base; rp('.bc-hex').value = bc.base;
   rp('.bc-info').textContent = `hue ${Math.round(b.h)}°, colorfulness ${r3(b.c)}${b.c > system.chromaCap ? ` (greys take ${system.chromaCap})` : ''}`;
-  const outs = {tint: `${Math.round(bc.tint * 100)}%`, paper: `${bc.paper}°`, acc: bc.accH == null ? `${bc.acc}°` : `fixed ${bc.accH}°`, accC: bc.accC.toFixed(3), red: `${bc.red}°`, green: `${bc.green}°`, blue: `${bc.blue}°`};
-  for (const [k, v] of Object.entries(outs)) { rp(`[data-out="${k}"]`).textContent = v; const i = rp(`[data-bc="${k}"]`); i.value = bc[k]; i.disabled = (k === 'acc' && bc.accH != null) || (['red', 'green', 'blue'].includes(k) && !bc.famFollow); }
+  const outs = {tint: `${Math.round(bc.tint * 100)}%`, paper: `${bc.paper}°`, red: `${bc.red}°`, green: `${bc.green}°`, blue: `${bc.blue}°`};
+  for (const [k, v] of Object.entries(outs)) { rp(`[data-out="${k}"]`).textContent = v; const i = rp(`[data-bc="${k}"]`); i.value = bc[k]; i.disabled = ['red', 'green', 'blue'].includes(k) && !bc.famFollow; }
   rp('.bc-fam').checked = bc.famFollow;
-  rpBody.querySelectorAll('.bc-dots button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.h === String(bc.accH ?? 'follow'))));
   for (const r of ROLES) {
     const row = rp(`.rp-row[data-key="${r.key}"]`), hex = shown(t, r);
+    // Text roles show their weakest pair: the lowest contrast on any of the four backgrounds.
+    const worst = TEXTS.includes(r) ? ` · ${Math.min(...BGS.map(bg => ratioHex(hex, shown(t, bg)))).toFixed(1)}:1` : '';
     row.querySelector('.cs').style.background = hex;
-    row.querySelector('.val').textContent = `${hex} · L ${r3(bc.l[t][r.key])}`;
+    row.querySelector('.val').textContent = `${hex} · ${bc.l[t][r.key].toFixed(3)}${worst}`;
     row.classList.toggle('changed', roleMoved(r.key));
     const i = row.querySelector('input'); i.value = bc.l[t][r.key];
     i.closest('.trk').querySelector('.zone').style.background = zoneFor(t, r);
   }
-  const cell = (r, need) => `<td class="${need === 0 ? 'deco' : r < need ? 'fail' : ''}">${r.toFixed(2)}${need && r < need ? ' ✗' : ''}</td>`;
-  rp('.rp-matrix').innerHTML = `<tr><th>on →</th>${BGS.map(x => `<th>${x.key.replace('bg-', '') || 'bg'}</th>`).join('')}</tr>` +
-    [...TEXTS, role('text-dimmed'), role('text-faint')].map(tx => `<tr><td>${tx.key}</td>${BGS.map(bg => cell(ratioHex(shown(t, tx), shown(t, bg)), tx.key === 'text-faint' || (tx.key === 'text-dimmed' && bg.key !== 'bg') ? 0 : 4.5)).join('')}</tr>`).join('');
   const any = baseMoved();
   rp('.rp-reset-all').hidden = !any;
   $('.rp-state').textContent = any ? '· changed' : '';
   refreshResetAll();
-};
+}
 let bcTimer;
-const saveBase = () => {
+function saveBase() {
   clearTimeout(bcTimer);
   $('.saved').textContent = 'Saving…';
   bcTimer = setTimeout(async () => {
-    const colors = Object.fromEntries(ROLES.map(r => [r.key, {vars: r.vars, light: roleHex('light', r), dark: roleHex('dark', r)}]));
+    const colors = Object.fromEntries(ROLES.map(r => [r.key, {vars: r.vars, light: roleHexOf('light', r), dark: roleHexOf('dark', r)}]));
     const res = await fetch('/__tweaks/ramp', {method: 'POST', body: JSON.stringify({ramp: baseMoved() ? {state: bc, from: system, system: nextSystem(), colors, accent: accentHex(), css: bcStyle.textContent} : null})});
     const out = await res.json();
-    $('.saved').textContent = res.ok ? `Saved to _local/generated/${out.file}` : `Not saved: ${out.error}`;
+    $('.saved').textContent = res.ok ? `Saved · ${out.file}` : `Not saved: ${out.error}`;
   }, 400);
-};
+}
 const stopMsg = res => { if (res.hit) status.textContent = `Stopped at the contrast limit: ${res.hit.tx} on ${res.hit.bg} would drop below 4.5:1.`; };
 const bcChanged = () => { applyBase(); showBase(); saveBase(); current && renderEditor(); };
 rpBody.addEventListener('input', e => {
   const el = e.target, t = theme();
-  if (el.classList.contains('bc-pick')) bc.base = el.value;
+  if (el.classList.contains('bc-pick')) { remember('bc-pick'); bc.base = el.value; }
   else if (el.dataset.bc) {
     const k = el.dataset.bc, step = +el.step;
-    // Hue, tint and paper change every grey at once, so the stopper checks both themes.
+    remember(`bc:${k}`);
+    // Tint and paper change every grey at once, so the stop checks both themes.
     const res = ['tint', 'paper'].includes(k) ? guardedMove(v => (bc[k] = v), bc[k], +el.value, step, ['light', 'dark']) : (bc[k] = +el.value, {value: +el.value});
     if (res.value !== +el.value) el.value = res.value;
     stopMsg(res);
   } else if (el.hasAttribute('data-l')) {
     const key = el.closest('.rp-row').dataset.key, L = bc.l[t];
+    remember(`bc-l:${key}`);
     const res = guardedMove(v => (L[key] = v), L[key], +el.value, 0.001, [t]);
     if (res.value !== +el.value) el.value = res.value;
     stopMsg(res);
-  } else if (el.classList.contains('bc-fam')) bc.famFollow = el.checked;
+  } else if (el.classList.contains('bc-fam')) { remember(); bc.famFollow = el.checked; }
   else return;
   bcChanged();
 });
 rpBody.addEventListener('change', e => {
   if (!e.target.classList.contains('bc-hex')) return;
   const v = e.target.value.trim().toLowerCase();
-  if (/^#[0-9a-f]{6}$/.test(v)) { bc.base = v; bcChanged(); }
+  if (/^#[0-9a-f]{6}$/.test(v)) { remember(); bc.base = v; bcChanged(); }
 });
 rpBody.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.closest('.bc-dots')) bc.accH = b.dataset.h === 'follow' ? null : +b.dataset.h;
-  else if (b.classList.contains('rp-reset')) { const key = b.closest('.rp-row').dataset.key, f = freshBase(); for (const th of ['light', 'dark']) bc.l[th][key] = f.l[th][key]; }
-  else if (b.classList.contains('rp-reset-all')) bc = freshBase();
+  if (b.classList.contains('rp-reset')) { remember(); const key = b.closest('.rp-row').dataset.key, f = freshBase(); for (const th of ['light', 'dark']) bc.l[th][key] = f.l[th][key]; }
+  else if (b.classList.contains('rp-reset-all')) { remember(); bc = freshBase(); }
   else return;
   bcChanged();
   if (b.classList.contains('rp-reset-all')) status.textContent = 'Back to the site’s colors.';
 });
 const rampBox = $('.ramp');
-try { rampBox.open = sessionStorage.getItem('tweak-panel-ramp-open') === '1'; } catch {}
-rampBox.ontoggle = () => { try { sessionStorage.setItem('tweak-panel-ramp-open', rampBox.open ? '1' : ''); } catch {} };
+keepOpen(rampBox, 'tweak-panel-ramp-open');
 applyBase();
 buildBase();
 // A theme flip swaps which theme the lightness sliders edit.
@@ -1037,20 +1056,20 @@ const shInk = () => `light-dark(rgb(${sh.tint ? '65 73 88' : '0 0 0'} / ${r2(1 /
 const shCss = () => `:root {\n  --shadow-ink: ${shInk()};\n${LEVELS.map(l => `  ${l.name}:\n    ${shValue(l.key).split(', 0').join(',\n    0')};`).join('\n')}\n}\n/* Cover grid hover: ${sh.hover === 'mid' ? '--shadow' : '--shadow-high'} */`;
 const shStyle = Object.assign(document.createElement('style'), {id: 'tweak-panel-shadows'});
 document.head.append(shStyle);
-const applyShadows = () => {
+function applyShadows() {
   if (!sh.on) return (shStyle.textContent = '');
   const decl = [`--shadow-ink: ${shInk()} !important;`];
   for (const l of LEVELS) for (const v of l.vars) decl.push(`${v}: ${shValue(l.key)} !important;`);
   for (const v of HOVER_VARS) decl.push(`${v}: ${shValue(sh.hover)} !important;`);
   // Component variables are set on their own element, so every element gets the overrides, not just the root.
   shStyle.textContent = `:root, :root * { ${decl.join(' ')} }`;
-};
+}
 const shBody = $('.sh-body');
 const shq = q => shBody.querySelector(q);
-const shSlider = (path, label, min, max, step, unit) => `<div class="ctl"><span class="prop">${label}</span><span class="val" data-out="${path}"></span><input type="range" data-path="${path}" min="${min}" max="${max}" step="${step}"></div>`;
+const shSlider = (path, label, min, max, step) => `<div class="ctl"><span class="prop">${label}</span><span class="val" data-out="${path}"></span><input type="range" data-path="${path}" min="${min}" max="${max}" step="${step}"></div>`;
 const shGet = path => path.split('.').reduce((o, k) => o[k], sh);
 const shSet = (path, v) => { const ks = path.split('.'), last = ks.pop(); ks.reduce((o, k) => o[k], sh)[last] = v; };
-const buildShadows = () => {
+function buildShadows() {
   shBody.innerHTML = `
     <div class="seg"><button class="sh-mode" data-on="0">Today’s shadows</button><button class="sh-mode" data-on="1">Three levels</button></div>
     <div class="el-text">Flip between the two to compare on this page. Both themes follow the same sliders; dark is the light strength × the dark factor, in black.</div>
@@ -1061,8 +1080,8 @@ const buildShadows = () => {
     <div class="ctl"><span class="prop">cover hover goes to</span><select class="sh-hover"><option value="mid">Default</option><option value="high">High</option></select></div>
     <button class="link sh-reset">Back to the starting values</button>`;
   showShadows();
-};
-const showShadows = () => {
+}
+function showShadows() {
   shBody.querySelectorAll('.sh-mode').forEach(b => b.setAttribute('aria-pressed', String(!!+b.dataset.on === sh.on)));
   shBody.querySelectorAll('input[type=range]').forEach(i => { i.value = shGet(i.dataset.path); i.disabled = !sh.on; });
   shBody.querySelectorAll('[data-out]').forEach(o => (o.textContent = shGet(o.dataset.out)));
@@ -1070,34 +1089,32 @@ const showShadows = () => {
   shq('.sh-hover').value = sh.hover; shq('.sh-hover').disabled = !sh.on;
   $('.sh-state').textContent = sh.on ? '· three levels' : '';
   refreshResetAll();
-};
+}
 let shTimer;
-const saveShadows = () => {
+function saveShadows() {
   clearTimeout(shTimer);
   $('.saved').textContent = 'Saving…';
   shTimer = setTimeout(async () => {
     const res = await fetch('/__tweaks/shadows', {method: 'POST', body: JSON.stringify({shadows: sh.on ? {state: sh, css: shCss()} : null})});
     const out = await res.json();
-    $('.saved').textContent = res.ok ? `Saved to _local/generated/${out.file}` : `Not saved: ${out.error}`;
+    $('.saved').textContent = res.ok ? `Saved · ${out.file}` : `Not saved: ${out.error}`;
   }, 400);
-};
+}
 shBody.addEventListener('input', e => {
   const el = e.target;
-  if (el.dataset.path) shSet(el.dataset.path, +el.value);
-  else if (el.classList.contains('sh-tint')) sh.tint = el.checked;
-  else if (el.classList.contains('sh-hover')) sh.hover = el.value;
+  if (el.dataset.path) { remember(`sh:${el.dataset.path}`); shSet(el.dataset.path, +el.value); }
+  else if (el.classList.contains('sh-tint')) { remember(); sh.tint = el.checked; }
+  else if (el.classList.contains('sh-hover')) { remember(); sh.hover = el.value; }
   else return;
   applyShadows(); showShadows(); saveShadows();
 });
 shBody.addEventListener('click', e => {
-  if (e.target.classList.contains('sh-mode')) sh.on = !!+e.target.dataset.on;
-  else if (e.target.classList.contains('sh-reset')) sh = {...freshShadows(), on: sh.on};
+  if (e.target.classList.contains('sh-mode')) { remember(); sh.on = !!+e.target.dataset.on; }
+  else if (e.target.classList.contains('sh-reset')) { remember(); sh = {...freshShadows(), on: sh.on}; }
   else return;
   applyShadows(); showShadows(); saveShadows();
 });
-const shBox = $('.shadows');
-try { shBox.open = sessionStorage.getItem('tweak-panel-shadows-open') === '1'; } catch {}
-shBox.ontoggle = () => { try { sessionStorage.setItem('tweak-panel-shadows-open', shBox.open ? '1' : ''); } catch {} };
+keepOpen($('.shadows'), 'tweak-panel-shadows-open');
 applyShadows();
 buildShadows();
 
@@ -1109,8 +1126,8 @@ const cmCard = () => document.querySelector('.cover-meta, .media-meta');
 const cmFromCss = () => {
   const el = cmCard(), fallback = {lLight: 0.94, cLight: 0.02, lDark: 0.15, cDark: 0.025, leaderFade: 40, leaderGap: 0.5};
   if (!el) return fallback;
-  const cs = getComputedStyle(el);
-  return Object.fromEntries(Object.entries(CM_VARS).map(([k, v]) => { const n = parseFloat(cs.getPropertyValue(v)); return [k, Number.isFinite(n) ? n : fallback[k]]; }));
+  const c = getComputedStyle(el);
+  return Object.fromEntries(Object.entries(CM_VARS).map(([k, v]) => { const n = parseFloat(c.getPropertyValue(v)); return [k, Number.isFinite(n) ? n : fallback[k]]; }));
 };
 const CM_START = cmFromCss();
 let cm = {...CM_START, ...(savedCoverCard?.state || {})};
@@ -1118,10 +1135,10 @@ const cmMoved = () => Object.keys(CM_VARS).some(k => cm[k] !== CM_START[k]);
 const cmCss = () => `/* --card-l-* sit on :root in media-meta.css, the rest on .cover-meta in cover.css */\n.cover-meta {\n${Object.entries(CM_VARS).map(([k, v]) => `  ${v}: ${cmVal(k)};`).join('\n')}\n}`;
 const cmStyle = Object.assign(document.createElement('style'), {id: 'tweak-panel-cover-card'});
 document.head.append(cmStyle);
-const applyCoverCard = () => (cmStyle.textContent = cmMoved() ? `.cover-meta, .media-meta { ${Object.entries(CM_VARS).map(([k, v]) => `${v}: ${cmVal(k)} !important;`).join(' ')} }` : '');
+function applyCoverCard() { cmStyle.textContent = cmMoved() ? `.cover-meta, .media-meta { ${Object.entries(CM_VARS).map(([k, v]) => `${v}: ${cmVal(k)} !important;`).join(' ')} }` : ''; }
 const cmBody = $('.cm-body');
 const cmSlider = (key, label, min, max, step) => `<div class="ctl" data-key="${key}"><span class="prop">${label} <button class="link cm-undo" data-key="${key}">reset</button></span><span class="val" data-out="${key}"></span><input type="range" data-key="${key}" min="${min}" max="${max}" step="${step}"></div>`;
-const buildCoverCard = () => {
+function buildCoverCard() {
   cmBody.innerHTML = `
     <div class="el-text">The card under a jam, book or film takes its cover's hue (the duotone family); these set how light it is and how much color it carries, in each theme. The page is 0.967 light and 0.199 dark.</div>
     ${cmCard() ? '' : '<div class="el-text"><strong>No cover card on this page.</strong> Open a jam, book or film to see it.</div>'}
@@ -1136,7 +1153,7 @@ const buildCoverCard = () => {
     <div class="el-text cm-read"></div>
     <button class="link cm-reset">Back to the site’s values</button>`;
   showCoverCard();
-};
+}
 const cmRead = () => {
   const el = cmCard(), out = cmBody.querySelector('.cm-read');
   if (!el || !out) return;
@@ -1145,27 +1162,27 @@ const cmRead = () => {
   const text = el.querySelector('dd, p'), label = el.querySelector('dt');
   out.textContent = `${theme()} theme, ${el.dataset.coverColor || 'no'} family: card ${toHex(getComputedStyle(el).backgroundColor)}, ${luminance(bg) < luminance(page) ? 'darker' : 'lighter'} than the page by ${ratio(bg, page)}:1` + (text ? ` · text ${ratio(toRgba(getComputedStyle(text).color), bg)}:1` : '') + (label ? ` · labels ${ratio(toRgba(getComputedStyle(label).color), bg)}:1` : '');
 };
-const showCoverCard = () => {
+function showCoverCard() {
   cmBody.querySelectorAll('input[type=range]').forEach(i => (i.value = cm[i.dataset.key]));
   cmBody.querySelectorAll('[data-out]').forEach(o => (o.textContent = cmVal(o.dataset.out)));
   cmBody.querySelectorAll('.ctl[data-key]').forEach(c => c.classList.toggle('changed', cm[c.dataset.key] !== CM_START[c.dataset.key]));
   $('.cm-state').textContent = cmMoved() ? '· moved' : '';
   cmRead();
   refreshResetAll();
-};
+}
 let cmTimer;
-const saveCoverCard = () => {
+function saveCoverCard() {
   clearTimeout(cmTimer);
   $('.saved').textContent = 'Saving…';
   cmTimer = setTimeout(async () => {
     const res = await fetch('/__tweaks/cover-card', {method: 'POST', body: JSON.stringify({coverCard: cmMoved() ? {state: cm, from: CM_START, css: cmCss()} : null})});
     const out = await res.json().catch(() => ({error: 'restart the tweak panel (npm run tweaks) to save the cover card'}));
-    $('.saved').textContent = res.ok && out.file ? `Saved to _local/generated/${out.file}` : `Not saved: ${out.error}`;
+    $('.saved').textContent = res.ok && out.file ? `Saved · ${out.file}` : `Not saved: ${out.error}`;
   }, 400);
-};
+}
 cmBody.addEventListener('input', e => {
   const el = e.target;
-  if (el.type === 'range') { cm[el.dataset.key] = +el.value; applyCoverCard(); showCoverCard(); saveCoverCard(); }
+  if (el.type === 'range') { remember(`cm:${el.dataset.key}`); cm[el.dataset.key] = +el.value; applyCoverCard(); showCoverCard(); saveCoverCard(); }
   else if (el.classList.contains('cm-family')) {
     const card = cmCard();
     if (!card) return;
@@ -1176,16 +1193,16 @@ cmBody.addEventListener('input', e => {
   }
 });
 cmBody.addEventListener('click', e => {
-  if (e.target.classList.contains('cm-undo')) cm[e.target.dataset.key] = CM_START[e.target.dataset.key];
-  else if (e.target.classList.contains('cm-reset')) cm = {...CM_START};
+  if (e.target.classList.contains('cm-undo')) { remember(); cm[e.target.dataset.key] = CM_START[e.target.dataset.key]; }
+  else if (e.target.classList.contains('cm-reset')) { remember(); cm = {...CM_START}; }
   else return;
   applyCoverCard(); showCoverCard(); saveCoverCard();
 });
 // The theme switch fades the colors, so read again once it has settled.
 new MutationObserver(() => setTimeout(cmRead, 700)).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
 const cmBox = $('.cover-card');
-try { cmBox.open = sessionStorage.getItem('tweak-panel-cover-card-open') === '1'; } catch {}
-cmBox.ontoggle = () => { try { sessionStorage.setItem('tweak-panel-cover-card-open', cmBox.open ? '1' : ''); } catch {} cmRead(); };
+keepOpen(cmBox, 'tweak-panel-cover-card-open');
+cmBox.addEventListener('toggle', cmRead);
 applyCoverCard();
 buildCoverCard();
 
@@ -1198,33 +1215,32 @@ let cs = savedCluster?.state?.step || CS_START;
 const csMoved = () => cs !== CS_START;
 const csStyle = Object.assign(document.createElement('style'), {id: 'tweak-panel-cluster-space'});
 document.head.append(csStyle);
-const applyCluster = () => (csStyle.textContent = csMoved() ? `:root { --cluster-space: var(${cs}) !important; }` : '');
+function applyCluster() { csStyle.textContent = csMoved() ? `:root { --cluster-space: var(${cs}) !important; }` : ''; }
 const csBody = $('.cs-body');
-const showCluster = () => {
+function showCluster() {
   const i = CS_STEPS.indexOf(cs);
   csBody.innerHTML = `
     <div class="el-text">The gap between content clusters: above every section heading and between sections. The other two follow it: sections 1.5 times it, a heading to its content half of it. Paragraph spacing is separate.</div>
-    <div class="ctl${csMoved() ? ' changed' : ''}"><span class="prop">master <button class="link cs-undo">reset</button></span><span class="val">${cs}</span><input type="range" min="0" max="${CS_STEPS.length - 1}" step="1" value="${i}"></div>
+    <div class="ctl${csMoved() ? ' changed' : ''}"><span class="prop">master <button class="link cs-undo">reset</button></span><span class="val">${cs}</span><input type="range" min="0" max="${CS_STEPS.length - 1}" step="1" value="${i}" aria-label="Cluster spacing"></div>
     <div class="el-text">At ${innerWidth}px wide: clusters ${csPx('var(--cluster-space)')}px · sections ${csPx('var(--section-space)')}px · heading to content ${csPx('var(--heading-space)')}px${csMoved() ? ` (the site has ${CS_START})` : ''}.</div>`;
   $('.cs-state').textContent = csMoved() ? '· moved' : '';
   refreshResetAll();
-};
+}
 let csTimer;
-const saveCluster = () => {
+function saveCluster() {
   clearTimeout(csTimer);
   $('.saved').textContent = 'Saving…';
   csTimer = setTimeout(async () => {
     const res = await fetch('/__tweaks/cluster-space', {method: 'POST', body: JSON.stringify({clusterSpace: csMoved() ? {state: {step: cs}, from: CS_START, width: innerWidth} : null})});
     const out = await res.json().catch(() => ({error: 'restart the tweak panel (npm run tweaks) to save the cluster spacing'}));
-    $('.saved').textContent = res.ok && out.file ? `Saved to _local/generated/${out.file}` : `Not saved: ${out.error}`;
+    $('.saved').textContent = res.ok && out.file ? `Saved · ${out.file}` : `Not saved: ${out.error}`;
   }, 400);
-};
-csBody.addEventListener('input', e => { if (e.target.type !== 'range') return; cs = CS_STEPS[+e.target.value]; applyCluster(); showCluster(); saveCluster(); });
-csBody.addEventListener('click', e => { if (!e.target.classList.contains('cs-undo')) return; cs = CS_START; applyCluster(); showCluster(); saveCluster(); });
+}
+csBody.addEventListener('input', e => { if (e.target.type !== 'range') return; remember('cs'); cs = CS_STEPS[+e.target.value]; applyCluster(); showCluster(); saveCluster(); });
+csBody.addEventListener('click', e => { if (!e.target.classList.contains('cs-undo')) return; remember(); cs = CS_START; applyCluster(); showCluster(); saveCluster(); });
 addEventListener('resize', () => showCluster());
 const csBox = $('.cluster-space');
-try { csBox.open = sessionStorage.getItem('tweak-panel-cluster-space-open') === '1'; } catch {}
-csBox.ontoggle = () => { try { sessionStorage.setItem('tweak-panel-cluster-space-open', csBox.open ? '1' : ''); } catch {} };
+keepOpen(csBox, 'tweak-panel-cluster-space-open');
 applyCluster();
 showCluster();
 
@@ -1232,14 +1248,13 @@ $('.reset-everything').onclick = resetEverything;
 panelReady = true;
 refreshResetAll();
 
-// The stopper is on unless it was turned off here before.
-try { stopBox().checked = localStorage.getItem('tweak-panel-stop') !== 'off'; } catch { stopBox().checked = true; }
-stopBox().onchange = () => { try { localStorage.setItem('tweak-panel-stop', stopOn() ? 'on' : 'off'); } catch {} };
 const toggle = $('.toggle');
 const setOpen = open => {
   panel.hidden = !open;
-  layer.hidden = !open;
+  if (!open) setPicking(false);
+  showLayer();
   try { sessionStorage.setItem('tweak-panel-open', open ? '1' : ''); } catch {}
 };
 toggle.onclick = () => setOpen(panel.hidden);
+setTab(tab);
 try { setOpen(!!sessionStorage.getItem('tweak-panel-open')); } catch { setOpen(false); }
