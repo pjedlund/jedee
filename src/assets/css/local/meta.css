@@ -41,8 +41,10 @@
 /* The title's first line starts near its capitals, so the eyebrow sits close to them rather than over the empty space above. */
 .meta + h1,
 .meta + hgroup > h1:first-child {
+  --meta-title-gap: 0.11em; /* the date line's distance from the capitals, in the title's em: 0 is flush, about 0.22em the old gap */
+
   text-box: trim-start cap alphabetic;
-  padding-block-start: 0.11em; /* half the space the trim and the flat line height take away */
+  padding-block-start: var(--meta-title-gap);
 }
 
 /* The wiki keeps its date line just under the title. */
