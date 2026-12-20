@@ -1,7 +1,7 @@
 // Tweak panel UI, injected into every page by server.js. Lives in a shadow root so site CSS and panel CSS never meet.
 // Two tabs: Pick sets which token a picked element uses; Adjust changes what the site-wide tokens are worth. ⌘Z / ⇧⌘Z undo and redo both.
 const PAGE = location.pathname;
-const [tokens, saved, savedScale, savedRamp, savedShadows, system, savedCoverCard, savedCluster, savedButtons] = await Promise.all([fetch('/__tweaks/tokens').then(r => r.json()), fetch(`/__tweaks/list?page=${encodeURIComponent(PAGE)}`).then(r => r.json()), fetch('/__tweaks/scale').then(r => r.json()), fetch('/__tweaks/ramp').then(r => r.json()), fetch('/__tweaks/shadows').then(r => r.json()), fetch('/__tweaks/system').then(r => r.json()), fetch('/__tweaks/cover-card').then(r => (r.ok ? r.json() : null)).catch(() => null), fetch('/__tweaks/cluster-space').then(r => (r.ok ? r.json() : null)).catch(() => null), fetch('/__tweaks/buttons').then(r => (r.ok ? r.json() : null)).catch(() => null)]);
+const [tokens, saved, savedScale, savedRamp, savedShadows, system, savedCoverCard, savedCluster, savedButtons, savedTables] = await Promise.all([fetch('/__tweaks/tokens').then(r => r.json()), fetch(`/__tweaks/list?page=${encodeURIComponent(PAGE)}`).then(r => r.json()), fetch('/__tweaks/scale').then(r => r.json()), fetch('/__tweaks/ramp').then(r => r.json()), fetch('/__tweaks/shadows').then(r => r.json()), fetch('/__tweaks/system').then(r => r.json()), fetch('/__tweaks/cover-card').then(r => (r.ok ? r.json() : null)).catch(() => null), fetch('/__tweaks/cluster-space').then(r => (r.ok ? r.json() : null)).catch(() => null), fetch('/__tweaks/buttons').then(r => (r.ok ? r.json() : null)).catch(() => null), fetch('/__tweaks/tables').then(r => (r.ok ? r.json() : null)).catch(() => null)]);
 let entries = saved; // [{selector, label, text, width, tweaks: {prop: {from, to, token, exact?}}, note}]
 let current = null; // {entry, el, base, used}
 
@@ -308,7 +308,7 @@ shadow.innerHTML = `
   .actions { display: flex; gap: 12px; margin-block-start: 6px; }
   .scale { margin-block-start: 10px; padding: 8px 10px; border-radius: 6px; background: var(--tp-surface); }
   .scale summary { cursor: pointer; font-weight: 600; }
-  .sc-state, .rp-state, .sh-state, .cs-state, .cm-state, .bt-state { font-weight: 400; color: var(--tp-accent); font-size: 11px; }
+  .sc-state, .rp-state, .sh-state, .cs-state, .cm-state, .bt-state, .tb-state { font-weight: 400; color: var(--tp-accent); font-size: 11px; }
   .scale-body, .ramp-body { display: grid; gap: 8px; margin-block-start: 8px; }
   .ctl { display: grid; grid-template-columns: 1fr auto; gap: 0 6px; padding-block: 3px; }
   .ctl.changed .prop { color: var(--tp-accent); font-weight: 600; }
@@ -398,6 +398,7 @@ shadow.innerHTML = `
       <details class="scale cluster-space"><summary>Cluster spacing <span class="cs-state"></span></summary><div class="scale-body cs-body"></div></details>
       <details class="scale shadows"><summary>Shadows <span class="sh-state"></span></summary><div class="scale-body sh-body"></div></details>
       <details class="scale buttons"><summary>Buttons <span class="bt-state"></span></summary><div class="scale-body bt-body"></div></details>
+      <details class="scale tables"><summary>Tables <span class="tb-state"></span></summary><div class="scale-body tb-body"></div></details>
       <details class="scale cover-card"><summary>Cover card <span class="cm-state"></span></summary><div class="scale-body cm-body"></div></details>
     </section>
   </div>
@@ -460,7 +461,7 @@ const save = () => {
 // --- Undo: a snapshot of everything the panel can change, taken before each change; a slider drag counts as one step.
 const past = [], future = [];
 let lastKey = '', lastAt = 0;
-const snap = () => JSON.stringify({entries, scale, bc, sh, cm, cs, bt});
+const snap = () => JSON.stringify({entries, scale, bc, sh, cm, cs, bt, tb});
 const refreshUndo = () => { $('.undo').disabled = !past.length; $('.redo').disabled = !future.length; };
 const remember = key => {
   const now = Date.now();
@@ -486,6 +487,7 @@ const restore = json => {
   if (differs(cm, s.cm)) { cm = s.cm; applyCoverCard(); showCoverCard(); saveCoverCard(); }
   if (differs(cs, s.cs)) { cs = s.cs; applyCluster(); showCluster(); saveCluster(); }
   if (differs(bt, s.bt)) { bt = s.bt; applyButtons(); showButtons(); saveButtons(); }
+  if (differs(tb, s.tb)) { tb = s.tb; applyTables(); showTables(); saveTables(); }
   if (current) {
     const {selector} = current.entry;
     current.entry = entries.find(e => e.selector === selector) || {...current.entry, tweaks: {}, note: ''};
@@ -735,7 +737,7 @@ function renderUsed() {
 let panelReady = false;
 function refreshResetAll() {
   if (!panelReady) return;
-  const any = !isToday() || baseMoved() || shOn() || cmMoved() || csMoved() || btMoved() || entries.some(e => Object.keys(e.tweaks).length);
+  const any = !isToday() || baseMoved() || shOn() || cmMoved() || csMoved() || btMoved() || tbMoved() || entries.some(e => Object.keys(e.tweaks).length);
   $('.reset-everything').hidden = !any;
 }
 function resetEverything() {
@@ -746,6 +748,7 @@ function resetEverything() {
   cm = {...CM_START}; applyCoverCard(); buildCoverCard(); saveCoverCard();
   cs = CS_START; applyCluster(); showCluster(); saveCluster();
   bt = freshButtons(); applyButtons(); showButtons(); saveButtons();
+  tb = {...TB_START}; applyTables(); showTables(); saveTables();
   for (const e of entries) { const el = find(e); if (el) unapply(el, e); e.tweaks = {}; }
   entries = entries.filter(e => e.note.trim());
   save();
@@ -1321,6 +1324,56 @@ const csBox = $('.cluster-space');
 keepOpen(csBox, 'tweak-panel-cluster-space-open');
 applyCluster();
 showCluster();
+
+// --- Tables: the cell padding values at the top of table.css, stepped through the space tokens and laid over every table.
+const TB_STEPS = ['--space-3xs', '--space-2xs', '--space-xs', '--space-xs-s', '--space-s', '--space-s-m', '--space-m', '--space-m-l', '--space-l', '--space-l-xl', '--space-xl'];
+const TB_PROPS = {block: {label: 'cell padding-block', prop: '--table-cell-padding-block', hint: 'above and below the text in every cell'}, inline: {label: 'cell padding-inline', prop: '--table-cell-padding-inline', hint: 'between columns, half on each side of a cell'}, edge: {label: 'edge padding', prop: '--table-edge-padding', also: '--table-popout-edge-padding', hint: 'the inset of the caption and the first and last columns'}};
+// The values as table.css writes them (var(--space-…)), read from the rule rather than the computed style, which resolves the var().
+const tbFromCss = () => {
+  const out = {block: '--space-xs', inline: '--space-s', edge: '--space-m-l'};
+  for (const sheet of document.styleSheets) {
+    let rules;
+    try { rules = sheet.cssRules; } catch { continue; }
+    for (const r of rules) {
+      if (r.selectorText !== '.table-wrapper') continue;
+      for (const [k, {prop}] of Object.entries(TB_PROPS)) { const m = r.style.getPropertyValue(prop).match(/--space-[\w-]+/); if (m) out[k] = m[0]; }
+    }
+  }
+  return out;
+};
+const TB_START = tbFromCss();
+let tb = {...TB_START, ...(savedTables?.state || {})};
+const tbMoved = () => Object.keys(TB_PROPS).some(k => tb[k] !== TB_START[k]);
+const tbStyle = Object.assign(document.createElement('style'), {id: 'tweak-panel-tables'});
+document.head.append(tbStyle);
+const tbCss = () => `.table-wrapper.table-wrapper {\n${Object.entries(TB_PROPS).filter(([k]) => tb[k] !== TB_START[k]).flatMap(([k, d]) => [d.prop, d.also].filter(Boolean).map(p => `  ${p}: var(${tb[k]});`)).join('\n')}\n}`;
+function applyTables() { tbStyle.textContent = tbMoved() ? tbCss() : ''; }
+const tbBody = $('.tb-body');
+function showTables() {
+  const count = document.querySelectorAll('.table-wrapper').length;
+  tbBody.innerHTML = `
+    <div class="el-text">Every table's cell spacing, from the values at the top of <code>table.css</code>. ${count ? `${count} table${count > 1 ? 's' : ''} on this page.` : 'No table on this page: open one with a table to see the change.'}</div>
+    ${Object.entries(TB_PROPS).map(([k, d]) => `<div class="ctl${tb[k] !== TB_START[k] ? ' changed' : ''}" data-key="${k}"><span class="prop" title="${d.hint}">${d.label} <button class="link tb-undo">reset</button></span><span class="val">${tb[k].replace('--space-', '')} · ${csPx(`var(${tb[k]})`)}px</span><input type="range" min="0" max="${TB_STEPS.length - 1}" step="1" value="${TB_STEPS.indexOf(tb[k])}" aria-label="${d.label}"></div>`).join('')}
+    <div class="el-text">Pixels at ${innerWidth}px wide.${tbMoved() ? ` The site has ${Object.keys(TB_PROPS).map(k => TB_START[k].replace('--space-', '')).join(' · ')}.` : ''}</div>`;
+  $('.tb-state').textContent = tbMoved() ? '· moved' : '';
+  refreshResetAll();
+}
+let tbTimer;
+function saveTables() {
+  clearTimeout(tbTimer);
+  $('.saved').textContent = 'Saving…';
+  tbTimer = setTimeout(async () => {
+    const res = await fetch('/__tweaks/tables', {method: 'POST', body: JSON.stringify({tables: tbMoved() ? {state: tb, from: TB_START, width: innerWidth, css: tbCss().replace('.table-wrapper.table-wrapper', '.table-wrapper')} : null})});
+    const out = await res.json().catch(() => ({error: 'restart the tweak panel (npm run tweaks) to save the table spacing'}));
+    $('.saved').textContent = res.ok && out.file ? `Saved · ${out.file}` : `Not saved: ${out.error}`;
+  }, 400);
+}
+tbBody.addEventListener('input', e => { if (e.target.type !== 'range') return; const k = e.target.closest('[data-key]').dataset.key; remember(`tb-${k}`); tb = {...tb, [k]: TB_STEPS[+e.target.value]}; applyTables(); showTables(); tbBody.querySelector(`[data-key="${k}"] input`).focus(); saveTables(); });
+tbBody.addEventListener('click', e => { if (!e.target.classList.contains('tb-undo')) return; const k = e.target.closest('[data-key]').dataset.key; remember(); tb = {...tb, [k]: TB_START[k]}; applyTables(); showTables(); saveTables(); });
+addEventListener('resize', () => showTables());
+keepOpen($('.tables'), 'tweak-panel-tables-open');
+applyTables();
+showTables();
 
 // --- Buttons: the --button-* values in button.css, laid over it inside the blocks layer, so small, icon and pill buttons keep the values they set.
 const BT_VARIANTS = [['default', 'Default', '.button', {}], ['primary', 'Primary', ".button[data-button-variant='primary']", {buttonVariant: 'primary'}], ['secondary', 'Secondary', ".button[data-button-variant='secondary']", {buttonVariant: 'secondary'}], ['tertiary', 'Tertiary', ".button[data-button-variant='tertiary']", {buttonVariant: 'tertiary'}], ['ghost', 'Ghost', '.button[data-ghost-button]', {ghostButton: ''}]].map(([key, label, sel, data]) => ({key, label, sel, data}));

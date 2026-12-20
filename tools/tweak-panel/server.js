@@ -93,6 +93,11 @@ export const toMarkdown = (store, date) => {
     out.push('', `Text contrast after the change, needs ${bt.needs}:`, '', ...Object.entries(bt.contrast).map(([kind, t]) => `- **${kind}:** light ${pair(t.light)} · dark ${pair(t.dark)}${[t.light.rest, t.light.hover, t.dark.rest, t.dark.hover].some(r => r < bt.needs) ? ' — **fails**' : ''}`));
     out.push('', 'New values for `button.css` (inside its `@layer blocks`):', '', '```css', bt.css, '```');
   }
+  const tb = store.tables;
+  if (tb) {
+    const names = {block: 'cell padding-block', inline: 'cell padding-inline', edge: 'edge padding'};
+    out.push('', '## Tables (whole site)', '', `Tried at ${tb.width}px wide.`, '', ...Object.entries(names).filter(([k]) => tb.state[k] !== tb.from[k]).map(([k, n]) => `- **${n}:** ${tb.from[k]} → ${tb.state[k]}`), '', 'New values for `.table-wrapper` in `table.css`:', '', '```css', tb.css, '```');
+  }
   for (const [page, entries] of Object.entries(store.pages)) {
     out.push('', `## \`${page}\``);
     entries.forEach((e, i) => {
@@ -140,7 +145,7 @@ const server = http.createServer((req, res) => {
   if (url.pathname === '/__tweaks/tokens') return send(res, 200, listTokens());
   if (url.pathname === '/__tweaks/system') return send(res, 200, readJson('colorSystem'));
   if (url.pathname === '/__tweaks/list') return send(res, 200, readStore(today()).pages[url.searchParams.get('page')] || []);
-  const siteWide = {'/__tweaks/scale': 'scale', '/__tweaks/ramp': 'ramp', '/__tweaks/shadows': 'shadows', '/__tweaks/cover-card': 'coverCard', '/__tweaks/cluster-space': 'clusterSpace', '/__tweaks/buttons': 'buttons'}[url.pathname];
+  const siteWide = {'/__tweaks/scale': 'scale', '/__tweaks/ramp': 'ramp', '/__tweaks/shadows': 'shadows', '/__tweaks/cover-card': 'coverCard', '/__tweaks/cluster-space': 'clusterSpace', '/__tweaks/buttons': 'buttons', '/__tweaks/tables': 'tables'}[url.pathname];
   if (siteWide && req.method === 'GET') return send(res, 200, readStore(today())[siteWide] || null);
   if ((url.pathname === '/__tweaks/save' || siteWide) && req.method === 'POST') {
     let body = '';
