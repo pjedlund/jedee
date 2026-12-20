@@ -238,7 +238,7 @@
 
 /* ---------- no-JS fallback ---------- */
 /* No button, so the <ul> is a row of wrapping pills under the breadcrumb and both header pins (breadcrumb.css) relax. Keep `:has(.mainnav)`: header.njk can omit the nav, and the cluster would then take a whole line for the theme toggle alone. */
-/* ⚠ Keep the row-relaxing rules inside scripting: none: with JS on, the button arrives a frame after first paint, and until then these would drop the hidden menu to a line of its own and shift the page 13px. */
+/* ⚠ Keep the row-relaxing rules inside scripting: none: with JS on, the button arrives a frame after first paint, and until then these would drop the hidden menu to a separate line and shift the page 13px. */
 @media (scripting: none) {
   .site-header .repel:has(.mainnav):not(:has(.menu-toggle)) {
     /* Relaxes breadcrumb.css's pin through repel's knob; outweighs .breadcrumb-bar. */

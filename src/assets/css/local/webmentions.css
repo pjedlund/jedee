@@ -76,6 +76,7 @@
   --webmention-link-weight: var(--font-semibold);
   --webmention-link-lit: var(--color-text-lit);
   --webmention-link-glow: var(--text-glow-lit);
+  --webmention-link-fade: 150ms;
   --webmention-reply-overhang: calc(var(--webmention-reply-avatar) - 1lh);
 
   font-size: var(--size-step-min-1);
@@ -119,7 +120,7 @@
 
 .webmention > .cluster a {
   text-decoration: none;
-  transition: color 150ms ease-out, text-shadow 150ms ease-out;
+  transition: color var(--webmention-link-fade) ease-out, text-shadow var(--webmention-link-fade) ease-out;
 }
 
 .webmention > .cluster a:is(:hover, :focus-visible) {
