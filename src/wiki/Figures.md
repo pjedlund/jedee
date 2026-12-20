@@ -1,7 +1,7 @@
 ---
 description: "The figure and figcaption elements, images that follow the site's light or dark theme, and where a caption sits relative to the text around it."
 date: 2026-09-29
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 A `<figure>` holds content that the text refers to but that could move elsewhere without breaking the reading order: an image, a diagram, a code listing, a table. Its `<figcaption>` labels it, and becomes the figure's accessible name, so a screen reader announces the caption when it reaches the figure ([MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/figure)). The caption is not a replacement for the image's `alt`: the alt says what the image shows, the caption says why it is there. See [[Alt text]].
@@ -153,16 +153,18 @@ figure[data-wiki-mockup] > :not(figcaption) {
 
 ### A window around a real screenshot
 
-A screenshot of a real page, like the tweak panel on [[Tuning in the browser]], is cut out of a longer page, so its top and bottom edges run through lines of text. Left bare, those edges look like a mistake. Marked `data-wiki-window`, the figure draws a plain browser window around the shot instead: a bar with three dots above it and a thin border with rounded corners, so the cut edges read as the window's edges, the way a scrolled page looks. The window is drawn by `wiki.css` from theme colors (`--color-bg-low` for the bar, `--color-line-strong` for the dots, `--stroke` for the border), so it follows light and dark, and the PNG stays a plain screenshot.
+A screenshot of a real page, like the tweak panel on [[Tuning in the browser]], is cut out of a longer page, so its top and bottom edges run through lines of text. Left bare, those edges look like a mistake. A `<div data-wiki-window>` around the image draws a plain browser window instead: a bar with three dots above it and a thin border with rounded corners, so the cut edges read as the window's edges, the way a scrolled page looks. The figure is a `data-wiki-mockup`, so the window sits on the same darker panel as the other figures. The window is drawn by `wiki.css` from theme colors (`--color-bg` for the bar, so it stands out on the panel, `--color-line-strong` for the dots, `--stroke` for the border), so it follows light and dark, and the PNG stays a plain screenshot.
 
 ```html
-<figure class="feature" data-wiki-window>
+<figure class="feature" data-wiki-mockup>
+  <div data-wiki-window>
   <img src="/assets/images/wiki/tweak-panel-pick.png" alt="…">
+  </div>
   <figcaption>…</figcaption>
 </figure>
 ```
 
-The bar is the figure's `::before`, placed in the first row of the breakout subgrid; the dots are three `radial-gradient` layers on its background. The rule on the image sets its border and radius but leaves `display` alone, because the dark twin is hidden with `display: none` and a `display: block` there shows both pictures at once.
+The bar is the div's `::before`; the dots are three `radial-gradient` layers on its background. `shoot-wiki.js` also cuts the shot in the gaps between blocks rather than through a line of text: it starts just under the paragraph above the picked heading, stops just under the last block that fits, and resizes the window to that height so the panel's footer stays in the picture. The rule on the image sets its border and radius but leaves `display` alone, because the dark twin is hidden with `display: none` and a `display: block` there shows both pictures at once.
 
 ⚠ A mockup loads the site's compiled stylesheets by name, so splitting a stylesheet breaks the mockups that load it without an error: they keep the first file and lose the rest. The search and place-map mockups ran on half their CSS for a day after one such split, and it only showed when they were re-shot.
 

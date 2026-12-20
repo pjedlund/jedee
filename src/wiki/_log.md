@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-20] enrich | Figures: the window on the mockup panel
+
+The tweak panel pictures on [[Tuning in the browser]] now sit in their window on the darker mockup panel, and the shoot cuts between blocks so no line of text is cut. [[Figures]] updated. Earlier the same day, a lint pass: `mockups:check` counts a squeezed-to-nothing side as empty, the [[Webmentions]] page says the date carries the arrow too, and six wordings changed.
+
 ## [2026-12-19] enrich | Tuning in the browser: the HTML excerpt
 
 The Pick tab shows the HTML around a picked element, one line per element, and a line picks its element. [[Tuning in the browser]] updated.

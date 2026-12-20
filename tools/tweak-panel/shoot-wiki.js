@@ -34,9 +34,26 @@ for (const scheme of ['light', 'dark']) {
     await wait(800);
     sr.querySelector('.body').scrollTop = 0;
     const left = Math.max(0, Math.floor(h.getBoundingClientRect().left) - 48);
-    // ⚠ A screenshot clip counts from the top of the document, not the window.
-    return {x: left, y: scrollY, width: innerWidth - left, height: innerHeight};
+    // Top and bottom edges fall in the gaps between blocks, so no line of text is cut.
+    const box = el => { const r = el.getBoundingClientRect(); return {top: r.top + scrollY, bottom: r.bottom + scrollY}; };
+    const prev = h.previousElementSibling;
+    const top = Math.round(prev ? box(prev).bottom + Math.min(16, (box(h).top - box(prev).bottom) / 4) : box(h).top - 140);
+    let bottom = top + 600;
+    for (let el = h; el; el = el.nextElementSibling) {
+      const b = box(el);
+      if (b.bottom > top + innerHeight) break;
+      const next = el.nextElementSibling;
+      bottom = b.bottom + (next ? Math.min(24, (box(next).top - b.bottom) / 2) : 24);
+    }
+    return {x: left, y: top, width: innerWidth - left, height: Math.round(bottom - top)};
   });
+  // The window is resized to the cut, so the panel's footer sits at the bottom of the picture.
+  await page.setViewport({width: 1440, height: clip.height, deviceScaleFactor: 2});
+  await page.evaluate(async y => {
+    scrollTo({top: y, behavior: 'instant'});
+    await new Promise(r => setTimeout(r, 500));
+    document.querySelector('#tweak-panel-host').shadowRoot.querySelector('.body').scrollTop = 0;
+  }, clip.y);
   const sfx = scheme === 'dark' ? '-dark' : '';
   await page.screenshot({path: `${out}/tweak-panel-pick${sfx}.png`, clip});
   // The Adjust tab with Colors open, showing the tokens the picked heading uses.
