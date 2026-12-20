@@ -102,7 +102,7 @@
 .design-system .colors li p {
   padding: var(--space-xs) var(--space-s) var(--space-s);
   font-size: var(--size-step-min-2);
-  line-height: var(--leading-flat);
+  line-height: var(--leading-fine);
   overflow-wrap: anywhere;
 }
 
@@ -248,7 +248,7 @@
 }
 
 .design-system .space {
-  background-color: var(--color-text);
+  background-color: color-mix(in oklab, var(--color-accent) 35%, var(--color-bg)); /* a muted accent, like the layout grid's */
   display: block;
   block-size: var(--space-sample);
   inline-size: var(--space-sample);

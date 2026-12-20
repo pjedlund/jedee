@@ -50,7 +50,7 @@
     "bg-low": {"light": {"l": 0.936, "k": 0.09, "hue": "paper"}, "dark": {"l": 0.159, "k": 0.22, "hue": "ink"}},
     "bg": {"light": {"l": 0.967, "k": 0.087, "hue": "paper"}, "dark": {"l": 0.199, "k": 0.23, "hue": "ink"}},
     "bg-high": {"light": {"l": 0.982, "k": 0.043, "hue": "paper"}, "dark": {"l": 0.255, "k": 0.21, "hue": "ink"}},
-    "bg-higher": {"light": {"l": 1, "k": 0, "hue": "ink"}, "dark": {"l": 0.351, "k": 0.27, "hue": "ink"}},
+    "bg-higher": {"light": {"l": 1, "k": 0, "hue": "ink"}, "dark": {"l": 0.274, "k": 0.27, "hue": "ink"}},
     "text-strong": {"light": {"l": 0.443, "k": 1, "hue": "ink"}, "dark": {"l": 0.967, "k": 0.087, "hue": "paper"}},
     "text": {"light": {"l": 0.443, "k": 1, "hue": "ink"}, "dark": {"l": 0.838, "k": 0.12, "hue": "ink"}},
     "text-muted": {"light": {"l": 0.517, "k": 0.85, "hue": "ink"}, "dark": {"l": 0.724, "k": 0.12, "hue": "ink"}},

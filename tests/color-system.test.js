@@ -12,7 +12,7 @@ const close = (got, want, label) => assert.ok(steps(got, want) <= 1, `${label}: 
 // Today's lean greys (2026-12-04), worked out from variables.css before the system existed.
 const TODAY = {
   light: { 'bg-low': '#eaeae8', bg: '#f4f4f2', 'bg-high': '#f9f9f8', 'bg-higher': '#ffffff', 'text-strong': '#495464', text: '#495464', 'text-muted': '#5f6977', 'text-faint': '#9298a1', line: '#d5d6ce', 'line-strong': '#acaeb1' },
-  dark: { 'bg-low': '#0c0d10', bg: '#141619', 'bg-high': '#212326', 'bg-higher': '#383b3f', 'text-strong': '#f4f4f2', text: '#c8cacc', 'text-muted': '#a4a6a8', 'text-faint': '#707275', line: '#222423', 'line-strong': '#44484d' }
+  dark: { 'bg-low': '#0c0d10', bg: '#141619', 'bg-high': '#212326', 'bg-higher': '#25282b', 'text-strong': '#f4f4f2', text: '#c8cacc', 'text-muted': '#a4a6a8', 'text-faint': '#707275', line: '#222423', 'line-strong': '#44484d' }
 }
 
 test('every lean grey role matches today in light and dark', () => {
