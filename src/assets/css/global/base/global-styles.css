@@ -74,7 +74,7 @@ h6 {
 
 h1 {
   font-size: var(--size-step-6);
-  line-height: var(--leading-extrafine);
+  line-height: var(--leading-flat);
 }
 
 h2 {
