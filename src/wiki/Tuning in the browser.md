@@ -75,9 +75,9 @@ btStyle.textContent = `@layer blocks {\n${btCss()}\n}`;
 
 A rule there comes later in the `blocks` layer than `button.css`, so it wins at the same specificity and loses to a more specific one. A shared padding on `.button` therefore leaves the small and icon buttons with the padding they set for themselves, as an edit to `button.css` would. The section shows text contrast for every kind, at rest and on hover, in both themes at once: hidden sample buttons sit in two wrappers set to `color-scheme: light` and `dark`, and `light-dark()` resolves inside each. It counts 4.5:1 as the pass mark, because a button's `step-0` text is under 24px on narrow screens. A checkbox shows every button on the page as hovered, since the panel otherwise reads and shows elements at rest.
 
-⌘Z and ⇧⌘Z undo and redo every change in either tab. A snapshot of everything the panel can change is taken before each change, and a slider drag counts as one step. Inside a note's text field the keys keep the field's own undo. Esc stops picking, then deselects.
+<kbd><kbd>⌘</kbd><kbd>Z</kbd></kbd> and <kbd><kbd>Shift</kbd><kbd>⌘</kbd><kbd>Z</kbd></kbd> undo and redo every change in either tab. A snapshot of everything the panel can change is taken before each change, and a slider drag counts as one step. Inside a note's text field the keys keep the field's own undo. <kbd>Esc</kbd> stops picking, then deselects.
 
-The panel has its own size, set with A− and A+ and kept between visits. It also undoes the browser's page zoom, so ⌘+ grows the site and leaves the panel alone. Chrome reports page zoom as a change in `devicePixelRatio`, which the panel divides out with CSS `zoom`; Safari doesn't, so there the panel zooms with the page.
+The panel has its own size, set with A− and A+ and kept between visits. It also undoes the browser's page zoom, so <kbd><kbd>⌘</kbd><kbd>+</kbd></kbd> grows the site and leaves the panel alone. Chrome reports page zoom as a change in `devicePixelRatio`, which the panel divides out with CSS `zoom`; Safari doesn't, so there the panel zooms with the page.
 
 ### Where the values go
 
