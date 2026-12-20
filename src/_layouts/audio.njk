@@ -85,8 +85,8 @@ schema: BlogPosting
         <ul class="media-downloads | cluster" role="list">
           {% for dl in audio.downloads %}
           <li>
-            <a class="button no-indicator" href="{{ dl.url }}" rel="enclosure" download>
-              {{ dl.label }}
+            <a class="button no-indicator" data-button-radius="pill" href="{{ dl.url }}" rel="enclosure" download>
+              {% svg "misc/download" %}{{ dl.label }}
             </a>
           </li>
           {% endfor %}

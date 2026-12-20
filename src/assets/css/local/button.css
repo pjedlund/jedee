@@ -14,10 +14,10 @@
   --button-radius: var(--border-radius-medium);
   --button-corner: squircle;
   --button-gap: var(--space-2xs);
-  --button-padding: var(--space-xs) var(--space-m);
+  --button-padding: var(--space-s) var(--space-l);
   --button-font-family: var(--font-base);
   --button-font-weight: var(--font-regular);
-  --button-font-size: var(--size-step-0);
+  --button-font-size: var(--size-step-min-1);
   --button-text-transform: none;
   --button-tracking: normal;
   --focus-color: var(--color-text); /* not currentColor: on a filled variant that is the button text, nearly the page color, so the ring vanishes */
