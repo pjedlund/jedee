@@ -12,6 +12,9 @@
   max-inline-size: none;
   font-size: var(--size-step-min-1);
   color: var(--meta-color);
+  /* ⚠ The trimmed title's line box reaches up over this line: without this it covers the links' lower edge, their focus ring and their hover. */
+  position: relative;
+  z-index: 1;
 }
 
 .meta a {
