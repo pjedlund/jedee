@@ -14,7 +14,7 @@ Most sites draw it with `outline`, for a reason worth knowing: unlike `border`, 
 - `contain: paint` or `contain: content`
 - anything else establishing a paint-clipping context
 
-Put a focusable child that fills its container inside one of those, give it an outset ring, and the ring lands just past the clip edge and vanishes. **Any box that paint-contains its content and holds a focusable child filling it needs an *inset* focus ring instead.** This is a silent accessibility failure — nothing errors, nothing looks wrong in the stylesheet, and a keyboard user simply sees nothing when they tab to the control. It is invisible in code review and obvious the moment you press Tab, which is why the check has to happen in a browser.
+Put a focusable child that fills its container inside one of those, give it an outset ring, and the ring lands just past the clip edge and vanishes. **Any box that paint-contains its content and holds a focusable child filling it needs an *inset* focus ring instead.** This is a silent accessibility failure — nothing errors, nothing looks wrong in the stylesheet, and a keyboard user simply sees nothing when they tab to the control. It is invisible in code review and obvious the moment you press <kbd>Tab</kbd>, which is why the check has to happen in a browser.
 
 ## In jedee
 

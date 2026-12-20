@@ -7,7 +7,7 @@ date: 2026-10-29
 
 ## The find-on-page problem
 
-Set on `html` without conditions, it also animates the browser's find-on-page (Ctrl/⌘F): each hit glides into view, which feels sluggish when stepping through results. Chris Coyier took the rule off CSS-Tricks for that reason and published Christian Schaefer's fix in [Fixing Smooth Scrolling with Find-on-Page](https://css-tricks.com/?p=332473) (2021):
+Set on `html` without conditions, it also animates the browser's find-on-page (<kbd><kbd>Ctrl</kbd>+<kbd>F</kbd></kbd> / <kbd><kbd>⌘</kbd><kbd>F</kbd></kbd>): each hit glides into view, which feels sluggish when stepping through results. Chris Coyier took the rule off CSS-Tricks for that reason and published Christian Schaefer's fix in [Fixing Smooth Scrolling with Find-on-Page](https://css-tricks.com/?p=332473) (2021):
 
 ```css
 html:focus-within {
@@ -27,7 +27,7 @@ The fix it suggests is to make each target focusable without putting it in the T
 <h2 id="grid" tabindex="-1">Grid</h2>
 ```
 
-The fragment navigation now focuses the heading, the condition holds, and the jump animates. It also helps keyboard users: the next Tab continues from the section they jumped to, not from the link they left. After a mouse click `:focus-visible` stays false, so no focus ring appears; after a keyboard jump the heading gets the normal ring.
+The fragment navigation now focuses the heading, the condition holds, and the jump animates. It also helps keyboard users: the next <kbd>Tab</kbd> continues from the section they jumped to, not from the link they left. After a mouse click `:focus-visible` stays false, so no focus ring appears; after a keyboard jump the heading gets the normal ring.
 
 ## Measuring it
 

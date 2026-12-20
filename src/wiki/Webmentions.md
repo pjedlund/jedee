@@ -78,7 +78,7 @@ The form sits folded in a `<details>`. The browser's marker is replaced by a `su
 
 #### The field and button as one bar
 
-The field and the button share an edge: a `.cluster` with `--gutter: 0`, the inner corners squared with logical radii, and both outer ends in the button's `corner-shape: squircle`. While the field has focus the whole bar gets the ring, through `.cluster:has(input:focus-visible)`. The button keeps its own ring. A first version ringed the bar on `:focus-within` and hid every inner ring, which made the second Tab land on the button with nothing changing on screen — a failure of WCAG 2.4.7, Focus Visible.
+The field and the button share an edge: a `.cluster` with `--gutter: 0`, the inner corners squared with logical radii, and both outer ends in the button's `corner-shape: squircle`. While the field has focus the whole bar gets the ring, through `.cluster:has(input:focus-visible)`. The button keeps its own ring. A first version ringed the bar on `:focus-within` and hid every inner ring, which made the second <kbd>Tab</kbd> land on the button with nothing changing on screen — a failure of WCAG 2.4.7, Focus Visible.
 
 #### Label, placeholder and colors
 

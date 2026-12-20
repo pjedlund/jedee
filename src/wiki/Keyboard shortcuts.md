@@ -14,7 +14,7 @@ A website can listen for key presses and give them meaning: <kbd>/</kbd> or <kbd
 - it can be **remapped** to include a modifier key (Ctrl, Alt/Option, Cmd),
 - it only works **while a particular control has focus**, like the arrow keys inside a listbox.
 
-Shift does not count as a modifier, because Shift+G still types a character. A combination with Ctrl, Alt/Option or Cmd is outside the criterion, so it needs none of the three.
+Shift does not count as a modifier, because <kbd><kbd>Shift</kbd>+<kbd>G</kbd></kbd> still types a character. A combination with Ctrl, Alt/Option or Cmd is outside the criterion, so it needs none of the three.
 
 ## Keys a site should not take
 

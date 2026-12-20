@@ -9,7 +9,7 @@ A lightbox shows a larger version of an image in an overlay above the page. The 
 What one has to get right:
 
 - **It must work without JavaScript.** The underlying markup should be a plain link to the image, so a reader whose script failed — or never ran — still reaches the picture. A `<div>` with a click handler leaves that person with nothing at all.
-- **Focus must move into the overlay, stay trapped there, and return to the trigger on close**, with Escape closing it. This is the argument for building on [`<dialog>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog) and `showModal()`: the browser handles focus trapping and makes the rest of the page inert without any of it being hand-written.
+- **Focus must move into the overlay, stay trapped there, and return to the trigger on close**, with <kbd>Esc</kbd> closing it. This is the argument for building on [`<dialog>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog) and `showModal()`: the browser handles focus trapping and makes the rest of the page inert without any of it being hand-written.
 - **The zoomed image should be responsive too.** Serving one enormous original into the overlay quietly undoes the optimization work done on the page image.
 
 [PhotoSwipe](https://photoswipe.com/) is the common library for the gesture and zoom behavior. The progressive-enhancement question above is independent of it — whichever library animates the overlay, the no-JS fallback is the site's responsibility.

@@ -86,7 +86,7 @@ The rest of the strip is ordinary markdown: fenced code and images before links,
 
 ### The panel
 
-`partials/search.njk` sits in the header between the MENU trigger and the theme toggle, inside `<is-land on:idle>` — a control that cannot work never appears, and there is no no-JS fallback by design, exactly like [[The theme toggle]]. The input is a `role="combobox"` over a `role="listbox"`, so ↑↓ move the highlight through results via `aria-activedescendant` without focus ever leaving the field. Escape closes and returns focus to the magnifier; a click outside closes. `data-tooltip="Search"` on the magnifier reuses the block described in [[Tooltips]], suppressed while the panel is open so it cannot sit on top of it.
+`partials/search.njk` sits in the header between the MENU trigger and the theme toggle, inside `<is-land on:idle>` — a control that cannot work never appears, and there is no no-JS fallback by design, exactly like [[The theme toggle]]. The input is a `role="combobox"` over a `role="listbox"`, so ↑↓ move the highlight through results via `aria-activedescendant` without focus ever leaving the field. <kbd>Esc</kbd> closes and returns focus to the magnifier; a click outside closes. `data-tooltip="Search"` on the magnifier reuses the block described in [[Tooltips]], suppressed while the panel is open so it cannot sit on top of it.
 
 Result rows are built client-side, so their per-type icons cannot be rendered per result. The partial emits one `<template data-search-icon="<type>">` per searchable type and the script clones the matching one.
 
