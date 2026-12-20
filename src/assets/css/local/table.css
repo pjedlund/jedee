@@ -16,7 +16,7 @@
   --table-head-transform: none;
   --table-head-weight: var(--font-regular); /* small caps replace bold rather than add to it (Butterick) */
   --table-head-tracking: var(--tracking-wide);
-  --table-cell-padding-block: var(--space-xs);
+  --table-cell-padding-block: var(--space-xs-s);
   --table-cell-padding-inline: var(--space-s);
   --table-edge-padding: var(--space-m-l); /* the caption's, first and last columns' inset, equal to the prose one so every table matches; a prose table takes the popout one below */
   --table-popout-edge-padding: var(--space-m-l); /* keep this on the 2rem popout track: its 31px maximum lands a prose table's text on the prose's edge */

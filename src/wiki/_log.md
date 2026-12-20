@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-20] enrich | Tuning in the browser: table colors and lines
+
+The Tables section also sets the head background, head text, lines and row stripes from the color roles, and can turn off the side lines. The color list is read from the stylesheet rules as well, because the browser pane's computed style listed no custom properties. [[Tuning in the browser]] updated.
+
 ## [2026-12-20] enrich | Tuning in the browser: tables
 
 The Adjust tab has a Tables section that steps every table's cell padding through the space tokens, from a note asking for more room in the cells. It reads the starting values from the `table.css` rule, because a custom property's computed style has its `var()` resolved. [[Tuning in the browser]] updated.

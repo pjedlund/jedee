@@ -96,7 +96,7 @@ export const toMarkdown = (store, date) => {
   const tb = store.tables;
   if (tb) {
     const names = {block: 'cell padding-block', inline: 'cell padding-inline', edge: 'edge padding'};
-    out.push('', '## Tables (whole site)', '', `Tried at ${tb.width}px wide.`, '', ...Object.entries(names).filter(([k]) => tb.state[k] !== tb.from[k]).map(([k, n]) => `- **${n}:** ${tb.from[k]} → ${tb.state[k]}`), '', 'New values for `.table-wrapper` in `table.css`:', '', '```css', tb.css, '```');
+    out.push('', '## Tables (whole site)', '', `Tried at ${tb.width}px wide.`, '', ...Object.entries(names).filter(([k]) => tb.state[k] !== tb.from[k]).map(([k, n]) => `- **${n}:** ${tb.from[k]} → ${tb.state[k]}`), ...Object.entries(tb.state.colors || {}).map(([k, c]) => `- **${{head: 'head background', headText: 'head text', rule: 'lines', stripe: 'row stripes'}[k]}:** → ${c}`), ...(tb.state.sides === false ? ['- **lines down the sides:** off'] : []), '', 'New values for `.table-wrapper` in `table.css`:', '', '```css', tb.css, '```');
   }
   for (const [page, entries] of Object.entries(store.pages)) {
     out.push('', `## \`${page}\``);
