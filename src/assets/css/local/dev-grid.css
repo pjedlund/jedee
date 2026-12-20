@@ -1,4 +1,4 @@
-/* DEV GRID: ⌥G (dev-grid.js) toggles the column grid. The dashed and dotted lines are the real breakout edges, shown on prose pages only. */
+/* DEV GRID: ⌥G (dev-grid.js) toggles the column grid, ⌥R the rhythm lines. The dashed and dotted lines are the real breakout edges, shown on prose pages only. */
 .dev-grid {
   /* ⚠ copies of the .wrapper --feature (6.25rem) and --popout (2rem) maxima in wrapper.css */
   --dev-grid-col: 6.25;
@@ -51,3 +51,28 @@
   display: none;
 }
 
+
+/* One line per paragraph line-height: the overlay inherits the body's font size and leading, so 1lh is a body line. Blending keeps text above the lines. */
+.dev-rhythm {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 9998;
+  pointer-events: none;
+  mix-blend-mode: darken;
+  background-image: repeating-linear-gradient(to bottom, color-mix(in oklab, var(--color-secondary) 45%, transparent) 0 1px, transparent 1px 1lh);
+}
+
+:root:not([data-dev-rhythm]) .dev-rhythm {
+  display: none;
+}
+
+[data-theme='dark'] .dev-rhythm {
+  mix-blend-mode: lighten;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .dev-rhythm {
+    mix-blend-mode: lighten;
+  }
+}
