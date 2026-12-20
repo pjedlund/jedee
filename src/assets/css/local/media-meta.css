@@ -72,6 +72,7 @@
 
 /* download actions wrap as a button cluster; keep list semantics without bullets */
 .media-downloads {
+  --gutter: var(--space-s-m); /* the cluster's usual gap: without it the list inherits the .cover-meta sidebar's wide gutter */
   list-style: none;
   padding-inline-start: 0;
 }
