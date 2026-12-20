@@ -173,11 +173,15 @@ Everything larger than a paragraph gap comes from one master token in `variables
 ```css
 --cluster-space: var(--space-xl-2xl);
 --section-space: calc(var(--cluster-space) * 1.5);
---heading-space: calc(var(--cluster-space) / 2);
+--heading-space: calc(var(--cluster-space) / 4);
 --snug-space: calc(var(--cluster-space) / 8);
 ```
 
-`--cluster-space` is the gap above a heading and between content clusters, and the value of `--page-space` below. `--section-space` is the padding of a region, the utility that separates a page's sections, and regions in a row share one gap rather than adding their paddings. `--heading-space` sits between a heading and its content, half the space above it, so a heading reads as the start of what follows it. `--snug-space` is the small step in the page chrome: the header's padding (three of it), the mega-menu's rows and its panel padding (two of it), and the gaps under an eyebrow and over a subtitle. The nearest space tokens, `space-xs` and `space-2xs`, came out about a third too small for them, and an eighth of the master fits. The tuner's "Cluster spacing" slider steps the master through the space tokens, so the chrome moves with it. The top bar, the colored border along the top of the page, stays a fixed `space-xs` (5–7px): an eighth of the master made it 10.5px on a wide screen, heavier than wanted. The design system page uses the same three steps and has no separate spacing values.
+`--cluster-space` is the gap above a heading and between content clusters, and the value of `--page-space` below. `--section-space` is the padding of a region, the utility that separates a page's sections, and regions in a row share one gap rather than adding their paddings. `--heading-space` sits between a heading and its content, a quarter of the space above it, so a heading reads as the start of what follows it. `--snug-space` is the small step in the page chrome: the header's padding (three of it), the mega-menu's rows and its panel padding (two of it), and the gaps under an eyebrow and over a subtitle. The nearest space tokens, `space-xs` and `space-2xs`, came out about a third too small for them, and an eighth of the master fits. The tuner's "Cluster spacing" slider steps the master through the space tokens, so the chrome moves with it. The top bar, the colored border along the top of the page, stays a fixed `space-xs` (5–7px): an eighth of the master made it 10.5px on a wide screen, heavier than wanted. The design system page uses the same three steps and has no separate spacing values.
+
+### The gap under a heading
+
+What the eye reads as the gap is not the box gap. Below a heading it adds the heading's own leading under its capitals, then the paragraph's half-leading and the room above its capitals. At half the cluster gap, 32px between the boxes at 1024px wide showed as 48px from the heading's baseline to the paragraph's capitals, more than the 34px between a paragraph and the next block, so the heading looked further from its own text than that text from what follows. A quarter gives 16px between the boxes and about 32–37px as seen, against 71–87px above the heading: about 2:1, and closer than block to block. The half dated from the quarter-line rhythm, where a heading's gap was counted in lines rather than measured by eye. Measured on 2026-12-20 on /design-system/ (an `h4`) and a recipe (an `h2`).
 
 ### The page top
 

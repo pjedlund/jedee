@@ -305,9 +305,9 @@ colorGroups:
     {#- token: the spacing token a gap is worked out from; times: its multiple, as in variables.css. #}
     {%- set proseGaps = [
       {gap: 'Between list items', cssVar: '--space-xs', token: 'xs', times: 1},
+      {gap: 'Under a heading', cssVar: '--heading-space', token: 'xl-2xl', times: 0.25},
       {gap: 'Extra under a list or code block', cssVar: '--space-m', token: 'm', times: 1},
       {gap: 'Between paragraphs and blocks', cssVar: '--space-l', token: 'l', times: 1},
-      {gap: 'Under a heading', cssVar: '--heading-space', token: 'xl-2xl', times: 0.5},
       {gap: 'Before and after a table', cssVar: '--space-l-xl', token: 'l-xl', times: 1},
       {gap: 'Above an h4, h5 or h6', cssVar: '--space-xl', token: 'xl', times: 1},
       {gap: 'Around a figure', cssVar: '--space-xl', token: 'xl', times: 1},
