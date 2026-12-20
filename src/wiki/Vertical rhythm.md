@@ -1,7 +1,7 @@
 ---
-description: "Spacing a page in fractions of its body text's line-height: the baseline-grid and spacing-system schools, what a grid costs for images, tables and small text, why equal gaps can look unequal, its musical side, Ariel Salminen's Scale.css, and the cluster spacing and page-top space jedee uses."
+description: "Spacing a page in fractions of its body text's line-height: the baseline-grid and spacing-system schools, what a grid costs for images, tables and small text, why equal gaps can look unequal, its musical side, Ariel Salminen's Scale.css, the cluster spacing and page-top space jedee uses, and how its date line sits on a title's capitals."
 date: 2026-09-30
-updated: 2026-12-18
+updated: 2026-12-20
 ---
 
 **Vertical rhythm** is spacing a page in measured intervals of one unit, the line-height of its body text, so that the text resumes on the same beat after every interruption: a heading, a list, a figure, a table. Bringhurst puts it as a musical analogy: "Space in typography is like time in music. It is infinitely divisible, but a few proportional intervals can be much more useful than a limitless choice of arbitrary quantities." His rule for it is to [add and delete vertical space in measured intervals](http://webtypography.net/2.2.2).
@@ -199,10 +199,26 @@ Eleventy Excellent sets the page top in each layout instead, as an inline `style
 
 ⚠ The rule only reaches a region that is the first child of `<main>`. A page whose first region sits inside another element, as /events/ did inside a bare `.wrapper`, gets the section space with no error; the region class goes on the outermost element, as in `<div class="[ wrapper ] [ region ]">`.
 
-The same box gap does not make a photo and a heading look as if they start at the same height: a picture's edge is its box edge, while a heading's letters sit below the space its line height adds above them. [Optical gaps](#optical-gaps) above covers why and how to measure it. `text-box: trim-both cap alphabetic` on a page's first heading would trim that space where browsers support it; jedee trims button labels this way (`local/button.css`) but not headings.
+The same box gap does not make a photo and a heading look as if they start at the same height: a picture's edge is its box edge, while a heading's letters sit below the space its line height adds above them. [Optical gaps](#optical-gaps) above covers why and how to measure it. `text-box: trim-both cap alphabetic` on a page's first heading would trim that space where browsers support it; jedee trims button labels this way (`local/button.css`), and the top of a title under the date line (below).
 
-Line heights are the leading tokens as plain numbers: 1.45 for text, 1.2 for headings, 1.1 for the page title. A number is inherited as a number, so every element works out its line from its font size, and small text, inline code and quotes need no separate rules. The space tokens grow with the screen between 320px and 1350px, so the spacing stays in proportion to the text without being counted in lines.
+Line heights are the leading tokens as plain numbers: 1.45 for text, 1.2 for headings, 1 for the page title (`flat`, since 2026-12-20). A number is inherited as a number, so every element works out its line from its font size, and small text, inline code and quotes need no separate rules. The space tokens grow with the screen between 320px and 1350px, so the spacing stays in proportion to the text without being counted in lines.
 
-Source: research session 2026-09-30. jedee's CSS was audited in the repository, and Eleventy Excellent's read from [its repository](https://github.com/madrilene/eleventy-excellent). Bernat's article and Roberts' post were read from their sources on GitHub, and the browser support dates are from the web-features data. The Every Layout and Piccalilli pages could not be fetched from the session; they are paraphrased, not quoted. The page-top section is from a work session on 2026-12-18, measured in the dev server.
+### The date line over a title
 
-Raw source: `src/_raw/On Typography.md` (Ariel Salminen, 2012, clipped 2026-09-30). Page top: `src/_raw/dev-notes/How the page-top space works.md`.
+A post opens with its date line, the `.meta` paragraph, directly above the title. The title's line box adds space above its capitals, and at the size of an `h1` (85px on a wide screen) that space read as a gap between the two, though the boxes were only 8px apart. Setting the title flat, at a line-height of 1, removed a little of it; trimming the box to the capitals removes the rest:
+
+```css
+.meta + h1,
+.meta + hgroup > h1:first-child {
+  --meta-title-gap: 0.11em;
+
+  text-box: trim-start cap alphabetic;
+  padding-block-start: var(--meta-title-gap);
+}
+```
+
+The rule is in `local/meta.css`. `trim-start` trims only the first line, so a title that wraps keeps its spacing between lines, and the `.meta +` selector leaves titles without a date line alone. Trimmed flush, the date line sat too close, so `--meta-title-gap` puts space back in the title's own em: `0` is flush, about `0.22em` gives back the whole gap, and `0.11em` (9px on an 85px title) is half. Because it is in em, the gap grows and shrinks with the title. The tweak panel's Date line slider sets it on the page ([[Tuning in the browser]]). Firefox does not support `text-box` yet; there the padding adds to the untrimmed box, so the date line sits a little further off than before.
+
+Source: research session 2026-09-30. jedee's CSS was audited in the repository, and Eleventy Excellent's read from [its repository](https://github.com/madrilene/eleventy-excellent). Bernat's article and Roberts' post were read from their sources on GitHub, and the browser support dates are from the web-features data. The Every Layout and Piccalilli pages could not be fetched from the session; they are paraphrased, not quoted. The page-top section is from a work session on 2026-12-18, and the date-line section from one on 2026-12-20, both measured in the dev server.
+
+Raw source: `src/_raw/On Typography.md` (Ariel Salminen, 2012, clipped 2026-09-30). Page top: `src/_raw/dev-notes/How the page-top space works.md`. Date line: `src/_raw/dev-notes/How the date line sits on the title.md`.
