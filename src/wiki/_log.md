@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-20] lint | Key caps for key presses
+
+Key presses written as plain text now use `<kbd>` key caps, the way [[Keyboard shortcuts]] describes them: one `<kbd>` per key inside an outer `<kbd>` for a combination. That covers [[Tuning in the browser]], [[Design token sync]], [[Layout breakouts]], [[Focus rings and paint containment]], [[Site search]], [[Smooth scrolling]], [[The PhotoSwipe lightbox]], [[The dev server's memory]], [[Tooltips]] and [[Webmentions]]. ⇧ is not in the Source Sans subset, so the redo shortcut is written with Shift. Escape became Esc, as in the shortcuts dialog. Keys named as an idea rather than a press (the Tab order, Esc handlers, the modifier keys), panel buttons such as A− and A+, and ⌘ and ⌥ as characters stay plain text.
+
 ## [2026-12-20] enrich | Figures: the window on the mockup panel
 
 The tweak panel pictures on [[Tuning in the browser]] now sit in their window on the darker mockup panel, and the shoot cuts between blocks so no line of text is cut. [[Figures]] updated. Earlier the same day, a lint pass: `mockups:check` counts a squeezed-to-nothing side as empty, the [[Webmentions]] page says the date carries the arrow too, and six wordings changed.
