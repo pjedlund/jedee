@@ -37,7 +37,7 @@
   <ul class="media-downloads | cluster" role="list">
     {% for dl in photo.downloads %}
     <li>
-      <a class="button no-indicator" data-button-radius="pill" data-button-variant="primary" href="{{ dl.url }}" rel="enclosure" download>
+      <a class="button no-indicator" data-button-radius="pill" href="{{ dl.url }}" rel="enclosure" download>
         {% svg "misc/download" %}{{ dl.label }}
       </a>
     </li>
