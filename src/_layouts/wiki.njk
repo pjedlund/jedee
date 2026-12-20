@@ -10,14 +10,15 @@ layout: base
       {% svg "misc/info" %}<span>{{ words.wikiPartOf }} <a href="/wiki/">{{ words.wikiName }}</a>{% if settings.wiki.attribution %} — {{ settings.wiki.attribution }}{% endif %}</span>
     </p>
 
-    <h1>{{ title }}</h1>
-
+    {# The date line sits above the title, as on every post. #}
     {% if date %}
       <p class="meta | cluster gutter-s-m">
         {%- set revision = page.inputPath | gitRevision(date) %}
         {%- set mf2 = false %}{% include "partials/meta-dates.njk" %}
       </p>
     {% endif %}
+
+    <h1>{{ title }}</h1>
 
     {# A page with `demo: <partial name>` gets that partial in place of the line <div data-demo></div> in its text. #}
     {%- if demo %}{% set demoHtml %}{% include "partials/" + demo + ".njk" %}{% endset %}{% endif %}

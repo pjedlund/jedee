@@ -1,4 +1,4 @@
-/* META LINE: the dim date line above a post title or under a wiki title (partials/meta-dates.njk). */
+/* META LINE: the dim date line above a post or wiki title (partials/meta-dates.njk). */
 .meta {
   --meta-color: var(--color-text-dimmed);
   --meta-color-lit: var(--color-text-lit);
@@ -48,11 +48,6 @@
 
   text-box: trim-start cap alphabetic;
   padding-block-start: var(--meta-title-gap);
-}
-
-/* The wiki keeps its date line just under the title. */
-.prose h1 + .meta {
-  --flow-space: var(--snug-space);
 }
 
 /* One meta item kept on one line. Not inline-flex: a flex box takes its baseline from the icon's bottom edge and lifts the label off the line. */
