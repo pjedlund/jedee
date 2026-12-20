@@ -121,10 +121,10 @@ figure.feature[data-wiki-mockup] > :not(figcaption) {
   box-shadow: none;
 }
 
-/* WINDOW SHOTS: a screenshot of a real page, set in a plain browser window so its cut edges read as the window's. */
-figure[data-wiki-window] {
+/* WINDOW SHOTS: a screenshot of a real page in a plain browser window, set on the mockup panel: <figure data-wiki-mockup><div data-wiki-window><img></div></figure>. */
+[data-wiki-window] {
   --wiki-window-bar: var(--space-l);
-  --wiki-window-bar-bg: var(--color-bg-low);
+  --wiki-window-bar-bg: var(--color-bg);
   --wiki-window-dot: var(--color-line-strong);
   --wiki-window-dot-size: 0.3rem;
   --wiki-window-dot-gap: 1rem;
@@ -132,11 +132,10 @@ figure[data-wiki-window] {
   --wiki-window-radius: var(--border-radius-medium);
 }
 
-figure[data-wiki-window]::before {
+[data-wiki-window]::before {
   --d: radial-gradient(circle, var(--wiki-window-dot) var(--wiki-window-dot-size), transparent calc(var(--wiki-window-dot-size) + 0.5px));
 
   content: '';
-  grid-column: 1 / -1;
   display: block;
   block-size: var(--wiki-window-bar);
   background:
@@ -150,7 +149,7 @@ figure[data-wiki-window]::before {
   border-start-end-radius: var(--wiki-window-radius);
 }
 
-figure[data-wiki-window] img {
+[data-wiki-window] img {
   border: var(--wiki-window-line);
   border-radius: 0 0 var(--wiki-window-radius) var(--wiki-window-radius);
   outline: none;

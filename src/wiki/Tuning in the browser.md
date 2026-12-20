@@ -51,15 +51,19 @@ const opts = [ZERO, ...tokenOpts('spacing', n => !n.includes('-')), ...(rhythm ?
 
 The button for the site's own value has a dashed edge, and a value that matches no token reads "not a token". Colors are the site's roles (`text-strong`, `bg-low`, `line`…), matched against the element's color in the current theme, so a code block reads as `bg-low` rather than the nearest palette grey. A color that matches no role in its row is looked up among all the `--color-*` variables, which is how a subtitle separator shows `separator`. A color the element would fail WCAG contrast with is greyed out; there is no switch to turn this off.
 
-<figure class="feature" data-wiki-window>
+<figure class="feature" data-wiki-mockup>
+  <div data-wiki-window>
   <img eleventy:formats="webp,png" src="/assets/images/wiki/tweak-panel-pick.png" alt="A wiki page with the tweak panel open on the right. The heading Where the values go is picked: small orange corner marks sit at its corners and a tag above it reads h3. The panel's Pick tab lists the heading's own properties as rows of buttons, with the current token filled in orange: font-size step 2, weight bold, line height fine, color text-strong, and cluster as the space above. In the light theme the faintest text color, text-faint, is crossed out." width="2560" height="1800">
+  </div>
   <figcaption>The Pick tab with a heading picked. Each row is the heading's own property, each button a token. A color that would fail contrast is crossed out, as text-faint is in the light theme.</figcaption>
 </figure>
 
 **Adjust** changes what the tokens are worth across the site: the type scale (the four Utopia numbers behind every `--size-step-*`), the [[Base color system|colors]], the cluster-spacing master token from [[Vertical rhythm]], the [[Shadows|shadow]] steps, the buttons and the cover card. These set CSS custom properties on the page root, so the site's formulas redraw everything from the new value. The tokens the last picked element uses sit at the top as buttons that open the section setting each one.
 
-<figure class="feature" data-wiki-window>
+<figure class="feature" data-wiki-mockup>
+  <div data-wiki-window>
   <img eleventy:formats="webp,png" src="/assets/images/wiki/tweak-panel-adjust.png" alt="The same page with the panel's Adjust tab open. Under Used by h3 sit the tokens the heading uses: step-2, bold, fine, text-strong and cluster-space. Below, the Colors section is open, with the base color #495464, a tint slider, a paper hue slider and the family color sliders." width="2560" height="1800">
+  </div>
   <figcaption>The Adjust tab. The tokens the picked heading uses open the section that sets them; here Colors is open.</figcaption>
 </figure>
 
