@@ -313,6 +313,7 @@ shadow.innerHTML = `
   .ctl { display: grid; grid-template-columns: 1fr auto; gap: 0 6px; padding-block: 3px; }
   .ctl.changed .prop { color: var(--tp-accent); font-weight: 600; }
   .val { font-size: 12px; text-align: end; font-variant-numeric: tabular-nums; }
+  .ctl select { max-inline-size: 170px; min-inline-size: 0; }
   .ctl input[type=range] { grid-column: 1 / -1; inline-size: 100%; margin: 3px 0 1px; }
   .ctl:not(.changed) .prop .link { display: none; }
   .near { grid-column: 1 / -1; font-size: 11px; color: var(--tp-muted); }
@@ -748,7 +749,7 @@ function resetEverything() {
   cm = {...CM_START}; applyCoverCard(); buildCoverCard(); saveCoverCard();
   cs = CS_START; applyCluster(); showCluster(); saveCluster();
   bt = freshButtons(); applyButtons(); showButtons(); saveButtons();
-  tb = {...TB_START}; applyTables(); showTables(); saveTables();
+  tb = {...TB_START, colors: {}, sides: true}; applyTables(); showTables(); saveTables();
   for (const e of entries) { const el = find(e); if (el) unapply(el, e); e.tweaks = {}; }
   entries = entries.filter(e => e.note.trim());
   save();
@@ -1342,11 +1343,19 @@ const tbFromCss = () => {
   return out;
 };
 const TB_START = tbFromCss();
-let tb = {...TB_START, ...(savedTables?.state || {})};
-const tbMoved = () => Object.keys(TB_PROPS).some(k => tb[k] !== TB_START[k]);
+// The theme's --color-* roles and ramps, read from the stylesheet rules too: not every browser lists custom properties in a computed style.
+const tbColorOpts = () => {
+  const names = new Set([...getComputedStyle(document.documentElement)].filter(p => p.startsWith('--color-')));
+  const walk = rules => { for (const r of rules) { if (r.style) for (const p of r.style) if (p.startsWith('--color-')) names.add(p); if (r.cssRules) walk(r.cssRules); } };
+  for (const sheet of document.styleSheets) { try { walk(sheet.cssRules); } catch {} }
+  return [...names].filter(n => /^--color-(bg|text|line|accent|base|gray)/.test(n) && roleHex(n)).sort((a, b) => /\d$/.test(a) - /\d$/.test(b) || a.localeCompare(b));
+};
+const TB_COLORS = {head: ['head background', '--table-head-bg'], headText: ['head text', '--table-head-color'], rule: ['lines', '--table-rule-color'], stripe: ['row stripes', '--table-stripe']};
+let tb = {...TB_START, colors: {}, sides: true, ...(savedTables?.state || {})};
+const tbMoved = () => Object.keys(TB_PROPS).some(k => tb[k] !== TB_START[k]) || Object.keys(tb.colors).length > 0 || !tb.sides;
 const tbStyle = Object.assign(document.createElement('style'), {id: 'tweak-panel-tables'});
 document.head.append(tbStyle);
-const tbCss = () => `.table-wrapper.table-wrapper {\n${Object.entries(TB_PROPS).filter(([k]) => tb[k] !== TB_START[k]).flatMap(([k, d]) => [d.prop, d.also].filter(Boolean).map(p => `  ${p}: var(${tb[k]});`)).join('\n')}\n}`;
+const tbCss = () => `.table-wrapper.table-wrapper {\n${[...Object.entries(TB_PROPS).filter(([k]) => tb[k] !== TB_START[k]).flatMap(([k, d]) => [d.prop, d.also].filter(Boolean).map(p => `  ${p}: var(${tb[k]});`)), ...Object.entries(tb.colors).map(([k, name]) => `  ${TB_COLORS[k][1]}: var(${name});`), ...(tb.sides ? [] : ['  --table-side: none;'])].join('\n')}\n}`;
 function applyTables() { tbStyle.textContent = tbMoved() ? tbCss() : ''; }
 const tbBody = $('.tb-body');
 function showTables() {
@@ -1354,7 +1363,10 @@ function showTables() {
   tbBody.innerHTML = `
     <div class="el-text">Every table's cell spacing, from the values at the top of <code>table.css</code>. ${count ? `${count} table${count > 1 ? 's' : ''} on this page.` : 'No table on this page: open one with a table to see the change.'}</div>
     ${Object.entries(TB_PROPS).map(([k, d]) => `<div class="ctl${tb[k] !== TB_START[k] ? ' changed' : ''}" data-key="${k}"><span class="prop" title="${d.hint}">${d.label} <button class="link tb-undo">reset</button></span><span class="val">${tb[k].replace('--space-', '')} · ${csPx(`var(${tb[k]})`)}px</span><input type="range" min="0" max="${TB_STEPS.length - 1}" step="1" value="${TB_STEPS.indexOf(tb[k])}" aria-label="${d.label}"></div>`).join('')}
-    <div class="el-text">Pixels at ${innerWidth}px wide.${tbMoved() ? ` The site has ${Object.keys(TB_PROPS).map(k => TB_START[k].replace('--space-', '')).join(' · ')}.` : ''}</div>`;
+    <div class="el-text">Pixels at ${innerWidth}px wide. The site has ${Object.keys(TB_PROPS).map(k => TB_START[k].replace('--space-', '')).join(' · ')}.</div>
+    <h3>Colors and lines</h3>
+    ${Object.keys(TB_COLORS).map(k => `<div class="ctl${tb.colors[k] ? ' changed' : ''}"><span class="prop">${TB_COLORS[k][0]}${tb.colors[k] ? ` <button class="link tb-undo" data-color="${k}">reset</button>` : ''}</span><select data-color="${k}"><option value="">as in table.css</option>${tbColorOpts().map(n => `<option value="${n}"${tb.colors[k] === n ? ' selected' : ''}>${n.replace(/^--color-/, '')} ${roleHex(n) || ''}</option>`).join('')}</select></div>`).join('')}
+    <label class="stopper"><input type="checkbox" class="tb-sides"${tb.sides ? ' checked' : ''}> Lines down the table's sides</label>`;
   $('.tb-state').textContent = tbMoved() ? '· moved' : '';
   refreshResetAll();
 }
@@ -1369,7 +1381,19 @@ function saveTables() {
   }, 400);
 }
 tbBody.addEventListener('input', e => { if (e.target.type !== 'range') return; const k = e.target.closest('[data-key]').dataset.key; remember(`tb-${k}`); tb = {...tb, [k]: TB_STEPS[+e.target.value]}; applyTables(); showTables(); tbBody.querySelector(`[data-key="${k}"] input`).focus(); saveTables(); });
-tbBody.addEventListener('click', e => { if (!e.target.classList.contains('tb-undo')) return; const k = e.target.closest('[data-key]').dataset.key; remember(); tb = {...tb, [k]: TB_START[k]}; applyTables(); showTables(); saveTables(); });
+tbBody.addEventListener('click', e => {
+  if (!e.target.classList.contains('tb-undo')) return;
+  remember();
+  const color = e.target.dataset.color;
+  if (color) { const {[color]: _, ...rest} = tb.colors; tb = {...tb, colors: rest}; } else { const k = e.target.closest('[data-key]').dataset.key; tb = {...tb, [k]: TB_START[k]}; }
+  applyTables(); showTables(); saveTables();
+});
+tbBody.addEventListener('change', e => {
+  if (e.target.matches('select[data-color]')) { remember(); const k = e.target.dataset.color, {[k]: _, ...rest} = tb.colors; tb = {...tb, colors: e.target.value ? {...rest, [k]: e.target.value} : rest}; }
+  else if (e.target.matches('.tb-sides')) { remember(); tb = {...tb, sides: e.target.checked}; }
+  else return;
+  applyTables(); showTables(); saveTables();
+});
 addEventListener('resize', () => showTables());
 keepOpen($('.tables'), 'tweak-panel-tables-open');
 applyTables();
