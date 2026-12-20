@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-20] enrich | Tuning in the browser: the date line gap
+
+The Adjust tab has a Date line section with one slider for `--meta-title-gap`, the space between the date line and the title's capitals. [[Tuning in the browser]] updated.
+
 ## [2026-12-20] enrich | Tuning in the browser: table colors and lines
 
 The Tables section also sets the head background, head text, lines and row stripes from the color roles, and can turn off the side lines. The color list is read from the stylesheet rules as well, because the browser pane's computed style listed no custom properties. [[Tuning in the browser]] updated.
