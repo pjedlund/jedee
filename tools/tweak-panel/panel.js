@@ -1321,7 +1321,9 @@ function saveCluster() {
     $('.saved').textContent = res.ok && out.file ? `Saved · ${out.file}` : `Not saved: ${out.error}`;
   }, 400);
 }
-csBody.addEventListener('input', e => { if (e.target.type !== 'range') return; remember('cs'); cs = CS_STEPS[+e.target.value]; applyCluster(); showCluster(); saveCluster(); });
+// ⚠ While dragging, update the readout in place: re-rendering replaces the slider and ends the drag. The full redraw waits for the release.
+csBody.addEventListener('input', e => { if (e.target.type !== 'range') return; remember('cs'); cs = CS_STEPS[+e.target.value]; applyCluster(); e.target.closest('.ctl').querySelector('.val').textContent = cs; e.target.closest('.ctl').classList.toggle('changed', csMoved()); $('.cs-state').textContent = csMoved() ? '· moved' : ''; refreshResetAll(); saveCluster(); });
+csBody.addEventListener('change', e => { if (e.target.type !== 'range') return; showCluster(); csBody.querySelector('input[type=range]').focus(); });
 csBody.addEventListener('click', e => { if (!e.target.classList.contains('cs-undo')) return; remember(); cs = CS_START; applyCluster(); showCluster(); saveCluster(); });
 addEventListener('resize', () => showCluster());
 const csBox = $('.cluster-space');
@@ -1582,11 +1584,13 @@ btBody.addEventListener('click', e => {
 btBody.addEventListener('input', e => {
   const el = e.target;
   if (el.classList.contains('bt-hover')) { btHover = el.checked; btHoverStyle.textContent = btHover ? btHoverCss : ''; return; }
-  if (el.dataset.mix) { remember(`bt:${el.dataset.mix}`); const k = el.dataset.mix; +el.value === BT_MIX[k].start ? delete bt.mix[k] : (bt.mix[k] = +el.value); }
+  // ⚠ A mix slider updates in place while dragging, as a redraw would end the drag; the contrast table redraws on release.
+  if (el.dataset.mix) { remember(`bt:${el.dataset.mix}`); const k = el.dataset.mix; +el.value === BT_MIX[k].start ? delete bt.mix[k] : (bt.mix[k] = +el.value); el.closest('.ctl').querySelector('.val').textContent = `${el.value}%`; el.closest('.ctl').classList.toggle('changed', bt.mix[k] != null); $('.bt-state').textContent = btMoved() ? '· moved' : ''; refreshResetAll(); applyButtons(); return saveButtons(); }
   else if (el.dataset.color) { remember(); const c = (bt.colors[btVariant] ??= {}); el.value ? (c[el.dataset.color] = el.value) : delete c[el.dataset.color]; }
   else return;
   btChange();
 });
+btBody.addEventListener('change', e => { const k = e.target.dataset.mix; if (!k || e.target.type !== 'range') return; showButtons(); btBody.querySelector(`input[data-mix="${k}"]`)?.focus(); });
 const btBox = $('.buttons');
 keepOpen(btBox, 'tweak-panel-buttons-open');
 btBox.addEventListener('toggle', () => btBox.open && showButtons());
