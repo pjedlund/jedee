@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-20] enrich | Keyboard shortcuts: the rhythm lines back on ⌥R
+
+[[Keyboard shortcuts]]: ⌥R shows the rhythm lines again, now one line per body line-height (`1lh`) instead of the retired quarter-line lattice. Written by Claude Code.
+
 ## [2026-12-20] fix | Vertical rhythm: the top bar back to space-xs
 
 [[Vertical rhythm]]: the colored border along the top of the page is a fixed `space-xs` again, not `--snug-space`, which made it 10.5px on a wide screen. Written by Claude Code.

@@ -1,7 +1,7 @@
 ---
 description: "Keyboard shortcuts on a website: which key combinations WCAG allows, the browser keys a site must not take, why an Option shortcut has to be read from the key's position, and a shortcuts list in a native dialog."
 date: 2026-10-07
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 A website can listen for key presses and give them meaning: <kbd>/</kbd> or <kbd><kbd>⌘</kbd><kbd>K</kbd></kbd> to search, <kbd>j</kbd> and <kbd>k</kbd> to move between posts. Done carelessly it takes keys away from the people who need them most, so WCAG sets a rule and the browsers set a few more.
@@ -53,8 +53,9 @@ Since 2026-10-07 the whole site has four shortcuts, listed in a dialog, and <kbd
 | --- | --- |
 | <kbd><kbd>⌘</kbd><kbd>K</kbd></kbd> / <kbd><kbd>Ctrl</kbd>+<kbd>K</kbd></kbd> | opens the search and puts the cursor in it |
 | <kbd><kbd>⌥</kbd><kbd>G</kbd></kbd> / <kbd><kbd>Alt</kbd>+<kbd>G</kbd></kbd> | shows or hides the column grid |
+| <kbd><kbd>⌥</kbd><kbd>R</kbd></kbd> / <kbd><kbd>Alt</kbd>+<kbd>R</kbd></kbd> | shows or hides the rhythm lines, one per body line-height (back since 2026-12-20) |
 | <kbd><kbd>⌥</kbd><kbd>L</kbd></kbd> / <kbd><kbd>Alt</kbd>+<kbd>L</kbd></kbd> | opens the list of shortcuts |
-| <kbd>Esc</kbd> | closes the search, a menu or the list; with nothing open, turns off the grid (since 2026-12-01) |
+| <kbd>Esc</kbd> | closes the search, a menu or the list; with nothing open, turns off the grid and rhythm lines (since 2026-12-01) |
 
 Inside the search, <kbd>↑</kbd> and <kbd>↓</kbd> move through the results and <kbd>Enter</kbd> opens one; those only work while the search has focus, which is the third way through 2.1.4. The grid overlay began as a development aid on a bare <kbd>G</kbd>. Taking it to the live site was what forced the change: it became <kbd><kbd>⌥</kbd><kbd>G</kbd></kbd>.
 
