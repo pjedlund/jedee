@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-20] enrich | Vertical rhythm: wiki date line above the title
+
+[[Vertical rhythm]]: wiki pages now show the date line above the title like posts, and the date line sits above the trimmed title so its links stay clickable to their lower edge. Written by Claude Code.
+
 ## [2026-12-20] enrich | Vertical rhythm: the heading gap a quarter of the cluster gap
 
 [[Vertical rhythm]]: `--heading-space` is a quarter of `--cluster-space` instead of half, with a new section on why the gap seen under a heading is larger than the box gap, and the measurements behind the change. Written by Claude Code.
