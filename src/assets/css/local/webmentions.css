@@ -2,7 +2,7 @@
 .webmentions {
   /* One step tighter than the page's cluster spacing: a section of small text. The heading gap is re-derived here, or it keeps the page's value. */
   --cluster-space: var(--space-xl);
-  --heading-space: calc(var(--cluster-space) / 2);
+  --heading-space: calc(var(--cluster-space) / 4);
   --webmention-avatar-size: var(--size-step-3);
   --webmentions-body-measure: 54ch; /* keep equal to prose.css's 54ch paragraph measure */
   --webmention-avatar-overlap: calc(var(--space-s) * -1);

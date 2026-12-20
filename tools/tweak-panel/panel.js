@@ -1305,7 +1305,7 @@ const csBody = $('.cs-body');
 function showCluster() {
   const i = CS_STEPS.indexOf(cs);
   csBody.innerHTML = `
-    <div class="el-text">The gap between content clusters: above every section heading and between sections. The other two follow it: sections 1.5 times it, a heading to its content half of it. Paragraph spacing is separate.</div>
+    <div class="el-text">The gap between content clusters: above every section heading and between sections. The other two follow it: sections 1.5 times it, a heading to its content a quarter of it. Paragraph spacing is separate.</div>
     <div class="ctl${csMoved() ? ' changed' : ''}"><span class="prop">master <button class="link cs-undo">reset</button></span><span class="val">${cs}</span><input type="range" min="0" max="${CS_STEPS.length - 1}" step="1" value="${i}" aria-label="Cluster spacing"></div>
     <div class="el-text">At ${innerWidth}px wide: clusters ${csPx('var(--cluster-space)')}px · sections ${csPx('var(--section-space)')}px · heading to content ${csPx('var(--heading-space)')}px${csMoved() ? ` (the site has ${CS_START})` : ''}.</div>`;
   $('.cs-state').textContent = csMoved() ? '· moved' : '';
