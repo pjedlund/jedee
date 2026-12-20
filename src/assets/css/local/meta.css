@@ -38,6 +38,12 @@
   --flow-space: var(--snug-space);
 }
 
+/* The title's first line starts at its capitals, so the eyebrow sits on them rather than on the empty space above. */
+.meta + h1,
+.meta + hgroup > h1:first-child {
+  text-box: trim-start cap alphabetic;
+}
+
 /* The wiki keeps its date line just under the title. */
 .prose h1 + .meta {
   --flow-space: var(--snug-space);
