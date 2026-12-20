@@ -5,6 +5,10 @@ date: 2026-07-31
 
 Append-only. One entry per ingest / query-filed / lint, newest first. Entry format: `## [YYYY-MM-DD] ingest | Title` so `grep "^## \[" _log.md | head -5` lists the latest five.
 
+## [2026-12-20] enrich | Tuning in the browser: tables
+
+The Adjust tab has a Tables section that steps every table's cell padding through the space tokens, from a note asking for more room in the cells. It reads the starting values from the `table.css` rule, because a custom property's computed style has its `var()` resolved. [[Tuning in the browser]] updated.
+
 ## [2026-12-20] lint | Key caps for key presses
 
 Key presses written as plain text now use `<kbd>` key caps, the way [[Keyboard shortcuts]] describes them: one `<kbd>` per key inside an outer `<kbd>` for a combination. That covers [[Tuning in the browser]], [[Design token sync]], [[Layout breakouts]], [[Focus rings and paint containment]], [[Site search]], [[Smooth scrolling]], [[The PhotoSwipe lightbox]], [[The dev server's memory]], [[Tooltips]] and [[Webmentions]]. ⇧ is not in the Source Sans subset, so the redo shortcut is written with Shift. Escape became Esc, as in the shortcuts dialog. Keys named as an idea rather than a press (the Tab order, Esc handlers, the modifier keys), panel buttons such as A− and A+, and ⌘ and ⌥ as characters stay plain text.

@@ -1,7 +1,7 @@
 ---
 description: "Changing values by eye on the running page instead of in the source, and the two ways those values get back into the code: written straight in, or saved as proposals to fit afterwards."
 date: 2026-12-16
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 Some values are judged by eye: a gap, a color's lightness, a shadow's strength, an easing curve. Editing them in a source file means change, save, wait, look, and again. Tuning in the browser turns that around: the running page gets sliders or handles, and the value changes on screen while you drag. A browser's developer tools do this for any CSS property, one element at a time.
@@ -58,7 +58,7 @@ The button for the site's own value has a dashed edge, and a value that matches 
   <figcaption>The Pick tab with a heading picked. Each row is the heading's own property, each button a token. A color that would fail contrast is crossed out, as text-faint is in the light theme.</figcaption>
 </figure>
 
-**Adjust** changes what the tokens are worth across the site: the type scale (the four Utopia numbers behind every `--size-step-*`), the [[Base color system|colors]], the cluster-spacing master token from [[Vertical rhythm]], the [[Shadows|shadow]] steps, the buttons and the cover card. These set CSS custom properties on the page root, so the site's formulas redraw everything from the new value. The tokens the last picked element uses sit at the top as buttons that open the section setting each one.
+**Adjust** changes what the tokens are worth across the site: the type scale (the four Utopia numbers behind every `--size-step-*`), the [[Base color system|colors]], the cluster-spacing master token from [[Vertical rhythm]], the [[Shadows|shadow]] steps, the buttons, the table spacing and the cover card. These set CSS custom properties on the page root, so the site's formulas redraw everything from the new value. The tokens the last picked element uses sit at the top as buttons that open the section setting each one.
 
 <figure class="feature" data-wiki-mockup>
   <div data-wiki-window>
@@ -74,6 +74,12 @@ btStyle.textContent = `@layer blocks {\n${btCss()}\n}`;
 ```
 
 A rule there comes later in the `blocks` layer than `button.css`, so it wins at the same specificity and loses to a more specific one. A shared padding on `.button` therefore leaves the small and icon buttons with the padding they set for themselves, as an edit to `button.css` would. The section shows text contrast for every kind, at rest and on hover, in both themes at once: hidden sample buttons sit in two wrappers set to `color-scheme: light` and `dark`, and `light-dark()` resolves inside each. It counts 4.5:1 as the pass mark, because a button's `step-0` text is under 24px on narrow screens. A checkbox shows every button on the page as hovered, since the panel otherwise reads and shows elements at rest.
+
+**Tables** steps the cell padding of every table through the space tokens: above and below the text, between columns, and the inset of the caption and the outer columns. The values are the `--table-*` padding variables at the top of `table.css`. The panel needs to know what the file sets them to, so it can mark a moved slider, but the computed style of a custom property has its `var()` already resolved to a size. The panel reads the stylesheet rule instead, where the value is still written as `var(--space-xs)`:
+
+```javascript
+for (const r of sheet.cssRules) if (r.selectorText === '.table-wrapper') r.style.getPropertyValue('--table-cell-padding-block');
+```
 
 <kbd><kbd>⌘</kbd><kbd>Z</kbd></kbd> and <kbd><kbd>Shift</kbd><kbd>⌘</kbd><kbd>Z</kbd></kbd> undo and redo every change in either tab. A snapshot of everything the panel can change is taken before each change, and a slider drag counts as one step. Inside a note's text field the keys keep the field's own undo. <kbd>Esc</kbd> stops picking, then deselects.
 
