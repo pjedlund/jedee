@@ -27,9 +27,13 @@ for (const file of readdirSync(here).filter(f => f.endsWith('.html')).sort()) {
   for (const frame of page.frames()) {
     for (const handle of await frame.$$('[data-compare]')) {
       // ElementHandle.screenshot resolves the frame offset and any CSS transform on the way up; a hand-built clip from getBoundingClientRect does neither.
-      const buf = await handle.screenshot({ omitBackground: true });
       const name = await handle.evaluate(el => el.dataset.compare);
-      (byName[name] ??= []).push(createHash('sha1').update(buf).digest('hex').slice(0, 12));
+      // A side squeezed to nothing (the crushed breadcrumb) can't be screenshotted; it counts as one distinct "empty" side.
+      const box = await handle.boundingBox();
+      const hash = box && box.width > 0 && box.height > 0
+        ? createHash('sha1').update(await handle.screenshot({ omitBackground: true })).digest('hex').slice(0, 12)
+        : 'empty';
+      (byName[name] ??= []).push(hash);
     }
   }
 

@@ -139,7 +139,7 @@ jedee uses a spacing system: the flow composition and the space tokens, the appr
 
 ### The spacing now
 
-Prose takes its gaps from `--flow-space`, the published property of the flow composition ([[Configuring a layout composition]]), set from the Utopia space tokens in `src/assets/css/local/prose.css`. Paragraphs keep a gap of their own; headings take theirs from the cluster spacing below:
+Prose takes its gaps from `--flow-space`, the published property of the flow composition ([[Configuring a layout composition]]), set from the Utopia space tokens in `src/assets/css/local/prose.css`. Paragraphs keep a separate gap; headings take theirs from the cluster spacing below:
 
 ```css
 .prose {
@@ -177,7 +177,7 @@ Everything larger than a paragraph gap comes from one master token in `variables
 --snug-space: calc(var(--cluster-space) / 8);
 ```
 
-`--cluster-space` is the gap above a heading and between content clusters, and the value of `--page-space` below. `--section-space` is the padding of a region, the utility that separates a page's sections, and regions in a row share one gap rather than adding their paddings. `--heading-space` sits between a heading and its content, half the space above it, so a heading reads as the start of what follows it. `--snug-space` is the small step in the page chrome: the top bar, the header's padding (three of it), the mega-menu's rows and its panel padding (two of it), and the gaps under an eyebrow and over a subtitle. The nearest space tokens, `space-xs` and `space-2xs`, came out about a third too small for them, and an eighth of the master fits. The tuner's "Cluster spacing" slider steps the master through the space tokens, so the chrome moves with it. The design system page uses the same three steps and has no spacing values of its own.
+`--cluster-space` is the gap above a heading and between content clusters, and the value of `--page-space` below. `--section-space` is the padding of a region, the utility that separates a page's sections, and regions in a row share one gap rather than adding their paddings. `--heading-space` sits between a heading and its content, half the space above it, so a heading reads as the start of what follows it. `--snug-space` is the small step in the page chrome: the top bar, the header's padding (three of it), the mega-menu's rows and its panel padding (two of it), and the gaps under an eyebrow and over a subtitle. The nearest space tokens, `space-xs` and `space-2xs`, came out about a third too small for them, and an eighth of the master fits. The tuner's "Cluster spacing" slider steps the master through the space tokens, so the chrome moves with it. The design system page uses the same three steps and has no separate spacing values.
 
 ### The page top
 
@@ -201,7 +201,7 @@ Eleventy Excellent sets the page top in each layout instead, as an inline `style
 
 The same box gap does not make a photo and a heading look as if they start at the same height: a picture's edge is its box edge, while a heading's letters sit below the space its line height adds above them. [Optical gaps](#optical-gaps) above covers why and how to measure it. `text-box: trim-both cap alphabetic` on a page's first heading would trim that space where browsers support it; jedee trims button labels this way (`local/button.css`) but not headings.
 
-Line heights are the leading tokens as plain numbers: 1.45 for text, 1.2 for headings, 1.1 for the page title. A number is inherited as a number, so every element works out its line from its own font size, and small text, inline code and quotes need no rules of their own. The space tokens grow with the screen between 320px and 1350px, so the spacing stays in proportion to the text without being counted in lines.
+Line heights are the leading tokens as plain numbers: 1.45 for text, 1.2 for headings, 1.1 for the page title. A number is inherited as a number, so every element works out its line from its font size, and small text, inline code and quotes need no separate rules. The space tokens grow with the screen between 320px and 1350px, so the spacing stays in proportion to the text without being counted in lines.
 
 Source: research session 2026-09-30. jedee's CSS was audited in the repository, and Eleventy Excellent's read from [its repository](https://github.com/madrilene/eleventy-excellent). Bernat's article and Roberts' post were read from their sources on GitHub, and the browser support dates are from the web-features data. The Every Layout and Piccalilli pages could not be fetched from the session; they are paraphrased, not quoted. The page-top section is from a work session on 2026-12-18, measured in the dev server.
 
