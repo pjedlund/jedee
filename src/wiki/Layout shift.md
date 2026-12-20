@@ -370,7 +370,7 @@ The same day, 43 pages (every archive, one post of each type, the wiki, and the 
 - **The footer's color dots** appeared on `DOMContentLoaded` and added a row to the footer. CSS now shows them, with their colors written into the markup ([[Base color system]]).
 - **The header's search and theme buttons** took no space until [[is-land]] woke, so the menu button slid sideways. They now keep their space with `visibility: hidden`.
 
-Afterwards every page measured 0 at both widths except the two audio posts, where Chrome's own player narrows once it knows the file's length (0.0027); a fixed player width would stop it, and that is a design choice left open.
+Afterwards every page measured 0 at both widths except the two audio posts, where Chrome's built-in player narrows once it knows the file's length (0.0027); a fixed player width would stop it, and that is a design choice left open.
 
 ### A selector that names the element before it has its name
 
