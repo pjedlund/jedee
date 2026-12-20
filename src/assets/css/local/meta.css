@@ -38,10 +38,11 @@
   --flow-space: var(--snug-space);
 }
 
-/* The title's first line starts at its capitals, so the eyebrow sits on them rather than on the empty space above. */
+/* The title's first line starts near its capitals, so the eyebrow sits close to them rather than over the empty space above. */
 .meta + h1,
 .meta + hgroup > h1:first-child {
   text-box: trim-start cap alphabetic;
+  padding-block-start: 0.11em; /* half the space the trim and the flat line height take away */
 }
 
 /* The wiki keeps its date line just under the title. */
