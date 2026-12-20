@@ -1383,7 +1383,7 @@ function saveTables() {
     $('.saved').textContent = res.ok && out.file ? `Saved · ${out.file}` : `Not saved: ${out.error}`;
   }, 400);
 }
-tbBody.addEventListener('input', e => { if (e.target.type !== 'range') return; const k = e.target.closest('[data-key]').dataset.key; remember(`tb-${k}`); tb = {...tb, [k]: TB_STEPS[+e.target.value]}; applyTables(); showTables(); tbBody.querySelector(`[data-key="${k}"] input`).focus(); saveTables(); });
+tbBody.addEventListener('input', e => { if (e.target.type !== 'range') return; const k = e.target.closest('[data-key]').dataset.key; remember(`tb-${k}`); tb = {...tb, [k]: TB_STEPS[+e.target.value]}; applyTables(); const ctl = e.target.closest('.ctl'); ctl.querySelector('.val').textContent = `${tb[k].replace('--space-', '')} · ${csPx(`var(${tb[k]})`)}px`; ctl.classList.toggle('changed', tb[k] !== TB_START[k]); $('.tb-state').textContent = tbMoved() ? '· moved' : ''; refreshResetAll(); saveTables(); });
 tbBody.addEventListener('click', e => {
   if (!e.target.classList.contains('tb-undo')) return;
   remember();
@@ -1435,7 +1435,15 @@ function saveTitleGap() {
     $('.saved').textContent = res.ok && out.file ? `Saved · ${out.file}` : `Not saved: ${out.error}`;
   }, 400);
 }
-tgBody.addEventListener('input', e => { if (e.target.type !== 'range') return; remember('tg'); tg = Math.round(+e.target.value * 100) / 100; applyTitleGap(); showTitleGap(); tgBody.querySelector('input').focus(); saveTitleGap(); });
+// ⚠ Update the readout in place while dragging: re-rendering the section replaces the input and ends the drag after one step.
+function updateTitleGap() {
+  const h = document.querySelector(TG_SEL);
+  tgBody.querySelector('.val').textContent = `${tg}em${h ? ` · ${Math.round(parseFloat(getComputedStyle(h).paddingTop))}px` : ''}`;
+  tgBody.querySelector('.ctl').classList.toggle('changed', tgMoved());
+  $('.tg-state').textContent = tgMoved() ? '· moved' : '';
+  refreshResetAll();
+}
+tgBody.addEventListener('input', e => { if (e.target.type !== 'range') return; remember('tg'); tg = Math.round(+e.target.value * 100) / 100; applyTitleGap(); updateTitleGap(); saveTitleGap(); });
 tgBody.addEventListener('click', e => { if (!e.target.classList.contains('tg-undo')) return; remember(); tg = TG_START; applyTitleGap(); showTitleGap(); saveTitleGap(); });
 keepOpen($('.title-gap'), 'tweak-panel-title-gap-open');
 applyTitleGap();
